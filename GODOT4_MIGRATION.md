@@ -15,7 +15,7 @@ one-way fork of the upstream 3.x codebase.
 - `Tween` nodes replaced with `create_tween()`.
 - `ImmediateGeometry`/`ImmediateMesh` chain renderer replaced with
   `MeshInstance3D` + `ImmediateMesh`.
-- `Skeleton3D` custom pose calls replaced with rest-relative bone poses.
+- Persistent `SkeletonModifier3D` custom-pose layer (`Player/Player3D/DollBonePoseModifier.gd`).
 - `WebSocketClient` replaced with `WebSocketPeer` (Buttplug.IO backend).
 - `HTTPRequest.request()` signature, `OS`/`Time`/`DisplayServer` APIs.
 - Material property names (`shading_mode`, `cull_mode`, `depth_draw_mode`,
@@ -86,7 +86,36 @@ Covers:
 
 Result: 0 errors, both stage states and the fight scene are created.
 
-### 4. Windows export
+### 4. Doll bone custom-pose regression
+
+```bash
+godot --path . res://tests/DollBonePoseTest.tscn
+```
+
+This windowed test freezes the standing animation, applies breast/butt/pregnancy/
+thigh/penis/balls proportions, captures the doll viewport before and after, then
+unfreezes the animation and checks that the custom layer persists.
+
+Result:
+
+```text
+BONE_TEST: modified_DeformBreasts=(2.0, 2.0, 1.0)
+BONE_TEST: modified_DeformButt=(2.4, 2.4, 1.0)
+BONE_TEST: modified_Penis=(2.0, 2.0, 2.0)
+BONE_TEST: stable_modified_breasts=(2.0, 2.0, 1.0)
+BONE_TEST: animated_modified_breasts=(2.0, 2.0, 1.0)
+BONE_TEST: belly_offset=0.70632386207581
+BONE_TEST: diff_bytes=22769 same_size=true
+BONE_TEST: pass_breasts=true pass_butt=true pass_penis=true pass_belly=true pass_image=true
+BONE_TEST: PASS=true
+```
+
+Screenshots are written to `user://doll_bone_before.png` and
+`user://doll_bone_after.png`. An independent PIL comparison reports 7,827 changed
+pixels out of 115,180 (6.80%) while the animation is frozen, confirming the custom
+pose is visible rather than just stored in a dictionary.
+
+### 5. Windows export
 
 Export templates 4.7.2 were installed and this command was run:
 
@@ -119,9 +148,11 @@ Android export was not validated because the local Android SDK is not installed.
 - `File`/`Directory` compatibility shims live in `Util/Compat/`; they are
   deliberately temporary and can be replaced with native `FileAccess`/`DirAccess`
   calls incrementally.
-- The 3D doll's 3.x `set_bone_custom_pose` behavior is approximated with
-  `set_bone_pose(rest * transform)`. It needs a visual pass for exact body
-  proportions during animation.
+- The 3D doll's 3.x `set_bone_custom_pose` behavior is now implemented as a
+  persistent `SkeletonModifier3D` layer. It applies
+  `rest * custom * (rest^-1 * animation_pose)` after the animation mixer, so the
+  custom scales/offsets persist while the animation continues. The regression
+  test above verifies this over 30 frames and after unfreezing the animation.
 - The `godot-notes` editor plugin is disabled because it is a Godot 3 plugin.
   The `bone_editor` addon was not validated.
 - `BDSMMachine.glb` contains an embedded texture whose UID does not match the

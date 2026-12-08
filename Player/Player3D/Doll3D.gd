@@ -76,8 +76,18 @@ var dollAttachmentZoneScene = preload("res://Player/Player3D/Parts/DollAttachmen
 @onready var random_leak_timer = $"%RandomLeakTimer"
 
 
+var _bonePoseModifier: DollBonePoseModifier = null
+
 func getDollSkeleton():
 	return $DollSkeleton
+
+func getBonePoseModifier() -> DollBonePoseModifier:
+	if _bonePoseModifier == null or !is_instance_valid(_bonePoseModifier):
+		var skeleton: Skeleton3D = getDollSkeleton().getSkeleton()
+		_bonePoseModifier = DollBonePoseModifier.new()
+		_bonePoseModifier.name = "DollBonePoseModifier"
+		skeleton.add_child(_bonePoseModifier)
+	return _bonePoseModifier
 
 func _ready():
 	if(get_parent().has_method("addDoll")):
@@ -374,7 +384,7 @@ func setBoneScaleVector(boneName: String, boneScale: Vector3):
 	var newTransform:Transform3D = Transform3D.IDENTITY
 	newTransform = newTransform.scaled(boneScale)
 	
-	skeleton.set_bone_pose(boneId, skeleton.get_bone_rest(boneId) * newTransform)
+	getBonePoseModifier().set_custom_pose(boneId, newTransform)
 
 func setBoneScale(boneName: String, boneScale: float):
 	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
@@ -384,7 +394,7 @@ func setBoneScale(boneName: String, boneScale: float):
 	var newTransform:Transform3D = Transform3D.IDENTITY
 	newTransform = newTransform.scaled(Vector3(boneScale,boneScale,boneScale))
 	
-	skeleton.set_bone_pose(boneId, skeleton.get_bone_rest(boneId) * newTransform)
+	getBonePoseModifier().set_custom_pose(boneId, newTransform)
 
 func setBoneScaleAndOffset(boneName: String, boneScale: float, offset: Vector3, scaleOnZ:bool = false):
 	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
@@ -395,7 +405,7 @@ func setBoneScaleAndOffset(boneName: String, boneScale: float, offset: Vector3, 
 	newTransform = newTransform.scaled(Vector3(boneScale,boneScale,boneScale if scaleOnZ else 1.0))
 	newTransform = newTransform.translated(offset)
 	
-	skeleton.set_bone_pose(boneId, skeleton.get_bone_rest(boneId) * newTransform)
+	getBonePoseModifier().set_custom_pose(boneId, newTransform)
 
 func setBoneScale3AndOffset(boneName: String, boneScale: Vector3, offset: Vector3):
 	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
@@ -406,7 +416,7 @@ func setBoneScale3AndOffset(boneName: String, boneScale: Vector3, offset: Vector
 	newTransform = newTransform.scaled(boneScale)
 	newTransform = newTransform.translated(offset)
 	
-	skeleton.set_bone_pose(boneId, skeleton.get_bone_rest(boneId) * newTransform)
+	getBonePoseModifier().set_custom_pose(boneId, newTransform)
 
 func setBoneOffset(boneName: String, offset: Vector3):
 	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
@@ -416,7 +426,7 @@ func setBoneOffset(boneName: String, offset: Vector3):
 	var newTransform:Transform3D = Transform3D.IDENTITY
 	newTransform = newTransform.translated(offset)
 	
-	skeleton.set_bone_pose(boneId, skeleton.get_bone_rest(boneId) * newTransform)
+	getBonePoseModifier().set_custom_pose(boneId, newTransform)
 
 func setButtScale(buttScale: float, tailScale:float = 1.0):
 	var buttScaleMod = 1.0 + clamp(buttScale - 1.0, 0.0, 0.2)
