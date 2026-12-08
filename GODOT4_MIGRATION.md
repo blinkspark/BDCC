@@ -326,7 +326,13 @@ The artifact `bdcc-macos-interactive` contains the menu and IntroScene
 screenshots. The macOS GUI reached the real IntroScene and rendered the
 dialogue, map and stats. Under the Apple Software Renderer the 3D doll
 SubViewport is black, so hardware 3D rendering on a real Mac (Vulkan/Metal)
-remains unverified; the Linux Mesa GL run renders the 3D doll correctly. The fork cannot use the arm64 macOS runner configuration, so the
+remains unverified; the Linux Mesa GL run renders the 3D doll correctly.
+
+A temporary pure-3D probe app launched with the same Apple Software Renderer did
+not present a visible 3D window (the capture was the Finder desktop). The CI
+macOS runner is therefore not suitable for validating the macOS 3D renderer;
+a real Mac with a hardware Vulkan/Metal device is required to distinguish an
+engine/SubViewport issue from the software-renderer limitation. The fork cannot use the arm64 macOS runner configuration, so the
 Intel `macos-15-intel` label is used for the runtime smoke job.
 
 ## Notes and remaining work
