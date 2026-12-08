@@ -159,26 +159,25 @@ Restore the main scene afterwards.
 Result from the Windows release export:
 
 ```text
-EXPORTTEST registry init=true ms=24036 quests=21
+EXPORTTEST registry init=true ms=21993 quests=21
 EXPORTTEST main main=true pc=true ui=true qs=true
-EXPORTTEST quest escape_active=true mines_done=false
-EXPORTTEST quest mines_done_after_flag=true
-EXPORTTEST save_loaded name=Neal loc=cellblock_pink_playercell day=1 version=2.0
+EXPORTTEST quests=["EscapeQuest", "TestQuest", "WorkInMinesQuest", ...]
+EXPORTTEST quest escape_active=true mines_done_before=false mines_done_after=true
+EXPORTTEST save_loaded source=legacy name=Neal loc=cellblock_pink_playercell day=1 version=2.0
 EXPORTTEST fight scene=true state= battle=
-EXPORTTEST fight_after_attack state=playerMustDodge battle= enemy_pain=16 enemy_lust=0 pc_stamina=100
+EXPORTTEST fight_after_attack state=playerMustDodge battle= enemy_pain=14 enemy_lust=0 pc_stamina=100
 EXPORTTEST fight_after_instantwin state=win battle=win ended=lust
-EXPORTTEST fullscreen mode=3 size=(3440, 1440) window=(3440, 1440)
-EXPORTTEST windowed mode=0 size=(1280, 720)
-EXPORTTEST done
+EXPORTTEST display_modes skipped headless
+EXPORTTEST PASS=true
 ```
 
 The real-attack turn exposed a bad test-character attack ID (`simplelustattack`, which
 does not exist in the registry). `Characters/TestCharacter.gd` now uses the existing
 `slapTitsAttack`; the test log above has no script errors.
 
-The save used by the test is the existing `user://saves/quicksave.save`
-(Godot 3-era, version 2). If it is missing the test logs `save_missing` and
-continues with the other checks.
+The test uses `user://saves/quicksave.save` when present (Godot 3-era, version 2).
+Otherwise it creates `user://saves/ci_e2e.save` and loads that. Display-mode
+switching is skipped when `DisplayServer.get_name()` is `headless`.
 
 During this export run the following Godot 4-specific UI issues were found and
 fixed:
@@ -240,17 +239,22 @@ Android 15 x86_64 emulator:
 
 The updated workflow runs the four exports plus headless runtime smoke tests:
 
-- Linux: exports a `SmokeTest`-main build and a `GameplaySmokeTest`-main build,
-  then runs both headless in the CI container. The logs end with `SMOKE: done`
-  and `GAMEPLAY: done`.
-- macOS: the Linux container exports a `SmokeTest`-main `.app`; a separate
-  `macos-15-intel` job downloads the artifact and runs the binary headless. The
-  log ends with `SMOKE: done`.
+- Linux: exports the normal retail binary plus `SmokeTest`, `GameplaySmokeTest`
+  and `ExportGameplayTest` smoke builds. The normal binary is launched headless
+  and logs both `LaunchScreen: No mod order is found` and `GlobalRegistry fully
+  initialized`; the smoke logs end with `SMOKE: done` / `GAMEPLAY: done` /
+  `EXPORTTEST PASS=true`.
+- macOS: the Linux container exports the normal `.app` and a `SmokeTest`-main
+  `.app`; a `macos-15-intel` job downloads both and launches the normal app
+  headless, checking the LaunchScreen and registry markers, then runs the smoke
+  app to `SMOKE: done`.
+- `-skip-launcher` is a user command-line argument that forces the normal
+  LaunchScreen through LoadingScreen for headless checks.
 - Windows and Web exports are built and uploaded as artifacts; the Web Pages
   deployment is gated to the upstream `dev` branch, so fork runs only upload the
   Web artifact.
 
-Run `48120233021` (commit `26acaba88`) completed successfully with all five
+Run `48129101296` (commit `1de7e3bab`) completed successfully with all five
 jobs green. The fork cannot use the arm64 macOS runner configuration, so the
 Intel `macos-15-intel` label is used for the runtime smoke job.
 
