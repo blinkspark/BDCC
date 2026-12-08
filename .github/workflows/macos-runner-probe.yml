@@ -1,0 +1,13 @@
+name: "macOS runner probe"
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    name: Probe macOS runner
+    runs-on: macos-15-intel
+    steps:
+      - name: Report runner
+        run: |
+          uname -a
+          sw_vers
