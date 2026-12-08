@@ -292,7 +292,16 @@ jobs:
           echo "GUI_APP=$APP"
           "$APP" --rendering-method gl_compatibility > /tmp/mac-gui.log 2>&1 &
           PID=$!
-          sleep 75
+          for i in $(seq 1 180); do
+            if grep -q "GlobalRegistry fully initialized" /tmp/mac-gui.log; then break; fi
+            sleep 1
+          done
+          if ! grep -q "GlobalRegistry fully initialized" /tmp/mac-gui.log; then
+            echo "GUI registry did not initialize"
+            cat /tmp/mac-gui.log
+            exit 1
+          fi
+          sleep 3
           if ! kill -0 "$PID" 2>/dev/null; then
             echo "GUI app exited"
             cat /tmp/mac-gui.log
