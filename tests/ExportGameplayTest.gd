@@ -60,6 +60,22 @@ func _ready() -> void:
 		if not escape_active or not mines_done_after:
 			passed = false
 
+		# Scripted quest scene: play Tavi's apple hand-in through the real
+		# TaviTalkScene dialogue/state machine.
+		GM.main.setFlag("TaviModule.Tavi_NeedsApple", true)
+		GM.pc.getInventory().addItem(GlobalRegistry.createItem("appleitem"))
+		var quest_scene = GM.main.runScene("TaviTalkScene")
+		await _frames(30)
+		GM.main.pickOption("give_apple", [])
+		await _frames(30)
+		var tavi_apple_done: bool = GM.QS.isCompleted("TaviAppleQuest")
+		_log("EXPORTTEST quest_scene id=TaviTalkScene scene=%s completed=%s" % [
+			str(quest_scene != null), tavi_apple_done])
+		if not tavi_apple_done:
+			passed = false
+		GM.main.pickOption("endthescene", [])
+		await _frames(30)
+
 		var quest_completion_flags := {
 			"EscapeQuest": ["TaviModule.Ch7CaptainSceneHappened", true],
 			"WorkInMinesQuest": ["Mining_IntroducedToMinning", true],
@@ -162,6 +178,22 @@ func _ready() -> void:
 			passed = false
 	else:
 		_log("EXPORTTEST save_missing path=%s" % save_path)
+		passed = false
+
+	var daily_cycle_ok := true
+	for i in range(3):
+		var day_before: int = GM.main.getDays()
+		var pawns_before: int = GM.main.IS.pawns.size()
+		GM.main.startNewDay()
+		await _frames(180)
+		var day_after: int = GM.main.getDays()
+		var pawns_after: int = GM.main.IS.pawns.size()
+		_log("EXPORTTEST daily_cycle i=%d day_before=%d day_after=%d pawns_before=%d pawns_after=%d" % [
+			i, day_before, day_after, pawns_before, pawns_after])
+		if day_after != day_before + 1 or pawns_after <= 0:
+			daily_cycle_ok = false
+	_log("EXPORTTEST daily_cycle_all_ok=%s" % daily_cycle_ok)
+	if not daily_cycle_ok:
 		passed = false
 
 	var fight = GM.main.runScene("FightScene", ["testchar"])
