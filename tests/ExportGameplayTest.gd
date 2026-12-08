@@ -122,6 +122,21 @@ func _ready() -> void:
 		if not artica_scene_ok:
 			passed = false
 
+		var panties_scene_ok: bool = await _play_quest_scene(
+			"AlexRynardPantiesQuestGivePanties",
+			["continue", "put_them_on", "continue1", "nah", "endthescene"],
+			"PortalPantiesModule.Panties_PcDenied")
+		if not panties_scene_ok:
+			passed = false
+
+		GM.main.setFlag("DrugDenModule.Kidlat8Hap", true)
+		var kidlat_scene_ok: bool = await _play_quest_scene(
+			"DrugDenKidlat8Scene",
+			["do_cuddle", "do_cuddle_spend_time", "do_cuddle_wakeup", "endthescene"],
+			"DrugDenModule.Kidlat8Hap")
+		if not kidlat_scene_ok:
+			passed = false
+
 		var quest_completion_flags := {
 			"EscapeQuest": ["TaviModule.Ch7CaptainSceneHappened", true],
 			"WorkInMinesQuest": ["Mining_IntroducedToMinning", true],
@@ -163,7 +178,7 @@ func _ready() -> void:
 	# load the saves and verify the day and the full quest chain survive.
 	var multi_save_ok := true
 	var multi_days: Array[int] = []
-	for i in range(30):
+	for i in range(60):
 		GM.main.processTime(24 * 60 * 60)
 		# Advance the day marker directly: IntroScene is not a full day cycle
 		# scene, and startNewDay() here would spawn a morning pawn wave from
@@ -178,7 +193,7 @@ func _ready() -> void:
 		else:
 			_log("EXPORTTEST multi_save_create_failed i=%d path=%s" % [i, multi_path])
 			multi_save_ok = false
-	for i in range(30):
+	for i in range(60):
 		var multi_path := "user://saves/ci_long_%d.save" % i
 		if not FileAccess.file_exists(multi_path):
 			multi_save_ok = false
@@ -227,7 +242,7 @@ func _ready() -> void:
 		passed = false
 
 	var daily_cycle_ok := true
-	for i in range(30):
+	for i in range(60):
 		var day_before: int = GM.main.getDays()
 		var pawns_before: int = GM.main.IS.pawns.size()
 		GM.main.startNewDay()
