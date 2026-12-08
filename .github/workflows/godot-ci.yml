@@ -179,7 +179,7 @@ jobs:
 
   macos-smoke:
     name: macOS Runtime Smoke
-    runs-on: macos-13
+    runs-on: macos-15-intel
     needs: export-mac
     steps:
       - name: Download smoke build
