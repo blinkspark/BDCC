@@ -3,6 +3,7 @@ extends ItemBase
 var egg:EggLaid = EggLaid.new()
 
 func _init():
+	super._init()
 	id = "EggGeneric"
 
 func getVisibleName():

@@ -1,6 +1,7 @@
 extends ItemBase
 
 func _init():
+	super._init()
 	id = "PenisPump"
 
 func getVisibleName():

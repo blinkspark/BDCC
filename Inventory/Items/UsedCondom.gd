@@ -4,6 +4,7 @@ var breakChance:float = 20.0
 var lastUser:String = ""
 
 func _init():
+	super._init()
 	id = "UsedCondom"
 
 func getVisibleName():

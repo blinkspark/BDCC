@@ -14,6 +14,7 @@ func getDamageRange():
 	return [30, 40]
 
 func _init():
+	super._init()
 	id = "StunBaton"
 
 func getVisibleName():

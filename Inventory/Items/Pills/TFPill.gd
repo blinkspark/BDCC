@@ -5,6 +5,7 @@ var tfArgs:Dictionary = {}
 var configDesc:String = ""
 
 func _init():
+	super._init()
 	id = "TFPill"
 
 func getVisibleName():

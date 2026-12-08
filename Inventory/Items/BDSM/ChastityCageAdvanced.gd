@@ -3,6 +3,7 @@ extends ItemBase
 var currentColor = 0
 
 func _init():
+	super._init()
 	id = "ChastityCageAdvanced"
 
 func getVisibleName():

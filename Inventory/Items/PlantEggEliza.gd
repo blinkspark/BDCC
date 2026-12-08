@@ -1,6 +1,7 @@
 extends "res://Inventory/Items/PlantEgg.gd"
 
 func _init():
+	super._init()
 	id = "PlantEggEliza"
 	whoGaveBirth = "eliza"
 

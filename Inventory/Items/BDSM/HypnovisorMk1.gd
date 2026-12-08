@@ -3,6 +3,7 @@ extends ItemBase
 var programmedToSuppressPerkId: String = ""
 
 func _init():
+	super._init()
 	id = "HypnovisorMk1"
 
 func getVisibleName():

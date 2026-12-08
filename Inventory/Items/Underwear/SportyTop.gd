@@ -1,6 +1,7 @@
 extends ItemBase
 
 func _init():
+	super._init()
 	id = "sportyTop"
 	clothesColor = Color(0.19, 0.19, 0.19)
 

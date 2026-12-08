@@ -1,6 +1,7 @@
 extends "res://Inventory/Items/Underwear/Strapon.gd"
 
 func _init():
+	super._init()
 	id = "StraponFeeldoe"
 	clothesColor = Color(0.69, 0.08, 0.08)
 

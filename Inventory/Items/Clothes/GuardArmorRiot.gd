@@ -1,6 +1,7 @@
 extends "res://Inventory/Items/Clothes/GuardArmor.gd"
 
 func _init():
+	super._init()
 	id = "GuardArmorRiot"
 
 func getDescription():

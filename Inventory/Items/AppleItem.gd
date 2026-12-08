@@ -3,6 +3,7 @@ extends ItemBase
 var isLegal = false
 
 func _init():
+	super._init()
 	id = "appleitem"
 
 # apple is illegal only temporally as a test item

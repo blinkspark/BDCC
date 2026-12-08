@@ -3,6 +3,7 @@ extends ItemBase
 var npcID:String = ""
 
 func _init():
+	super._init()
 	id = "KeyholderKeyUnlock"
 
 func getVisibleName():

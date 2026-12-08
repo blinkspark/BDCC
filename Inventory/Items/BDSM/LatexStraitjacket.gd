@@ -3,6 +3,7 @@ extends ItemBase
 var chastity:bool = true
 
 func _init():
+	super._init()
 	id = "LatexStraitjacket"
 
 func getVisibleName():

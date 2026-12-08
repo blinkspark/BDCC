@@ -1,6 +1,7 @@
 extends "res://Inventory/Items/Underwear/Strapon.gd"
 
 func _init():
+	super._init()
 	id = "StraponHorse"
 
 func getVisibleName():

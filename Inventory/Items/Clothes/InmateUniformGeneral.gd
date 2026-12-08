@@ -4,6 +4,7 @@ var prisonerNumber = ""
 var inmateType = InmateType.General
 
 func _init():
+	super._init()
 	id = "inmateuniform"
 
 func getVisibleName():

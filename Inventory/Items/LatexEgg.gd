@@ -3,6 +3,7 @@ extends ItemBase
 var whoGaveBirth:String = ""
 
 func _init():
+	super._init()
 	id = "LatexEgg"
 
 func getVisibleName():

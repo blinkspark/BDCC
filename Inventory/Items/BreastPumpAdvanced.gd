@@ -1,6 +1,7 @@
 extends "res://Inventory/Items/BreastPump.gd"
 
 func _init():
+	super._init()
 	id = "BreastPumpAdvanced"
 
 func getVisibleName():

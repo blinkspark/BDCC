@@ -17,6 +17,15 @@ func _frames(count: int) -> void:
 	for _i in range(count):
 		await get_tree().process_frame
 
+func _write_save(path: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://saves"))
+	var save_file := FileAccess.open(path, FileAccess.WRITE)
+	if save_file == null:
+		return false
+	save_file.store_line(JSON.stringify(SAVE.saveData(), "	", true))
+	save_file.close()
+	return true
+
 func _ready() -> void:
 	_log_file = FileAccess.open("user://export_gameplay_test.txt", FileAccess.WRITE)
 	_log("EXPORTTEST start")
@@ -50,19 +59,93 @@ func _ready() -> void:
 		GM.main.setFlag("Mining_IntroducedToMinning", false)
 		if not escape_active or not mines_done_after:
 			passed = false
+
+		var quest_completion_flags := {
+			"EscapeQuest": ["TaviModule.Ch7CaptainSceneHappened", true],
+			"WorkInMinesQuest": ["Mining_IntroducedToMinning", true],
+			"SaveAlexQuest": ["AlexRynardModule.ch2FinalSceneHappened", true],
+			"ArticaLastQuest": ["ArticaModule.LQArticaGotDreamCatcher", true],
+			"KidlatQuest": ["DrugDenModule.Kidlat8Hap", true],
+			"ElizaQuest": ["ElizaModule.storyCompleted", true],
+			"PSElizaTentaclesQuest": ["ElizaModule.tent_born", true],
+			"AvyArenaQuest": ["FightClubModule.AvyGotRekt", true],
+			"DealingWithRush": ["HypnokinkModule.RushSubdued", true],
+			"DomRouteIntroQuest": ["KaitModule.introCompleted", true],
+			"PortalPantiesQuest": ["PortalPantiesModule.Panties_PcDenied", true],
+			"RahiSlaveryQuest": ["RahiModule.rahiMile8Happened", true],
+			"BlacktailQuest": ["SlaveAuctionModule.repLevel", 6],
+			"TaviAppleQuest": ["TaviModule.Tavi_GotApple", true],
+			"TaviQuest2": ["TaviModule.Tavi_Quest2Completed", true],
+			"Ch2ElizaQuest": ["TaviModule.ch2PCStoleDrugs", true],
+			"Ch2AlexQuest": ["TaviModule.ch2PCLearnedCode", true],
+			"Ch3TaviQuest": ["TaviModule.Ch5NewPlanSceneHappend", true],
+			"Ch5TaviQuest": ["TaviModule.Ch5BigSceneStarted", true],
+			"Ch6TaviQuest": ["TaviModule.Ch7CaptainSceneHappened", true],
+		}
+		for quest_id in quest_completion_flags:
+			var entry: Array = quest_completion_flags[quest_id]
+			GM.main.setFlag(entry[0], entry[1])
+		var all_quests_completed := true
+		for quest_id in GM.QS.getQuests():
+			var completed: bool = GM.QS.isCompleted(quest_id)
+			_log("EXPORTTEST quest_chain id=%s completed=%s" % [quest_id, completed])
+			if not completed:
+				all_quests_completed = false
+		_log("EXPORTTEST quest_chain_all_completed=%s" % all_quests_completed)
+		if not all_quests_completed:
+			passed = false
 	else:
+		passed = false
+
+	# Long multi-save playthrough: advance three days, save each state, then
+	# load the saves and verify the day and the full quest chain survive.
+	var multi_save_ok := true
+	var multi_days: Array[int] = []
+	for i in range(3):
+		GM.main.processTime(24 * 60 * 60)
+		# Advance the day marker directly: IntroScene is not a full day cycle
+		# scene, and startNewDay() here would spawn a morning pawn wave from
+		# an invalid scene state.
+		GM.main.currentDay += 1
+		GM.main.timeOfDay = 6 * 60 * 60
+		var multi_path := "user://saves/ci_long_%d.save" % i
+		var day: int = GM.main.getDays()
+		if _write_save(multi_path):
+			multi_days.append(day)
+			_log("EXPORTTEST multi_save_created i=%d day=%d path=%s" % [i, day, multi_path])
+		else:
+			_log("EXPORTTEST multi_save_create_failed i=%d path=%s" % [i, multi_path])
+			multi_save_ok = false
+	for i in range(3):
+		var multi_path := "user://saves/ci_long_%d.save" % i
+		if not FileAccess.file_exists(multi_path):
+			multi_save_ok = false
+			continue
+		SAVE.loadGame(multi_path)
+		await _frames(30)
+		var day: int = GM.main.getDays()
+		var quests_ok := true
+		for quest_id in GM.QS.getQuests():
+			if not GM.QS.isCompleted(quest_id):
+				quests_ok = false
+				break
+		var expected_day: int = multi_days[i] if i < multi_days.size() else -1
+		_log("EXPORTTEST multi_save_loaded i=%d day=%d expected_day=%d quests_ok=%s" % [
+			i, day, expected_day, quests_ok])
+		if expected_day >= 0 and day != expected_day:
+			multi_save_ok = false
+		if not quests_ok:
+			multi_save_ok = false
+	_log("EXPORTTEST multi_save_all_ok=%s" % multi_save_ok)
+	if not multi_save_ok:
 		passed = false
 
 	var save_path := "user://saves/quicksave.save"
 	var using_fallback := false
 	if not FileAccess.file_exists(save_path):
-		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://saves"))
 		save_path = "user://saves/ci_e2e.save"
-		var save_file := FileAccess.open(save_path, FileAccess.WRITE)
-		if save_file != null:
-			save_file.store_line(JSON.stringify(SAVE.saveData(), "\t", true))
-			save_file.close()
-			using_fallback = true
+		using_fallback = _write_save(save_path)
+		if using_fallback:
 			_log("EXPORTTEST save_created path=%s" % save_path)
 		else:
 			_log("EXPORTTEST save_create_failed path=%s" % save_path)

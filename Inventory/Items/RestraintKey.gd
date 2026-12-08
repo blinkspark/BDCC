@@ -2,6 +2,7 @@ extends ItemBase
 
 
 func _init():
+	super._init()
 	id = "restraintkey"
 
 func getVisibleName():

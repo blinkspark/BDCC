@@ -1,6 +1,7 @@
 extends "res://Inventory/Items/PlasticBottle.gd"
 
 func _init():
+	super._init()
 	id = "PlasticBottleBluespace"
 
 func getVisibleName():

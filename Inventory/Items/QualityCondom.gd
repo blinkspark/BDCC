@@ -2,6 +2,7 @@ extends "res://Inventory/Items/Condom.gd"
 
 
 func _init():
+	super._init()
 	id = "QualityCondom"
 
 func getVisibleName():

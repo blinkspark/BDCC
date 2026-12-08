@@ -6,6 +6,7 @@ var penisID:String = ""
 var fallbackFluids:Fluids
 
 func _init():
+	super._init()
 	id = "StraponAdvanced"
 	clothesColor = Color.WHITE
 	fallbackFluids = Fluids.new()

@@ -1,6 +1,7 @@
 extends "res://Inventory/Items/Clothes/InmateUniformGeneral.gd"
 
 func _init():
+	super._init()
 	id = "inmateuniformHighsec"
 	inmateType = InmateType.HighSec
 

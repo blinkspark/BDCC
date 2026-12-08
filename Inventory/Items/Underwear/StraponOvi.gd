@@ -3,6 +3,7 @@ extends "res://Inventory/Items/Underwear/Strapon.gd"
 var eggInv:LightInventory = LightInventory.new()
 
 func _init():
+	super._init()
 	id = "StraponOvi"
 	clothesColor = Color("#0C470C")
 

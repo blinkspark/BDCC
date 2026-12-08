@@ -1,6 +1,7 @@
 extends "res://Inventory/Items/Clothes/OfficialClothes.gd"
 
 func _init():
+	super._init()
 	id = "OfficialClothesRed"
 
 func getRiggedParts(_character):

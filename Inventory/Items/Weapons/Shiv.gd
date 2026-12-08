@@ -14,6 +14,7 @@ func getDamageRange():
 	return [50, 60]
 
 func _init():
+	super._init()
 	id = "Shiv"
 
 func getVisibleName():
