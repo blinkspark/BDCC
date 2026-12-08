@@ -285,9 +285,11 @@ The updated workflow runs the four exports plus headless runtime smoke tests:
   deployment is gated to the upstream `dev` branch, so fork runs only upload the
   Web artifact.
 
-Run `48148829066` (commit `8e4a7f8a0`) completed successfully with all five
-jobs green, including the quest scene, 21-quest chain, three-day multi-save and
-three `startNewDay()` morning-wave cycles.
+Run `48157274749` (commit `9a2f7e9aa`) completed successfully with all five
+jobs green, including the macOS GUI session. The Linux job covers the quest
+scene, 21-quest chain, three-day multi-save, three `startNewDay()` morning-wave
+cycles and the Xvfb GUI screenshot; the macOS job additionally launches the
+normal `.app` without `--headless`.
 
 ### 9. Linux interactive GUI
 
@@ -303,9 +305,28 @@ GlobalRegistry fully initialized in: 18.025689 seconds
 Starting scene id=IntroScene Args=[]
 ```
 
-The screenshot shows the actual IntroScene with dialogue, map, stats and 3D doll.
+The screenshot shows the actual IntroScene with dialogue, map and stats.
 The container falls back to the dummy audio driver (no audio device), which is
-expected in CI. The fork cannot use the arm64 macOS runner configuration, so the
+expected in CI.
+
+### 10. macOS interactive GUI
+
+The macOS job launches the normal `.app` without `--headless`, sends a New game
+CGEvent and captures the screen with `screencapture`. Because the GitHub runner
+uses Apple Software Renderer and has no Vulkan device, the GUI run uses
+`--rendering-method gl_compatibility`; the default Vulkan GUI crashes on this
+runner.
+
+```text
+GlobalRegistry fully initialized in: 78.944004 seconds
+Starting scene id=IntroScene Args=[]
+```
+
+The artifact `bdcc-macos-interactive` contains the menu and IntroScene
+screenshots. The macOS GUI reached the real IntroScene and rendered the
+dialogue, map and stats. Under the Apple Software Renderer the 3D doll
+SubViewport is black, so hardware 3D rendering on a real Mac (Vulkan/Metal)
+remains unverified; the Linux Mesa GL run renders the 3D doll correctly. The fork cannot use the arm64 macOS runner configuration, so the
 Intel `macos-15-intel` label is used for the runtime smoke job.
 
 ## Notes and remaining work
