@@ -210,6 +210,9 @@ godot --headless --path . --export-release "macOS" build/mac/BDCC.zip
 
 All three produced complete build outputs. The macOS preset required
 `application/bundle_identifier` and ETC2/ASTC import enabled; both are now set.
+The Web build was also loaded in headless Chrome with SwiftShader and reached
+the main menu; a full interactive browser pass still needs a real browser
+window (the paired browse profile was offline during this run).
 
 ### 7. Android export
 
@@ -249,8 +252,8 @@ Android 15 x86_64 emulator:
   `rest * custom * (rest^-1 * animation_pose)` after the animation mixer, so the
   custom scales/offsets persist while the animation continues. The regression
   test above verifies this over 30 frames and after unfreezing the animation.
-- The `godot-notes` editor plugin is disabled because it is a Godot 3 plugin.
-  The `bone_editor` addon was not validated.
+- `godot-notes` and `bone_editor` are Godot 3 editor plugins. Both are disabled
+  in `project.godot`, so they do not affect the runtime or the exports.
 - `BDSMMachine.glb` contains an embedded texture whose UID does not match the
   extracted PNG; Godot falls back to the text path with a harmless warning.
 - Export presets were renamed for Godot 4 (`Web`, `macOS`) and the GitHub
