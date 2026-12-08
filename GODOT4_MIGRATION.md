@@ -236,6 +236,24 @@ Android 15 x86_64 emulator:
   (expected). The optional external `custom_skins` folder is now skipped
   silently when it does not exist instead of logging a path error.
 
+### 8. GitHub Actions CI
+
+The updated workflow runs the four exports plus headless runtime smoke tests:
+
+- Linux: exports a `SmokeTest`-main build and a `GameplaySmokeTest`-main build,
+  then runs both headless in the CI container. The logs end with `SMOKE: done`
+  and `GAMEPLAY: done`.
+- macOS: the Linux container exports a `SmokeTest`-main `.app`; a separate
+  `macos-15-intel` job downloads the artifact and runs the binary headless. The
+  log ends with `SMOKE: done`.
+- Windows and Web exports are built and uploaded as artifacts; the Web Pages
+  deployment is gated to the upstream `dev` branch, so fork runs only upload the
+  Web artifact.
+
+Run `48120233021` (commit `26acaba88`) completed successfully with all five
+jobs green. The fork cannot use the arm64 macOS runner configuration, so the
+Intel `macos-15-intel` label is used for the runtime smoke job.
+
 ## Notes and remaining work
 
 - **Mod compatibility is intentionally out of scope** for this branch. Existing
@@ -259,5 +277,5 @@ Android 15 x86_64 emulator:
 - `BDSMMachine.glb` contains an embedded texture whose UID does not match the
   extracted PNG; Godot falls back to the text path with a harmless warning.
 - Export presets were renamed for Godot 4 (`Web`, `macOS`) and the GitHub
-  Actions workflow now uses Godot 4.7.2, but CI has not been run in this
-  environment.
+  Actions workflow uses Godot 4.7.2. Linux and macOS exported builds now run
+  the headless smoke tests in CI, and the latest run is green.
