@@ -57,6 +57,21 @@ func _ready() -> void:
 		fight != null, fight.state if fight != null else "null",
 		fight.battleState if fight != null else "null"])
 	if fight != null:
+		var usable_attack = null
+		for entry in GM.pc.getAttacks(fight.battleName):
+			var attack_data: Dictionary = entry if entry is Dictionary else {"attackID": entry}
+			var attack = GlobalRegistry.getAttack(attack_data["attackID"])
+			if attack != null and attack.category == Attack.Category.Physical and attack.canUse(GM.pc, fight.enemyCharacter, attack_data):
+				usable_attack = attack_data
+				break
+		if usable_attack != null:
+			fight._react("doattack", [usable_attack])
+			await _frames(120)
+			_log("EXPORTTEST fight_after_attack state=%s battle=%s enemy_pain=%s enemy_lust=%s pc_stamina=%s" % [
+				fight.state, fight.battleState, fight.enemyCharacter.pain,
+				fight.enemyCharacter.lust, GM.pc.stamina])
+		else:
+			_log("EXPORTTEST fight_no_usable_physical_attack")
 		fight.doDebugAction("instantWin")
 		await _frames(120)
 		_log("EXPORTTEST fight_after_instantwin state=%s battle=%s ended=%s" % [

@@ -7,7 +7,7 @@ func _getName():
 	return "Bob"
 
 func _getAttacks():
-	return ["simplepunchattack", "scratchattack", "biteattack", "simplekickattack", "shoveattack", "simplelustattack", "trygetupattack"]
+	return ["simplepunchattack", "scratchattack", "biteattack", "simplekickattack", "shoveattack", "slapTitsAttack", "trygetupattack"]
 
 func getGender():
 	return Gender.Male

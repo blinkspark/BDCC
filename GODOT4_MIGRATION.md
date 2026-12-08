@@ -165,11 +165,16 @@ EXPORTTEST quest escape_active=true mines_done=false
 EXPORTTEST quest mines_done_after_flag=true
 EXPORTTEST save_loaded name=Neal loc=cellblock_pink_playercell day=1 version=2.0
 EXPORTTEST fight scene=true state= battle=
+EXPORTTEST fight_after_attack state=playerMustDodge battle= enemy_pain=16 enemy_lust=0 pc_stamina=100
 EXPORTTEST fight_after_instantwin state=win battle=win ended=lust
 EXPORTTEST fullscreen mode=3 size=(3440, 1440) window=(3440, 1440)
 EXPORTTEST windowed mode=0 size=(1280, 720)
 EXPORTTEST done
 ```
+
+The real-attack turn exposed a bad test-character attack ID (`simplelustattack`, which
+does not exist in the registry). `Characters/TestCharacter.gd` now uses the existing
+`slapTitsAttack`; the test log above has no script errors.
 
 The save used by the test is the existing `user://saves/quicksave.save`
 (Godot 3-era, version 2). If it is missing the test logs `save_missing` and
