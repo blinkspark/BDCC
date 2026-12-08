@@ -165,21 +165,24 @@ EXPORTTEST quests=["EscapeQuest", "TestQuest", "WorkInMinesQuest", ...]
 EXPORTTEST quest escape_active=true mines_done_before=false mines_done_after=true
 EXPORTTEST quest_scene id=TaviTalkScene scene=true completed=true
 EXPORTTEST quest_scene2 id=TaviQuest2Start scene=true started=true
+EXPORTTEST quest_scene_chain id=FirstTimeInMinesScene scene=true steps=4 completed=true
+EXPORTTEST quest_scene_chain id=VionSolvesRush scene=true steps=7 completed=true
+EXPORTTEST quest_scene_chain id=articaLastQuest2Scene scene=true steps=7 completed=true
 EXPORTTEST quest_chain_all_completed=true
 EXPORTTEST multi_save_created i=0 day=1 path=user://saves/ci_long_0.save
 EXPORTTEST multi_save_created i=1 day=2 path=user://saves/ci_long_1.save
 EXPORTTEST multi_save_created i=2 day=3 path=user://saves/ci_long_2.save
-EXPORTTEST multi_save_created i=3..6 day=4..7
+EXPORTTEST multi_save_created i=3..29 day=4..30
 EXPORTTEST multi_save_loaded i=0 day=1 expected_day=1 quests_ok=true
 EXPORTTEST multi_save_loaded i=1 day=2 expected_day=2 quests_ok=true
 EXPORTTEST multi_save_loaded i=2 day=3 expected_day=3 quests_ok=true
-EXPORTTEST multi_save_loaded i=3..6 day=4..7 expected_day=4..7 quests_ok=true
+EXPORTTEST multi_save_loaded i=3..29 day=4..30 expected_day=4..30 quests_ok=true
 EXPORTTEST multi_save_all_ok=true
 EXPORTTEST save_loaded source=legacy name=Neal loc=cellblock_pink_playercell day=1 version=2.0
 EXPORTTEST daily_cycle i=0 day_before=1 day_after=2 pawns_before=25 pawns_after=24
 EXPORTTEST daily_cycle i=1 day_before=2 day_after=3 pawns_before=24 pawns_after=24
 EXPORTTEST daily_cycle i=2 day_before=3 day_after=4 pawns_before=24 pawns_after=28
-EXPORTTEST daily_cycle i=3..6 day_before=4..7 day_after=5..8
+EXPORTTEST daily_cycle i=3..29 day_before=4..30 day_after=5..31
 EXPORTTEST daily_cycle_all_ok=true
 EXPORTTEST fight scene=true state= battle=
 EXPORTTEST fight_after_attack state=playerMustDodge battle= enemy_pain=15 enemy_lust=0 pc_stamina=100
@@ -196,13 +199,14 @@ The test uses `user://saves/quicksave.save` when present (Godot 3-era, version 2
 Otherwise it creates `user://saves/ci_e2e.save` and loads that. Display-mode
 switching is skipped when `DisplayServer.get_name()` is `headless`.
 
-Two real quest scenes are played: `TaviTalkScene` through the give-apple
-dialogue/state machine (`TaviAppleQuest` completes) and `TaviQuest2Start`
-(`Tavi_Quest2Started` is set). The scripted quest chain then sets each of the 21
+Five real quest scenes are played: `TaviTalkScene` (`TaviAppleQuest` completes),
+`TaviQuest2Start` (`Tavi_Quest2Started`), `FirstTimeInMinesScene`,
+`VionSolvesRush` (`RushSubdued`) and `articaLastQuest2Scene`
+(`LQArticaGotDreamCatcher`). The scripted quest chain then sets each of the 21
 registered quests' completion predicate and verifies `isCompleted()` for all of
-them. It creates seven saves on days 1-7, reloads each and checks the day plus
+them. It creates thirty saves on days 1-30, reloads each and checks the day plus
 the completed quest chain. After loading the legacy cellblock save, it runs
-seven real `startNewDay()` cycles and checks that the day advances and the
+thirty real `startNewDay()` cycles and checks that the day advances and the
 morning pawn wave produces pawns.
 
 During this export run the following Godot 4-specific issues were found and
@@ -217,6 +221,15 @@ fixed:
   `pickSmallDescription()` recursively instead of `super.pickSmallDescription()`.
   This caused a 1024-frame GDScript stack overflow during the morning pawn wave;
   fixed in all three generators.
+- Custom stage animation state machine keys had a `-loop` suffix while the scene
+  scripts, transitions and `start_node` used the unsuffixed names. Removed the
+  suffix from 128 stage scene files, fixing `Beg_1 is not found current state`
+  and related animation errors.
+- `BuffArms.tscn` and `CanineHead.tscn` still referenced Godot 3
+  `res://.import/*.stex` texture subresources. Replaced them with the source
+  PNG `ExtResource` textures.
+- `OrificeTightness` now returns 0 when a bodypart exists but its orifice is
+  null; this was exposed after ~24 simulated days.
 
 - `RichTextLabel.fit_content_height` is a Godot 3 property. Godot 4 uses
   `fit_content`; without it the label height stayed at 0 and all dialogue text
@@ -290,9 +303,9 @@ The updated workflow runs the four exports plus headless runtime smoke tests:
   deployment is gated to the upstream `dev` branch, so fork runs only upload the
   Web artifact.
 
-Run `48168612058` (commit `35da2bbb0`) completed successfully with all five
+Run `48175204774` (commit `ddbcd65f3`) completed successfully with all five
 jobs green, including the macOS GUI session. The Linux job covers the quest
-scene, 21-quest chain, seven-day multi-save, seven `startNewDay()` morning-wave
+scene, 21-quest chain, thirty-day multi-save, thirty `startNewDay()` morning-wave
 cycles and the Xvfb GUI screenshot; the macOS job additionally launches the
 normal `.app` without `--headless`.
 
