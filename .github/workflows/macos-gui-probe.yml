@@ -1,0 +1,58 @@
+name: "macOS GUI probe"
+on:
+  push:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  gui:
+    name: Probe macOS GUI session
+    runs-on: macos-15-intel
+    steps:
+      - name: Download normal macOS build
+        uses: actions/download-artifact@v4
+        with:
+          name: bdcc-mac
+          path: build/mac-normal
+          run-id: 48151128459
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Launch GUI and send New game
+        run: |
+          cd build/mac-normal
+          unzip -o BDCC.zip -d app
+          xattr -dr com.apple.quarantine app || true
+          APP="$PWD/app/BDCC.app"
+          echo "APP=$APP"
+          open -a "$APP"
+          sleep 70
+
+          screencapture -x /tmp/mac-menu.png || echo "MENU_CAPTURE_FAILED"
+          ls -lh /tmp/mac-menu.png 2>/dev/null || true
+
+          osascript -e 'tell application "System Events" to tell process "BDCC" to set frontmost to true' > /tmp/mac-focus.log 2>&1 || true
+          cat /tmp/mac-focus.log
+          osascript -e 'tell application "System Events" to keystroke "2"' > /tmp/mac-key.log 2>&1 || true
+          cat /tmp/mac-key.log
+          sleep 20
+
+          screencapture -x /tmp/mac-intro.png || echo "INTRO_CAPTURE_FAILED"
+          ls -lh /tmp/mac-intro.png 2>/dev/null || true
+          echo "MENU_BYTES=$(stat -f%z /tmp/mac-menu.png 2>/dev/null || echo 0)"
+          echo "INTRO_BYTES=$(stat -f%z /tmp/mac-intro.png 2>/dev/null || echo 0)"
+          pgrep -fl 'BDCC.app/Contents/MacOS/BDCC' || true
+          killall BDCC 2>/dev/null || true
+
+      - name: Upload GUI probe artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-gui-probe
+          path: |
+            /tmp/mac-menu.png
+            /tmp/mac-intro.png
+            /tmp/mac-focus.log
+            /tmp/mac-key.log
+          if-no-files-found: warn
