@@ -164,18 +164,22 @@ EXPORTTEST main main=true pc=true ui=true qs=true
 EXPORTTEST quests=["EscapeQuest", "TestQuest", "WorkInMinesQuest", ...]
 EXPORTTEST quest escape_active=true mines_done_before=false mines_done_after=true
 EXPORTTEST quest_scene id=TaviTalkScene scene=true completed=true
+EXPORTTEST quest_scene2 id=TaviQuest2Start scene=true started=true
 EXPORTTEST quest_chain_all_completed=true
 EXPORTTEST multi_save_created i=0 day=1 path=user://saves/ci_long_0.save
 EXPORTTEST multi_save_created i=1 day=2 path=user://saves/ci_long_1.save
 EXPORTTEST multi_save_created i=2 day=3 path=user://saves/ci_long_2.save
+EXPORTTEST multi_save_created i=3..6 day=4..7
 EXPORTTEST multi_save_loaded i=0 day=1 expected_day=1 quests_ok=true
 EXPORTTEST multi_save_loaded i=1 day=2 expected_day=2 quests_ok=true
 EXPORTTEST multi_save_loaded i=2 day=3 expected_day=3 quests_ok=true
+EXPORTTEST multi_save_loaded i=3..6 day=4..7 expected_day=4..7 quests_ok=true
 EXPORTTEST multi_save_all_ok=true
 EXPORTTEST save_loaded source=legacy name=Neal loc=cellblock_pink_playercell day=1 version=2.0
 EXPORTTEST daily_cycle i=0 day_before=1 day_after=2 pawns_before=25 pawns_after=24
 EXPORTTEST daily_cycle i=1 day_before=2 day_after=3 pawns_before=24 pawns_after=24
 EXPORTTEST daily_cycle i=2 day_before=3 day_after=4 pawns_before=24 pawns_after=28
+EXPORTTEST daily_cycle i=3..6 day_before=4..7 day_after=5..8
 EXPORTTEST daily_cycle_all_ok=true
 EXPORTTEST fight scene=true state= battle=
 EXPORTTEST fight_after_attack state=playerMustDodge battle= enemy_pain=15 enemy_lust=0 pc_stamina=100
@@ -192,13 +196,14 @@ The test uses `user://saves/quicksave.save` when present (Godot 3-era, version 2
 Otherwise it creates `user://saves/ci_e2e.save` and loads that. Display-mode
 switching is skipped when `DisplayServer.get_name()` is `headless`.
 
-The scripted quest scene runs `TaviTalkScene` through the real give-apple
-dialogue/state machine and verifies `TaviAppleQuest` completes. The scripted
-quest chain then sets each of the 21 registered quests' completion predicate and
-verifies `isCompleted()` for all of them. It creates three saves on days 1-3,
-reloads each and checks the day plus the completed quest chain. After loading
-the legacy cellblock save, it runs three real `startNewDay()` cycles and checks
-that the day advances and the morning pawn wave produces pawns.
+Two real quest scenes are played: `TaviTalkScene` through the give-apple
+dialogue/state machine (`TaviAppleQuest` completes) and `TaviQuest2Start`
+(`Tavi_Quest2Started` is set). The scripted quest chain then sets each of the 21
+registered quests' completion predicate and verifies `isCompleted()` for all of
+them. It creates seven saves on days 1-7, reloads each and checks the day plus
+the completed quest chain. After loading the legacy cellblock save, it runs
+seven real `startNewDay()` cycles and checks that the day advances and the
+morning pawn wave produces pawns.
 
 During this export run the following Godot 4-specific issues were found and
 fixed:
@@ -285,9 +290,9 @@ The updated workflow runs the four exports plus headless runtime smoke tests:
   deployment is gated to the upstream `dev` branch, so fork runs only upload the
   Web artifact.
 
-Run `48157274749` (commit `9a2f7e9aa`) completed successfully with all five
+Run `48168612058` (commit `35da2bbb0`) completed successfully with all five
 jobs green, including the macOS GUI session. The Linux job covers the quest
-scene, 21-quest chain, three-day multi-save, three `startNewDay()` morning-wave
+scene, 21-quest chain, seven-day multi-save, seven `startNewDay()` morning-wave
 cycles and the Xvfb GUI screenshot; the macOS job additionally launches the
 normal `.app` without `--headless`.
 
