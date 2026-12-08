@@ -76,6 +76,18 @@ func _ready() -> void:
 		GM.main.pickOption("endthescene", [])
 		await _frames(30)
 
+		# Second scripted quest scene: start Tavi's follow-up quest.
+		var quest2_scene = GM.main.runScene("TaviQuest2Start")
+		var quest2_scene_ok: bool = quest2_scene != null
+		await _frames(30)
+		GM.main.pickOption("endthescene", [])
+		await _frames(30)
+		var quest2_started: bool = GM.main.getModuleFlag("TaviModule", "Tavi_Quest2Started", false)
+		_log("EXPORTTEST quest_scene2 id=TaviQuest2Start scene=%s started=%s" % [
+			quest2_scene_ok, quest2_started])
+		if not quest2_scene_ok or not quest2_started:
+			passed = false
+
 		var quest_completion_flags := {
 			"EscapeQuest": ["TaviModule.Ch7CaptainSceneHappened", true],
 			"WorkInMinesQuest": ["Mining_IntroducedToMinning", true],
@@ -117,7 +129,7 @@ func _ready() -> void:
 	# load the saves and verify the day and the full quest chain survive.
 	var multi_save_ok := true
 	var multi_days: Array[int] = []
-	for i in range(3):
+	for i in range(7):
 		GM.main.processTime(24 * 60 * 60)
 		# Advance the day marker directly: IntroScene is not a full day cycle
 		# scene, and startNewDay() here would spawn a morning pawn wave from
@@ -132,7 +144,7 @@ func _ready() -> void:
 		else:
 			_log("EXPORTTEST multi_save_create_failed i=%d path=%s" % [i, multi_path])
 			multi_save_ok = false
-	for i in range(3):
+	for i in range(7):
 		var multi_path := "user://saves/ci_long_%d.save" % i
 		if not FileAccess.file_exists(multi_path):
 			multi_save_ok = false
@@ -181,7 +193,7 @@ func _ready() -> void:
 		passed = false
 
 	var daily_cycle_ok := true
-	for i in range(3):
+	for i in range(7):
 		var day_before: int = GM.main.getDays()
 		var pawns_before: int = GM.main.IS.pawns.size()
 		GM.main.startNewDay()
