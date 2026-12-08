@@ -165,11 +165,25 @@ EXPORTTEST quests=["EscapeQuest", "TestQuest", "WorkInMinesQuest", ...]
 EXPORTTEST quest escape_active=true mines_done_before=false mines_done_after=true
 EXPORTTEST quest_scene id=TaviTalkScene scene=true completed=true
 EXPORTTEST quest_scene2 id=TaviQuest2Start scene=true started=true
-EXPORTTEST quest_scene_chain id=FirstTimeInMinesScene scene=true steps=4 completed=true
-EXPORTTEST quest_scene_chain id=VionSolvesRush scene=true steps=7 completed=true
-EXPORTTEST quest_scene_chain id=articaLastQuest2Scene scene=true steps=7 completed=true
-EXPORTTEST quest_scene_chain id=AlexRynardPantiesQuestGivePanties scene=true steps=5 completed=true
-EXPORTTEST quest_scene_chain id=DrugDenKidlat8Scene scene=true steps=4 completed=true
+EXPORTTEST quest_scene_chain id=FirstTimeInMinesScene scene=true steps=4 applied=4 completed=true ended=true
+EXPORTTEST quest_scene_chain id=VionSolvesRush scene=true steps=7 applied=7 completed=true ended=true
+EXPORTTEST quest_scene_chain id=articaLastQuest2Scene scene=true steps=7 applied=7 completed=true ended=true
+EXPORTTEST quest_scene_chain id=AlexRynardPantiesQuestGivePanties scene=true steps=5 applied=5 completed=true ended=true
+EXPORTTEST quest_scene_chain id=DrugDenKidlat8Scene scene=true steps=4 applied=4 completed=true ended=true
+EXPORTTEST quest_scene_chain id=DomM0RahiBreakAfterScene scene=true steps=4 applied=4 completed=true ended=true
+EXPORTTEST quest_scene_chain id=rahiMilestone8Scene scene=true steps=9 applied=9 completed=true ended=true
+EXPORTTEST quest_scene_chain id=AlexCh2s5FinalScene scene=true steps=14 applied=14 completed=true ended=true
+EXPORTTEST quest_scene_chain id=Eliza7EndingScene scene=true steps=6 applied=6 completed=true ended=true
+EXPORTTEST quest_scene_chain id=PSElizaTentaclesGiveEgg scene=true steps=1 applied=1 completed=true ended=true
+EXPORTTEST quest_scene_chain id=AvyFinalArenaBattleScene scene=true steps=9 applied=9 completed=true ended=true
+EXPORTTEST quest_scene_chain id=MirriRank6Scene scene=true steps=14 applied=14 completed=true ended=true
+EXPORTTEST blacktail_rep_level=6
+EXPORTTEST quest_scene_chain id=Ch2e1MedicalCheckup scene=true steps=10 applied=10 completed=true ended=true
+EXPORTTEST quest_scene_chain id=Ch2a2CorridorScene scene=true steps=6 applied=6 completed=true ended=true
+EXPORTTEST quest_scene_chain id=Ch5s1PlanningScene scene=true steps=6 applied=6 completed=true ended=true
+EXPORTTEST quest_scene_chain id=Ch5s6TaviCaptainScene scene=true steps=27 applied=27 completed=true ended=true
+EXPORTTEST quest_scene_chain id=Ch7s2aAloneScene scene=true steps=18 applied=18 completed=true ended=true
+EXPORTTEST quest_scene_followup id=Ch7s3CaptainScene scene=true steps=7 applied=7 completed=true ended=true
 EXPORTTEST quest_chain_all_completed=true
 EXPORTTEST multi_save_created i=0 day=1 path=user://saves/ci_long_0.save
 EXPORTTEST multi_save_created i=1 day=2 path=user://saves/ci_long_1.save
@@ -201,16 +215,36 @@ The test uses `user://saves/quicksave.save` when present (Godot 3-era, version 2
 Otherwise it creates `user://saves/ci_e2e.save` and loads that. Display-mode
 switching is skipped when `DisplayServer.get_name()` is `headless`.
 
-Seven real quest scenes are played: `TaviTalkScene` (`TaviAppleQuest` completes),
-`TaviQuest2Start` (`Tavi_Quest2Started`), `FirstTimeInMinesScene`,
-`VionSolvesRush` (`RushSubdued`), `articaLastQuest2Scene`
-(`LQArticaGotDreamCatcher`), `AlexRynardPantiesQuestGivePanties` (`Panties_PcDenied`)
-and `DrugDenKidlat8Scene`. The scripted quest chain then sets each of the 21
-registered quests' completion predicate and verifies `isCompleted()` for all of
-them. It creates sixty saves on days 1-60, reloads each and checks the day plus
-the completed quest chain. After loading the legacy cellblock save, it runs
-sixty real `startNewDay()` cycles and checks that the day advances and the
-morning pawn wave produces pawns.
+Every one of the 21 registered quests is now completed by playing its real
+scene instead of only setting its flag:
+
+- `TaviTalkScene` (`TaviAppleQuest`) and `TaviQuest2Start` (`Tavi_Quest2Started`)
+- `FirstTimeInMinesScene` (`WorkInMinesQuest`)
+- `VionSolvesRush` (`DealingWithRush`)
+- `articaLastQuest2Scene` (`ArticaLastQuest`)
+- `AlexRynardPantiesQuestGivePanties` (`PortalPantiesQuest`)
+- `DrugDenKidlat8Scene` (`KidlatQuest`)
+- `DomM0RahiBreakAfterScene` (`DomRouteIntroQuest`)
+- `rahiMilestone8Scene` (`RahiSlaveryQuest`)
+- `AlexCh2s5FinalScene` (`SaveAlexQuest`)
+- `Eliza7EndingScene` (`ElizaQuest`)
+- `PSElizaTentaclesGiveEgg` (`PSElizaTentaclesQuest`)
+- `AvyFinalArenaBattleScene` (`AvyArenaQuest`)
+- `MirriRank6Scene` (`BlacktailQuest`, `repLevel` reaches 6)
+- `Ch2e1MedicalCheckup` (`Ch2ElizaQuest`)
+- `Ch2a2CorridorScene` (`Ch2AlexQuest`)
+- `Ch5s1PlanningScene` (`Ch3TaviQuest`)
+- `Ch5s6TaviCaptainScene` (`Ch5TaviQuest`)
+- `Ch7s2aAloneScene` plus `Ch7s3CaptainScene` (`EscapeQuest` and `Ch6TaviQuest`)
+
+The test now verifies both the completion flag and that the target scene
+actually reached `endScene()`. It auto-resolves nested combat, loot and parade
+scenes by instant-winning fights, taking loot and skipping leashed walks. The
+scripted 21-quest chain remains as a fallback check. It creates sixty saves on
+days 1-60, reloads each and checks the day plus the completed quest chain.
+After loading the legacy cellblock save, it runs sixty real `startNewDay()`
+cycles and checks that the day advances and the morning pawn wave produces
+pawns.
 
 During this export run the following Godot 4-specific issues were found and
 fixed:
@@ -233,6 +267,15 @@ fixed:
   PNG `ExtResource` textures.
 - `OrificeTightness` now returns 0 when a bodypart exists but its orifice is
   null; this was exposed after ~24 simulated days.
+- `Bodypart.clearOrificeFluids()` no longer asserts when a bodypart (for
+  example the head) has no orifice; the public API is now a no-op instead of
+  aborting the shower goal during long simulations.
+- The fast breastfeed goals null-check the breasts bodypart's fluid container,
+  which can be null for characters that have breasts but no lactation fluid.
+- `CombatDollInstance` used the removed Godot 3 `AnimationNodeTransition.current`
+  property. It now sets `transition_request` to the input name
+  (`Standing-loop`, `StandingCombat-loop`, `state N`), matching Godot 4's
+  animation tree API.
 
 - `RichTextLabel.fit_content_height` is a Godot 3 property. Godot 4 uses
   `fit_content`; without it the label height stayed at 0 and all dialogue text
@@ -306,9 +349,9 @@ The updated workflow runs the four exports plus headless runtime smoke tests:
   deployment is gated to the upstream `dev` branch, so fork runs only upload the
   Web artifact.
 
-Run `48178303895` (commit `4b2781ed8`) completed successfully with all five
+Run `48187192537` (commit `7df2f21cb`) completed successfully with all five
 jobs green, including the macOS GUI session. The Linux job covers the quest
-scene, 21-quest chain, sixty-day multi-save, sixty `startNewDay()` morning-wave
+scene, all-21-quest real-scene playthrough, sixty-day multi-save, sixty `startNewDay()` morning-wave
 cycles and the Xvfb GUI screenshot; the macOS job additionally launches the
 normal `.app` without `--headless`.
 
