@@ -49,9 +49,17 @@ func playAnim(animID, _bodyState:Dictionary):
 	#if(!stateMachineTravelCombat(doll, state_machine, fullAnimID, animationTree)):
 	#	Log.printerr("Action "+str(animID)+" is not found for combat doll instance")
 
+func _stanceInputName(idx:int) -> String:
+	if(idx <= 0):
+		return "Standing-loop"
+	if(idx == 1):
+		return "StandingCombat-loop"
+	return "state " + str(idx)
+
 func setCombatStance(_stance:int):
 	stance = _stance
-	animationTree["parameters/StateMachine/IDLE/IDLE_PICK/current"] = CombatStance.getStanceRawIndex(_stance)
+	var idx:int = CombatStance.getStanceRawIndex(_stance)
+	animationTree["parameters/StateMachine/IDLE/IDLE_PICK/transition_request"] = StringName(_stanceInputName(idx))
 
 func getCombatStance() -> int:
 	return stance
@@ -74,10 +82,10 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 		state_machine.travel("Jogging-loop")
 	elif(animID == "stand"):
 		state_machine.travel("IDLE")
-		_animTree["parameters/StateMachine/IDLE/IDLE_PICK/current"] = 0
+		_animTree["parameters/StateMachine/IDLE/IDLE_PICK/transition_request"] = &"Standing-loop"
 	elif(animID == "standCombat"):
 		state_machine.travel("IDLE")
-		_animTree["parameters/StateMachine/IDLE/IDLE_PICK/current"] = 1
+		_animTree["parameters/StateMachine/IDLE/IDLE_PICK/transition_request"] = &"StandingCombat-loop"
 		#if(args.size() > 1): # Better way to do this?
 		#	thedoll.attachTemporaryUnriggedPart("hand.R", args[1])
 	elif(animID == "kneel"):

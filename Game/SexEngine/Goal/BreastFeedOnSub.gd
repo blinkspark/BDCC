@@ -32,7 +32,9 @@ func doFastSex(_sexEngine, _domInfo, _subInfo, _data):
 	
 	var howMuchCollected:float = 0.0
 	if(RNG.chance(50) && sub.hasBodypart(BodypartSlot.Breasts) && dom.hasBodypart(BodypartSlot.Head)):
-		howMuchCollected = sub.getBodypart(BodypartSlot.Breasts).getFluids().transferTo(dom.getBodypart(BodypartSlot.Head), RNG.randf_range(0.4, 1.0), 50.0)
+		var breasts = sub.getBodypart(BodypartSlot.Breasts)
+		if(breasts != null && breasts.getFluids() != null):
+			howMuchCollected = breasts.getFluids().transferTo(dom.getBodypart(BodypartSlot.Head), RNG.randf_range(0.4, 1.0), 50.0)
 	
 	if(RNG.chance(85) && !sub.hasPerk(Perk.MilkNoSoreNipples) && !sub.hasEffect(StatusEffect.SoreNipplesAfterMilking)):
 		sub.addEffect(StatusEffect.SoreNipplesAfterMilking)

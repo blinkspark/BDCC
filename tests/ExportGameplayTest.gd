@@ -26,17 +26,110 @@ func _write_save(path: String) -> bool:
 	save_file.close()
 	return true
 
+func _scene_script_path(scene) -> String:
+	if scene == null or scene.get_script() == null:
+		return ""
+	return str(scene.get_script().resource_path)
+
+func _flag_truthy(value) -> bool:
+	if value == null:
+		return false
+	if value is bool:
+		return value
+	if value is String:
+		return not value.is_empty()
+	if value is int or value is float:
+		return value != 0
+	return true
+
+func _scene_ended(scene) -> bool:
+	if not is_instance_valid(scene):
+		return true
+	return bool(scene.sceneEndedFlag) or not scene.is_inside_tree()
+
+func _resolve_subscenes(target_scene) -> void:
+	for _i in range(60):
+		var current = GM.main.getCurrentScene()
+		if current == null or current == target_scene:
+			return
+		var path := _scene_script_path(current)
+		if path == "res://Scenes/FightScene.gd":
+			var battle_state := str(current.get("battleState"))
+			if battle_state == "":
+				current.doDebugAction("instantWin")
+			elif battle_state == "win" or battle_state == "lost":
+				GM.main.pickOption("endbattle", [true])
+			else:
+				GM.main.pickOption("wait", [])
+			await _frames(20)
+			continue
+		if path == "res://Scenes/Item/LootingScene.gd":
+			GM.main.pickOption("grabAllAndLeave", [])
+			await _frames(20)
+			continue
+		if path == "res://Scenes/ParadedOnALeashScene.gd":
+			GM.main.pickOption("skipwalk", [])
+			await _frames(20)
+			continue
+		if path == "res://Modules/ElizaModule/Tentacles/PSElizaTentaclesBorn.gd":
+			GM.main.endCurrentScene()
+			await _frames(10)
+			continue
+		return
+
+func _drive_scene(scene, steps: Array) -> int:
+	var applied := 0
+	for step in steps:
+		await _resolve_subscenes(scene)
+		if GM.main.getCurrentScene() != scene:
+			break
+		var action := ""
+		var args: Array = []
+		if step is Array:
+			action = str(step[0])
+			if step.size() > 1:
+				args = step[1]
+		else:
+			action = str(step)
+		GM.main.pickOption(action, args)
+		applied += 1
+		await _frames(20)
+		await _resolve_subscenes(scene)
+		await _frames(10)
+	return applied
+
 func _play_quest_scene(scene_id: String, steps: Array, flag_id: String) -> bool:
 	var scene = GM.main.runScene(scene_id)
 	var scene_ok: bool = scene != null
 	await _frames(30)
-	for step in steps:
-		GM.main.pickOption(step, [])
+	if scene_ok and GM.main.getCurrentScene() == scene:
+		GM.main.runCurrentScene()
 		await _frames(30)
-	var completed: bool = GM.main.getFlag(flag_id, false)
-	_log("EXPORTTEST quest_scene_chain id=%s scene=%s steps=%d completed=%s" % [
-		scene_id, scene_ok, steps.size(), completed])
-	return scene_ok and completed
+	var applied := 0
+	if scene_ok:
+		applied = await _drive_scene(scene, steps)
+	var completed := true
+	if flag_id != "":
+		completed = _flag_truthy(GM.main.getFlag(flag_id, false))
+	var ended: bool = _scene_ended(scene)
+	_log("EXPORTTEST quest_scene_chain id=%s scene=%s steps=%d applied=%d completed=%s ended=%s" % [
+		scene_id, scene_ok, steps.size(), applied, completed, ended])
+	return scene_ok and completed and ended
+
+func _play_current_scene(expected_id: String, steps: Array, flag_id: String) -> bool:
+	var scene = GM.main.getCurrentScene()
+	var scene_ok: bool = scene != null and str(scene.sceneID) == expected_id
+	await _frames(30)
+	var applied := 0
+	if scene_ok:
+		applied = await _drive_scene(scene, steps)
+	var completed := true
+	if flag_id != "":
+		completed = _flag_truthy(GM.main.getFlag(flag_id, false))
+	var ended: bool = _scene_ended(scene)
+	_log("EXPORTTEST quest_scene_followup id=%s scene=%s steps=%d applied=%d completed=%s ended=%s" % [
+		expected_id, scene_ok, steps.size(), applied, completed, ended])
+	return scene_ok and completed and ended
 
 func _ready() -> void:
 	_log_file = FileAccess.open("user://export_gameplay_test.txt", FileAccess.WRITE)
@@ -136,6 +229,139 @@ func _ready() -> void:
 			"DrugDenModule.Kidlat8Hap")
 		if not kidlat_scene_ok:
 			passed = false
+
+		GM.main.MS.startMission("Mission0", false)
+		var dom_scene_ok: bool = await _play_quest_scene(
+			"DomM0RahiBreakAfterScene",
+			["others_intro", "kait_starts_plan", "after_all", "endthescene"],
+			"KaitModule.introCompleted")
+		if not dom_scene_ok:
+			passed = false
+
+		GM.main.setModuleFlag("RahiModule", "rahiMile7Proposed", true)
+		var rahi_scene_ok: bool = await _play_quest_scene(
+			"rahiMilestone8Scene",
+			["go_near_stocks", "captain_steps_in", "pc_arrives_waterfall",
+			 "rahi_eliza_walk_in", "say_i_do", "do_kiss", "continue_hug",
+			 "cuddle_in_cell_after_wedding", "resetequipandend"],
+			"RahiModule.rahiMile8Happened")
+		if not rahi_scene_ok:
+			passed = false
+
+		GM.main.setFlag("AlexRynardModule.ch2FoundParts", 10)
+		GM.main.setFlag("AlexRynardModule.ch2FinalSceneHappened", true)
+		var alex_final_ok: bool = await _play_quest_scene(
+			"AlexCh2s5FinalScene",
+			["alex_in_room", "alex_gets_healed", "try_fix_back",
+			 "return_the_prosthetic", ["tell_eliza", ["gg"]], "start_leave",
+			 "go_sleep", "next_day_alex", "alex_comes_in", "alex_hugs_pc",
+			 "alex_hug_back", "alex_after_hug", "enough_bus", "endthescene"],
+			"AlexRynardModule.ch2FinalSceneHappened")
+		if not alex_final_ok:
+			passed = false
+
+		GM.main.setFlag("ElizaModule.storyCompleted", true)
+		var eliza_ending_ok: bool = await _play_quest_scene(
+			"Eliza7EndingScene",
+			["mom_comes_in", "eliza_pause", "they_hug", "scarlet_pc_talk",
+			 "eliza_outro", "endthescene"],
+			"ElizaModule.storyCompleted")
+		if not eliza_ending_ok:
+			passed = false
+
+		GM.pc.addCredits(100000)
+		var tentacles_ok: bool = await _play_quest_scene(
+			"PSElizaTentaclesGiveEgg",
+			["begin_stuff"],
+			"ElizaModule.tent_born")
+		if not tentacles_ok:
+			passed = false
+
+		var avy_final_ok: bool = await _play_quest_scene(
+			"AvyFinalArenaBattleScene",
+			["in_arena", "start_first_avy_fight", "pin_avy", "choose_punish",
+			 "do_kick_balls", "choose_punish", "start_slutwall",
+			 "avy_in_slutwall", "endthescene"],
+			"FightClubModule.AvyGotRekt")
+		if not avy_final_ok:
+			passed = false
+
+		GM.main.setModuleFlag("SlaveAuctionModule", "repLevel", 5)
+		GM.main.setModuleFlag("SlaveAuctionModule", "repCredits", 2000)
+		GlobalRegistry.getModule("SlaveAuctionModule").advanceRepLevel()
+		var mirri_rank_ok: bool = await _play_quest_scene(
+			"MirriRank6Scene",
+			["in_office", "luxe_stands", "mirri_mans_up", "join_mirri",
+			 "mirri_sudden", "mirri_luxe_about_to_fight", "start_fight_with_luxe",
+			 "mirri_fight_won", "mirri_on_luxe", "mirri_luxe_about_to_die",
+			 "mirri_gives_chance", "mirri_luxe_dead", "mirri_after_all",
+			 "endthescene"],
+			"SlaveAuctionModule.r6outcome")
+		var rep_level: int = int(GM.main.getModuleFlag("SlaveAuctionModule", "repLevel", 0))
+		_log("EXPORTTEST blacktail_rep_level=%d" % rep_level)
+		if not mirri_rank_ok or rep_level < 6:
+			passed = false
+
+		var medical_ok: bool = await _play_quest_scene(
+			"Ch2e1MedicalCheckup",
+			["follow", "headache", "take_pill", "yes!", "continue", "attack",
+			 "fight", "knock_her_out", "escape", "endthescene"],
+			"TaviModule.ch2PCStoleDrugs")
+		if not medical_ok:
+			passed = false
+
+		var corridor_ok: bool = await _play_quest_scene(
+			"Ch2a2CorridorScene",
+			["leave?", "grab_crotch", "attack", "fight_foxy", "leave_him_be",
+			 "endthescene"],
+			"TaviModule.ch2PCLearnedCode")
+		if not corridor_ok:
+			passed = false
+
+		GM.main.setFlag("TaviModule.Ch5NewPlanSceneHappend", true)
+		var planning_ok: bool = await _play_quest_scene(
+			"Ch5s1PlanningScene",
+			["ask_plan", "ask_datapad", "ask_freq", "ask_grenades",
+			 "accept_task", "endthescene"],
+			"TaviModule.Ch5NewPlanSceneHappend")
+		if not planning_ok:
+			passed = false
+
+		var captain5_ok: bool = await _play_quest_scene(
+			"Ch5s6TaviCaptainScene",
+			["put_on_armor", "near_checkpoint", "cp_staysilent", "after_cp",
+			 "kait_shows_up", "start_fight_kait", "kait_won", "kait_won_stocks",
+			 "kait_won_randomsex1", "kait_won_randomsex2", "after_kait",
+			 "after_elevator", "see_captain", "skar_scare", "captain_walk_chat",
+			 "enter_office", "captain_fooled", "tavi_tries_to_hit_captain",
+			 "fight_captain", "won_captain", "won_holdbreath", "guards_storm_in",
+			 "captain_pc_fears", "tavi_tries_shoot_captain", "tavi_givesup",
+			 "punish_staysilent", "start_next_scene"],
+			"TaviModule.Ch5BigSceneStarted")
+		if not captain5_ok:
+			passed = false
+
+		var escape_ok: bool = await _play_quest_scene(
+			"Ch7s2aAloneScene",
+			["checkpoint_firstguard", "fight1_npc", "won_first_guard",
+			 "fight2_npc", "won_second_guard", "risha_intro", "fight3_risha",
+			 "won_risha", "alex_meet", "nova_meet", "fight4_nova", "won_nova",
+			 "walk_to_skar", "skar_block", "fight5_skar", "skar_won",
+			 "tavi_joins", "start_captain_scene"],
+			"TaviModule.Ch7CaptainSceneHappened")
+		if not escape_ok:
+			passed = false
+
+		var captain7_ok: bool = await _play_current_scene(
+			"Ch7s3CaptainScene",
+			["cap_stands", "just_came_to_fight", "start_fight", "won_captain",
+			 "won_word_battle", "the_choice", "choice_no"],
+			"TaviModule.Ch7CaptainSceneHappened")
+		if not captain7_ok:
+			passed = false
+		if GM.main.getCurrentScene() != null and str(GM.main.getCurrentScene().sceneID) == "Ch7NoEndingScene":
+			GM.main.endCurrentScene()
+			await _frames(20)
 
 		var quest_completion_flags := {
 			"EscapeQuest": ["TaviModule.Ch7CaptainSceneHappened", true],

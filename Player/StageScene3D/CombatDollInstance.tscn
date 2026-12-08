@@ -17,7 +17,7 @@ tree_root = ExtResource( 2 )
 anim_player = NodePath("../Doll3D/DollSkeletonCombat/AnimationPlayer")
 parameters/CuffsBlend/blend_amount = 0
 parameters/StateMachine/playback = SubResource( 3 )
-parameters/StateMachine/IDLE/IDLE_PICK/current = 0
+parameters/StateMachine/IDLE/IDLE_PICK/transition_request = &"Standing-loop"
 
 [node name="Chair" type="Sprite3D" parent="."]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.058, 1.928, 0.069 )

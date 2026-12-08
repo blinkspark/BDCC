@@ -233,8 +233,8 @@ func drainProductionFluid():
 	return fluidProduction.drain()
 
 func clearOrificeFluids():
-	assert(orifice != null)
-	orifice.clear()
+	if(orifice != null):
+		orifice.clear()
 
 func getSensitiveZone():
 	return sensitiveZone
