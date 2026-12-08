@@ -1,5 +1,5 @@
 extends "res://Game/Datapacks/UI/PackVarUIs/PackVarUIBase.gd"
-onready var auto_selector_var_ui = $HBoxContainer/AutoSelectorVarUI
+@onready var auto_selector_var_ui = $HBoxContainer/AutoSelectorVarUI
 
 var thePrefix = ""
 
@@ -11,10 +11,10 @@ var data = {}
 var packVars
 
 func _ready():
-	packVars = load("res://Game/Datapacks/UI/PackVariables.tscn").instance()
+	packVars = load("res://Game/Datapacks/UI/PackVariables.tscn").instantiate()
 	add_child(packVars)
 	packVars.addSeparators = false
-	var _ok = packVars.connect("onVariableChange", self, "_on_PackVariables_onVariableChange")
+	var _ok = packVars.connect("onVariableChange", Callable(self, "_on_PackVariables_onVariableChange"))
 
 func setSelectedValue(_value):
 	selectedValue = _value
@@ -69,7 +69,7 @@ func updateValues():
 		
 		var invSlot:String = theItem.getClothingSlotSafe()
 		
-		if(!invSlot.empty() && invSlot == inventorySlot):
+		if(!invSlot.is_empty() && invSlot == inventorySlot):
 			values.append(itemID)
 			#$HBoxContainer/OptionButton.add_item(itemID)
 			

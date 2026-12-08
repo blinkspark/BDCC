@@ -8,7 +8,7 @@
 [sub_resource type="Environment" id=2]
 
 [sub_resource type="ViewportTexture" id=1]
-viewport_path = NodePath("HBoxContainer/DollWrapper/Viewport")
+viewport_path = NodePath("HBoxContainer/DollWrapper/SubViewport")
 
 [node name="QuickCharacterCreator" type="Control"]
 anchor_right = 1.0
@@ -20,54 +20,54 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="DollWrapper" type="Control" parent="HBoxContainer"]
-margin_right = 638.0
-margin_bottom = 720.0
+offset_right = 638.0
+offset_bottom = 720.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Viewport" type="Viewport" parent="HBoxContainer/DollWrapper"]
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/DollWrapper"]
 size = Vector2( 32, 32 )
 render_target_v_flip = true
 render_target_update_mode = 3
 
-[node name="Camera" type="Camera" parent="HBoxContainer/DollWrapper/Viewport"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5488, 49.8086 )
+[node name="Camera3D" type="Camera3D" parent="HBoxContainer/DollWrapper/SubViewport"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5488, 49.8086 )
 environment = SubResource( 2 )
 projection = 1
 size = 10.0
 
-[node name="Doll3D" parent="HBoxContainer/DollWrapper/Viewport" instance=ExtResource( 2 )]
+[node name="Doll3D" parent="HBoxContainer/DollWrapper/SubViewport" instance=ExtResource( 2 )]
 
 [node name="CustomViewportControl" parent="HBoxContainer/DollWrapper" instance=ExtResource( 1 )]
 texture = SubResource( 1 )
-viewportPath = NodePath("../Viewport")
+viewportPath = NodePath("../SubViewport")
 
 [node name="PanelContainer" type="PanelContainer" parent="HBoxContainer"]
-margin_left = 642.0
-margin_right = 1280.0
-margin_bottom = 720.0
+offset_left = 642.0
+offset_right = 1280.0
+offset_bottom = 720.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/PanelContainer"]
-margin_left = 7.0
-margin_top = 7.0
-margin_right = 631.0
-margin_bottom = 713.0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 631.0
+offset_bottom = 713.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="SlotList" type="ItemList" parent="HBoxContainer/PanelContainer/VBoxContainer"]
-margin_right = 624.0
-margin_bottom = 223.0
+offset_right = 624.0
+offset_bottom = 223.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.8
 
 [node name="BodypartList" type="ItemList" parent="HBoxContainer/PanelContainer/VBoxContainer"]
-margin_top = 227.0
-margin_right = 624.0
-margin_bottom = 366.0
+offset_top = 227.0
+offset_right = 624.0
+offset_bottom = 366.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.5
@@ -75,21 +75,21 @@ size_flags_stretch_ratio = 0.5
 [node name="Thickness" parent="HBoxContainer/PanelContainer/VBoxContainer" instance=ExtResource( 4 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 370.0
-margin_right = 624.0
-margin_bottom = 394.0
+offset_top = 370.0
+offset_right = 624.0
+offset_bottom = 394.0
 
 [node name="Feminity" parent="HBoxContainer/PanelContainer/VBoxContainer" instance=ExtResource( 4 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 398.0
-margin_right = 624.0
-margin_bottom = 422.0
+offset_top = 398.0
+offset_right = 624.0
+offset_bottom = 422.0
 
 [node name="Control" type="Control" parent="HBoxContainer/PanelContainer/VBoxContainer"]
-margin_top = 426.0
-margin_right = 624.0
-margin_bottom = 706.0
+offset_top = 426.0
+offset_right = 624.0
+offset_bottom = 706.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
@@ -98,15 +98,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 
 [node name="CurrentBodypartChoices" type="VBoxContainer" parent="HBoxContainer/PanelContainer/VBoxContainer/Control/HBoxContainer"]
-margin_right = 310.0
-margin_bottom = 280.0
+offset_right = 310.0
+offset_bottom = 280.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="OutputText" type="TextEdit" parent="HBoxContainer/PanelContainer/VBoxContainer/Control/HBoxContainer"]
-margin_left = 314.0
-margin_right = 624.0
-margin_bottom = 280.0
+offset_left = 314.0
+offset_right = 624.0
+offset_bottom = 280.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 

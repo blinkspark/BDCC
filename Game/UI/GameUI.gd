@@ -8,43 +8,43 @@ var buttons: Array = []
 var buttonsCountPerPage: int = 15
 #var optionButtonScene: PackedScene = preload("res://Game/UI/Buttons/SceneOptionButton.tscn")
 var optionButtonScene: PackedScene = preload("res://Game/UI/Buttons/BetterButton.tscn")
-onready var optionButtonsContainer = $"%ButtonGridContainer"
+@onready var optionButtonsContainer = $"%ButtonGridContainer"
 var currentPage:int = 0
 var options: Dictionary = {}
 var extraOptions: Dictionary = {}
 var optionsCurrentID:int = 0
 var buttonsNeedUpdating:bool = false
 var extraButtonsNeedUpdating:bool = false
-onready var nextPageButton = $"%NextPageButton"
-onready var prevPageButton = $"%PrevPageButton"
-onready var textOutput = $"%TextOutput"
-onready var mapAndTimePanel = $"%MapAndTimePanel"
-onready var playerPanel = $"%PlayerPanel"
-onready var scrollPanel = $"%MainScrollContainer"
-onready var mainGameScreen = $"%MainScreenBoxContainer"
-onready var ingameMenuScreen = $"%InGameMenu"
-onready var skillsScreen = $"%SkillsUI"
-onready var skillsButton = $"%SkillsButton"
-onready var save_button = $"%SaveButton"
-onready var load_button = $"%LoadButton"
-onready var debugScreen = $"%DebugPanel"
-onready var debugPanelButton = $"%DebugMenuButton"
-onready var rollbackButton = $"%RollbackButton"
+@onready var nextPageButton = $"%NextPageButton"
+@onready var prevPageButton = $"%PrevPageButton"
+@onready var textOutput = $"%TextOutput"
+@onready var mapAndTimePanel = $"%MapAndTimePanel"
+@onready var playerPanel = $"%PlayerPanel"
+@onready var scrollPanel = $"%MainScrollContainer"
+@onready var mainGameScreen = $"%MainScreenBoxContainer"
+@onready var ingameMenuScreen = $"%InGameMenu"
+@onready var skillsScreen = $"%SkillsUI"
+@onready var skillsButton = $"%SkillsButton"
+@onready var save_button = $"%SaveButton"
+@onready var load_button = $"%LoadButton"
+@onready var debugScreen = $"%DebugPanel"
+@onready var debugPanelButton = $"%DebugMenuButton"
+@onready var rollbackButton = $"%RollbackButton"
 var uiTextboxScene = preload("res://UI/UITextbox.tscn")
 var uiTextboxBigScene = preload("res://UI/UITextboxBig.tscn")
-onready var textcontainer = $"%TextAreaContainer"
-onready var smartCharacterPanel = $"%SmartCharacterPanel"
-onready var devCommentaryPanel = $"%DevCommentary"
-onready var sceneArtWorkRect = $"%SceneArtWorkRect"
-onready var fullArtWorkRect = $"%FullArtworkRect"
-onready var uniquePanelSpot = $"%UniquePanelSpot"
-onready var extra_buttons_grid = $"%ExtraButtonsGrid"
+@onready var textcontainer = $"%TextAreaContainer"
+@onready var smartCharacterPanel = $"%SmartCharacterPanel"
+@onready var devCommentaryPanel = $"%DevCommentary"
+@onready var sceneArtWorkRect = $"%SceneArtWorkRect"
+@onready var fullArtWorkRect = $"%FullArtworkRect"
+@onready var uniquePanelSpot = $"%UniquePanelSpot"
+@onready var extra_buttons_grid = $"%ExtraButtonsGrid"
 var textboxes: Dictionary = {}
 var gameParser: GameParser
 var sayParser: SayParser
 var isInBigAnswersMode:bool = false
 
-onready var translate_box = $"%TranslateBox"
+@onready var translate_box = $"%TranslateBox"
 
 func _exit_tree():
 	GM.ui = null
@@ -82,7 +82,7 @@ func _ready():
 	]
 	var _i = 0
 	for n in buttonsCountPerPage:
-		var newbutton = optionButtonScene.instance()
+		var newbutton = optionButtonScene.instantiate()
 		newbutton.allowDoubleTabSetting = true
 		newbutton.instantTooltip = true
 		buttons.append(newbutton)
@@ -103,7 +103,7 @@ func _ready():
 		textOutput.selection_enabled = false
 	setIsRightHandedLayout(OPTIONS.isUILayoutRightHanded())
 	
-	connect("visibility_changed", self, "onVisChanged")
+	connect("visibility_changed", Callable(self, "onVisChanged"))
 	
 func onVisChanged():
 	playerPanel.setPCViewportVis(visible)
@@ -111,7 +111,7 @@ func onVisChanged():
 	
 func say(text: String):
 	#textOutput.append_bbcode(gameParser.executeString(sayParser.processString(text)))
-	textOutput.bbcode_text += gameParser.executeString(sayParser.processString(text))
+	textOutput.text += gameParser.executeString(sayParser.processString(text))
 
 func addImage(_image:Image):
 	#var _ok = image.save_png("user://temp_image.png")
@@ -122,7 +122,7 @@ func addImage(_image:Image):
 func clearText():
 	#textOutput.scroll_to_line(1)
 	scrollPanel.set_v_scroll(0)
-	textOutput.bbcode_text = ""
+	textOutput.text = ""
 		
 		
 func clearButtons():
@@ -162,7 +162,7 @@ func queueUpdate():
 	if(buttonsNeedUpdating):
 		return
 	buttonsNeedUpdating = true
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
 	buttonsNeedUpdating = false
 	updateButtons()
 	updateExtraButtons()
@@ -185,7 +185,7 @@ func queueExtraUpdate():
 	if(extraButtonsNeedUpdating):
 		return
 	extraButtonsNeedUpdating = true
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
 	extraButtonsNeedUpdating = false
 	updateExtraButtons()
 
@@ -204,16 +204,16 @@ func updateExtraButtons():
 				extra_buttons_grid.add_child(spaceHolder)
 		
 		var theOptionEntry:Array = extraOptions[_indx]
-		var newButton = optionButtonScene.instance()
+		var newButton = optionButtonScene.instantiate()
 		extra_buttons_grid.add_child(newButton)
 		newButton.allowDoubleTabSetting = true
 		newButton.instantTooltip = true
 		newButton.setButtonText(theOptionEntry[1])
 		newButton.setIsDisabled(!theOptionEntry[0])
 		newButton.setShortcutPhysicalScancode(KEY_1+_indx, true)
-		var _some = newButton.connect("pressedActually", self, "_on_extra_option_button", [_indx])
-		var _some2 = newButton.connect("mouse_entered", self, "_on_extra_option_button_tooltip", [_indx, newButton])
-		var _some3 = newButton.connect("mouse_exited", self, "_on_option_button_tooltip_end", [newButton])
+		var _some = newButton.connect("pressedActually", Callable(self, "_on_extra_option_button").bind(_indx))
+		var _some2 = newButton.connect("mouse_entered", Callable(self, "_on_extra_option_button_tooltip").bind(_indx, newButton))
+		var _some3 = newButton.connect("mouse_exited", Callable(self, "_on_option_button_tooltip_end").bind(newButton))
 
 func setBigAnswersMode(newmode):
 	if(!isInBigAnswersMode && newmode):
@@ -263,12 +263,12 @@ func updateButtons():
 		var button:Button = buttons[i]
 		button.setIsDisabled(true)
 		button.setButtonText("")
-		if(button.is_connected("pressedActually", self, "_on_option_button")):
-			button.disconnect("pressedActually", self, "_on_option_button")
-		if(button.is_connected("mouse_entered", self, "_on_option_button_tooltip")):
-			button.disconnect("mouse_entered", self, "_on_option_button_tooltip")
-		if(button.is_connected("mouse_exited", self, "_on_option_button_tooltip_end")):
-			button.disconnect("mouse_exited", self, "_on_option_button_tooltip_end")
+		if(button.is_connected("pressedActually", Callable(self, "_on_option_button"))):
+			button.disconnect("pressedActually", Callable(self, "_on_option_button"))
+		if(button.is_connected("mouse_entered", Callable(self, "_on_option_button_tooltip"))):
+			button.disconnect("mouse_entered", Callable(self, "_on_option_button_tooltip"))
+		if(button.is_connected("mouse_exited", Callable(self, "_on_option_button_tooltip_end"))):
+			button.disconnect("mouse_exited", Callable(self, "_on_option_button_tooltip_end"))
 	
 	
 	for i in buttonsCountPerPage:
@@ -288,9 +288,9 @@ func updateButtons():
 			if(button.disabled && option.size() > 3):
 				button.setButtonText(option[3])
 		#button.set_meta("game_option", index)
-		var _some = button.connect("pressedActually", self, "_on_option_button", [index])
-		var _some2 = button.connect("mouse_entered", self, "_on_option_button_tooltip", [index, button])
-		var _some3 = button.connect("mouse_exited", self, "_on_option_button_tooltip_end", [button])
+		var _some = button.connect("pressedActually", Callable(self, "_on_option_button").bind(index))
+		var _some2 = button.connect("mouse_entered", Callable(self, "_on_option_button_tooltip").bind(index, button))
+		var _some3 = button.connect("mouse_exited", Callable(self, "_on_option_button_tooltip_end").bind(button))
 
 
 func _on_extra_option_button(index):
@@ -384,7 +384,7 @@ func addFullScreenCustomControl(id, control):
 func addUITextbox(id):
 	assert(!textboxes.has(id), "Trying to add a textbox with the same id. Id is "+id)
 	
-	var uitextbox = uiTextboxScene.instance()
+	var uitextbox = uiTextboxScene.instantiate()
 	uitextbox.id = id
 	textcontainer.add_child(uitextbox)
 	if(!OPTIONS.shouldUseFallbackTextInputs()):
@@ -395,7 +395,7 @@ func addUITextbox(id):
 func addBigUITextbox(id):
 	assert(!textboxes.has(id), "Trying to add a textbox with the same id. Id is "+id)
 	
-	var uitextbox = uiTextboxBigScene.instance()
+	var uitextbox = uiTextboxBigScene.instantiate()
 	uitextbox.id = id
 	textcontainer.add_child(uitextbox)
 	if(!OPTIONS.shouldUseFallbackTextInputs()):
@@ -442,7 +442,7 @@ func _on_LoadButton_pressed():
 	SAVE.loadQuickSave()
 	
 func trimLineEndings():
-	textOutput.bbcode_text = textOutput.bbcode_text.trim_suffix("\n")
+	textOutput.text = textOutput.text.trim_suffix("\n")
 
 func onTimePassed(_secondsPassed):
 	mapAndTimePanel.onTimePassed(_secondsPassed)
@@ -558,7 +558,7 @@ func saveUIState() -> Array:
 		extraButtonNamesAndDescs.append(extraOptions[optionID][2])
 	
 	return [
-		textOutput.bbcode_text,
+		textOutput.text,
 		buttonNamesAndDescs,
 		extraButtonNamesAndDescs,
 	]
@@ -566,7 +566,7 @@ func saveUIState() -> Array:
 func applyUIState(_state:Array):
 	if(_state.size() < 3):
 		return
-	textOutput.bbcode_text = _state[0]
+	textOutput.text = _state[0]
 	if(true):
 		var buttonNamesAndDescs:Array = _state[1]
 		var theAm:int = buttonNamesAndDescs.size()
@@ -590,9 +590,9 @@ func applyUIState(_state:Array):
 	queueUpdate()
 
 var currentTranslationTask:int = 0
-onready var translateStatusLabel = $"%TranslateStatusLabel"
-onready var showOriginalCheckbox = $"%ShowOriginalCheckbox"
-onready var manualTranslateButton = $"%ManualTranslateButton"
+@onready var translateStatusLabel = $"%TranslateStatusLabel"
+@onready var showOriginalCheckbox = $"%ShowOriginalCheckbox"
+@onready var manualTranslateButton = $"%ManualTranslateButton"
 func translateText(manualButton = false):
 	if(AutoTranslation.shouldTranslate()):
 		showOriginalCheckbox.disabled = true
@@ -618,7 +618,7 @@ func translateText(manualButton = false):
 		currentTranslationTask += 1
 		var rememberedTask = currentTranslationTask
 		
-		var toTranslate:String = textOutput.bbcode_text if AutoTranslation.shouldKeepBBTags else textOutput.text
+		var toTranslate:String = textOutput.text if AutoTranslation.shouldKeepBBTags else textOutput.text
 		#if(buttonsTexts.size() > 0):
 		#	toTranslate += "\n"+Util.join(buttonsTexts, "\n")
 		
@@ -627,7 +627,7 @@ func translateText(manualButton = false):
 		var result = AutoTranslation.translateDict(toTranslateFinal)
 	
 		if(result is GDScriptFunctionState):
-			result = yield(result, "completed")
+			result = await result.completed
 		
 		if(rememberedTask != currentTranslationTask):
 			return
@@ -635,7 +635,7 @@ func translateText(manualButton = false):
 		if(!(result is Dictionary)):
 			translateStatusLabel.text = "Failed to translate"
 		else:
-			var theText:String = result["text"] if result.has("text") else textOutput.bbcode_text
+			var theText:String = result["text"] if result.has("text") else textOutput.text
 			
 			for optionID in options:
 				options[optionID][1] = result.get(str(optionID)+"_text", options[optionID][1])
@@ -643,7 +643,7 @@ func translateText(manualButton = false):
 			for optionID in extraOptions:
 				extraOptions[optionID][1] = result.get(str(optionID)+"_text_extra", extraOptions[optionID][1])
 				extraOptions[optionID][2] = result.get(str(optionID)+"_desc_extra", extraOptions[optionID][2])
-			textOutput.bbcode_text = theText
+			textOutput.text = theText
 			
 			savedTranslatedUIState = saveUIState()
 			
@@ -674,13 +674,13 @@ func _on_MapAndTimePanel_onDevComButton():
 	
 	
 
-onready var devComLabel = $"%DevComLabel"
-onready var full_art_label = $"%FullArtLabel"
+@onready var devComLabel = $"%DevComLabel"
+@onready var full_art_label = $"%FullArtLabel"
 
 func showDevCommentary(thetext):
 	hideAllScreens()
 	devCommentaryPanel.visible = true
-	devComLabel.bbcode_text = thetext
+	devComLabel.text = thetext
 
 func _on_DevComLabel_meta_clicked(meta):
 	var _ok = Util.fixed_shell_open(meta)
@@ -705,9 +705,9 @@ func setSceneArtWork(imageData):
 		fullArtWorkRect.textures = imageData["imagePath"]
 		sceneArtWorkRect.textures = imageData["imagePath"]
 		if(imageData.has("imageHeight")):
-			sceneArtWorkRect.rect_min_size.y = imageData["imageHeight"]
+			sceneArtWorkRect.custom_minimum_size.y = imageData["imageHeight"]
 		else:
-			sceneArtWorkRect.rect_min_size.y = 0
+			sceneArtWorkRect.custom_minimum_size.y = 0
 			sceneArtWorkRect.hydrateSize(imageData["imageScale"] if imageData.has("imageScale") else 1.0)
 		sceneArtWorkRect.visible = true
 

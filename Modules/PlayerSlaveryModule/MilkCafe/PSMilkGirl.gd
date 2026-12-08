@@ -5,13 +5,13 @@ func _init():
 	npcHasMenstrualCycle = false
 	
 	pickedSkin="VerySpiky"
-	pickedSkinRColor=Color("ffa83333")
-	pickedSkinGColor=Color("ffff9a39")
-	pickedSkinBColor=Color("ffd44949")
+	pickedSkinRColor=Color("#a83333ff")
+	pickedSkinGColor=Color("#ff9a39ff")
+	pickedSkinBColor=Color("#d44949ff")
 	npcSkinData={
-	"hair": {"r": Color("ffff7801"),"g": Color("ffff5d01"),"b": Color("ffff5c00"),},
+	"hair": {"r": Color("#ff7801ff"),"g": Color("#ff5d01ff"),"b": Color("#ff5c00ff"),},
 	"ears": {"skin": "dragonears2tricolor",},
-	"horns": {"r": Color("ff573e31"),"g": Color("ffd14210"),"b": Color("ff33160d"),},
+	"horns": {"r": Color("#573e31ff"),"g": Color("#d14210ff"),"b": Color("#33160dff"),},
 	}
 	
 	npcLevel = 15

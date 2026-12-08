@@ -57,7 +57,7 @@ func handleBountyFluid(_fluidType:String, _amount:float):
 			completeSelf()
 
 func saveData() -> Dictionary:
-	var data:Dictionary = .saveData()
+	var data:Dictionary = super.saveData()
 	
 	data["fluidID"] = fluidID
 	data["curAmount"] = curAmount
@@ -66,7 +66,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	fluidID = SAVE.loadVar(_data, "fluidID", "Milk")
 	curAmount = SAVE.loadVar(_data, "curAmount", 0.0)

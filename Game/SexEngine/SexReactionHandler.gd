@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name SexReactionHandler
 
 const REACT_CHANCE = 0
@@ -39,7 +39,7 @@ func getChance(_reactionID:int) -> float:
 	return chanceToReact
 
 func checkChance(_reactionID:int, _chances:Array = []) -> bool:
-	if(!_chances.empty()):
+	if(!_chances.is_empty()):
 		if(indxTemp >= 0 && indxTemp < _chances.size()):
 			return RNG.chance(_chances[indxTemp])
 	return RNG.chance(getChance(_reactionID))
@@ -58,7 +58,7 @@ func say(_indx:int, _args:Array):
 	tempInfo = activityTemp.getDomOrSubInfo(activityIndxTemp)
 	getLines(idTemp, indxTemp, _args)
 	
-	if(!linesTemp.empty()):
+	if(!linesTemp.is_empty()):
 		talk(_indx, RNG.pick(linesTemp))
 	
 	tempInfo = null

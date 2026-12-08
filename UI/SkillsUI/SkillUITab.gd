@@ -2,16 +2,16 @@ extends Control
 
 var skillID = null
 var tabName = "bad tab"
-onready var nameLabel = $ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/NameLabel
-onready var levelBar = $ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/LevelBar
-onready var descLabel = $ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/DescLabel
-onready var tiersContainer = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer/TiersContainer
-onready var perksLabel = $ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PerksLabel
-onready var perkNameLabel = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/PerkNameLabel
-onready var perkDescLabel = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/PerkDescLabel
-onready var perkRequirmentsLabel = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/PerkRequirementsLabel
-onready var unlockPerkButton = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/UnlockPerkButton
-onready var togglePerkButton = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/TogglePerkButton
+@onready var nameLabel = $ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/NameLabel
+@onready var levelBar = $ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/LevelBar
+@onready var descLabel = $ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/DescLabel
+@onready var tiersContainer = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer/TiersContainer
+@onready var perksLabel = $ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/PerksLabel
+@onready var perkNameLabel = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/PerkNameLabel
+@onready var perkDescLabel = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/PerkDescLabel
+@onready var perkRequirmentsLabel = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/PerkRequirementsLabel
+@onready var unlockPerkButton = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/UnlockPerkButton
+@onready var togglePerkButton = $ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer/HBoxContainer/TogglePerkButton
 
 var perksTierScene = preload("res://UI/SkillsUI/PerksTierContainer.tscn")
 
@@ -67,12 +67,12 @@ func updatePerks():
 	
 	var i = 0
 	for tierData in tiers:
-		var perksTierUI = perksTierScene.instance()
+		var perksTierUI = perksTierScene.instantiate()
 		tiersContainer.add_child(perksTierUI)
 		perksTierUI.setSkillAndTier(skill, tierData, i)
 		i += 1
 		
-		perksTierUI.connect("perkClicked", self, "onPerkButton")
+		perksTierUI.connect("perkClicked", Callable(self, "onPerkButton"))
 
 func onPerkButton(perkID):
 	selectedPerkID = perkID
@@ -90,10 +90,10 @@ func updatePerkText():
 	elif(GM.pc.getSkillsHolder().isPerkDisabled(perkID)):
 		perkNameLabel.text += " (Disabled)"
 	
-	perkDescLabel.bbcode_text = perk.getVisibleDescription()
+	perkDescLabel.text = perk.getVisibleDescription()
 	var extraText = perk.getMoreDescription()
 	if(extraText!=""):
-		perkDescLabel.bbcode_text += "\n\n"+extraText
+		perkDescLabel.text += "\n\n"+extraText
 	
 	if(perk.unlockable()):
 		var reqText = "Requirements:\n"
@@ -119,9 +119,9 @@ func updatePerkText():
 			else:
 				reqText += "\n[color=red]"+str(requiredperk.getVisibleName())+" perk[/color]"
 		
-		perkRequirmentsLabel.bbcode_text = reqText
+		perkRequirmentsLabel.text = reqText
 	else:
-		perkRequirmentsLabel.bbcode_text = ""
+		perkRequirmentsLabel.text = ""
 	
 	unlockPerkButton.visible = false
 	togglePerkButton.visible = false

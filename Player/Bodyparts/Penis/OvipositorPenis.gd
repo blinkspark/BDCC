@@ -3,8 +3,8 @@ extends BodypartPenis
 func _init():
 	visibleName = "ovipositor"
 	id = "ovipositorpenis"
-	pickedGColor = Color.red
-	pickedBColor = Color.darkred
+	pickedGColor = Color.RED
+	pickedBColor = Color.DARK_RED
 
 func initFluidProduction():
 	fluidProduction = preload("res://Player/FluidProduction/CumAndEggsProduction.gd").new()
@@ -54,7 +54,7 @@ func doStuffEggInto(_targetChar, _bodypart:String) -> Dictionary:
 	unfertilizedEggCell.bigEgg = true
 	unfertilizedEggCell.bigEggType = BigEggType.Unfertilized
 	unfertilizedEggCell.laidType = BigEggType.Unfertilized
-	unfertilizedEggCell.laidColor = Color.whitesmoke
+	unfertilizedEggCell.laidColor = Color.WHITE_SMOKE
 	unfertilizedEggCell.isimpregnated = false
 	unfertilizedEggCell.lifeSpan = 12*60*60 # 12 hours
 	

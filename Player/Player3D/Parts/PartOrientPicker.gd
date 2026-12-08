@@ -1,9 +1,9 @@
-extends Spatial
+extends Node3D
 class_name PartOrientPicker
 
-export(bool) var invert = false
+@export var invert: bool = false
 
-var _theDoll:Spatial
+var _theDoll:Node3D
 # stores the doll itself by sarching in loop
 
 var _cachedSide:bool = false

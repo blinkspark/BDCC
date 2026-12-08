@@ -2,33 +2,33 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/MilkingStallDuo.gd" type="Script" id=4]
-[ext_resource path="res://Player/Props/MilkingStall.png" type="Texture" id=5]
-[ext_resource path="res://Player/Props/MilkTank.png" type="Texture" id=6]
-[ext_resource path="res://Player/Props/MilkingStall_behind.png" type="Texture" id=7]
+[ext_resource path="res://Player/Props/MilkingStall.png" type="Texture2D" id=5]
+[ext_resource path="res://Player/Props/MilkTank.png" type="Texture2D" id=6]
+[ext_resource path="res://Player/Props/MilkingStall_behind.png" type="Texture2D" id=7]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=1359]
-animation = "MilkingSoloCum_1-loop"
+animation = "MilkingSoloCum_1"
 
 [sub_resource type="AnimationNodeAnimation" id=1360]
-animation = "MilkingSoloFast_1-loop"
+animation = "MilkingSoloFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=1361]
-animation = "MilkingSoloStart_1-loop"
+animation = "MilkingSoloStart_1"
 
 [sub_resource type="AnimationNodeAnimation" id=1362]
-animation = "MilkingSolo_1-loop"
+animation = "MilkingSolo_1"
 
 [sub_resource type="AnimationNodeAnimation" id=1363]
-animation = "MilkingSolo_1-loop"
+animation = "MilkingSolo_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=1364]
 xfade_time = 0.5
@@ -101,8 +101,8 @@ states/MilkingSolo_1-loop/node = SubResource( 1363 )
 states/MilkingSolo_1-loop/position = Vector2( 140, 123 )
 "states/MilkingSolo_1-loop 2/node" = SubResource( 1362 )
 "states/MilkingSolo_1-loop 2/position" = Vector2( 295, 308 )
-transitions = [ "MilkingSoloStart_1-loop", "MilkingSolo_1-loop", SubResource( 1364 ), "MilkingSolo_1-loop", "MilkingSoloStart_1-loop", SubResource( 1365 ), "MilkingSoloStart_1-loop", "MilkingSolo_1-loop 2", SubResource( 1366 ), "MilkingSolo_1-loop 2", "MilkingSoloStart_1-loop", SubResource( 1367 ), "MilkingSoloFast_1-loop", "MilkingSoloStart_1-loop", SubResource( 1368 ), "MilkingSoloStart_1-loop", "MilkingSoloFast_1-loop", SubResource( 1369 ), "MilkingSoloStart_1-loop", "MilkingSoloCum_1-loop", SubResource( 1370 ), "MilkingSoloCum_1-loop", "MilkingSoloStart_1-loop", SubResource( 1371 ), "MilkingSolo_1-loop", "MilkingSolo_1-loop 2", SubResource( 1372 ), "MilkingSolo_1-loop 2", "MilkingSolo_1-loop", SubResource( 1373 ), "MilkingSolo_1-loop 2", "MilkingSoloFast_1-loop", SubResource( 1374 ), "MilkingSoloFast_1-loop", "MilkingSolo_1-loop 2", SubResource( 1375 ), "MilkingSoloFast_1-loop", "MilkingSoloCum_1-loop", SubResource( 1376 ), "MilkingSoloCum_1-loop", "MilkingSoloFast_1-loop", SubResource( 1377 ), "MilkingSoloFast_1-loop", "MilkingSolo_1-loop", SubResource( 1378 ), "MilkingSolo_1-loop", "MilkingSoloFast_1-loop", SubResource( 1379 ), "MilkingSolo_1-loop 2", "MilkingSoloCum_1-loop", SubResource( 1380 ), "MilkingSoloCum_1-loop", "MilkingSolo_1-loop 2", SubResource( 1381 ), "MilkingSolo_1-loop", "MilkingSoloCum_1-loop", SubResource( 1382 ), "MilkingSoloCum_1-loop", "MilkingSolo_1-loop", SubResource( 1383 ) ]
-start_node = "MilkingSoloStart_1-loop"
+transitions = [ "MilkingSoloStart_1", "MilkingSolo_1", SubResource( 1364 ), "MilkingSolo_1", "MilkingSoloStart_1", SubResource( 1365 ), "MilkingSoloStart_1", "MilkingSolo_1-loop 2", SubResource( 1366 ), "MilkingSolo_1-loop 2", "MilkingSoloStart_1", SubResource( 1367 ), "MilkingSoloFast_1", "MilkingSoloStart_1", SubResource( 1368 ), "MilkingSoloStart_1", "MilkingSoloFast_1", SubResource( 1369 ), "MilkingSoloStart_1", "MilkingSoloCum_1", SubResource( 1370 ), "MilkingSoloCum_1", "MilkingSoloStart_1", SubResource( 1371 ), "MilkingSolo_1", "MilkingSolo_1-loop 2", SubResource( 1372 ), "MilkingSolo_1-loop 2", "MilkingSolo_1", SubResource( 1373 ), "MilkingSolo_1-loop 2", "MilkingSoloFast_1", SubResource( 1374 ), "MilkingSoloFast_1", "MilkingSolo_1-loop 2", SubResource( 1375 ), "MilkingSoloFast_1", "MilkingSoloCum_1", SubResource( 1376 ), "MilkingSoloCum_1", "MilkingSoloFast_1", SubResource( 1377 ), "MilkingSoloFast_1", "MilkingSolo_1", SubResource( 1378 ), "MilkingSolo_1", "MilkingSoloFast_1", SubResource( 1379 ), "MilkingSolo_1-loop 2", "MilkingSoloCum_1", SubResource( 1380 ), "MilkingSoloCum_1", "MilkingSolo_1-loop 2", SubResource( 1381 ), "MilkingSolo_1", "MilkingSoloCum_1", SubResource( 1382 ), "MilkingSoloCum_1", "MilkingSolo_1", SubResource( 1383 ) ]
+start_node = "MilkingSoloStart_1"
 graph_offset = Vector2( -60, -11 )
 
 [sub_resource type="AnimationNodeBlendTree" id=1385]
@@ -121,10 +121,10 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeAdd2" id=1398]
 
 [sub_resource type="AnimationNodeAnimation" id=1399]
-animation = "MilkingSolo_2-loop"
+animation = "MilkingSolo_2"
 
 [sub_resource type="AnimationNodeAnimation" id=1400]
-animation = "MilkingSoloFlat_2-loop"
+animation = "MilkingSoloFlat_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=1401]
 graph_offset = Vector2( -391.24, 16.96 )
@@ -137,10 +137,10 @@ nodes/Animation/position = Vector2( -260, 80 )
 node_connections = [ "Add2", 0, "Animation", "Add2", 1, "Animation 2", "output", 0, "Add2" ]
 
 [sub_resource type="AnimationNodeAnimation" id=1393]
-animation = "MilkingSoloFlat_2-loop"
+animation = "MilkingSoloFlat_2"
 
 [sub_resource type="AnimationNodeAnimation" id=1394]
-animation = "MilkingSolo_2-loop"
+animation = "MilkingSolo_2"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id=1395]
 blend_point_0/node = SubResource( 1393 )
@@ -149,10 +149,10 @@ blend_point_1/node = SubResource( 1394 )
 blend_point_1/pos = 1.0
 
 [sub_resource type="AnimationNodeAnimation" id=1386]
-animation = "MilkingSoloStart_2-loop"
+animation = "MilkingSoloStart_2"
 
 [sub_resource type="AnimationNodeAnimation" id=1387]
-animation = "MilkingSolo_2-loop"
+animation = "MilkingSolo_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=1388]
 xfade_time = 0.5
@@ -181,8 +181,8 @@ states/MilkingSoloStart_2-loop/node = SubResource( 1386 )
 states/MilkingSoloStart_2-loop/position = Vector2( 467, 39 )
 states/MilkingSolo_2-loop/node = SubResource( 1387 )
 states/MilkingSolo_2-loop/position = Vector2( 168, 132 )
-transitions = [ "MilkingSoloStart_2-loop", "MilkingSolo_2-loop", SubResource( 1388 ), "MilkingSolo_2-loop", "MilkingSoloStart_2-loop", SubResource( 1389 ), "MilkingSoloStart_2-loop", "BreastSize_2-loop", SubResource( 1396 ), "BreastSize_2-loop", "MilkingSoloStart_2-loop", SubResource( 1397 ), "MilkingSoloStart_2-loop", "1BreastSize_2-loop", SubResource( 1402 ), "1BreastSize_2-loop", "MilkingSoloStart_2-loop", SubResource( 1403 ) ]
-start_node = "MilkingSoloStart_2-loop"
+transitions = [ "MilkingSoloStart_2", "MilkingSolo_2", SubResource( 1388 ), "MilkingSolo_2", "MilkingSoloStart_2", SubResource( 1389 ), "MilkingSoloStart_2", "BreastSize_2", SubResource( 1396 ), "BreastSize_2", "MilkingSoloStart_2", SubResource( 1397 ), "MilkingSoloStart_2", "1BreastSize_2", SubResource( 1402 ), "1BreastSize_2", "MilkingSoloStart_2", SubResource( 1403 ) ]
+start_node = "MilkingSoloStart_2"
 graph_offset = Vector2( -6, -21 )
 
 [sub_resource type="AnimationNodeBlendTree" id=1391]
@@ -199,20 +199,20 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=1392]
 
 [node name="MilkingStallDuo" instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13326, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13326, 0, 0 )
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570413, 0.0337869, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570413, 0.0337869, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570413, 0.0337869, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570413, 0.0337869, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 1385 )
@@ -229,19 +229,19 @@ parameters/StateMachine/1BreastSize_2-loop/Add2/add_amount = 0
 parameters/StateMachine/BreastSize_2-loop/blend_position = 0
 
 [node name="Sprite3D2" type="Sprite3D" parent="." index="5"]
-transform = Transform( 0.919, 0, 0, 0, 0.919, 0, 0, 0, 0.919, 0, 4.45785, 0.888011 )
+transform = Transform3D( 0.919, 0, 0, 0, 0.919, 0, 0, 0, 0.919, 0, 4.45785, 0.888011 )
 texture = ExtResource( 5 )
 
 [node name="Sprite3D4" type="Sprite3D" parent="." index="6"]
-transform = Transform( 0.919, 0, 0, 0, 0.919, 0, 0, 0, 0.919, -2.54448, 2.2431, -1.57028 )
+transform = Transform3D( 0.919, 0, 0, 0, 0.919, 0, 0, 0, 0.919, -2.54448, 2.2431, -1.57028 )
 texture = ExtResource( 7 )
 
 [node name="Sprite3D3" type="Sprite3D" parent="." index="7"]
-transform = Transform( 0.793, 0, 0, 0, 0.793, 0, 0, 0, 0.793, -0.628634, 1.49904, 0.884325 )
+transform = Transform3D( 0.793, 0, 0, 0, 0.793, 0, 0, 0, 0.793, -0.628634, 1.49904, 0.884325 )
 texture = ExtResource( 6 )
 
-[node name="TopPipe" type="Position3D" parent="." index="8"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57328, 7.19899, -0.243 )
+[node name="TopPipe" type="Marker3D" parent="." index="8"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57328, 7.19899, -0.243 )
 
-[node name="BottomPipe" type="Position3D" parent="." index="9"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.90338, 3.75183, 0.0307035 )
+[node name="BottomPipe" type="Marker3D" parent="." index="9"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.90338, 3.75183, 0.0307035 )

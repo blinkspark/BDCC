@@ -25,7 +25,7 @@ func _run():
 
 		addButton("Never mind", "You changed your mind", "never_mind")
 		if (avyObedience >= 2):
-			addButton("Light domination", "(Obedience 2+) Try to dominate Avy and see what happens", "light_dom")
+			addButton("Light3D domination", "(Obedience 2+) Try to dominate Avy and see what happens", "light_dom")
 		if (!getFlag("KaitModule.didAvyDomIntro")):
 			addDisabledButton("Oral sex", "You need to dominate Avy first before doing this!")
 		else:
@@ -64,7 +64,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["avyObedience"] = avyObedience
 	data["avyDebug"] = avyDebug
@@ -72,7 +72,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	avyObedience = SAVE.loadVar(data, "avyObedience", 0)
 	avyDebug = SAVE.loadVar(data, "avyDebug", false)

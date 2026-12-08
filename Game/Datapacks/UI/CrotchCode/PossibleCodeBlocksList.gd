@@ -1,14 +1,14 @@
 extends VBoxContainer
 
-export(int, FLAGS, "SCENE", "EVENT", "QUEST") var filter:int = CrotchBlockEditorType.ALL
-export var favKind:String = "scene"
+@export var filter:int = CrotchBlockEditorType.ALL # (int, FLAGS, "SCENE", "EVENT", "QUEST")
+@export var favKind:String = "scene"
 
 var editor
 
-func can_drop_data(_position, _data):
+func _can_drop_data(_position, _data):
 	return true
 
-func drop_data(_position, _data):
+func _drop_data(_position, _data):
 	if(_data.has("ref")):
 		var theRef = _data["ref"]
 		
@@ -36,17 +36,17 @@ func setEditor(newEd):
 	editor = newEd
 
 var collapsables = {}
-onready var no_category_list = $NoCategoryList
-onready var categories_list = $CategoriesList
+@onready var no_category_list = $NoCategoryList
+@onready var categories_list = $CategoriesList
 var collapseScene = preload("res://Game/Datapacks/UI/PackVarsCollapsableRegion.tscn")
-onready var fav_list = $PackVarsCollapsableRegion/VBoxContainer/VBoxContainer/FavList
+@onready var fav_list = $PackVarsCollapsableRegion/VBoxContainer/VBoxContainer/FavList
 
 func populateFav():
 	Util.delete_children(fav_list)
 	
 	var blocks = CrotchFavBlocks.getBlocks(favKind)
 	for newBlock in blocks:
-		var visualScene = load("res://Game/Datapacks/UI/CrotchCode/CrotchBlockVisual.tscn").instance()
+		var visualScene = load("res://Game/Datapacks/UI/CrotchCode/CrotchBlockVisual.tscn").instantiate()
 		if(visualScene == null):
 			continue
 		visualScene.editor = editor
@@ -84,7 +84,7 @@ func populate():
 				if(collapsables.has(category)):
 					nodeToAddTo = collapsables[category]
 				else:
-					var newCollapse = collapseScene.instance()
+					var newCollapse = collapseScene.instantiate()
 					newCollapse.editor = editor
 					categories_list.add_child(newCollapse)
 					newCollapse.makeCodeBlockMode()
@@ -92,7 +92,7 @@ func populate():
 					collapsables[category] = newCollapse
 					nodeToAddTo = newCollapse
 		
-			var visualScene = load("res://Game/Datapacks/UI/CrotchCode/CrotchBlockVisual.tscn").instance()
+			var visualScene = load("res://Game/Datapacks/UI/CrotchCode/CrotchBlockVisual.tscn").instantiate()
 			if(visualScene == null):
 				continue
 			visualScene.editor = editor
@@ -105,7 +105,7 @@ func populate():
 			visualScene.setCodeBlock(testCodeblock)
 
 func _ready():
-	var _ok = CrotchFavBlocks.connect("onBlocksChanged", self, "populateFav")
+	var _ok = CrotchFavBlocks.connect("onBlocksChanged", Callable(self, "populateFav"))
 	
 	#populate()
 	pass

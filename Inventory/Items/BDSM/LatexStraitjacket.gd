@@ -109,13 +109,13 @@ func useInCombat(_attacker, _receiver):
 	return text
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["chastity"] = chastity
 
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	chastity = SAVE.loadVar(data, "chastity", true)

@@ -2,39 +2,39 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/SexPawLick.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=556]
-animation = "SexPawLickFast_1-loop"
+animation = "SexPawLickFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=557]
-animation = "SexPawLickInside_1-loop"
+animation = "SexPawLickInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=558]
-animation = "SexPawLickStrokeFast_1-loop"
+animation = "SexPawLickStrokeFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=559]
-animation = "SexPawLickStrokeInside_1-loop"
+animation = "SexPawLickStrokeInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=560]
-animation = "SexPawLickStrokeTease_1-loop"
+animation = "SexPawLickStrokeTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=561]
-animation = "SexPawLickStroke_1-loop"
+animation = "SexPawLickStroke_1"
 
 [sub_resource type="AnimationNodeAnimation" id=562]
-animation = "SexPawLickTease_1-loop"
+animation = "SexPawLickTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=563]
-animation = "SexPawLick_1-loop"
+animation = "SexPawLick_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=564]
 xfade_time = 0.5
@@ -113,8 +113,8 @@ states/SexPawLickTease_1-loop/node = SubResource( 562 )
 states/SexPawLickTease_1-loop/position = Vector2( 539, 26 )
 states/SexPawLick_1-loop/node = SubResource( 563 )
 states/SexPawLick_1-loop/position = Vector2( 504, 206 )
-transitions = [ "SexPawLickTease_1-loop", "SexPawLickStrokeTease_1-loop", SubResource( 564 ), "SexPawLickStrokeTease_1-loop", "SexPawLickTease_1-loop", SubResource( 565 ), "SexPawLickTease_1-loop", "SexPawLickInside_1-loop", SubResource( 566 ), "SexPawLickInside_1-loop", "SexPawLickTease_1-loop", SubResource( 567 ), "SexPawLickInside_1-loop", "SexPawLick_1-loop", SubResource( 568 ), "SexPawLick_1-loop", "SexPawLickInside_1-loop", SubResource( 569 ), "SexPawLick_1-loop", "SexPawLickFast_1-loop", SubResource( 570 ), "SexPawLickFast_1-loop", "SexPawLick_1-loop", SubResource( 571 ), "SexPawLickStrokeTease_1-loop", "SexPawLickStrokeInside_1-loop", SubResource( 572 ), "SexPawLickStrokeInside_1-loop", "SexPawLickStrokeTease_1-loop", SubResource( 573 ), "SexPawLickStrokeInside_1-loop", "SexPawLickStroke_1-loop", SubResource( 574 ), "SexPawLickStroke_1-loop", "SexPawLickStrokeInside_1-loop", SubResource( 575 ), "SexPawLickStroke_1-loop", "SexPawLickStrokeFast_1-loop", SubResource( 576 ), "SexPawLickStrokeFast_1-loop", "SexPawLickStroke_1-loop", SubResource( 577 ), "SexPawLickStrokeInside_1-loop", "SexPawLickInside_1-loop", SubResource( 578 ), "SexPawLickInside_1-loop", "SexPawLickStrokeInside_1-loop", SubResource( 579 ), "SexPawLick_1-loop", "SexPawLickStroke_1-loop", SubResource( 580 ), "SexPawLickStroke_1-loop", "SexPawLick_1-loop", SubResource( 581 ), "SexPawLickFast_1-loop", "SexPawLickStrokeFast_1-loop", SubResource( 582 ), "SexPawLickStrokeFast_1-loop", "SexPawLickFast_1-loop", SubResource( 583 ) ]
-start_node = "SexPawLickTease_1-loop"
+transitions = [ "SexPawLickTease_1", "SexPawLickStrokeTease_1", SubResource( 564 ), "SexPawLickStrokeTease_1", "SexPawLickTease_1", SubResource( 565 ), "SexPawLickTease_1", "SexPawLickInside_1", SubResource( 566 ), "SexPawLickInside_1", "SexPawLickTease_1", SubResource( 567 ), "SexPawLickInside_1", "SexPawLick_1", SubResource( 568 ), "SexPawLick_1", "SexPawLickInside_1", SubResource( 569 ), "SexPawLick_1", "SexPawLickFast_1", SubResource( 570 ), "SexPawLickFast_1", "SexPawLick_1", SubResource( 571 ), "SexPawLickStrokeTease_1", "SexPawLickStrokeInside_1", SubResource( 572 ), "SexPawLickStrokeInside_1", "SexPawLickStrokeTease_1", SubResource( 573 ), "SexPawLickStrokeInside_1", "SexPawLickStroke_1", SubResource( 574 ), "SexPawLickStroke_1", "SexPawLickStrokeInside_1", SubResource( 575 ), "SexPawLickStroke_1", "SexPawLickStrokeFast_1", SubResource( 576 ), "SexPawLickStrokeFast_1", "SexPawLickStroke_1", SubResource( 577 ), "SexPawLickStrokeInside_1", "SexPawLickInside_1", SubResource( 578 ), "SexPawLickInside_1", "SexPawLickStrokeInside_1", SubResource( 579 ), "SexPawLick_1", "SexPawLickStroke_1", SubResource( 580 ), "SexPawLickStroke_1", "SexPawLick_1", SubResource( 581 ), "SexPawLickFast_1", "SexPawLickStrokeFast_1", SubResource( 582 ), "SexPawLickStrokeFast_1", "SexPawLickFast_1", SubResource( 583 ) ]
+start_node = "SexPawLickTease_1"
 graph_offset = Vector2( 47, 2 )
 
 [sub_resource type="AnimationNodeBlendTree" id=585]
@@ -131,28 +131,28 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=587]
-animation = "SexPawLickFast_2-loop"
+animation = "SexPawLickFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=588]
-animation = "SexPawLickFast_2-loop"
+animation = "SexPawLickFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=589]
-animation = "SexPawLickInside_2-loop"
+animation = "SexPawLickInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=590]
-animation = "SexPawLickInside_2-loop"
+animation = "SexPawLickInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=591]
-animation = "SexPawLickTease_2-loop"
+animation = "SexPawLickTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=592]
-animation = "SexPawLickTease_2-loop"
+animation = "SexPawLickTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=593]
-animation = "SexPawLick_2-loop"
+animation = "SexPawLick_2"
 
 [sub_resource type="AnimationNodeAnimation" id=594]
-animation = "SexPawLick_2-loop"
+animation = "SexPawLick_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=595]
 xfade_time = 0.5
@@ -231,8 +231,8 @@ states/SexPawLick_2-loop/node = SubResource( 594 )
 states/SexPawLick_2-loop/position = Vector2( 517, 213 )
 "states/SexPawLick_2-loop 2/node" = SubResource( 593 )
 "states/SexPawLick_2-loop 2/position" = Vector2( 825, 213 )
-transitions = [ "SexPawLickTease_2-loop", "SexPawLickTease_2-loop 2", SubResource( 595 ), "SexPawLickTease_2-loop 2", "SexPawLickTease_2-loop", SubResource( 596 ), "SexPawLickTease_2-loop", "SexPawLickInside_2-loop", SubResource( 597 ), "SexPawLickInside_2-loop", "SexPawLickTease_2-loop", SubResource( 598 ), "SexPawLickTease_2-loop 2", "SexPawLickInside_2-loop 2", SubResource( 599 ), "SexPawLickInside_2-loop 2", "SexPawLickTease_2-loop 2", SubResource( 600 ), "SexPawLickInside_2-loop", "SexPawLickInside_2-loop 2", SubResource( 601 ), "SexPawLickInside_2-loop 2", "SexPawLickInside_2-loop", SubResource( 602 ), "SexPawLickInside_2-loop", "SexPawLick_2-loop", SubResource( 603 ), "SexPawLick_2-loop", "SexPawLickInside_2-loop", SubResource( 604 ), "SexPawLickInside_2-loop 2", "SexPawLick_2-loop 2", SubResource( 605 ), "SexPawLick_2-loop 2", "SexPawLickInside_2-loop 2", SubResource( 606 ), "SexPawLick_2-loop 2", "SexPawLickFast_2-loop 2", SubResource( 607 ), "SexPawLickFast_2-loop 2", "SexPawLick_2-loop 2", SubResource( 608 ), "SexPawLick_2-loop", "SexPawLick_2-loop 2", SubResource( 609 ), "SexPawLick_2-loop 2", "SexPawLick_2-loop", SubResource( 610 ), "SexPawLick_2-loop", "SexPawLickFast_2-loop", SubResource( 611 ), "SexPawLickFast_2-loop", "SexPawLick_2-loop", SubResource( 612 ), "SexPawLickFast_2-loop", "SexPawLickFast_2-loop 2", SubResource( 613 ), "SexPawLickFast_2-loop 2", "SexPawLickFast_2-loop", SubResource( 614 ) ]
-start_node = "SexPawLickTease_2-loop"
+transitions = [ "SexPawLickTease_2", "SexPawLickTease_2-loop 2", SubResource( 595 ), "SexPawLickTease_2-loop 2", "SexPawLickTease_2", SubResource( 596 ), "SexPawLickTease_2", "SexPawLickInside_2", SubResource( 597 ), "SexPawLickInside_2", "SexPawLickTease_2", SubResource( 598 ), "SexPawLickTease_2-loop 2", "SexPawLickInside_2-loop 2", SubResource( 599 ), "SexPawLickInside_2-loop 2", "SexPawLickTease_2-loop 2", SubResource( 600 ), "SexPawLickInside_2", "SexPawLickInside_2-loop 2", SubResource( 601 ), "SexPawLickInside_2-loop 2", "SexPawLickInside_2", SubResource( 602 ), "SexPawLickInside_2", "SexPawLick_2", SubResource( 603 ), "SexPawLick_2", "SexPawLickInside_2", SubResource( 604 ), "SexPawLickInside_2-loop 2", "SexPawLick_2-loop 2", SubResource( 605 ), "SexPawLick_2-loop 2", "SexPawLickInside_2-loop 2", SubResource( 606 ), "SexPawLick_2-loop 2", "SexPawLickFast_2-loop 2", SubResource( 607 ), "SexPawLickFast_2-loop 2", "SexPawLick_2-loop 2", SubResource( 608 ), "SexPawLick_2", "SexPawLick_2-loop 2", SubResource( 609 ), "SexPawLick_2-loop 2", "SexPawLick_2", SubResource( 610 ), "SexPawLick_2", "SexPawLickFast_2", SubResource( 611 ), "SexPawLickFast_2", "SexPawLick_2", SubResource( 612 ), "SexPawLickFast_2", "SexPawLickFast_2-loop 2", SubResource( 613 ), "SexPawLickFast_2-loop 2", "SexPawLickFast_2", SubResource( 614 ) ]
+start_node = "SexPawLickTease_2"
 graph_offset = Vector2( -2, 0 )
 
 [sub_resource type="AnimationNodeBlendTree" id=586]
@@ -252,16 +252,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.100908, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.100908, -0.120824, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.100908, -0.120824, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.100908, -0.120824, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 585 )

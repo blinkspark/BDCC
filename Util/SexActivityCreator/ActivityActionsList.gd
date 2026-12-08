@@ -1,12 +1,12 @@
 extends VBoxContainer
 
 var options = []
-onready var optionList = $HBoxContainer/OptionButton
-onready var actionList = $ScrollContainer/ActionList
+@onready var optionList = $HBoxContainer/OptionButton
+@onready var actionList = $ScrollContainer/ActionList
 
 signal onAddButton(what)
-export var labelText = "Some text"
-export var smallContainer = false
+@export var labelText = "Some text"
+@export var smallContainer = false
 
 signal onEditPressed(id)
 signal onUpPressed(id)
@@ -21,9 +21,9 @@ var actionItemScene = preload("res://Util/SexActivityCreator/ActivityAcitonItem.
 func _ready():
 	setText(labelText)
 	if(smallContainer):
-		$ScrollContainer.rect_min_size.y = 100
+		$ScrollContainer.custom_minimum_size.y = 100
 	else:
-		$ScrollContainer.rect_min_size.y = 200
+		$ScrollContainer.custom_minimum_size.y = 200
 
 func addOption(id, text):
 	options.append([id, text])
@@ -61,15 +61,15 @@ func updateActions():
 			actionIndex += 1
 	
 	for action in actions:
-		var newItem = actionItemScene.instance()
+		var newItem = actionItemScene.instantiate()
 		actionList.add_child(newItem)
 		newItem.setText(action[1])
 		newItem.id = action[0]
 
-		newItem.connect("onEditButton", self, "onActionEditPressed")
-		newItem.connect("onUpButton", self, "onActionUpPressed")
-		newItem.connect("onDownButton", self, "onActionDownPressed")
-		newItem.connect("onDeleteButton", self, "onActionDeletePressed")
+		newItem.connect("onEditButton", Callable(self, "onActionEditPressed"))
+		newItem.connect("onUpButton", Callable(self, "onActionUpPressed"))
+		newItem.connect("onDownButton", Callable(self, "onActionDownPressed"))
+		newItem.connect("onDeleteButton", Callable(self, "onActionDeletePressed"))
 
 func onActionEditPressed(id, _data):
 	emit_signal("onEditPressed", id)

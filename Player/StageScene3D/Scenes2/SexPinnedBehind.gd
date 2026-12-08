@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexPinnedBehind
@@ -69,23 +69,23 @@ func playAnimation(animID, _args = {}):
 		startCumPenis(doll2)
 
 	if(animID == "tease"):
-		state_machine.travel("SexPinnedBehindTease_1-loop")
-		state_machine2.travel("SexPinnedBehindTease_2-loop")
+		state_machine.travel("SexPinnedBehindTease_1")
+		state_machine2.travel("SexPinnedBehindTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SexPinnedBehindInside_1-loop")
-		state_machine2.travel("SexPinnedBehindInside_2-loop")
+		state_machine.travel("SexPinnedBehindInside_1")
+		state_machine2.travel("SexPinnedBehindInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SexPinnedBehind_1-loop")
-		state_machine2.travel("SexPinnedBehind_2-loop")
+		state_machine.travel("SexPinnedBehind_1")
+		state_machine2.travel("SexPinnedBehind_2")
 	if(animID == "fast"):
-		state_machine.travel("SexPinnedBehindFast_1-loop")
-		state_machine2.travel("SexPinnedBehindFast_2-loop")
+		state_machine.travel("SexPinnedBehindFast_1")
+		state_machine2.travel("SexPinnedBehindFast_2")
 	if(animID == "stroke"):
-		state_machine.travel("SexPinnedBehindStroke_1-loop")
-		state_machine2.travel("SexPinnedBehindStroke_2-loop")
+		state_machine.travel("SexPinnedBehindStroke_1")
+		state_machine2.travel("SexPinnedBehindStroke_2")
 	if(animID == "lick"):
-		state_machine.travel("SexPinnedBehindLick_1-loop")
-		state_machine2.travel("SexPinnedBehindLick_2-loop")
+		state_machine.travel("SexPinnedBehindLick_1")
+		state_machine2.travel("SexPinnedBehindLick_2")
 
 
 

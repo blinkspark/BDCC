@@ -1,5 +1,5 @@
-tool
-extends Sprite
+@tool
+extends Sprite2D
 
 var _order_number := 1
 

@@ -12,7 +12,7 @@ func _run():
 		
 		saynn("This is a placeholder recruit scene. Continue will end the scene.")
 		
-		var textEdit = textWidgetScene.instance()
+		var textEdit = textWidgetScene.instantiate()
 		GM.ui.addCustomControl("textedit", textEdit)
 		
 		var outputText:Array = []
@@ -22,7 +22,7 @@ func _run():
 		outputText.append("Success: "+str(RC.success))
 		outputText.append("Perfect: "+str(RC.perfect))
 		
-		textEdit.setText("\t"+Util.join(outputText, "\n\t"))
+		textEdit.setText("\t"+outputText, "\n\t".join(Util))
 		
 		addButton("Continue", "See what happens next", "endthescene")
 

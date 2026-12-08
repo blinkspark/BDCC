@@ -16,7 +16,7 @@ func translateFinal(_targetLanguage:String, _inputText:String) -> Dictionary:
 	var theRes = translate(_targetLanguage, _inputText)
 	
 	if(theRes is GDScriptFunctionState):
-		theRes = yield(theRes, "completed")
+		theRes = await theRes.completed
 	
 	if(!(theRes is Dictionary)):
 		onError()

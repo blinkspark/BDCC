@@ -55,10 +55,10 @@ func resolveCustomCharacterName(_charID):
 	if(_charID == "npc" && charID != ""):
 		return charID
 	
-	return .resolveCustomCharacterName(_charID)
+	return super.resolveCustomCharacterName(_charID)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["charID"] = charID
 	data["blockedItemIDs"] = blockedItemIDs
@@ -66,7 +66,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	charID = SAVE.loadVar(data, "charID", "rahi")
 	blockedItemIDs = SAVE.loadVar(data, "blockedItemIDs", [])

@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Duo
@@ -125,13 +125,13 @@ func getChainPoint(_pointID):
 		return $Above
 	if(_pointID == "floor"):
 		return $Floor
-	return .getChainPoint(_pointID)
+	return super.getChainPoint(_pointID)
 
 func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["flipNPC"] = {
 		type = "bool",

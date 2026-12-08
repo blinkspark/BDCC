@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexVent
@@ -75,26 +75,26 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SexVentTease_1-loop")
-		state_machine2.travel("SexVentTease_2-loop")
+		state_machine.travel("SexVentTease_1")
+		state_machine2.travel("SexVentTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SexVentInside_1-loop")
-		state_machine2.travel("SexVentInside_2-loop")
+		state_machine.travel("SexVentInside_1")
+		state_machine2.travel("SexVentInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SexVent_1-loop")
-		state_machine2.travel("SexVent_2-loop")
+		state_machine.travel("SexVent_1")
+		state_machine2.travel("SexVent_2")
 	if(animID == "fast"):
-		state_machine.travel("SexVentFast_1-loop")
-		state_machine2.travel("SexVentFast_2-loop")
+		state_machine.travel("SexVentFast_1")
+		state_machine2.travel("SexVentFast_2")
 	if(animID == "finger"):
-		state_machine.travel("SexVentFinger_1-loop")
-		state_machine2.travel("SexVentFinger_2-loop")
+		state_machine.travel("SexVentFinger_1")
+		state_machine2.travel("SexVentFinger_2")
 	if(animID == "lick"):
 		state_machine.travel("SexVentFinger_1-loop 2")
-		state_machine2.travel("SexVentLick_2-loop")
+		state_machine2.travel("SexVentLick_2")
 	if(animID == "stroke"):
 		state_machine.travel("SexVentFinger_1-loop 3")
-		state_machine2.travel("SexVentStroke_2-loop")
+		state_machine2.travel("SexVentStroke_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -112,7 +112,7 @@ func getSupportedStates():
 	return ["tease", "inside", "sex", "fast", "finger", "lick", "stroke"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["hideNPC"] = {
 		type = "bool",

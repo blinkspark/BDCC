@@ -4,13 +4,13 @@ func _init():
 	id = "luxecatgirl"
 	
 	pickedSkin="MonsterGirl"
-	pickedSkinRColor=Color("ffb37162")
-	pickedSkinGColor=Color("ffb20b29")
-	pickedSkinBColor=Color("ff690d0d")
+	pickedSkinRColor=Color("#b37162ff")
+	pickedSkinGColor=Color("#b20b29ff")
+	pickedSkinBColor=Color("#690d0dff")
 	npcSkinData={
-	"hair": {"r": Color("ff9d0202"),"g": Color("ff9b0b8f"),"b": Color("ff7226b6"),},
-	"ears": {"r": Color("ff891917"),"g": Color("ffcca2a2"),"b": Color("fff3e9e9"),},
-	"tail": {"r": Color("ff891917"),"g": Color("ff790402"),"b": Color("ff891917"),},
+	"hair": {"r": Color("#9d0202ff"),"g": Color("#9b0b8fff"),"b": Color("#7226b6ff"),},
+	"ears": {"r": Color("#891917ff"),"g": Color("#cca2a2ff"),"b": Color("#f3e9e9ff"),},
+	"tail": {"r": Color("#891917ff"),"g": Color("#790402ff"),"b": Color("#891917ff"),},
 	}
 	disableSerialization = true
 	

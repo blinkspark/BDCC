@@ -338,7 +338,7 @@ func askedQuestion():
 	for theAnswer in theAnswers:
 		addButton(theAnswer[0], theAnswer[1], "pickAnswer", [_i])
 		_i += 1
-	if(theAnswers.empty()):
+	if(theAnswers.is_empty()):
 		addButton("Close", "Let the dev know!", "endEvent")
 	
 	#addContinue("endEvent")
@@ -373,7 +373,7 @@ func cuddleEnded():
 	addContinue("endEvent")
 	
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	
 	data["questionID"] = questionID
 	data["answerIndx"] = answerIndx
@@ -382,7 +382,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	questionID = SAVE.loadVar(_data, "questionID", "")
 	answerIndx = SAVE.loadVar(_data, "answerIndx", 0)

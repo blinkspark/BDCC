@@ -182,7 +182,7 @@ func pickStats(character:DynamicCharacter, _args = {}):
 	character.npcBaseStamina = int(round(character.npcBaseStamina*runDifficulty/5)*5)
 
 func pickFetishes(character:DynamicCharacter, _args = {}):
-	.pickFetishes(character, _args)
+	super.pickFetishes(character, _args)
 	var fetishHolder:FetishHolder = character.getFetishHolder()
 	
 	fetishHolder.addFetish(Fetish.DrugUse, RNG.randf_range(0.75, 1.5))

@@ -150,13 +150,13 @@ static func getAllCharacterStanceTypes(_npc) -> Dictionary:
 		else:
 			result[theStanceType] += 1
 	
-	if(result.empty()):
+	if(result.is_empty()):
 		result = {ATTACK_STANCE_PHYSICAL:1}
 	
 	return result
 
 static func pickStanceBasedOnStanceTypes(_types:Dictionary) -> int:
-	if(_types.empty()):
+	if(_types.is_empty()):
 		_types = {ATTACK_STANCE_PHYSICAL:1}
 	
 	var thePickedStance:int = RNG.pickWeightedDict(_types)
@@ -176,7 +176,7 @@ static func isValid(_indx:int) -> bool:
 	return false
 
 static func getStanceBasedOnLustActivities(_act:Array) -> int:
-	if(_act.empty()):
+	if(_act.is_empty()):
 		return -1
 	var _hasBreast:bool = false
 	var _hasPenis:bool = false

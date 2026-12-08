@@ -54,7 +54,7 @@ func getSettings() -> Dictionary:
 func applySetting(_varid:String, _value):
 	if(_varid == "webhookID"):
 		webhookID = _value
-		if(webhookID.empty()):
+		if(webhookID.is_empty()):
 			webhookID = DEFAULT_WEBHOOK
 			return true
 	
@@ -115,16 +115,16 @@ func _process(_delta:float):
 	if(requestTimer > 0.0):
 		requestTimer -= _delta
 	
-	if(requestTimer <= 0.0 && !requestQueue.empty()):
+	if(requestTimer <= 0.0 && !requestQueue.is_empty()):
 		var theRequestID:String = requestQueue.keys().front()
 		var _data:Dictionary = requestQueue[theRequestID]
 		
 		var newHttpRequest := HTTPRequest.new()
 		add_child(newHttpRequest)
-		newHttpRequest.connect("request_completed", self, "deleteRequestAfterDone", [newHttpRequest])
+		newHttpRequest.connect("request_completed", Callable(self, "deleteRequestAfterDone").bind(newHttpRequest))
 		newHttpRequest.request(
 			"https://webhook.xtoys.app/"+webhookID, ["Content-Type: application/json"], true, HTTPClient.METHOD_POST,
-			JSON.print(_data)
+			JSON.stringify(_data)
 		)
 		if(DEBUG_XTOYSAPP):
 			logDebug("Sent: "+str(_data))
@@ -144,12 +144,12 @@ func scanForToys():
 	pass
 
 func saveData() -> Dictionary:
-	var theData := .saveData()
+	var theData := super.saveData()
 	theData["webhookID"] = webhookID
 	return theData
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	webhookID = SAVE.loadVar(_data, "webhookID", DEFAULT_WEBHOOK)
 

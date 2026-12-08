@@ -121,7 +121,7 @@ func processTurn():
 	if(forcedAnger > 0.0 && anger < forcedAnger):
 		anger = Util.moveNumberTowards(anger, forcedAnger, 0.1)
 	
-	.processTurn()
+	super.processTurn()
 	angerFull += anger
 
 func hasGoals():
@@ -147,7 +147,7 @@ func getAverageAnger() -> float:
 	return angerFull / float(Util.maxi(1, tick))
 
 func getSexEndInfo():
-	var texts:Array = .getSexEndInfo()
+	var texts:Array = super.getSexEndInfo()
 	
 	texts.append("Average anger: "+str(Util.roundF(getAverageAnger()*100.0, 1))+"%")
 	
@@ -200,7 +200,7 @@ func affectPersonality(_personality:Personality, _fetishHolder:FetishHolder):
 				if(_personality.addStat(PersonalityStat.Mean, RNG.randf_range(-0.05, -0.01))):
 					theChanges.append("{npc.name} became slightly more kind after not being so angry.")
 	
-	return GM.ui.processString(Util.join(theChanges, "\n"), {npc=charID})
+	return GM.ui.theChanges, "\n".join(processString(Util), {npc=charID})
 
 func isDom() -> bool:
 	return true
@@ -221,7 +221,7 @@ func isDynamicJoiner() -> bool:
 	return dynamicJoiner
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["goals"] = goals
 	data["anger"] = anger
@@ -233,7 +233,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	goals = SAVE.loadVar(data, "goals", [])
 	anger = SAVE.loadVar(data, "anger", 0.0)

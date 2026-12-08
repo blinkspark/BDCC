@@ -4,16 +4,16 @@ func _init():
 	id = "psTentSci1"
 	
 	pickedSkin="SoftSpikySkin"
-	pickedSkinRColor=Color("ffaf9884")
-	pickedSkinGColor=Color("ff6e6053")
-	pickedSkinBColor=Color("ffe1d8d0")
+	pickedSkinRColor=Color("#af9884ff")
+	pickedSkinGColor=Color("#6e6053ff")
+	pickedSkinBColor=Color("#e1d8d0ff")
 	npcSkinData={
-	"hair": {"skin": "sockethairoverlap","r": Color("ff493a2d"),"g": Color("ff473628"),"b": Color("ffad9178"),},
-	"ears": {"g": Color("fffe6a23"),},
-	"arms": {"skin": "AngledSkin","b": Color("fffe6a23"),},
-	"penis": {"skin": "bodymodcanine","g": Color("fffe6a23"),"b": Color("ff1c00ff"),},
+	"hair": {"skin": "sockethairoverlap","r": Color("#493a2dff"),"g": Color("#473628ff"),"b": Color("#ad9178ff"),},
+	"ears": {"g": Color("#fe6a23ff"),},
+	"arms": {"skin": "AngledSkin","b": Color("#fe6a23ff"),},
+	"penis": {"skin": "bodymodcanine","g": Color("#fe6a23ff"),"b": Color("#1c00ffff"),},
 	"tail": {"skin": "LuxeSkin",},
-	"legs": {"skin": "LuxeSkin","b": Color("fffe6a23"),},
+	"legs": {"skin": "LuxeSkin","b": Color("#fe6a23ff"),},
 	}
 	
 	npcHasMenstrualCycle = true

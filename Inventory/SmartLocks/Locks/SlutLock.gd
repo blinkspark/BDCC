@@ -57,7 +57,7 @@ func loadData(_data):
 		if(taskObj == null):
 			continue
 		taskObj.loadData(SAVE.loadVar(taskData, "data", {}))
-		var _ok = taskObj.connect("onTaskCompleted", self, "onSlutTaskCompleted")
+		var _ok = taskObj.connect("onTaskCompleted", Callable(self, "onSlutTaskCompleted"))
 		tasks.append(taskObj)
 
 func generateTasks(howManyTasks = 2):
@@ -95,7 +95,7 @@ func generateTasks(howManyTasks = 2):
 	for task in tasks:
 	#tasks = NpcBreakTaskBase.generateTasksFor(theChar, slaveType, false, tasksAmount, difficultyMin, difficultyMax)
 	#for task in tasks:
-		var _ok = task.connect("onTaskCompleted", self, "onSlutTaskCompleted")
+		var _ok = task.connect("onTaskCompleted", Callable(self, "onSlutTaskCompleted"))
 
 func isEverythingCompleted():
 	for task in tasks:
@@ -146,7 +146,7 @@ func getQuestProgressText():
 		else:
 			result.append("[color=red]"+str(taskString)+" (Impossible)[/color]")
 	
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func getSexGoalWeightModifier(_sexGoalID:String) -> float:
 	var result:float = 1.0

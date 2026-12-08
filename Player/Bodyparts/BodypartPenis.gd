@@ -34,17 +34,17 @@ func getTooltipInfo():
 	if(sensitiveZone != null):
 		result.append_array(sensitiveZone.getInfo())
 	
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func applyTFData(_data):
-	.applyTFData(_data)
+	super.applyTFData(_data)
 	
 	lengthCM = loadTFVar(_data, "lengthCM", lengthCM)
 	ballsScale = loadTFVar(_data, "ballsScale", ballsScale)
 	fluidType = loadTFVar(_data, "fluidType", fluidType)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	data["lengthCM"] = lengthCM
 	data["ballsScale"] = ballsScale
 	data["fluidType"] = fluidType
@@ -56,7 +56,7 @@ func loadData(_data):
 	ballsScale = SAVE.loadVar(_data, "ballsScale", 1.0)
 	fluidType = SAVE.loadVar(_data, "fluidType", "Cum")
 	
-	.loadData(_data)
+	super.loadData(_data)
 
 func getLewdSizeAdjective():
 	var theCharacter = getCharacter()
@@ -85,7 +85,7 @@ func getLewdName():
 	return RNG.pick(["cock", "cock", "dick", "dick", "member", "shaft"])
 
 func getPickableAttributes():
-	var result = .getPickableAttributes()
+	var result = super.getPickableAttributes()
 	result["cocksize"] = {
 		"text": "Pick your cock's length",
 		"textButton": "Length",
@@ -131,7 +131,7 @@ func getPickableAttributes():
 	return result
 	
 func applyAttribute(_attrID: String, _attrValue):
-	.applyAttribute(_attrID, _attrValue)
+	super.applyAttribute(_attrID, _attrValue)
 	if(_attrID == "cocksize"):
 		lengthCM = _attrValue
 	if(_attrID == "ballsscale"):

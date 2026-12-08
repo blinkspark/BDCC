@@ -5,7 +5,7 @@ var npc:DynamicCharacter
 
 var whichColorIsEdited = 0
 var colorPickerScene = preload("res://UI/ColorPickerWidget.tscn")
-var rememberedColor = Color.white
+var rememberedColor = Color.WHITE
 
 var isAlreadyAtBathroom = false
 var savedPage:int = 0
@@ -45,7 +45,7 @@ func _run():
 		if(!bodypart.hasCustomSkinPattern()):
 			addButton("Skin", "Change the hair's skin", "changepartskinmenu")
 		else:
-			if(!GlobalRegistry.getPartSkins(bodypart.id).empty() || bodypart.pickedSkin != null):
+			if(!GlobalRegistry.getPartSkins(bodypart.id).is_empty() || bodypart.pickedSkin != null):
 				addButton("Skin", "Change the hair's skin", "changepartskinmenu")
 		addButton("Primary color", "Change your slave's hair color", "changecolor", [0])
 		addButton("Secondary color", "Change your slave's hair color", "changecolor", [1])
@@ -112,7 +112,7 @@ func _run():
 
 	if(state == "changecolor"):
 		var bodypart = npc.getBodypart(BodypartSlot.Hair)
-		var colorPicker = colorPickerScene.instance()
+		var colorPicker = colorPickerScene.instantiate()
 		GM.ui.addFullScreenCustomControl("colorpicker", colorPicker)
 		if(whichColorIsEdited == 0):
 			colorPicker.setCurrentColor(bodypart.pickedRColor)
@@ -123,7 +123,7 @@ func _run():
 		if(whichColorIsEdited == 2):
 			colorPicker.setCurrentColor(bodypart.pickedBColor)
 			rememberedColor = bodypart.pickedBColor
-		colorPicker.connect("color_changed", self, "changepartcolormenu_colorchanged")
+		colorPicker.connect("color_changed", Callable(self, "changepartcolormenu_colorchanged"))
 			
 		addButton("Back", "Go back", "resetcolor_bodypartmenu")
 		addButton("Confirm", "Select this color", "changepartcolormenu_select")
@@ -134,7 +134,7 @@ func changepartcolormenu_colorchanged(_theColor):
 	if(isChanging):
 		return
 	isChanging = true
-	yield(get_tree().create_timer(0.3), "timeout")
+	await get_tree().create_timer(0.3).timeout
 	if(GM.ui.getCustomControl("colorpicker") == null):
 		isChanging = false
 		return
@@ -187,9 +187,9 @@ func _react(_action: String, _args):
 	if(_action == "changehair"):
 		savedPage = GM.ui.getCurrentPage()
 
-		var savedRColor = Color.white
-		var savedGColor = Color.white
-		var savedBColor = Color.white
+		var savedRColor = Color.WHITE
+		var savedGColor = Color.WHITE
+		var savedBColor = Color.WHITE
 		if(npc.hasBodypart(BodypartSlot.Hair)):
 			var theHair:Bodypart = npc.getBodypart(BodypartSlot.Hair)
 			savedRColor = theHair.pickedRColor
@@ -231,7 +231,7 @@ func _react(_action: String, _args):
 
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["npcID"] = npcID
 	data["whichColorIsEdited"] = whichColorIsEdited
@@ -241,7 +241,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	npcID = SAVE.loadVar(data, "npcID", "")
 	npc = GlobalRegistry.getCharacter(npcID)

@@ -1,9 +1,9 @@
 extends Control
 
-onready var artworkPanel = $CharactersArtworkPanel
-onready var charactersPanel = $CharactersPanel
-onready var fightCharacterList = $ScrollContainer/FightCharacterPanels
-onready var scrollContainer = $ScrollContainer
+@onready var artworkPanel = $CharactersArtworkPanel
+@onready var charactersPanel = $CharactersPanel
+@onready var fightCharacterList = $ScrollContainer/FightCharacterPanels
+@onready var scrollContainer = $ScrollContainer
 
 var fightCharacterUIScene = preload("res://Game/UI/CharacterPanel/CharacterPanel.tscn")
 var isInFightMode = false
@@ -30,7 +30,7 @@ func addCharacter(charID:String, variant:Array = []):
 	charactersPanel.addCharacter(charID)
 	
 	if(!fightCharacterPanels.has(charID)):
-		var fightSceneUI = fightCharacterUIScene.instance()
+		var fightSceneUI = fightCharacterUIScene.instantiate()
 		fightCharacterList.add_child(fightSceneUI)
 		fightSceneUI.updateFromCharacterID(charID)
 		fightCharacterPanels[charID] = fightSceneUI

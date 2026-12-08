@@ -2,7 +2,7 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/Props/Tentacles.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes3/TentaclesDuo.gd" type="Script" id=5]
 [ext_resource path="res://Player/StageScene3D/Scenes/DollSoloAndCuffsTree.tres" type="AnimationNodeBlendTree" id=6]
@@ -10,28 +10,28 @@
 [sub_resource type="AnimationNodeStateMachinePlayback" id=29]
 
 [sub_resource type="AnimationNodeAnimation" id=42]
-animation = "TentDance-loop"
+animation = "TentDance"
 
 [sub_resource type="AnimationNodeAnimation" id=48]
-animation = "TentDanceFast-loop"
+animation = "TentDanceFast"
 
 [sub_resource type="AnimationNodeAnimation" id=53]
-animation = "TentEat-loop"
+animation = "TentEat"
 
 [sub_resource type="AnimationNodeAnimation" id=39]
-animation = "TentGlare-loop"
+animation = "TentGlare"
 
 [sub_resource type="AnimationNodeAnimation" id=28]
-animation = "TentIdle-loop"
+animation = "TentIdle"
 
 [sub_resource type="AnimationNodeAnimation" id=33]
 animation = "TentIdleToSleep"
 
 [sub_resource type="AnimationNodeAnimation" id=45]
-animation = "TentPoke-loop"
+animation = "TentPoke"
 
 [sub_resource type="AnimationNodeAnimation" id=30]
-animation = "TentSleep-loop"
+animation = "TentSleep"
 
 [sub_resource type="AnimationNodeAnimation" id=36]
 animation = "TentSleepToIdle"
@@ -133,8 +133,8 @@ states/TentWhip/node = SubResource( 56 )
 states/TentWhip/position = Vector2( -182, 258 )
 states/TentWhip2/node = SubResource( 57 )
 states/TentWhip2/position = Vector2( -2, 317 )
-transitions = [ "TentIdle-loop", "TentIdleToSleep", SubResource( 34 ), "TentIdleToSleep", "TentSleep-loop", SubResource( 35 ), "TentSleep-loop", "TentSleepToIdle", SubResource( 37 ), "TentSleepToIdle", "TentIdle-loop", SubResource( 38 ), "TentGlare-loop", "TentIdle-loop", SubResource( 40 ), "TentIdle-loop", "TentGlare-loop", SubResource( 41 ), "TentIdle-loop", "TentDance-loop", SubResource( 43 ), "TentDance-loop", "TentIdle-loop", SubResource( 44 ), "TentIdle-loop", "TentPoke-loop", SubResource( 46 ), "TentPoke-loop", "TentIdle-loop", SubResource( 47 ), "TentIdle-loop", "TentDanceFast-loop", SubResource( 49 ), "TentDanceFast-loop", "TentIdle-loop", SubResource( 50 ), "TentDance-loop", "TentDanceFast-loop", SubResource( 51 ), "TentDanceFast-loop", "TentDance-loop", SubResource( 52 ), "TentEat-loop", "TentIdle-loop", SubResource( 54 ), "TentIdle-loop", "TentEat-loop", SubResource( 55 ), "TentWhip", "TentGlare-loop", SubResource( 58 ), "TentGlare-loop", "TentWhip", SubResource( 59 ), "TentWhip2", "TentGlare-loop", SubResource( 60 ), "TentGlare-loop", "TentWhip2", SubResource( 61 ) ]
-start_node = "TentIdle-loop"
+transitions = [ "TentIdle", "TentIdleToSleep", SubResource( 34 ), "TentIdleToSleep", "TentSleep", SubResource( 35 ), "TentSleep", "TentSleepToIdle", SubResource( 37 ), "TentSleepToIdle", "TentIdle", SubResource( 38 ), "TentGlare", "TentIdle", SubResource( 40 ), "TentIdle", "TentGlare", SubResource( 41 ), "TentIdle", "TentDance", SubResource( 43 ), "TentDance", "TentIdle", SubResource( 44 ), "TentIdle", "TentPoke", SubResource( 46 ), "TentPoke", "TentIdle", SubResource( 47 ), "TentIdle", "TentDanceFast", SubResource( 49 ), "TentDanceFast", "TentIdle", SubResource( 50 ), "TentDance", "TentDanceFast", SubResource( 51 ), "TentDanceFast", "TentDance", SubResource( 52 ), "TentEat", "TentIdle", SubResource( 54 ), "TentIdle", "TentEat", SubResource( 55 ), "TentWhip", "TentGlare", SubResource( 58 ), "TentGlare", "TentWhip", SubResource( 59 ), "TentWhip2", "TentGlare", SubResource( 60 ), "TentGlare", "TentWhip2", SubResource( 61 ) ]
+start_node = "TentIdle"
 graph_offset = Vector2( -362, -17 )
 
 [sub_resource type="AnimationNodeBlendTree" id=27]
@@ -147,20 +147,20 @@ node_connections = [ "output", 0, "StateMachine" ]
 [sub_resource type="AnimationNodeStateMachinePlayback" id=23]
 
 [node name="TentaclesDuo" instance=ExtResource( 2 )]
-transform = Transform( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
+transform = Transform3D( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, 11.7165 )
+transform = Transform3D( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, 11.7165 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, -3.028, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, -3.028, 0, 0 )
 
 [node name="Tentacles" parent="." index="2" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.104, -1.84 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.104, -1.84 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = ExtResource( 6 )

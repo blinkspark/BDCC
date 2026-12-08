@@ -1,13 +1,13 @@
 extends Control
 
-onready var itemListContainer = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/VBoxContainer
+@onready var itemListContainer = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/VBoxContainer
 #var inventoryEntry = preload("res://UI/Inventory/InventoryEntry.tscn")
 #var inventoryGroupEntry = preload("res://UI/Inventory/InventoryGroupEntry.tscn")
 var genericEntryScene = preload("res://UI/Inventory/GenericInventoryEntry.tscn")
-onready var itemNameLabel = $MarginContainer/HBoxContainer/VBoxContainer/Label
-onready var itemDescLabel = $MarginContainer/HBoxContainer/VBoxContainer/RichTextLabel
-onready var searchInput = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/SearchLineEdit
-onready var v_box_container_2 = $MarginContainer/HBoxContainer/VBoxContainer2
+@onready var itemNameLabel = $MarginContainer/HBoxContainer/VBoxContainer/Label
+@onready var itemDescLabel = $MarginContainer/HBoxContainer/VBoxContainer/RichTextLabel
+@onready var searchInput = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/SearchLineEdit
+@onready var v_box_container_2 = $MarginContainer/HBoxContainer/VBoxContainer2
 
 var entries:Dictionary = {}
 var selectedEntry:String = ""
@@ -58,13 +58,13 @@ func updateEntries():
 		if(filterText != "" && !(filterText in entryName)):
 			continue
 		
-		var newEntry = genericEntryScene.instance()
+		var newEntry = genericEntryScene.instantiate()
 		itemListContainer.add_child(newEntry)
 		newEntry.id = entryID
 		newEntry.setEntry(entry)
 		newEntry.setSelected(selectedEntry == entryID)
-		var _ok = newEntry.connect("onActionPressed", self, "onEntryActionPressed")
-		var _ok2 = newEntry.connect("onEntrySelected", self, "onEntrySelected")
+		var _ok = newEntry.connect("onActionPressed", Callable(self, "onEntryActionPressed"))
+		var _ok2 = newEntry.connect("onEntrySelected", Callable(self, "onEntrySelected"))
 		entriesScenes[entryID] = newEntry
 		
 func updateSelectedEntry():
@@ -82,7 +82,7 @@ func onEntrySelected(_id):
 	var theEntry:Dictionary = entries[selectedEntry]
 	
 	itemNameLabel.text = theEntry["name"] if theEntry.has("name") else "Unknown entry"
-	itemDescLabel.bbcode_text = theEntry["desc"] if theEntry.has("desc") else "No description provided"
+	itemDescLabel.text = theEntry["desc"] if theEntry.has("desc") else "No description provided"
 	
 	
 	emit_signal("onItemSelected", _id)

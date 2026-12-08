@@ -1,6 +1,6 @@
 extends Control
 
-onready var startUI = $StartUI
+@onready var startUI = $StartUI
 
 var buttonScene = preload("res://Game/Minigames/Struggling/StruggleButton.tscn")
 
@@ -92,7 +92,7 @@ func generateFullPattern():
 		var patternFileName = RNG.pick(patternFolderFiles)
 		var pattern = load(patternFileName)
 		
-		var patternObject = pattern.instance()
+		var patternObject = pattern.instantiate()
 		$Patterns.add_child(patternObject)
 
 func calculateFullPatternData():
@@ -156,16 +156,16 @@ func _on_NextButtonTimer_timeout():
 	
 	var data = patternObject.getData()
 	if(data["type"] == "button"):
-		var button = buttonScene.instance()
+		var button = buttonScene.instantiate()
 		var pos = data["position"]
 		if(shouldFlipV):
 			pos.y = 1.0 - pos.y
 		if(shouldFlipH):
 			pos.x = 1.0 - pos.x
 		
-		button.position = rect_size * pos
+		button.position = size * pos
 		button.setup(buttonTime, buttonDeadzone)
-		button.connect("onHit", self, "onButtonHit")
+		button.connect("onHit", Callable(self, "onButtonHit"))
 		$Buttons.add_child(button)
 		$Buttons.move_child(button, 0)
 

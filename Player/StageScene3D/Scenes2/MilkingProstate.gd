@@ -1,11 +1,11 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var bdsm_machine = $BDSMMachine
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var bdsm_machine = $BDSMMachine
 
 func _init():
 	id = StageScene.MilkingProstate
@@ -69,17 +69,17 @@ func playAnimation(animID, _args = {}):
 	var state_machine3 = animationTree3["parameters/StateMachine/playback"]
 	
 	if(animID == "tease"):
-		state_machine.travel("MilkingProstateTease_1-loop")
-		state_machine2.travel("MilkingProstateTease_2-loop")
-		state_machine3.travel("MilkingProstateTease_3-loop")
+		state_machine.travel("MilkingProstateTease_1")
+		state_machine2.travel("MilkingProstateTease_2")
+		state_machine3.travel("MilkingProstateTease_3")
 	if(animID == "milk"):
-		state_machine.travel("MilkingProstate_1-loop")
-		state_machine2.travel("MilkingProstate_2-loop")
-		state_machine3.travel("MilkingProstate_3-loop")
+		state_machine.travel("MilkingProstate_1")
+		state_machine2.travel("MilkingProstate_2")
+		state_machine3.travel("MilkingProstate_3")
 	if(animID == "fast"):
-		state_machine.travel("MilkingProstateFast_1-loop")
-		state_machine2.travel("MilkingProstateFast_2-loop")
-		state_machine3.travel("MilkingProstateFast_3-loop")
+		state_machine.travel("MilkingProstateFast_1")
+		state_machine2.travel("MilkingProstateFast_2")
+		state_machine3.travel("MilkingProstateFast_3")
 		
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

@@ -1,8 +1,8 @@
-extends Reference
+extends RefCounted
 class_name CreatedInteraction
 
 var id:String = ""
-var startCode:String = "func start(_pawns:Dictionary, _args:Dictionary):\n\tdoInvolvePawn(\"guard\", _pawns[\"guard\"])\n\tdoInvolvePawn(\"inmate\", _pawns[\"inmate\"])\n\tsetState(\"\", \"inmate\")"
+var startCode:String = "func start(Callable(_pawns:Dictionary, _args:Dictionary)):\n\tdoInvolvePawn(\"guard\", _pawns[\"guard\"])\n\tdoInvolvePawn(\"inmate\", _pawns[\"inmate\"])\n\tsetState(\"\", \"inmate\")"
 var endCode:String = "func getAnimData() -> Array:\n\treturn [StageScene.Duo, \"stand\", {pc=\"inmate\", npc=\"guard\"}]"
 var vars:String = ""
 
@@ -106,14 +106,14 @@ func loadVar(_data, thekey, defaultValue = null):
 
 func saveToFile():
 	var folder:String = "user://createdInteractions"
-	var dir:Directory = Directory.new()
+	var dir:DirAccess = DirAccess.new()
 	var _ok = dir.make_dir(folder)
 	
 	var finalFilePath:String = folder.plus_file(id+".json")
 	var file:File = File.new()
 	var _ok2 = file.open(finalFilePath, File.WRITE)
 	
-	file.store_string(JSON.print(saveData(), "\t"))
+	file.store_string(JSON.stringify(saveData(), "\t"))
 	file.close()
 
 func loadFromFile(filePath:String):
@@ -127,7 +127,9 @@ func loadFromFile(filePath:String):
 	var text = file.get_as_text()
 	file.close()
 	
-	var json = JSON.parse(text)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(text)
+	var json = test_json_conv.get_data()
 	
 	if(json.error != OK):
 		return
@@ -184,7 +186,7 @@ func generateCode() -> String:
 		if(textCodeLines.size() <= 0):
 			text += "\tsaynn(\"\")"
 		else:
-			text += Util.join(textCodeLines, "\n")
+			text += textCodeLines, "\n".join(Util)
 		text += "\n\n"
 		for actionID in state.actions:
 			var action:CreatedInteractionAction = state.actions[actionID]
@@ -213,10 +215,10 @@ func generateCode() -> String:
 		text += "\n"
 		
 		if(afterButtonLines.size() > 0):
-			text += Util.join(afterButtonLines, "\n")
+			text += afterButtonLines, "\n".join(Util)
 			text += "\n\n"
 		
-		if(!state.actions.empty()):
+		if(!state.actions.is_empty()):
 			text += 'func '+actualID+'_do(_id:String, _args:Dictionary, _context:Dictionary):\n'
 			for actionID in state.actions:
 				var action:CreatedInteractionAction = state.actions[actionID]
@@ -232,13 +234,13 @@ func generateCode() -> String:
 		#text += '\t]'
 		#text += "\n\n"
 	
-	if(!interruptions.empty()):
+	if(!interruptions.is_empty()):
 		text += 'func getInterruptActions(_pawn:CharacterPawn) -> Array:\n'
 		text += '\tvar result:Array = []\n'
 		for intID in interruptions:
 			var interruption:CreatedInteractionInterruption = interruptions[intID]
 			var tt := "\t"
-			if(!interruption.states.empty()):
+			if(!interruption.states.is_empty()):
 				text += tt+"if(getState() in ["+Util.joinWithBorders(interruption.states, ", ", '"')+"]):\n"
 				tt += "\t"
 			if(interruption.cond != ""):
@@ -276,7 +278,7 @@ func generateCode() -> String:
 		
 	if(vars != ""):
 		text += "func saveData():\n"
-		text += "\tvar data = .saveData()\n"
+		text += "\tvar data = super.saveData()\n"
 		for varEntry in vars.split("\n"):
 			var varData = Util.splitOnFirst(varEntry, " ")
 			var varName = varData[0]

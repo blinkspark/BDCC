@@ -334,7 +334,7 @@ func getText(_id:String, _args:Dictionary):
 			"Open those eyes for me, now. Don't keep me waiting.",
 			"Look at me, cutie. I know you're not sleeping.",
 			"Hello, sleepyhead. Time to wake up.",
-			"Eyes open. I want to see you recognize me.",
+			"Eyes open. I want to see you _recognize me.",
 			"Wake up, softie. This is your reality now.",
 			"Finally conscious. Listen closely.",
 			"There you are. I was getting impatient.",

@@ -87,13 +87,13 @@ func onSexEvent(_event : SexEvent):
 				accelerateTimer(0.4)
 	
 func saveData() -> Dictionary:
-	var data:Dictionary = .saveData()
+	var data:Dictionary = super.saveData()
 	
 	data["rb"] = removedBreasts
 	
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	removedBreasts = SAVE.loadVar(_data, "rb", false)

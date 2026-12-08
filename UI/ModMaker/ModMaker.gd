@@ -1,10 +1,10 @@
 extends Control
 
-onready var filterLine = $HBoxContainer/VBoxContainer/FilterLine
-onready var tree = $HBoxContainer/VBoxContainer/Tree
-onready var itemList = $HBoxContainer/VBoxContainer2/ItemList
-onready var modNameEdit = $HBoxContainer/VBoxContainer2/HBoxContainer/ModNameEdit
-onready var exportModeSelector = $HBoxContainer/VBoxContainer2/ExportModeSelector
+@onready var filterLine = $HBoxContainer/VBoxContainer/FilterLine
+@onready var tree = $HBoxContainer/VBoxContainer/Tree
+@onready var itemList = $HBoxContainer/VBoxContainer2/ItemList
+@onready var modNameEdit = $HBoxContainer/VBoxContainer2/HBoxContainer/ModNameEdit
+@onready var exportModeSelector = $HBoxContainer/VBoxContainer2/ExportModeSelector
 
 var addedFiles = []
 
@@ -37,9 +37,9 @@ func _on_Tree_item_selected():
 	pass
 
 func fillFolder(root:TreeItem, folder, filter):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true, false)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -96,7 +96,7 @@ func addSelected(selected):
 	if(metadata == null):
 		return
 	var path = metadata
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if(dir.dir_exists(path)):
 		print(path)
 		addFilesRec(path)
@@ -114,9 +114,9 @@ func addSelected(selected):
 	print("NOT FOUND")
 
 func addFilesRec(folder):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true, false)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -160,7 +160,7 @@ func useTar():
 	if(editModName != ""):
 		modName = editModName
 	
-	var directory = Directory.new( )
+	var directory = DirAccess.new( )
 	#directory.remove("user://new_mod")
 	var baseNewModFolder = "user://exported_mods/"+modName
 	var newModFolder = baseNewModFolder
@@ -204,7 +204,7 @@ func gatherFiles():
 	if(editModName != ""):
 		modName = editModName
 	
-	var directory = Directory.new( )
+	var directory = DirAccess.new( )
 	#directory.remove("user://new_mod")
 	var baseNewModFolder = "user://exported_mods/"+modName
 	var newModFolder = baseNewModFolder
@@ -235,7 +235,7 @@ func gatherFiles():
 		var _ok = Util.fixed_shell_open(ProjectSettings.globalize_path(newModFolder))
 	
 func makePCKFile():
-	var directory = Directory.new( )
+	var directory = DirAccess.new( )
 	directory.make_dir("user://exported_mods")
 	
 	var modName = "newmod.pck"

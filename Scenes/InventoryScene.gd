@@ -18,11 +18,11 @@ func _initScene(_args = []):
 func _run():
 	if(state == ""):
 		if(true):
-			var inventory = inventoryScreenScene.instance()
+			var inventory = inventoryScreenScene.instantiate()
 			GM.ui.addFullScreenCustomControl("inventory", inventory)
 			inventory.setItems(GM.pc.getInventory().getItemsAndEquippedItemsTogetherGrouped(), ("fight" if fightMode else ""))
-			var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-			var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
+			var _ok = inventory.connect("onItemSelected", Callable(self, "onInventoryItemSelected"))
+			var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
 			
 		else:
 			saynn("What do you wanna do")
@@ -45,7 +45,7 @@ func _run():
 			for item in items:
 				itemNames.append(item.getStackName())
 			say("Your items:\n")
-			say(Util.join(itemNames, ", "))
+			itemNames, ", ".join(say(Util))
 		
 			addButton("Take off", "Take off an item", "takeoffmenu")
 			addButton("Put on", "Put on an item", "putonmenu")
@@ -89,7 +89,7 @@ func _run():
 		
 		for item in GM.pc.getInventory().getAllItems():
 			var slot:String = item.getClothingSlotSafe()
-			if(slot.empty()):
+			if(slot.is_empty()):
 				continue
 				
 			if(GM.pc.getInventory().hasSlotEquipped(slot)):
@@ -216,7 +216,7 @@ func onInventoryItemSelected(item: ItemBase):
 	savedItemUniqueID = item.getUniqueID()
 	
 	var slot = item.getClothingSlotSafe()
-	if(!slot.empty() && !fightMode):
+	if(!slot.is_empty() && !fightMode):
 		if(GM.pc.getInventory().hasSlotEquipped(slot)):
 			if(GM.pc.getInventory().getEquippedItem(slot) == item):
 				addButton("Take off", item.getVisisbleDescription(), "takeoff", [item.getUniqueID()])
@@ -238,7 +238,7 @@ func onInventoryItemSelected(item: ItemBase):
 			addButton(action["name"], action["description"], "doitemaction", [action["scene"]])
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["savedItemUniqueID"] = savedItemUniqueID
 	data["fightMode"] = fightMode
@@ -246,7 +246,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	savedItemUniqueID = SAVE.loadVar(data, "savedItemUniqueID", "")
 	fightMode = SAVE.loadVar(data, "fightMode", false)

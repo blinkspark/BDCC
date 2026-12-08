@@ -1,18 +1,18 @@
 extends Control
 
-onready var loadGameScreen = $LoadGameScreen
-onready var mainMenuScreen = $MainMenu
-onready var saveMenuScreen = $SaveGameScreen
+@onready var loadGameScreen = $LoadGameScreen
+@onready var mainMenuScreen = $MainMenu
+@onready var saveMenuScreen = $SaveGameScreen
 signal onResumeButtonPressed
-onready var datapack_ingame_menu = $DatapackIngameMenu
+@onready var datapack_ingame_menu = $DatapackIngameMenu
 
-onready var resume_button = $"%ResumeButton"
-onready var save_game_button = $"%SaveGameButton"
-onready var load_game_button = $"%LoadGameButton"
-onready var datapacks_button = $"%DatapacksButton"
-onready var main_menu_button = $"%MainMenuButton"
-onready var sex_toy_manager_button = $"%SexToyManagerButton"
-onready var content_board_button = $"%ContentBoardButton"
+@onready var resume_button = $"%ResumeButton"
+@onready var save_game_button = $"%SaveGameButton"
+@onready var load_game_button = $"%LoadGameButton"
+@onready var datapacks_button = $"%DatapacksButton"
+@onready var main_menu_button = $"%MainMenuButton"
+@onready var sex_toy_manager_button = $"%SexToyManagerButton"
+@onready var content_board_button = $"%ContentBoardButton"
 
 func resizeButtons():
 	var theButtons:Array = [
@@ -26,10 +26,10 @@ func resizeButtons():
 	]
 	if(OPTIONS.isTouchFriendlyUI()):
 		for theButton in theButtons:
-			theButton.rect_min_size = Vector2(200, 50)
+			theButton.custom_minimum_size = Vector2(200, 50)
 	else:
 		for theButton in theButtons:
-			theButton.rect_min_size = Vector2(0, 0)
+			theButton.custom_minimum_size = Vector2(0, 0)
 
 func _ready():
 	resizeButtons()
@@ -51,7 +51,7 @@ func _on_LoadGameScreen_onClosePressed():
 
 
 func _on_MainMenuButton_pressed():
-	var _ok = get_tree().change_scene("res://UI/MainMenu/MainMenu.tscn")
+	var _ok = get_tree().change_scene_to_file("res://UI/MainMenu/MainMenu.tscn")
 
 func _on_ResumeButton_pressed():
 	emit_signal("onResumeButtonPressed")
@@ -85,8 +85,8 @@ func _on_InGameMenu_visibility_changed():
 func _on_SexToyManagerButton_pressed():
 	hideAllMenus()
 	#saveMenuScreen.visible = true
-	var theUI = load("res://Util/SexToySupport/UI/SexToyManagerUI.tscn").instance()
-	theUI.connect("onClosePressed", self, "onSexToyManagerUIClose", [theUI])
+	var theUI = load("res://Util/SexToySupport/UI/SexToyManagerUI.tscn").instantiate()
+	theUI.connect("onClosePressed", Callable(self, "onSexToyManagerUIClose").bind(theUI))
 	add_child(theUI)
 
 func onSexToyManagerUIClose(_ui:Control):
@@ -94,9 +94,9 @@ func onSexToyManagerUIClose(_ui:Control):
 	mainMenuScreen.visible = true
 
 func _on_ContentBoardButton_pressed():
-	var theBoard = load("res://UI/ContentBoard/ContentBoard.tscn").instance()
+	var theBoard = load("res://UI/ContentBoard/ContentBoard.tscn").instantiate()
 	GM.ui.get_parent().add_child(theBoard)
-	theBoard.connect("onClosePressed", self, "onContentBoardClosePressed")
+	theBoard.connect("onClosePressed", Callable(self, "onContentBoardClosePressed"))
 	GM.ui.visible = false
 
 func onContentBoardClosePressed(_board):

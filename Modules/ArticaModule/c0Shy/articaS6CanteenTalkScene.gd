@@ -1230,7 +1230,7 @@ func _run():
 		else:
 			saynn("[say=artica]Well..[/say]")
 
-		saynn("Her upper paws reach for her shirt and begin to unbutton it. As she starts sliding the cloth off of her shoulders, you notice some fancy dark cyan patterns on her fur.. and the only one you can clearly recognize is a.. snowflake?")
+		saynn("Her upper paws reach for her shirt and begin to unbutton it. As she starts sliding the cloth off of her shoulders, you notice some fancy dark cyan patterns on her fur.. and the only one you can clearly _recognize is a.. snowflake?")
 
 		saynn("Shirt is gone, resting on the stones. From this angle you only see her back.. cyan fur.. same color as the long stripe on her muzzle.")
 
@@ -1809,7 +1809,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["isFirstTime"] = isFirstTime
 	data["shyness"] = shyness
@@ -1820,7 +1820,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	isFirstTime = SAVE.loadVar(data, "isFirstTime", false)
 	shyness = SAVE.loadVar(data, "shyness", 0.0)

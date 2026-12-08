@@ -13,7 +13,7 @@ func getOptionName():
 	return $Label.text
 
 func setOptionValue(_newvalue):
-	$Checkbox.pressed = _newvalue
+	$Checkbox.button_pressed = _newvalue
 
 func _on_Checkbox_toggled(button_pressed):
 	emit_signal("value_changed", categoryID, id, button_pressed)

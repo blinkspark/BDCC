@@ -72,14 +72,14 @@ func _react_scene_end(_tag, _result):
 			addMessage("Someone decided to put 1 credit into the tip box after using you")
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["queueSize"] = queueSize
 
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	queueSize = SAVE.loadVar(data, "queueSize", 3)
 

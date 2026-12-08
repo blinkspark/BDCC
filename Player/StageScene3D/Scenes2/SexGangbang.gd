@@ -1,13 +1,13 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var animationTree4 = $AnimationTree4
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var doll3 = $Doll3D3
-onready var doll4 = $Doll3D4
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var animationTree4 = $AnimationTree4
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var doll3 = $Doll3D3
+@onready var doll4 = $Doll3D4
 
 func _init():
 	id = StageScene.SexGangbang
@@ -103,25 +103,25 @@ func playAnimation(animID, _args = {}):
 			doll.setTemporaryState("mouth", "open")
 
 	if(animID == "tease"):
-		state_machine.travel("SexGangTease_1-loop")
-		state_machine2.travel("SexGangTease_2-loop")
-		state_machine3.travel("SexGangTease_3-loop")
-		state_machine4.travel("SexGangTease_4-loop")
+		state_machine.travel("SexGangTease_1")
+		state_machine2.travel("SexGangTease_2")
+		state_machine3.travel("SexGangTease_3")
+		state_machine4.travel("SexGangTease_4")
 	if(animID == "inside"):
-		state_machine.travel("SexGangInside_1-loop")
-		state_machine2.travel("SexGangInside_2-loop")
-		state_machine3.travel("SexGangInside_3-loop")
-		state_machine4.travel("SexGangInside_4-loop")
+		state_machine.travel("SexGangInside_1")
+		state_machine2.travel("SexGangInside_2")
+		state_machine3.travel("SexGangInside_3")
+		state_machine4.travel("SexGangInside_4")
 	if(animID == "sex"):
-		state_machine.travel("SexGang_1-loop")
-		state_machine2.travel("SexGang_2-loop")
-		state_machine3.travel("SexGang_3-loop")
-		state_machine4.travel("SexGang_4-loop")
+		state_machine.travel("SexGang_1")
+		state_machine2.travel("SexGang_2")
+		state_machine3.travel("SexGang_3")
+		state_machine4.travel("SexGang_4")
 	if(animID == "fast"):
-		state_machine.travel("SexGangFast_1-loop")
-		state_machine2.travel("SexGangFast_2-loop")
-		state_machine3.travel("SexGangFast_3-loop")
-		state_machine4.travel("SexGangFast_4-loop")
+		state_machine.travel("SexGangFast_1")
+		state_machine2.travel("SexGangFast_2")
+		state_machine3.travel("SexGangFast_3")
+		state_machine4.travel("SexGangFast_4")
 
 
 

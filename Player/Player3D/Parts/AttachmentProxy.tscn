@@ -2,5 +2,5 @@
 
 [ext_resource path="res://Player/Player3D/Parts/AttachmentProxy.gd" type="Script" id=1]
 
-[node name="AttachmentProxy" type="Position3D"]
+[node name="AttachmentProxy" type="Marker3D"]
 script = ExtResource( 1 )

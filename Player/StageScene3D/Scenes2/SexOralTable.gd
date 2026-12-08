@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexOralTable
@@ -65,53 +65,53 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SexOralTableTease_1-loop")
-		state_machine2.travel("SexOralTableTease_2-loop")
+		state_machine.travel("SexOralTableTease_1")
+		state_machine2.travel("SexOralTableTease_2")
 	if(animID == "suck"):
-		state_machine.travel("SexOralTableSuck_1-loop")
-		state_machine2.travel("SexOralTableSuck_2-loop")
+		state_machine.travel("SexOralTableSuck_1")
+		state_machine2.travel("SexOralTableSuck_2")
 		doll.clampPenisScale(0.95, 1.2)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "suckfast"):
-		state_machine.travel("SexOralTableSuckFast_1-loop")
-		state_machine2.travel("SexOralTableSuckFast_2-loop")
+		state_machine.travel("SexOralTableSuckFast_1")
+		state_machine2.travel("SexOralTableSuckFast_2")
 		doll.clampPenisScale(0.95, 1.2)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "suckinside"):
-		state_machine.travel("SexOralTableSuckInside_1-loop")
-		state_machine2.travel("SexOralTableSuckInside_2-loop")
+		state_machine.travel("SexOralTableSuckInside_1")
+		state_machine2.travel("SexOralTableSuckInside_2")
 		doll.clampPenisScale(0.95, 1.2)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "stroke"):
-		state_machine.travel("SexOralTableStroke_1-loop")
-		state_machine2.travel("SexOralTableStroke_2-loop")
+		state_machine.travel("SexOralTableStroke_1")
+		state_machine2.travel("SexOralTableStroke_2")
 	if(animID == "peemale"):
-		state_machine.travel("SexOralTablePeeMale_1-loop")
-		state_machine2.travel("SexOralTablePeeMale_2-loop")
+		state_machine.travel("SexOralTablePeeMale_1")
+		state_machine2.travel("SexOralTablePeeMale_2")
 	if(animID == "peefem"):
-		state_machine.travel("SexOralTablePeeFem_1-loop")
-		state_machine2.travel("SexOralTablePeeFem_2-loop")
+		state_machine.travel("SexOralTablePeeFem_1")
+		state_machine2.travel("SexOralTablePeeFem_2")
 	if(animID == "rub"):
-		state_machine.travel("SexOralTableRub_1-loop")
-		state_machine2.travel("SexOralTableRub_2-loop")
+		state_machine.travel("SexOralTableRub_1")
+		state_machine2.travel("SexOralTableRub_2")
 	if(animID == "hover"):
-		state_machine.travel("SexOralTableHover_1-loop")
-		state_machine2.travel("SexOralTableHover_2-loop")
+		state_machine.travel("SexOralTableHover_1")
+		state_machine2.travel("SexOralTableHover_2")
 	if(animID == "lick"):
-		state_machine.travel("SexOralTableLick_1-loop")
-		state_machine2.travel("SexOralTableLick_2-loop")
+		state_machine.travel("SexOralTableLick_1")
+		state_machine2.travel("SexOralTableLick_2")
 	if(animID == "grind"):
-		state_machine.travel("SexOralTableGrind_1-loop")
-		state_machine2.travel("SexOralTableGrind_2-loop")
+		state_machine.travel("SexOralTableGrind_1")
+		state_machine2.travel("SexOralTableGrind_2")
 	if(animID == "grindfast"):
-		state_machine.travel("SexOralTableGrindFast_1-loop")
-		state_machine2.travel("SexOralTableGrindFast_2-loop")
+		state_machine.travel("SexOralTableGrindFast_1")
+		state_machine2.travel("SexOralTableGrindFast_2")
 	if(animID == "lickinside"):
-		state_machine.travel("SexOralTableLickInside_1-loop")
-		state_machine2.travel("SexOralTableLickInside_2-loop")
+		state_machine.travel("SexOralTableLickInside_1")
+		state_machine2.travel("SexOralTableLickInside_2")
 
 
 func canTransitionTo(_actionID, _args = []):

@@ -10,7 +10,7 @@ func getCost(_amount) -> int:
 	return int(_amount / 100.0) * 3
 
 func getCumOverlayColor():
-	return Color.black
+	return Color.BLACK
 
 func getMessyBuffs(_pc, _amount):
 	var messLevel = Util.mini(int(_amount / 100), 10)

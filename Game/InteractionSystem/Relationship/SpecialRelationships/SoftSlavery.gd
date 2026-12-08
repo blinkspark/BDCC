@@ -18,7 +18,7 @@ func getBigDescription() -> String:
 	return (npcOwner.getBigDescription() if npcOwner else "")
 
 func getCategoryColor() -> Color:
-	return Color.darkorchid
+	return Color.DARK_ORCHID
 
 func getExtraCategoryText() -> String:
 	if(npcOwner):
@@ -59,7 +59,7 @@ func onStart(_args:Array):
 			elif(thePrio == currentPriority):
 				currentPossibleList.append(ownerTypeID)
 		
-		theNpcTypeID = RNG.pick(currentPossibleList) if !currentPossibleList.empty() else "Normal"
+		theNpcTypeID = RNG.pick(currentPossibleList) if !currentPossibleList.is_empty() else "Normal"
 	npcOwner = GlobalRegistry.createNpcOwnerType(theNpcTypeID)
 	npcOwner.setRelationship(self)
 	npcOwner.onStart()
@@ -96,7 +96,7 @@ func shouldHaveAuraOfDominance() -> bool:
 	return npcOwner.shouldHaveAuraOfDominance()
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	
 	if(npcOwner):
 		data["ownerType"] = npcOwner.id
@@ -108,10 +108,10 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	var theOwnerType:String = SAVE.loadVar(_data, "ownerType", "")
-	if(theOwnerType.empty() || !GlobalRegistry.getNpcOwnerTypeRef(theOwnerType)):
+	if(theOwnerType.is_empty() || !GlobalRegistry.getNpcOwnerTypeRef(theOwnerType)):
 		return
 	npcOwner = GlobalRegistry.createNpcOwnerType(theOwnerType)
 	npcOwner.setRelationship(self)

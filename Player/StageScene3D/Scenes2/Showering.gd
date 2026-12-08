@@ -1,7 +1,7 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var doll = $Doll3D
 
 var isHead:bool = false
 
@@ -35,16 +35,16 @@ func playAnimation(animID, _args = {}):
 	isHead = false
 	var state_machine = animationTree["parameters/StateMachine/playback"]
 	if(animID == "body"):
-		state_machine.travel("ShoweringBody_1-loop")
+		state_machine.travel("ShoweringBody_1")
 	elif(animID == "head"):
-		state_machine.travel("Showering_1-loop")
+		state_machine.travel("Showering_1")
 		isHead = true
 	elif(animID == "crotch"):
-		state_machine.travel("ShoweringCrotch_1-loop")
+		state_machine.travel("ShoweringCrotch_1")
 	elif(animID == "stroke"):
-		state_machine.travel("ShoweringStroke_1-loop")
+		state_machine.travel("ShoweringStroke_1")
 	elif(animID == "rub"):
-		state_machine.travel("ShoweringRub_1-loop")
+		state_machine.travel("ShoweringRub_1")
 	else:
 		Log.printerr("Action "+str(animID)+" is not found for stage "+str(id))
 

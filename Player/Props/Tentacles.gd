@@ -1,24 +1,24 @@
-extends Spatial
+extends Node3D
 
 var isPlant = false
 
-onready var animation_player = $AnimationPlayer
-onready var animation_player3 = $TentaclesAnims3/AnimationPlayer
-onready var tentacle_tiny = $TentaclesTiny/TentaclesArmature/Skeleton/TentacleTiny
-onready var tentacle = $TentaclesArmature/Skeleton/Tentacle
+@onready var animation_player = $AnimationPlayer
+@onready var animation_player3 = $TentaclesAnims3/AnimationPlayer
+@onready var tentacle_tiny = $TentaclesTiny/TentaclesArmature/Skeleton3D/TentacleTiny
+@onready var tentacle = $TentaclesArmature/Skeleton3D/Tentacle
 
 func _ready():
 	setBig()
-	tentacle.set_surface_material(0, preload("res://Player/Props/LatexTentacles.tres"))
-	tentacle_tiny.set_surface_material(0, preload("res://Player/Props/LatexTentacles.tres"))
+	tentacle.set_surface_override_material(0, preload("res://Player/Props/LatexTentacles.tres"))
+	tentacle_tiny.set_surface_override_material(0, preload("res://Player/Props/LatexTentacles.tres"))
 	setPlant()
 	
 func setPlant():
 	if(isPlant):
 		return
 	
-	tentacle.set_surface_material(0, preload("res://Player/Props/PlantTentaclesCustom.tres"))
-	tentacle_tiny.set_surface_material(0, preload("res://Player/Props/PlantTentaclesCustom.tres"))
+	tentacle.set_surface_override_material(0, preload("res://Player/Props/PlantTentaclesCustom.tres"))
+	tentacle_tiny.set_surface_override_material(0, preload("res://Player/Props/PlantTentaclesCustom.tres"))
 	
 	isPlant = true
 
@@ -28,8 +28,8 @@ func setLatex():
 	if(!isPlant):
 		return
 	
-	tentacle.set_surface_material(0, preload("res://Player/Props/LatexTentacles.tres"))
-	tentacle_tiny.set_surface_material(0, preload("res://Player/Props/LatexTentacles.tres"))
+	tentacle.set_surface_override_material(0, preload("res://Player/Props/LatexTentacles.tres"))
+	tentacle_tiny.set_surface_override_material(0, preload("res://Player/Props/LatexTentacles.tres"))
 	
 	isPlant = false
 

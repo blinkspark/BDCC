@@ -1,4 +1,4 @@
-extends Spatial
+extends Node3D
 
 var dollSkeleton: DollSkeleton
 var doll3D
@@ -29,7 +29,7 @@ func onRemoved():
 		doll3D.removeDollAttachmentZone(proxy.dollAttachmentZone)
 
 func setSkeletonRecursive(childnode, skeleton):
-	if(childnode is MeshInstance):
+	if(childnode is MeshInstance3D):
 		childnode.skeleton = childnode.get_path_to(skeleton)
 		childnode.software_skinning_transform_normals = false # Removing this will make Software Skinning break so don't
 		childnode.sorting_offset = 0.001 # IF REMOVED WILL LEAD TO FLICKERING. FOR WHATEVER REASON THIS LINE FIXES IT
@@ -37,19 +37,19 @@ func setSkeletonRecursive(childnode, skeleton):
 		if(childnode.mesh != null && !childnode.name.begins_with("NoTouch")):
 			for _i in range(childnode.mesh.get_surface_count()):
 				var material = childnode.mesh.surface_get_material(_i)
-				if(material is SpatialMaterial):
+				if(material is StandardMaterial3D):
 					material.flags_unshaded = true
-					material.params_depth_draw_mode = SpatialMaterial.DEPTH_DRAW_OPAQUE_ONLY
-					material.params_cull_mode = SpatialMaterial.CULL_DISABLED
+					material.params_depth_draw_mode = StandardMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
+					material.params_cull_mode = StandardMaterial3D.CULL_DISABLED
 					# Fixes wrong colors on HTML5/Android builds, I dunno, something about Srgb and linear colors
 					if(OS.get_name() in ["Android", "HTML5"] && ProjectSettings.get_setting("rendering/quality/driver/driver_name") == "GLES3"):
 						material.flags_albedo_tex_force_srgb = true
-			for _i in range(childnode.get_surface_material_count()):
-				var material = childnode.get_surface_material(_i)
-				if(material is SpatialMaterial):
+			for _i in range(childnode.get_surface_override_material_count()):
+				var material = childnode.get_surface_override_material(_i)
+				if(material is StandardMaterial3D):
 					material.flags_unshaded = true
-					material.params_depth_draw_mode = SpatialMaterial.DEPTH_DRAW_OPAQUE_ONLY
-					material.params_cull_mode = SpatialMaterial.CULL_DISABLED
+					material.params_depth_draw_mode = StandardMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
+					material.params_cull_mode = StandardMaterial3D.CULL_DISABLED
 					if(OS.get_name() in ["Android", "HTML5"] && ProjectSettings.get_setting("rendering/quality/driver/driver_name") == "GLES3"):
 						material.flags_albedo_tex_force_srgb = true
 				
@@ -96,7 +96,7 @@ func setShapeKeyValue(shapekey: String, value: float):
 	setShapeKeyValueRecursive(self, shapekey, value)
 
 func setShapeKeyValueRecursive(childnode, shapekey: String, value: float):
-	if(childnode is MeshInstance):
+	if(childnode is MeshInstance3D):
 		childnode.set("blend_shapes/"+shapekey, value)
 	
 	for child in childnode.get_children():
@@ -110,12 +110,12 @@ func setColor(newColor):
 
 func setColorRecursive(newColor, theNode):
 	for mesh in theNode.get_children():
-		if(mesh is MeshInstance && !(mesh is MeshInstanceWithPattern)):
+		if(mesh is MeshInstance3D && !(mesh is MeshInstanceWithPattern)):
 			var theMat1 = mesh.get_active_material(0)
-			if(theMat1 is SpatialMaterial):
-				var newMat:SpatialMaterial = theMat1.duplicate()
+			if(theMat1 is StandardMaterial3D):
+				var newMat:StandardMaterial3D = theMat1.duplicate()
 				newMat.albedo_color = newColor
-				mesh.set_surface_material(0, newMat)
+				mesh.set_surface_override_material(0, newMat)
 			
 		setColorRecursive(newColor, mesh)
 
@@ -124,43 +124,43 @@ func updateFromItem(_item):
 	#print(_item)
 	pass
 
-func getMatUnique(_obj:MeshInstance) -> Material:
+func getMatUnique(_obj:MeshInstance3D) -> Material:
 	var theMat:Material = _obj.get_active_material(0)
 	if(!theMat):
 		return null
 	if(!theMat.resource_local_to_scene):
 		var theCopy:Material = theMat.duplicate()
-		_obj.set_surface_material(0, theCopy)
+		_obj.set_surface_override_material(0, theCopy)
 		theMat = theCopy
 	return theMat
 
-func getShaderMatUnique(_obj:MeshInstance) -> ShaderMaterial:
+func getShaderMatUnique(_obj:MeshInstance3D) -> ShaderMaterial:
 	var theMat:Material = _obj.get_active_material(0)
 	if(!theMat || !(theMat is ShaderMaterial)):
 		return null
 	if(!theMat.resource_local_to_scene):
 		var theCopy:Material = theMat.duplicate()
-		_obj.set_surface_material(0, theCopy)
+		_obj.set_surface_override_material(0, theCopy)
 		theMat = theCopy
 	var theFinalMat:ShaderMaterial = theMat
 	return theFinalMat
 
-func setMatTexture(_obj:MeshInstance, _texture:Texture):
+func setMatTexture(_obj:MeshInstance3D, _texture:Texture2D):
 	var theMat:Material = getMatUnique(_obj)
 	if(!theMat):
 		return
-	if(theMat is SpatialMaterial):
+	if(theMat is StandardMaterial3D):
 		theMat.albedo_texture = _texture
 
-func setMatTexturePath(_obj:MeshInstance, _texturePath:String):
-	setMatTexture(_obj, load(_texturePath) if !_texturePath.empty() else null)
+func setMatTexturePath(_obj:MeshInstance3D, _texturePath:String):
+	setMatTexture(_obj, load(_texturePath) if !_texturePath.is_empty() else null)
 
-func setShaderMatTexture(_obj:MeshInstance, _texture:Texture, _field:String = "texture_albedo"):
+func setShaderMatTexture(_obj:MeshInstance3D, _texture:Texture2D, _field:String = "texture_albedo"):
 	var theMat:ShaderMaterial = getShaderMatUnique(_obj)
 	if(!theMat):
 		return
 	if(theMat is ShaderMaterial):
-		theMat.set_shader_param(_field, _texture)
+		theMat.set_shader_parameter(_field, _texture)
 
-func setShaderMatTexturePath(_obj:MeshInstance, _texturePath:String, _field:String = "texture_albedo"):
-	setShaderMatTexture(_obj, load(_texturePath) if !_texturePath.empty() else null, _field)
+func setShaderMatTexturePath(_obj:MeshInstance3D, _texturePath:String, _field:String = "texture_albedo"):
+	setShaderMatTexture(_obj, load(_texturePath) if !_texturePath.is_empty() else null, _field)

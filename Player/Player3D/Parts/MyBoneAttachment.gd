@@ -1,14 +1,14 @@
-extends Position3D
+extends Marker3D
 class_name MyBoneAttachment
 
-export(NodePath) var skeleton: NodePath
-export(String) var boneId
-var startTransform:Transform
-var correctedTransform: Transform
+@export var skeleton: NodePath
+@export var boneId: String
+var startTransform:Transform3D
+var correctedTransform: Transform3D
 var shouldScaleWithBone = true
 var chainOffset := Vector3(0,0,0)
 
-func getAllRestTransformsForBone(skeletonObject:Skeleton, boneIdx):
+func getAllRestTransformsForBone(skeletonObject:Skeleton3D, boneIdx):
 	var result = []
 	var startIdx = boneIdx
 	
@@ -20,7 +20,7 @@ func getAllRestTransformsForBone(skeletonObject:Skeleton, boneIdx):
 		boneIdx = skeletonObject.get_bone_parent(boneIdx)
 	result.invert()
 	
-	var resultTranform = Transform.IDENTITY
+	var resultTranform = Transform3D.IDENTITY
 	for tran in result:
 		resultTranform = resultTranform * tran
 	
@@ -39,7 +39,7 @@ func _ready():
 
 func setSkeletonPath(skeletonPath: NodePath):
 	skeleton = skeletonPath
-	var skeletonObject:Skeleton = get_node_or_null(skeleton)
+	var skeletonObject:Skeleton3D = get_node_or_null(skeleton)
 	if(skeletonObject != null):
 		var boneIdx = skeletonObject.find_bone(boneId)
 		var boneTransform = getAllRestTransformsForBone(skeletonObject, boneIdx) * skeletonObject.get_bone_rest(boneIdx)#skeletonObject.get_bone_rest(boneIdx)
@@ -47,7 +47,7 @@ func setSkeletonPath(skeletonPath: NodePath):
 		correctedTransform = (boneTransform.inverse() * startTransform)
 
 func _process(_delta):
-	var skeletonObject:Skeleton = get_node_or_null(skeleton)
+	var skeletonObject:Skeleton3D = get_node_or_null(skeleton)
 	if(skeletonObject != null):
 		#var newt = skeletonObject.get_bone_global_pose(boneIdx)
 		var boneIdx = skeletonObject.find_bone(boneId)

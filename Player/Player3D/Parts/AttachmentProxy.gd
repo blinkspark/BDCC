@@ -1,8 +1,8 @@
-extends Position3D
+extends Marker3D
 class_name AttachmentProxy
 
-export(String) var boneId
-export(String) var zoneName = ""
-export(bool) var scaleWithBone = true
+@export var boneId: String
+@export var zoneName: String = ""
+@export var scaleWithBone: bool = true
 var dollAttachmentZone
-export (Vector3) var chainOffset := Vector3(0,0,0)
+@export var chainOffset := Vector3(0,0,0)

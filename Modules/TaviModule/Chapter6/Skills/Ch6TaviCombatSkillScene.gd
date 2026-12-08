@@ -107,7 +107,7 @@ func _run():
 
 		saynn("You and Tavi stand face to face. Tall kitty's posture still looks quite unsure. Seems she is letting you do the first move, holding her paws up to protect herself against your attack.")
 
-		addButton("Light punch", "Test Tavi's defense", "les2_punch")
+		addButton("Light3D punch", "Test Tavi's defense", "les2_punch")
 	if(state == "les2_punch"):
 		playAnimation(StageScene.Duo, "stand", {npc="tavi", npcAction="defeat"})
 		saynn("As soon as you wind up your punch, Tavi's eyes widen with a mix of fear and uncertainty. You didn't even touch her yet and she suddenly just flops to her knees before you, seemingly already defeated.")

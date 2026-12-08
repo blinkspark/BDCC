@@ -2,24 +2,24 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/Props/Tentacles.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes3/TentaclesSleepOn.gd" type="Script" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=92]
-animation = "TentSleepOn_1-loop"
+animation = "TentSleepOn_1"
 
 [sub_resource type="AnimationNodeStateMachine" id=93]
 states/TentSleepOn_1-loop/node = SubResource( 92 )
 states/TentSleepOn_1-loop/position = Vector2( 471, 121 )
-start_node = "TentSleepOn_1-loop"
+start_node = "TentSleepOn_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=94]
 graph_offset = Vector2( -255.273, 49.2016 )
@@ -35,12 +35,12 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=91]
 
 [sub_resource type="AnimationNodeAnimation" id=95]
-animation = "TentSleepOn_2-loop"
+animation = "TentSleepOn_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=96]
 states/TentSleepOn_2-loop/node = SubResource( 95 )
 states/TentSleepOn_2-loop/position = Vector2( 493, 134 )
-start_node = "TentSleepOn_2-loop"
+start_node = "TentSleepOn_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=97]
 graph_offset = Vector2( -43, 46 )
@@ -52,20 +52,20 @@ node_connections = [ "output", 0, "StateMachine" ]
 [sub_resource type="AnimationNodeStateMachinePlayback" id=23]
 
 [node name="TentaclesSleepOn" instance=ExtResource( 2 )]
-transform = Transform( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
+transform = Transform3D( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 11.717 )
+transform = Transform3D( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 11.717 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14318, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14318, 0, 0 )
 
 [node name="Tentacles" parent="." index="2" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14318, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14318, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 94 )

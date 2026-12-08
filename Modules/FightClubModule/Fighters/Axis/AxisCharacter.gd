@@ -4,13 +4,13 @@ func _init():
 	id = "axis"
 	
 	pickedSkin="WoonaSkin"
-	pickedSkinRColor=Color("ffefefef")
-	pickedSkinGColor=Color("ffdfdfdf")
-	pickedSkinBColor=Color("ffe6e6e6")
+	pickedSkinRColor=Color("#efefefff")
+	pickedSkinGColor=Color("#dfdfdfff")
+	pickedSkinBColor=Color("#e6e6e6ff")
 	npcSkinData={
-	"head": {"b": Color("ff232323"),},
-	"hair": {"r": Color("ffffffff"),"g": Color("ffd3d3d3"),"b": Color("ffa9a9a9"),},
-	"penis": {"g": Color("ffff0000"),"b": Color("ff8b0000"),},
+	"head": {"b": Color("#232323ff"),},
+	"hair": {"r": Color("#ffffffff"),"g": Color("#d3d3d3ff"),"b": Color("#a9a9a9ff"),},
+	"penis": {"g": Color("#ff0000ff"),"b": Color("#8b0000ff"),},
 	}
 	
 	npcLevel = 12

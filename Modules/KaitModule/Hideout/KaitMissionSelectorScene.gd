@@ -8,13 +8,13 @@ func sayMissionInfo(theMission:MissionBase, _isHistory:bool = false):
 	sayn("Description: "+theMission.getDescription())
 	
 	var rewardStr:String = theMission.getRewardString()
-	if(!rewardStr.empty()):
+	if(!rewardStr.is_empty()):
 		sayn("Reward: "+rewardStr)
 	if(_isHistory):
 		var theChoices:Array = GM.main.MS.getDecisionsStrings(theMission.id)
-		if(!theChoices.empty()):
+		if(!theChoices.is_empty()):
 			sayn("Decisions:")
-			sayn(Util.join(theChoices, "\n"))
+			theChoices, "\n".join(sayn(Util))
 	sayn("")
 
 func _run():
@@ -30,7 +30,7 @@ func _run():
 		saynn("[b]=== Missions ====[/b]")
 		
 		var theMainMissions:Array = GM.main.MS.getAllPossibleMainMissions()
-		if(theMainMissions.empty()):
+		if(theMainMissions.is_empty()):
 			saynn("No main missions left! Wait until the developer makes more..")
 		
 		var _i:int = 1
@@ -40,7 +40,7 @@ func _run():
 			_i += 1
 		
 		var theSideMissions:Array = GM.main.MS.getAllPossibleSideMissions()
-		if(!theSideMissions.empty()):
+		if(!theSideMissions.is_empty()):
 			saynn("[b]=== Side Missions ====[/b]")
 			_i = 1
 			for theMission in theSideMissions:
@@ -50,7 +50,7 @@ func _run():
 		
 		sayn("[b]Stats[/b]")
 		var theStats:Array = GM.main.MS.getMissionStats()
-		saynn(Util.join(theStats, "\n"))
+		theStats, "\n".join(saynn(Util))
 	
 	if(state == "history_menu" || state == "replay_menu"):
 		var _isReplay:bool = (state == "replay_menu")
@@ -69,7 +69,7 @@ func _run():
 			_i += 1
 		
 		var theSideMissions:Array = GM.main.MS.getAllCompletedSideMissions()
-		if(!theSideMissions.empty()):
+		if(!theSideMissions.is_empty()):
 			saynn("[b]=== Side Missions ====[/b]")
 			_i = 1
 			for theMission in theSideMissions:

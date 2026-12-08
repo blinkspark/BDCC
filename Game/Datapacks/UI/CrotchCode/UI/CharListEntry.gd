@@ -3,10 +3,10 @@ extends HBoxContainer
 signal onCharEdit(charAlias, entry)
 signal onDeletePressed(charAlias)
 signal onAliasChange(oldAlias, newAlias)
-onready var name_label = $NameLabel
-onready var alias_var_ui = $AliasVarUI
-onready var starts_check_box = $StartsCheckBox
-onready var variant_var_ui = $VariantVarUI
+@onready var name_label = $NameLabel
+@onready var alias_var_ui = $AliasVarUI
+@onready var starts_check_box = $StartsCheckBox
+@onready var variant_var_ui = $VariantVarUI
 
 var charAlias = "rahi"
 var entry = {

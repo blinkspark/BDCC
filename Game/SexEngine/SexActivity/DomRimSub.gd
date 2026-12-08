@@ -19,7 +19,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 		return false
 	if(!(!_domInfo.getChar().isOralBlocked())):
 		return false
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func getTags(_indx:int) -> Array:
 	if(_indx == DOM_0):
@@ -218,14 +218,14 @@ func getSupportedSexTypes():
 	}
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["boredTimer"] = boredTimer
 
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	boredTimer = SAVE.loadVar(_data, "boredTimer", 0)
 

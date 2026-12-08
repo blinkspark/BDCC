@@ -174,7 +174,7 @@ const DB = [
 		],
 		wrong = [
 			"your presence is out of this world",
-			"you belong in Area 51",
+			"you belong in Area3D 51",
 			"your signals are unearthly",
 		],
 	},

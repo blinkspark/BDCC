@@ -43,7 +43,7 @@ func getEffectDesc():
 		var statValue = PersonalityStat.getVisibleDesc(statID, value)
 		
 		texts.append(statName+": "+statValue)
-	var result = Util.join(texts, "\n")
+	var result = texts, "\n".join(Util)
 
 	if(character.hasEnslaveQuest()):
 		var enslaveQuest:NpcEnslavementQuest = character.getEnslaveQuest()

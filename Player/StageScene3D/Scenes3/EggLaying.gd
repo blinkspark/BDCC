@@ -1,15 +1,15 @@
 extends BaseStageScene3D
 
-onready var start_egg_timer:Timer = $"%StartEggTimer"
-onready var egg_timer:Timer = $"%EggTimer"
-onready var egg_spawner_node:Spatial = $"%EggSpawnerNode"
+@onready var start_egg_timer:Timer = $"%StartEggTimer"
+@onready var egg_timer:Timer = $"%EggTimer"
+@onready var egg_spawner_node:Node3D = $"%EggSpawnerNode"
 const EggPropScene = preload("res://Player/Props/EggPhysicsProp.tscn")
-onready var squirt_egg_particles:CPUParticles = $"%SquirtEggParticles"
+@onready var squirt_egg_particles:CPUParticles3D = $"%SquirtEggParticles"
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 #var eggsLeft:int = 0
 var currentlyLaying
@@ -87,12 +87,12 @@ func playAnimation(animID, _args = {}):
 	#print(state_machine.get_current_play_position())
 	
 	if(animID == "idle"):
-		state_machine.travel("EggLaying-loop")
-		state_machine2.travel("EggLaying_2-loop")
+		state_machine.travel("EggLaying")
+		state_machine2.travel("EggLaying_2")
 		didAtLeastOneEgg = false
 	if(animID == "after"):
-		state_machine.travel("EggLayingAfter-loop")
-		state_machine2.travel("EggLayingAfter_2-loop")
+		state_machine.travel("EggLayingAfter")
+		state_machine2.travel("EggLayingAfter_2")
 		#eggsLeft = 0
 		eggTypeQueue.clear()
 	var theInt:int = int(animID)
@@ -134,25 +134,25 @@ func _on_StartEggTimer_timeout():
 	var state_machine:AnimationNodeStateMachinePlayback = animationTree["parameters/StateMachine/playback"]
 	var state_machine2:AnimationNodeStateMachinePlayback = animationTree2["parameters/StateMachine/playback"]
 	
-	if(state_machine.get_current_node() == "EggLayingDo-loop"):
+	if(state_machine.get_current_node() == "EggLayingDo"):
 		return
-	if(eggTypeQueue.empty()):
-		if(shouldAutoFlop && didAtLeastOneEgg && state_machine.get_current_node() != "EggLayingAfter-loop"):
-			state_machine.travel("EggLayingAfter-loop")
-			state_machine2.travel("EggLayingAfter_2-loop")
+	if(eggTypeQueue.is_empty()):
+		if(shouldAutoFlop && didAtLeastOneEgg && state_machine.get_current_node() != "EggLayingAfter"):
+			state_machine.travel("EggLayingAfter")
+			state_machine2.travel("EggLayingAfter_2")
 		return
 	
 	currentlyLaying = eggTypeQueue.pop_front()
 	#eggsLeft -= 1
 	didAtLeastOneEgg = true
-	state_machine.travel("EggLayingDo-loop")
-	state_machine2.travel("EggLayingDo_2-loop")
+	state_machine.travel("EggLayingDo")
+	state_machine2.travel("EggLayingDo_2")
 	egg_timer.start(1.45)
 
 func _on_EggTimer_timeout():
 	if(currentlyLaying == null):
 		return
-	var newEgg:RigidBody = EggPropScene.instance()
+	var newEgg:RigidBody3D = EggPropScene.instantiate()
 	add_child(newEgg)
 	#if(!eggTypeQueue.empty()):
 	var theEggTypeOrColor = currentlyLaying#eggTypeQueue.pop_front()
@@ -174,7 +174,7 @@ func _on_EggTimer_timeout():
 	eggs.append(newEgg)
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["hideNPC"] = {
 		type = "bool",

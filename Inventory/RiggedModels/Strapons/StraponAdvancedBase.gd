@@ -1,6 +1,6 @@
 extends "res://Player/Player3D/Parts/Part3D.gd"
 
-onready var bodywidepng = $bodywidepng
+@onready var bodywidepng = $bodywidepng
 
 func setColor(_newColor):
 #	for theMesh in [bodywidepng, legup_deformable]:

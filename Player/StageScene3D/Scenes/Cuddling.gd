@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Cuddling
@@ -64,11 +64,11 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "idle"):
-		state_machine.travel("CuddleSit_1-loop")
-		state_machine2.travel("CuddleSit_2-loop")
+		state_machine.travel("CuddleSit_1")
+		state_machine2.travel("CuddleSit_2")
 	if(animID == "squirm"):
-		state_machine.travel("CuddleSquirm_1-loop")
-		state_machine2.travel("CuddleSquirm_2-loop")
+		state_machine.travel("CuddleSquirm_1")
+		state_machine2.travel("CuddleSquirm_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -88,7 +88,7 @@ func getSupportedStates():
 func getChainPoint(_pointID):
 	if(_pointID == "farleft"):
 		return $FarLeft
-	return .getChainPoint(_pointID)
+	return super.getChainPoint(_pointID)
 
 func getVarNpcs():
 	return ["pc", "npc"]

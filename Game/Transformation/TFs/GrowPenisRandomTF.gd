@@ -108,7 +108,7 @@ func doProgress(_context:Dictionary) -> Dictionary:
 			var currPenis:String = theChar.getBodypart(BodypartSlot.Penis).id
 			if(possiblePartIDs.has(currPenis)):
 				possiblePartIDs.erase(currPenis)
-		if(possiblePartIDs.empty()):
+		if(possiblePartIDs.is_empty()):
 			return {}
 		newPartID = RNG.pick(possiblePartIDs)
 	
@@ -137,7 +137,7 @@ func reactProgress(_context:Dictionary, _result:TFResult):
 	playAnim(StageScene.TFLook, "crotch", {bodyState={exposedCrotch=true,hard=true}})
 	
 func saveData() -> Dictionary:
-	var data:Dictionary = .saveData()
+	var data:Dictionary = super.saveData()
 	
 	data["ap"] = addedPenis
 	data["tl"] = targetLen
@@ -146,7 +146,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	addedPenis = SAVE.loadVar(_data, "ap", false)
 	targetLen = SAVE.loadVar(_data, "tl", 15.0)

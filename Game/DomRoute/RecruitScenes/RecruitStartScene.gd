@@ -27,7 +27,7 @@ func _run():
 	
 	var _recruit:RecruitBase = GM.main.RCS.getRecruit()
 	var _presenterID:String = _recruit.getPresenterCharID()
-	var _hasPresenter:bool = !_presenterID.empty()
+	var _hasPresenter:bool = !_presenterID.is_empty()
 	if(state == ""):
 		if(_hasPresenter):
 			addCharacter(_presenterID)
@@ -80,7 +80,7 @@ func _run():
 		sayn("")
 		
 		var theExtras:Array = getExtras()
-		if(!theExtras.empty()):
+		if(!theExtras.is_empty()):
 			sayn("Extras:")
 		var _ei:int = 0
 		for theExtraEntry in theExtras:
@@ -92,7 +92,7 @@ func _run():
 			else:
 				sayn(theExtraEntry["name"]+": Undecided")
 			_ei += 1
-		if(!theExtras.empty()):
+		if(!theExtras.is_empty()):
 			sayn("")
 		
 		for _i in _choices.size():
@@ -327,7 +327,7 @@ func checkExtras():
 #			extra[theId] = 0#theChoiceEntry["options"][0][0]
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["selectedExtra"] = selectedExtra
 	data["choices"] = choices
@@ -338,7 +338,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	selectedExtra = SAVE.loadVar(data, "selectedExtra", 0)
 	choices = SAVE.loadVar(data, "choices", [])

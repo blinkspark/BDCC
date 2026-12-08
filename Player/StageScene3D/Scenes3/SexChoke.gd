@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexChoke
@@ -72,30 +72,30 @@ func playAnimation(animID, _args = {}):
 	
 	if(!_isUncon):
 		if(animID == "tease"):
-			state_machine.travel("SexChokeTease_1-loop")
-			state_machine2.travel("SexChokeTease_2-loop")
+			state_machine.travel("SexChokeTease_1")
+			state_machine2.travel("SexChokeTease_2")
 		if(animID == "inside"):
-			state_machine.travel("SexChokeInside_1-loop")
-			state_machine2.travel("SexChokeInside_2-loop")
+			state_machine.travel("SexChokeInside_1")
+			state_machine2.travel("SexChokeInside_2")
 		if(animID == "sex"):
-			state_machine.travel("SexChoke_1-loop")
-			state_machine2.travel("SexChoke_2-loop")
+			state_machine.travel("SexChoke_1")
+			state_machine2.travel("SexChoke_2")
 		if(animID == "fast"):
-			state_machine.travel("SexChokeFast_1-loop")
-			state_machine2.travel("SexChokeFast_2-loop")
+			state_machine.travel("SexChokeFast_1")
+			state_machine2.travel("SexChokeFast_2")
 	else:
 		if(animID == "tease"):
 			state_machine.travel("SexChokeTease_1-loop 2")
-			state_machine2.travel("SexChokeTeaseUncon_2-loop")
+			state_machine2.travel("SexChokeTeaseUncon_2")
 		if(animID == "inside"):
 			state_machine.travel("SexChokeInside_1-loop 2")
-			state_machine2.travel("SexChokeInsideUncon_2-loop")
+			state_machine2.travel("SexChokeInsideUncon_2")
 		if(animID == "sex"):
 			state_machine.travel("SexChoke_1-loop 2")
-			state_machine2.travel("SexChokeUncon_2-loop")
+			state_machine2.travel("SexChokeUncon_2")
 		if(animID == "fast"):
 			state_machine.travel("SexChokeFast_1-loop 2")
-			state_machine2.travel("SexChokeFastUncon_2-loop")
+			state_machine2.travel("SexChokeFastUncon_2")
 	
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -116,7 +116,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["uncon"] = {
 		type = "bool",

@@ -40,11 +40,11 @@ func getActions():
 	]
 
 func resetState():
-	.resetState()
+	super.resetState()
 	pulledDown = false
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["pulledDown"] = pulledDown
 	data["removed"] = removed
@@ -54,7 +54,7 @@ func saveData():
 	return data
 	
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	pulledDown = SAVE.loadVar(_data, "pulledDown", false)
 	removed = SAVE.loadVar(_data, "removed", false)
 	casualName = SAVE.loadVar(_data, "casualName", "panties")
@@ -110,7 +110,7 @@ func receiveDamage():
 		clothesDamaged = true
 		return [true, "Huge chunks of the fabric got ripped off, exposing private bits!"]
 	
-	return .receiveDamage()
+	return super.receiveDamage()
 
 func repairDamage():
 	clothesDamaged = false

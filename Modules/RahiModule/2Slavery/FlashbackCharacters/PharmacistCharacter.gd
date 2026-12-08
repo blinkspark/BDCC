@@ -5,11 +5,11 @@ func _init():
 	disableSerialization = true
 	
 	pickedSkin="FerriSkin"
-	pickedSkinRColor=Color("fff6b57f")
-	pickedSkinGColor=Color("fff7f8fa")
-	pickedSkinBColor=Color("ffff8620")
+	pickedSkinRColor=Color("#f6b57fff")
+	pickedSkinGColor=Color("#f7f8faff")
+	pickedSkinBColor=Color("#ff8620ff")
 	npcSkinData={
-	"hair": {"r": Color("fff2f5f8"),"g": Color("ffe1e1e1"),"b": Color("ff959cb4"),},
+	"hair": {"r": Color("#f2f5f8ff"),"g": Color("#e1e1e1ff"),"b": Color("#959cb4ff"),},
 	}
 	
 func _getName():
@@ -19,7 +19,7 @@ func getGender():
 	return Gender.Female
 	
 func getSmallDescription() -> String:
-	return "A feline that sells drugs in the drugstore. Light brown fur, green eyes, short height."
+	return "A feline that sells drugs in the drugstore. Light3D brown fur, green eyes, short height."
 
 func getSpecies():
 	return ["feline"]

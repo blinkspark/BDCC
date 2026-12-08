@@ -69,7 +69,7 @@ func _run():
 		saynn("[say=tavi]I think it was enough though.. for now..[/say]")
 
 		addButton("Stop for now", "Enough spanks", "intro_stop")
-		addButton("Light spanks", "Do some light spanks", "intro_light")
+		addButton("Light3D spanks", "Do some light spanks", "intro_light")
 		addButton("Spank firmly", "Do another firm spank", "intro_firm")
 	if(state == "intro_stop"):
 		saynn("You agree and decide to stop for now.")
@@ -162,7 +162,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["isCorrupt"] = isCorrupt
 	data["isPure"] = isPure
@@ -173,7 +173,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	isCorrupt = SAVE.loadVar(data, "isCorrupt", false)
 	isPure = SAVE.loadVar(data, "isPure", false)

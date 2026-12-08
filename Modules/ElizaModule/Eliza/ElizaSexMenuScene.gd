@@ -2733,7 +2733,7 @@ func _react(_action: String, _args):
 		fluids.addFluid("CumLube", 526.0)
 		getCharacter("eliza").getInventory().forceEquipStoreOtherUnlessRestraint(strapon)
 		var strapon2 = GlobalRegistry.createItem("StraponCanine")
-		strapon2.clothesColor = Color.darkred
+		strapon2.clothesColor = Color.DARK_RED
 		var fluids2 = strapon2.getFluids()
 		fluids2.addFluid("CumLube", 571.0)
 		getCharacter("elizaMom").getInventory().forceEquipStoreOtherUnlessRestraint(strapon2)
@@ -2872,7 +2872,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["isStrapon"] = isStrapon
 	data["hasCumInStrapon"] = hasCumInStrapon
@@ -2888,7 +2888,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	isStrapon = SAVE.loadVar(data, "isStrapon", false)
 	hasCumInStrapon = SAVE.loadVar(data, "hasCumInStrapon", false)

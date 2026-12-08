@@ -68,7 +68,7 @@ func _run():
 			if (_tentacles.lust >= 3):
 				addButton("Bondage", "Let the tentacles play with you and tie you up!", "4")
 			if (_tentacles.lust >= 4):
-				addButton("Light choking", "Let the tentacles choke you a little!", "5")
+				addButton("Light3D choking", "Let the tentacles choke you a little!", "5")
 			if (_tentacles.lust >= 5):
 				addButton("Stroke them!", "Stroke the tentacles like a slut and see what happens!", "6")
 			if (_tentacles.lust >= 5):

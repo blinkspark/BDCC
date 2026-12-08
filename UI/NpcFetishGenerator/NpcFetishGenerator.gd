@@ -9,8 +9,8 @@ var entryScene = load("res://UI/NpcFetishGenerator/FetishGenEntry.tscn")
 
 var default : float = FetishInterest.Likes
 
-onready var entriesc : Container = $sc/vb
-onready var resultEdit : TextEdit = $vb/resultEdit
+@onready var entriesc : Container = $sc/vb
+@onready var resultEdit : TextEdit = $vb/resultEdit
 
 
 func _ready():
@@ -33,11 +33,11 @@ func _ready():
 func populate(map:Dictionary={}) -> void:
 	Util.delete_children(entriesc)
 	for fetish in GlobalRegistry.getFetishes().values():
-		var nentry = entryScene.instance()
+		var nentry = entryScene.instantiate()
 		
 		entriesc.add_child(nentry)
 		nentry.setFetish(fetish, map.get(fetish.id, default))
-		nentry.connect("valueChanged", self, "onValueChanged")
+		nentry.connect("valueChanged", Callable(self, "onValueChanged"))
 	
 	updateText()
 
@@ -84,12 +84,12 @@ func text2list() -> void:
 	var map : Dictionary = {}
 	
 	for line in lines:
-		var middleSplit : PoolStringArray = line.split(":")
+		var middleSplit : PackedStringArray = line.split(":")
 		if(middleSplit.size() != 2):
 			continue
 		
 		var fetishId : String = middleSplit[0].get_slice(".", 1).strip_edges().trim_prefix("\"").trim_suffix("\"")
-		var secondPartSplit : PoolStringArray = middleSplit[1].split(".")
+		var secondPartSplit : PackedStringArray = middleSplit[1].split(".")
 		if !fetishId or secondPartSplit.size()!=2:
 			continue
 		

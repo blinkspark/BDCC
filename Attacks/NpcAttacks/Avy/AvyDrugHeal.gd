@@ -37,4 +37,4 @@ func getAIScore(_attacker, _receiver):
 	if(_attacker.getInventory().getEquippedItemsWithTag(ItemTag.BDSMRestraint).size() > 2):
 		return 1.0
 	else:
-		return .getAIScore(_attacker, _receiver)
+		return super.getAIScore(_attacker, _receiver)

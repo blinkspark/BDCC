@@ -104,7 +104,7 @@ func _run():
 				for item in itemsCanRecover:
 					itemNames.append(item.getVisibleName())
 				
-				saynn("There are some items that you can recover ("+Util.join(itemNames, ", ")+"). Otherwise, they will stay where they are.")
+				saynn("There are some items that you can recover ("+itemNames, ", ".join(Util)+"). Otherwise, they will stay where they are.")
 				
 				addButton("Recover items", "Recover the items", "recoverandleave")
 				addButton("LEAVE", "Just leave", "endthescene")
@@ -230,7 +230,7 @@ func doDebugAction(_id, _args = {}):
 		sexEngine.endSex()
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["currentCategory"] = currentCategory
 	data["sexEngine"] = sexEngine.saveData()
@@ -238,7 +238,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	sexEngine = SexEngine.new()
 	sexEngine.setInventoryToUse(sceneSavedItemsInv)

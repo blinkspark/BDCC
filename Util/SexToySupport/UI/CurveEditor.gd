@@ -44,13 +44,13 @@ var _editor_scale: float = 1.0
 func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
 	#clip_contents = true
-	rect_clip_content = true
+	clip_contents = true
 	
 	_editor_scale = 1.0#EditorInterface.get_editor_scale()
 	
 	if _curve == null:
 		_curve = Curve.new()
-		_curve.connect("range_changed", self, "_on_curve_changed")
+		_curve.connect("range_changed", Callable(self, "_on_curve_changed"))
 		#_curve.range_changed.connect(_on_curve_changed)
 		
 func _on_curve_changed() -> void:
@@ -67,7 +67,7 @@ func set_curve(curve: Curve):
 
 
 func _get_minimum_size() -> Vector2:
-	var size := rect_size
+	var size := size
 	return Vector2(64, max(35, size.x * ASPECT_RATIO) * 1.0)
 
 func roundi(_num) -> int:
@@ -121,7 +121,7 @@ func _gui_input(event: InputEvent) -> void:
 	#var is_command_or_control_pressed: bool = false
 	
 	if event is InputEventKey:
-		if event.pressed and event.scancode == KEY_DELETE:
+		if event.pressed and event.keycode == KEY_DELETE:
 			if selected_tangent_index != TangentIndex.NONE:
 				toggle_linear(selected_index, selected_tangent_index)
 			elif selected_index != -1:
@@ -137,14 +137,14 @@ func _gui_input(event: InputEvent) -> void:
 			
 			accept_event()
 		
-		if event.scancode == KEY_SHIFT or event.scancode == KEY_ALT:
+		if event.keycode == KEY_SHIFT or event.keycode == KEY_ALT:
 			update() # queue_redraw()  # redraw to show the axes or constraints
 	
 	if event is InputEventMouseButton and event.pressed:
 		var mpos: Vector2 = event.position
 
-		if event.button_index == BUTTON_RIGHT or event.button_index == BUTTON_MIDDLE:
-			if event.button_index == BUTTON_RIGHT and grabbing == GrabMode.MOVE:
+		if event.button_index == MOUSE_BUTTON_RIGHT or event.button_index == MOUSE_BUTTON_MIDDLE:
+			if event.button_index == MOUSE_BUTTON_RIGHT and grabbing == GrabMode.MOVE:
 				_curve.set_point_value(selected_index, initial_grab_pos.y)
 				_curve.set_point_offset(selected_index, initial_grab_pos.x)
 				set_selected_index(initial_grab_index)
@@ -170,7 +170,7 @@ func _gui_input(event: InputEvent) -> void:
 						grabbing = GrabMode.NONE
 		
 		# SELECTING OR CREATING POINTS
-		if event.button_index == BUTTON_LEFT:
+		if event.button_index == MOUSE_BUTTON_LEFT:
 			if grabbing == GrabMode.NONE:
 				selected_tangent_index = get_tangent_at(mpos)
 				if selected_tangent_index == TangentIndex.NONE:
@@ -190,7 +190,7 @@ func _gui_input(event: InputEvent) -> void:
 					
 			elif grabbing == GrabMode.NONE:
 				var new_pos: Vector2 = clampVec2(get_world_pos(mpos), Vector2(0, _curve.min_value), Vector2(1.0, _curve.max_value))
-				if snap_enabled or Input.is_key_pressed(KEY_CONTROL):#event.is_command_or_control_pressed():
+				if snap_enabled or Input.is_key_pressed(KEY_CTRL):#event.is_command_or_control_pressed():
 					new_pos.x = snappedf(new_pos.x, 1.0 / snap_count)
 					new_pos.y = snappedf(new_pos.y, 1.0 / snap_count)
 					
@@ -202,7 +202,7 @@ func _gui_input(event: InputEvent) -> void:
 				initial_grab_pos = new_pos
 
 	# Tangents
-	if event is InputEventMouseButton and event.button_index == BUTTON_LEFT and !event.pressed:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and !event.pressed:
 		if selected_tangent_index != TangentIndex.NONE:
 			# Finish moving the tangent control
 			if selected_index == 0:
@@ -233,7 +233,7 @@ func _gui_input(event: InputEvent) -> void:
 				if selected_tangent_index == TangentIndex.NONE:
 					var new_pos: Vector2 = clampVec2(get_world_pos(mpos), Vector2(0.0, _curve.min_value), Vector2(1.0, _curve.max_value))
 					
-					if snap_enabled or Input.is_key_pressed(KEY_CONTROL):#event.is_command_or_control_pressed():
+					if snap_enabled or Input.is_key_pressed(KEY_CTRL):#event.is_command_or_control_pressed():
 						new_pos.x = snappedf(new_pos.x, 1.0 / snap_count)
 						new_pos.y = snappedf(new_pos.y - _curve.min_value, (_curve.max_value - _curve.min_value) / snap_count) + _curve.min_value
 					
@@ -264,20 +264,20 @@ func _gui_input(event: InputEvent) -> void:
 					var control_pos: Vector2 = get_world_pos(mpos)
 					
 					var dir: Vector2 = (control_pos - new_pos).normalized()
-					var tangent = dir.y / (max(dir.x, 0.00001) if dir.x > 0 else min(dir.x, -0.00001))
+					var orthogonal = dir.y / (max(dir.x, 0.00001) if dir.x > 0 else min(dir.x, -0.00001))
 					
 					hovered_tangent_index = selected_tangent_index
 					
 					if selected_tangent_index == TangentIndex.LEFT:
-						_curve.set_point_left_tangent(selected_index, tangent)
+						_curve.set_point_left_tangent(selected_index, orthogonal)
 					
 						if selected_index != _curve.get_point_count() - 1  and _curve.get_point_right_mode(selected_index) != _curve.TANGENT_LINEAR:
-							_curve.set_point_right_tangent(selected_index, initial_grab_right_tangent if Input.is_key_pressed(KEY_SHIFT) else tangent)
+							_curve.set_point_right_tangent(selected_index, initial_grab_right_tangent if Input.is_key_pressed(KEY_SHIFT) else orthogonal)
 					else:
-						_curve.set_point_right_tangent(selected_index, tangent)
+						_curve.set_point_right_tangent(selected_index, orthogonal)
 						
 						if selected_index != 0 and _curve.get_point_left_tangent(selected_index) != _curve.TANGENT_LINEAR:
-							_curve.set_point_left_tangent(selected_index, initial_grab_left_tangent if Input.is_key_pressed(KEY_SHIFT) else tangent)
+							_curve.set_point_left_tangent(selected_index, initial_grab_left_tangent if Input.is_key_pressed(KEY_SHIFT) else orthogonal)
 					
 					update() # queue_redraw()
 		else:
@@ -298,7 +298,7 @@ func update_view_transform() -> void:
 
 	var world_rect: Rect2 = Rect2(MIN_X, min_y, MAX_X, max_y - min_y)
 	var view_margin: Vector2 = Vector2(margin, margin)
-	var view_size: Vector2 = rect_size - view_margin * 2
+	var view_size: Vector2 = size - view_margin * 2
 	var view_scale = view_size / world_rect.size
 	
 	var world_trans: Transform2D
@@ -454,34 +454,34 @@ func set_point_tangents(index: int, left: float, right: float) -> void:
 	
 
 
-func set_point_left_tangent(index: int, tangent: float) -> void:
-	if initial_grab_left_tangent == tangent:
+func set_point_left_tangent(index: int, orthogonal: float) -> void:
+	if initial_grab_left_tangent == orthogonal:
 		return
 
 	_curve.set_point_left_tangent(index, initial_grab_left_tangent)
 	
-	_curve.set_point_left_tangent(index, tangent)
+	_curve.set_point_left_tangent(index, orthogonal)
 	set_selected_index(index)
 
-func set_point_right_tangent(index: int, tangent: float) -> void:
-	if initial_grab_right_tangent == tangent:
+func set_point_right_tangent(index: int, orthogonal: float) -> void:
+	if initial_grab_right_tangent == orthogonal:
 		return
 
 	_curve.set_point_right_tangent(index, initial_grab_right_tangent)
 
-	_curve.set_point_right_tangent(index, tangent)
+	_curve.set_point_right_tangent(index, orthogonal)
 	set_selected_index(index)
 
-func toggle_linear(index: int, tangent: int) -> void:
-	if tangent == TangentIndex.NONE:
+func toggle_linear(index: int, orthogonal: int) -> void:
+	if orthogonal == TangentIndex.NONE:
 		return
 		
-	var prev_mode = _curve.get_point_left_mode(index) if tangent == TangentIndex.LEFT else _curve.get_point_right_mode(index)
+	var prev_mode = _curve.get_point_left_mode(index) if orthogonal == TangentIndex.LEFT else _curve.get_point_right_mode(index)
 	var mode = _curve.TANGENT_FREE if prev_mode == _curve.TANGENT_LINEAR else _curve.TANGENT_LINEAR
 
 	#var prev_angle: float = _curve.get_point_left_tangent(index) if tangent == TangentIndex.LEFT else _curve.get_point_right_tangent(index)
 	
-	if tangent == TangentIndex.LEFT:
+	if orthogonal == TangentIndex.LEFT:
 		_curve.set_point_left_mode(index, mode)
 	else:
 		_curve.set_point_right_mode(index, mode)
@@ -511,12 +511,12 @@ func _draw():
 	# Draw Grid
 	draw_set_transform_matrix(_world_to_view)
 	
-	var min_edge: Vector2 = get_world_pos(Vector2(0, rect_size.y))
-	var max_edge: Vector2 = get_world_pos(Vector2(rect_size.x, 0))
+	var min_edge: Vector2 = get_world_pos(Vector2(0, size.y))
+	var max_edge: Vector2 = get_world_pos(Vector2(size.x, 0))
 	
 	# FIXME: Get editor theme colors, not GraphEdit, can't find how to get them
-	var grid_color_primary: Color = Color.whitesmoke*Color(1, 1, 1, 0.25)#get_theme_color(&"mono_color", &"Editor") * Color(1, 1, 1, 0.25)
-	var grid_color: Color = Color.gray*Color(1, 1, 1, 0.1)#get_theme_color(&"mono_color", &"Editor") * Color(1, 1, 1, 0.1)
+	var grid_color_primary: Color = Color.WHITE_SMOKE*Color(1, 1, 1, 0.25)#get_theme_color(&"mono_color", &"Editor") * Color(1, 1, 1, 0.25)
+	var grid_color: Color = Color.GRAY*Color(1, 1, 1, 0.1)#get_theme_color(&"mono_color", &"Editor") * Color(1, 1, 1, 0.1)
 	
 	var grid_steps: Vector2 = Vector2(4, 2)
 	var step_size: Vector2 = Vector2(1, (_curve.max_value - _curve.min_value)) / grid_steps
@@ -541,7 +541,7 @@ func _draw():
 	#var font_size: int = get_theme_font_size("font_size", "Label")
 	var font_height: float = font.get_height()
 	# FIXME: Get Editor Font Color, not others
-	var text_color: Color = Color.white#get_theme_color(&"font_color", &"Editor")
+	var text_color: Color = Color.WHITE#get_theme_color(&"font_color", &"Editor")
 
 	for i in range(grid_steps.x + 1):
 		var x = i * step_size.x;
@@ -579,7 +579,7 @@ func _draw():
 	
 	draw_set_transform_matrix(Transform2D())
 	
-	var point_color: Color = Color.cyan#get_theme_color(&"font_color", &"Editor")
+	var point_color: Color = Color.CYAN#get_theme_color(&"font_color", &"Editor")
 	# Change this if you want to a different color for the hovered point
 	var hovered_point_color: Color = point_color
 	
@@ -600,17 +600,17 @@ func _draw():
 	# Draw selected points and tangents
 	if selected_index >= 0:
 		var point_pos: Vector2 = _curve.get_point_position(selected_index)
-		var selected_point_color = Color.aquamarine#get_theme_color(&"accent_color", &"Editor")
+		var selected_point_color = Color.AQUAMARINE#get_theme_color(&"accent_color", &"Editor")
 		
 		if grabbing == GrabMode.NONE || initial_grab_pos == point_pos || selected_tangent_index != TangentIndex.NONE:
-			var selected_tangent_color = Color.darkcyan#get_theme_color(&"accent_color", &"Editor").darkened(0.25)
-			var tangent_color = Color.darkblue#get_theme_color(&"font_color", &"Editor").darkened(0.25)
+			var selected_tangent_color = Color.DARK_CYAN#get_theme_color(&"accent_color", &"Editor").darkened(0.25)
+			var tangent_color = Color.DARK_BLUE#get_theme_color(&"font_color", &"Editor").darkened(0.25)
 			
 			if selected_index != 0:
 				var control_pos: Vector2 = get_tangent_view_pos(selected_index, TangentIndex.LEFT)
 				var left_tangent_color: Color = selected_tangent_color if (selected_tangent_index == TangentIndex.LEFT) else tangent_color
 				
-				draw_line(get_view_pos(point_pos), control_pos, left_tangent_color, 0.5 * _editor_scale, true)
+				draw_line(get_view_pos(point_pos), control_pos, left_tangent_color, 0.5 * _editor_scale)
 				
 				if _curve.get_point_left_mode(selected_index) == _curve.TANGENT_FREE:
 					draw_circle(control_pos, tangent_radius, left_tangent_color)
@@ -632,7 +632,7 @@ func _draw():
 				var control_pos = get_tangent_view_pos(selected_index, TangentIndex.RIGHT)
 				var right_tangent_color: Color = selected_tangent_color if selected_tangent_index == TangentIndex.RIGHT else tangent_color
 				
-				draw_line(get_view_pos(point_pos), control_pos, right_tangent_color, 0.5 * _editor_scale, true)
+				draw_line(get_view_pos(point_pos), control_pos, right_tangent_color, 0.5 * _editor_scale)
 				
 				if _curve.get_point_right_mode(selected_index) == _curve.TANGENT_FREE:
 					draw_circle(control_pos, tangent_radius, right_tangent_color)
@@ -684,7 +684,7 @@ func _draw():
 	elif selected_index != -1 and selected_tangent_index != TangentIndex.NONE:
 		#var width: float = rect_size.x - 50 * _editor_scale
 		text_color.a *= 0.8
-		var theta = rad2deg(atan(-1 * _curve.get_point_left_tangent(selected_index) if selected_tangent_index == TangentIndex.LEFT else _curve.get_point_right_tangent(selected_index)))
+		var theta = rad_to_deg(atan(-1 * _curve.get_point_left_tangent(selected_index) if selected_tangent_index == TangentIndex.LEFT else _curve.get_point_right_tangent(selected_index)))
 
 		draw_string(
 			font,
@@ -718,18 +718,18 @@ func _draw():
 		draw_line(
 			Vector2(initial_grab_pos.x, _curve.min_value),
 			Vector2(initial_grab_pos.x, _curve.max_value),
-			Color.darkgreen#get_theme_color(&"axis_x_color", &"Editor").darkened(0.4)
+			Color.DARK_GREEN#get_theme_color(&"axis_x_color", &"Editor").darkened(0.4)
 		)
 		draw_line(
 			Vector2(0, initial_grab_pos.y),
 			Vector2(1, initial_grab_pos.y),
-			Color.darkmagenta#get_theme_color(&"axis_y_color", &"Editor").darkened(0.4)
+			Color.DARK_MAGENTA#get_theme_color(&"axis_y_color", &"Editor").darkened(0.4)
 		)
 
 
-func get_tangent_view_pos(index: int, tangent: int) -> Vector2:
+func get_tangent_view_pos(index: int, orthogonal: int) -> Vector2:
 	var dir: Vector2
-	if tangent == TangentIndex.LEFT:
+	if orthogonal == TangentIndex.LEFT:
 		dir = -Vector2(1, _curve.get_point_left_tangent(index))
 	else:
 		dir = Vector2(1, _curve.get_point_right_tangent(index))
@@ -747,12 +747,12 @@ func get_tangent_view_pos(index: int, tangent: int) -> Vector2:
 	if distance_from_point.x != 0.0:
 		fraction_inside = min(
 			fraction_inside,
-			((rect_size.x if distance_from_point.x > 0 else 0.0) - point_view_pos.x) / distance_from_point.x
+			((size.x if distance_from_point.x > 0 else 0.0) - point_view_pos.x) / distance_from_point.x
 		)
 	if distance_from_point.y != 0.0:
 		fraction_inside = min(
 			fraction_inside,
-			((rect_size.y if distance_from_point.y > 0 else 0.0) - point_view_pos.y) / distance_from_point.y
+			((size.y if distance_from_point.y > 0 else 0.0) - point_view_pos.y) / distance_from_point.y
 		)
 
 	if fraction_inside < 1.0 and fraction_inside > 0.5:
@@ -762,10 +762,10 @@ func get_tangent_view_pos(index: int, tangent: int) -> Vector2:
 
 		
 func plot_curve_accurate(step: float, scaling: Vector2):
-	var line_color: Color = Color.cadetblue#get_theme_color(&"font_color", &"Editor")
+	var line_color: Color = Color.CADET_BLUE#get_theme_color(&"font_color", &"Editor")
 	
 	if _curve.get_point_count() <= 1:
-		var y: float = _curve.interpolate(0)# .sample(0)
+		var y: float = _curve.sample(0)# super.sample(0)
 		draw_line(Vector2(0, y) * scaling + Vector2(0.5, 0), Vector2(1.0, y) * scaling - Vector2(-1.5, 0), line_color)
 		return
 		
@@ -789,8 +789,8 @@ func plot_curve_accurate(step: float, scaling: Vector2):
 		for j in range(1, samples):
 			var x: float = float(j * scaled_step)
 			pos.x = a.x + x
-			pos.y = _curve.interpolate(pos.x)# .sample(pos.x)
-			draw_line(prev_pos * scaling, pos * scaling, line_color, 1, true)
+			pos.y = _curve.sample(pos.x)# super.sample(pos.x)
+			draw_line(prev_pos * scaling, pos * scaling, line_color, 1)
 			prev_pos = pos
 		
-		draw_line(prev_pos * scaling, b * scaling, line_color, 1, true)
+		draw_line(prev_pos * scaling, b * scaling, line_color, 1)

@@ -2,49 +2,49 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/Props/Tentacles.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes3/TentaclesBondage.gd" type="Script" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=158]
 animation = "TentBondageFromSexTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=92]
-animation = "TentBondageKneel_1-loop"
+animation = "TentBondageKneel_1"
 
 [sub_resource type="AnimationNodeAnimation" id=93]
-animation = "TentBondageSexFast_1-loop"
+animation = "TentBondageSexFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=94]
-animation = "TentBondageSexInside_1-loop"
+animation = "TentBondageSexInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=95]
-animation = "TentBondageSexTease_1-loop"
+animation = "TentBondageSexTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=96]
-animation = "TentBondageSex_1-loop"
+animation = "TentBondageSex_1"
 
 [sub_resource type="AnimationNodeAnimation" id=97]
-animation = "TentBondageStart_1-loop"
+animation = "TentBondageStart_1"
 
 [sub_resource type="AnimationNodeAnimation" id=98]
-animation = "TentBondageStrokeFast_1-loop"
+animation = "TentBondageStrokeFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=99]
-animation = "TentBondageStroke_1-loop"
+animation = "TentBondageStroke_1"
 
 [sub_resource type="AnimationNodeAnimation" id=159]
 animation = "TentBondageToSexTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=100]
-animation = "TentBondage_1-loop"
+animation = "TentBondage_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=101]
 xfade_time = 0.5
@@ -151,8 +151,8 @@ states/TentBondageToSexTease_1/node = SubResource( 159 )
 states/TentBondageToSexTease_1/position = Vector2( 253, 326 )
 states/TentBondage_1-loop/node = SubResource( 100 )
 states/TentBondage_1-loop/position = Vector2( 288, 183 )
-transitions = [ "TentBondageStart_1-loop", "TentBondage_1-loop", SubResource( 101 ), "TentBondage_1-loop", "TentBondageStart_1-loop", SubResource( 102 ), "TentBondage_1-loop", "TentBondageKneel_1-loop", SubResource( 103 ), "TentBondageKneel_1-loop", "TentBondage_1-loop", SubResource( 104 ), "TentBondageSexTease_1-loop", "TentBondageSexInside_1-loop", SubResource( 107 ), "TentBondageSexInside_1-loop", "TentBondageSexTease_1-loop", SubResource( 108 ), "TentBondageSexInside_1-loop", "TentBondageSex_1-loop", SubResource( 109 ), "TentBondageSex_1-loop", "TentBondageSexInside_1-loop", SubResource( 110 ), "TentBondageSex_1-loop", "TentBondageSexTease_1-loop", SubResource( 111 ), "TentBondageSexTease_1-loop", "TentBondageSex_1-loop", SubResource( 112 ), "TentBondageSexFast_1-loop", "TentBondageSexTease_1-loop", SubResource( 113 ), "TentBondageSexTease_1-loop", "TentBondageSexFast_1-loop", SubResource( 114 ), "TentBondageSexFast_1-loop", "TentBondageSexInside_1-loop", SubResource( 115 ), "TentBondageSexInside_1-loop", "TentBondageSexFast_1-loop", SubResource( 116 ), "TentBondageSex_1-loop", "TentBondageSexFast_1-loop", SubResource( 117 ), "TentBondageSexFast_1-loop", "TentBondageSex_1-loop", SubResource( 118 ), "TentBondageStroke_1-loop", "TentBondageStrokeFast_1-loop", SubResource( 121 ), "TentBondageStrokeFast_1-loop", "TentBondageStroke_1-loop", SubResource( 122 ), "TentBondage_1-loop", "TentBondageToSexTease_1", SubResource( 160 ), "TentBondageToSexTease_1", "TentBondageSexTease_1-loop", SubResource( 161 ), "TentBondageSexTease_1-loop", "TentBondageFromSexTease_1", SubResource( 162 ), "TentBondageFromSexTease_1", "TentBondage_1-loop", SubResource( 163 ), "TentBondageSexTease_1-loop", "TentBondageStroke_1-loop", SubResource( 170 ), "TentBondageStroke_1-loop", "TentBondageSexTease_1-loop", SubResource( 171 ), "TentBondageStart_1-loop", "TentBondageKneel_1-loop", SubResource( 174 ), "TentBondageKneel_1-loop", "TentBondageStart_1-loop", SubResource( 175 ) ]
-start_node = "TentBondageStart_1-loop"
+transitions = [ "TentBondageStart_1", "TentBondage_1", SubResource( 101 ), "TentBondage_1", "TentBondageStart_1", SubResource( 102 ), "TentBondage_1", "TentBondageKneel_1", SubResource( 103 ), "TentBondageKneel_1", "TentBondage_1", SubResource( 104 ), "TentBondageSexTease_1", "TentBondageSexInside_1", SubResource( 107 ), "TentBondageSexInside_1", "TentBondageSexTease_1", SubResource( 108 ), "TentBondageSexInside_1", "TentBondageSex_1", SubResource( 109 ), "TentBondageSex_1", "TentBondageSexInside_1", SubResource( 110 ), "TentBondageSex_1", "TentBondageSexTease_1", SubResource( 111 ), "TentBondageSexTease_1", "TentBondageSex_1", SubResource( 112 ), "TentBondageSexFast_1", "TentBondageSexTease_1", SubResource( 113 ), "TentBondageSexTease_1", "TentBondageSexFast_1", SubResource( 114 ), "TentBondageSexFast_1", "TentBondageSexInside_1", SubResource( 115 ), "TentBondageSexInside_1", "TentBondageSexFast_1", SubResource( 116 ), "TentBondageSex_1", "TentBondageSexFast_1", SubResource( 117 ), "TentBondageSexFast_1", "TentBondageSex_1", SubResource( 118 ), "TentBondageStroke_1", "TentBondageStrokeFast_1", SubResource( 121 ), "TentBondageStrokeFast_1", "TentBondageStroke_1", SubResource( 122 ), "TentBondage_1", "TentBondageToSexTease_1", SubResource( 160 ), "TentBondageToSexTease_1", "TentBondageSexTease_1", SubResource( 161 ), "TentBondageSexTease_1", "TentBondageFromSexTease_1", SubResource( 162 ), "TentBondageFromSexTease_1", "TentBondage_1", SubResource( 163 ), "TentBondageSexTease_1", "TentBondageStroke_1", SubResource( 170 ), "TentBondageStroke_1", "TentBondageSexTease_1", SubResource( 171 ), "TentBondageStart_1", "TentBondageKneel_1", SubResource( 174 ), "TentBondageKneel_1", "TentBondageStart_1", SubResource( 175 ) ]
+start_node = "TentBondageStart_1"
 graph_offset = Vector2( -241, -107 )
 
 [sub_resource type="AnimationNodeBlendTree" id=124]
@@ -172,34 +172,34 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 animation = "TentBondageFromSexTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=125]
-animation = "TentBondageKneel_2-loop"
+animation = "TentBondageKneel_2"
 
 [sub_resource type="AnimationNodeAnimation" id=126]
-animation = "TentBondageSexFast_2-loop"
+animation = "TentBondageSexFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=127]
-animation = "TentBondageSexInside_2-loop"
+animation = "TentBondageSexInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=128]
-animation = "TentBondageSexTease_2-loop"
+animation = "TentBondageSexTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=129]
-animation = "TentBondageSex_2-loop"
+animation = "TentBondageSex_2"
 
 [sub_resource type="AnimationNodeAnimation" id=130]
-animation = "TentBondageStart_2-loop"
+animation = "TentBondageStart_2"
 
 [sub_resource type="AnimationNodeAnimation" id=131]
-animation = "TentBondageStrokeFast_2-loop"
+animation = "TentBondageStrokeFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=132]
-animation = "TentBondageStroke_2-loop"
+animation = "TentBondageStroke_2"
 
 [sub_resource type="AnimationNodeAnimation" id=165]
 animation = "TentBondageToSexTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=133]
-animation = "TentBondage_2-loop"
+animation = "TentBondage_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=134]
 xfade_time = 0.5
@@ -306,8 +306,8 @@ states/TentBondageToSexTease_2/node = SubResource( 165 )
 states/TentBondageToSexTease_2/position = Vector2( 237, 290 )
 states/TentBondage_2-loop/node = SubResource( 133 )
 states/TentBondage_2-loop/position = Vector2( 419, 188 )
-transitions = [ "TentBondageStart_2-loop", "TentBondage_2-loop", SubResource( 134 ), "TentBondage_2-loop", "TentBondageStart_2-loop", SubResource( 135 ), "TentBondage_2-loop", "TentBondageKneel_2-loop", SubResource( 136 ), "TentBondageKneel_2-loop", "TentBondage_2-loop", SubResource( 137 ), "TentBondageSexInside_2-loop", "TentBondageSexTease_2-loop", SubResource( 140 ), "TentBondageSexTease_2-loop", "TentBondageSexInside_2-loop", SubResource( 141 ), "TentBondageSex_2-loop", "TentBondageSexTease_2-loop", SubResource( 142 ), "TentBondageSexTease_2-loop", "TentBondageSex_2-loop", SubResource( 143 ), "TentBondageSexTease_2-loop", "TentBondageSexFast_2-loop", SubResource( 144 ), "TentBondageSexFast_2-loop", "TentBondageSexTease_2-loop", SubResource( 145 ), "TentBondageSexInside_2-loop", "TentBondageSex_2-loop", SubResource( 146 ), "TentBondageSex_2-loop", "TentBondageSexInside_2-loop", SubResource( 147 ), "TentBondageSexInside_2-loop", "TentBondageSexFast_2-loop", SubResource( 148 ), "TentBondageSexFast_2-loop", "TentBondageSexInside_2-loop", SubResource( 149 ), "TentBondageSexFast_2-loop", "TentBondageSex_2-loop", SubResource( 150 ), "TentBondageSex_2-loop", "TentBondageSexFast_2-loop", SubResource( 151 ), "TentBondageStroke_2-loop", "TentBondageStrokeFast_2-loop", SubResource( 154 ), "TentBondageStrokeFast_2-loop", "TentBondageStroke_2-loop", SubResource( 155 ), "TentBondage_2-loop", "TentBondageToSexTease_2", SubResource( 166 ), "TentBondageToSexTease_2", "TentBondageSexTease_2-loop", SubResource( 167 ), "TentBondageSexTease_2-loop", "TentBondageFromSexTease_2", SubResource( 168 ), "TentBondageFromSexTease_2", "TentBondage_2-loop", SubResource( 169 ), "TentBondageStroke_2-loop", "TentBondageSexTease_2-loop", SubResource( 172 ), "TentBondageSexTease_2-loop", "TentBondageStroke_2-loop", SubResource( 173 ), "TentBondageStart_2-loop", "TentBondageKneel_2-loop", SubResource( 176 ), "TentBondageKneel_2-loop", "TentBondageStart_2-loop", SubResource( 177 ) ]
-start_node = "TentBondageStart_2-loop"
+transitions = [ "TentBondageStart_2", "TentBondage_2", SubResource( 134 ), "TentBondage_2", "TentBondageStart_2", SubResource( 135 ), "TentBondage_2", "TentBondageKneel_2", SubResource( 136 ), "TentBondageKneel_2", "TentBondage_2", SubResource( 137 ), "TentBondageSexInside_2", "TentBondageSexTease_2", SubResource( 140 ), "TentBondageSexTease_2", "TentBondageSexInside_2", SubResource( 141 ), "TentBondageSex_2", "TentBondageSexTease_2", SubResource( 142 ), "TentBondageSexTease_2", "TentBondageSex_2", SubResource( 143 ), "TentBondageSexTease_2", "TentBondageSexFast_2", SubResource( 144 ), "TentBondageSexFast_2", "TentBondageSexTease_2", SubResource( 145 ), "TentBondageSexInside_2", "TentBondageSex_2", SubResource( 146 ), "TentBondageSex_2", "TentBondageSexInside_2", SubResource( 147 ), "TentBondageSexInside_2", "TentBondageSexFast_2", SubResource( 148 ), "TentBondageSexFast_2", "TentBondageSexInside_2", SubResource( 149 ), "TentBondageSexFast_2", "TentBondageSex_2", SubResource( 150 ), "TentBondageSex_2", "TentBondageSexFast_2", SubResource( 151 ), "TentBondageStroke_2", "TentBondageStrokeFast_2", SubResource( 154 ), "TentBondageStrokeFast_2", "TentBondageStroke_2", SubResource( 155 ), "TentBondage_2", "TentBondageToSexTease_2", SubResource( 166 ), "TentBondageToSexTease_2", "TentBondageSexTease_2", SubResource( 167 ), "TentBondageSexTease_2", "TentBondageFromSexTease_2", SubResource( 168 ), "TentBondageFromSexTease_2", "TentBondage_2", SubResource( 169 ), "TentBondageStroke_2", "TentBondageSexTease_2", SubResource( 172 ), "TentBondageSexTease_2", "TentBondageStroke_2", SubResource( 173 ), "TentBondageStart_2", "TentBondageKneel_2", SubResource( 176 ), "TentBondageKneel_2", "TentBondageStart_2", SubResource( 177 ) ]
+start_node = "TentBondageStart_2"
 graph_offset = Vector2( -66, -112 )
 
 [sub_resource type="AnimationNodeBlendTree" id=157]
@@ -320,20 +320,20 @@ node_connections = [ "output", 0, "StateMachine" ]
 [sub_resource type="AnimationNodeStateMachinePlayback" id=23]
 
 [node name="TentaclesBondage" instance=ExtResource( 2 )]
-transform = Transform( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
+transform = Transform3D( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 11.717 )
+transform = Transform3D( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 11.717 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.530061, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.530061, 0, 0 )
 
 [node name="Tentacles" parent="." index="2" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.530061, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.530061, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 124 )

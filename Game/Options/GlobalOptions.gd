@@ -661,7 +661,7 @@ func getChangeableOptions():
 					"description": "Turn this off if the dolls have weird transparency issues. Disabling this will introduce z-fighting in some animations.",
 					"id": "depthPrepass",
 					"type": "checkbox",
-					"value": ProjectSettings.get_setting("rendering/quality/depth_prepass/enable"),
+					"value": ProjectSettings.get_setting("rendering/driver/depth_prepass/enable"),
 					"tab": TAB_DISPLAY,
 				},
 				{
@@ -1280,14 +1280,14 @@ func applySettingsEffect():
 	checkScreenOrientation()
 	applyUIScale()
 	
-	OS.window_fullscreen = fullscreen
+	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (fullscreen) else Window.MODE_WINDOWED
 	Engine.target_fps = fpsLimit
 	if(fpsLimit == 0):
-		OS.vsync_enabled = true
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (true) else DisplayServer.VSYNC_DISABLED)
 	elif(fpsLimit < 30 || fpsLimit > 999):
-		OS.vsync_enabled = false
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (false) else DisplayServer.VSYNC_DISABLED)
 	else:
-		OS.vsync_enabled = true
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (true) else DisplayServer.VSYNC_DISABLED)
 	
 	emit_signal("onLayoutChange")
 	
@@ -1341,9 +1341,9 @@ func checkScreenOrientation():
 		currentScreenOrientation = newOrientation
 		
 		if(currentScreenOrientation == SCREEN_HORIZONTAL):
-			OS.screen_orientation = OS.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+			DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE)
 		else:
-			OS.screen_orientation = OS.SCREEN_ORIENTATION_SENSOR_PORTRAIT
+			DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_PORTRAIT)
 		
 		applyUIScale()
 		
@@ -1517,7 +1517,7 @@ func saveToFile():
 	var save_game = File.new()
 	save_game.open(optionsFilepath, File.WRITE)
 	
-	save_game.store_line(JSON.print(saveData, "\t", true))
+	save_game.store_line(JSON.stringify(saveData, "\t", true))
 	
 	save_game.close()
 
@@ -1529,7 +1529,9 @@ func loadFromFile():
 	
 	save_game.open(optionsFilepath, File.READ)
 	#var saveData = parse_json(save_game.get_as_text())
-	var jsonResult = JSON.parse(save_game.get_as_text())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(save_game.get_as_text())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr("GlobalOptions: Error while loading the options file, the file is not a valid json")
 		return
@@ -1543,7 +1545,7 @@ func loadVar(data: Dictionary, key, nullvalue = null):
 		Log.printerr("Warning: Options file doesn't have key "+key+". Using "+str(nullvalue)+" as default value. File: "+Util.getStackFunction())
 		return nullvalue
 		
-	if(nullvalue != null && typeof(data[key]) != typeof(nullvalue) && !(typeof(data[key]) == TYPE_REAL && typeof(nullvalue) == TYPE_INT)):
+	if(nullvalue != null && typeof(data[key]) != typeof(nullvalue) && !(typeof(data[key]) == TYPE_FLOAT && typeof(nullvalue) == TYPE_INT)):
 		Log.printerr("Warning: value mismatch when loading an options file. Key '"+key+"' has type "+Util.variantTypeToString(typeof(data[key]))+" and default value has type "+Util.variantTypeToString(typeof(nullvalue))+". Is that an error? "+Util.getStackFunction())
 		
 	if(data[key] == null && nullvalue != null):
@@ -1582,8 +1584,8 @@ func shouldUseFallbackTextInputs() -> bool:
 
 func _process(_delta:float):
 	if(Input.is_action_just_pressed("window_fullscreen")):
-		OS.window_fullscreen = !OS.window_fullscreen
-		fullscreen = OS.window_fullscreen
+		get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (!((get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN) or (get_window().mode == Window.MODE_FULLSCREEN))) else Window.MODE_WINDOWED
+		fullscreen = ((get_window().mode == Window.MODE_EXCLUSIVE_FULLSCREEN) or (get_window().mode == Window.MODE_FULLSCREEN))
 		saveToFile()
 
 func toggleShouldProfile():
@@ -1592,7 +1594,7 @@ func toggleShouldProfile():
 	saveToFile()
 
 func _ready() -> void:
-	get_viewport().connect("gui_focus_changed", self, "_on_focus_changed")
+	get_viewport().connect("gui_focus_changed", Callable(self, "_on_focus_changed"))
 
 func _on_focus_changed(control:Control) -> void:
 	if(!OPTIONS.shouldUseFallbackTextInputs()):

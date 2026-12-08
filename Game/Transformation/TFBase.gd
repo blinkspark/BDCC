@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name TFBase
 
 var id:String = "error"
@@ -81,7 +81,7 @@ func getPillOptions() -> Dictionary:
 	}
 
 func getPillCanConfigure() -> bool:
-	return !getPillOptions().empty()
+	return !getPillOptions().is_empty()
 
 func getPillDatabaseDesc() -> String:
 	return "FILL ME"
@@ -161,7 +161,7 @@ func reactProgressFinal(_context:Dictionary, _result:TFResult):
 	if(!_result.getField("noStageAdvance", false)):
 		stage += 1
 	resetTimer()
-	return {text=Util.join(tfTexts, "\n\n"), anim=(reactResultData["anim"] if reactResultData.has("anim") else []), say=reactDialogue}
+	return {text=tfTexts, "\n\n".join(Util), anim=(reactResultData["anim"] if reactResultData.has("anim") else []), say=reactDialogue}
 
 func reactProgressShort(_context:Dictionary, _result:TFResult):
 	addText(_result.getAllTFTexts(" ", false))
@@ -173,7 +173,7 @@ func reactProgressShortFinal(_context:Dictionary, _result:TFResult):
 	var reactDialogue:String = getReactionDialogueLine(_context, _result)
 	stage += 1
 	resetTimer()
-	return {text=Util.join(tfTexts, " "),say=reactDialogue}
+	return {text=tfTexts, " ".join(Util),say=reactDialogue}
 
 func getReactionDialogueLine(_context:Dictionary, _result:TFResult) -> String:
 	if(isFirstTime() || RNG.chance(30)):
@@ -187,7 +187,7 @@ func getReactionDialogueLine(_context:Dictionary, _result:TFResult) -> String:
 				"This feels nice..",
 				"More! I want more of this.",
 				"I'm such a slut for transformations..",
-				"Yes, transform me, change my body until I can't recognize it..",
+				"Yes, transform me, change my body until I can't _recognize it..",
 				"I love how it feels..",
 				"I crave more..",
 				"I hope this will never end..",

@@ -639,18 +639,18 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{starter.name} is chatting with {reacter.name}."
 	if(_role == "reacter"):
 		return "{reacter.name} is chatting with {starter.name}."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func doHelpStruggleForStarter():
 	var theStarter = getRoleChar("starter")
 	var struggleData:Dictionary = theStarter.doStruggleOutOfRestraints(false, true, getRoleChar("reacter"), 2.0)
-	if(struggleData.empty()):
+	if(struggleData.is_empty()):
 		struggleText = "Something happened.."
 	else:
 		struggleText = struggleData["text"]
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["chat"] = chat
 	data["lust"] = lust
@@ -668,7 +668,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	chat = SAVE.loadVar(_data, "chat", {})
 	lust = SAVE.loadVar(_data, "lust", {})

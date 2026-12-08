@@ -3,7 +3,7 @@
 [ext_resource path="res://Player/Player3D/Chains/HoseMaterial.tres" type="Material" id=1]
 [ext_resource path="res://Player/Player3D/Chains/CurveRenderer.gd" type="Script" id=2]
 
-[node name="HoseChain" type="ImmediateGeometry"]
+[node name="HoseChain" type="ImmediateMesh"]
 material_override = ExtResource( 1 )
 script = ExtResource( 2 )
 width = 0.4

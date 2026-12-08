@@ -1,4 +1,4 @@
-tool
+@tool
 extends Node2D
 
 enum TileType {Floor1, Floor2, Floor3, WideStairs}
@@ -18,7 +18,7 @@ const propData = {
 	},
 }
 
-export(TileType) var tileType setget onPropTypeChanged
+@export var tileType: TileType: set = onPropTypeChanged
 
 func onPropTypeChanged(newPropType):
 	tileType = newPropType

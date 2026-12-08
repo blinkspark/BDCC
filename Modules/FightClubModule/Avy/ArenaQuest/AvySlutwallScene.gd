@@ -366,7 +366,7 @@ func _run():
 		addButton("Rim Avy", "Make Avy cum with your tongue up her butt", "finger_rim_cum")
 	if(state == "finger_finger_cum"):
 		playAnimation(StageScene.SlutwallSexOral, "tease", {pc="avy", pcCum=true, bodyState={naked=true, hard=true, caged=isCaged}})
-		saynn("You recognize the signs of her climax that is about to happen but only increase the intensity, fingering that needy clenching asshole harder. Your fingers don't press too deep but you're relentless about it.")
+		saynn("You _recognize the signs of her climax that is about to happen but only increase the intensity, fingering that needy clenching asshole harder. Your fingers don't press too deep but you're relentless about it.")
 
 		saynn("And soon, Avy's body starts convulsing with pleasure.. well, trying to, the chains rattle but keep her mostly still for you. Her muffled moans are followed by her "+str("caged up cock throbbing inside its contains and pushing a steady flow of cum through the little hole in the cage. All of it ends up marking her own fur." if isCaged else "canine cock throbbing and pulsating before a steady flow of cum spawns from the tip and drips down the shaft, marking her own fur.")+" A completely hands-free orgasm.")
 
@@ -383,7 +383,7 @@ func _run():
 		addButton("Continue", "That was fun", "main")
 	if(state == "finger_rim_cum"):
 		playAnimation(StageScene.SlutwallSexOral, "lick", {pc="avy", pcCum=true, bodyState={naked=true, hard=true, caged=isCaged}})
-		saynn("You recognize the signs of her climax that is about to happen and decide to do a little twist. Avy starts whining when you suddenly withdraw your fingers, leaving her prostate craving for your touch. But, instead of using your fingers again, you get on your knees fully, your gaze admiring that tight asshole.")
+		saynn("You _recognize the signs of her climax that is about to happen and decide to do a little twist. Avy starts whining when you suddenly withdraw your fingers, leaving her prostate craving for your touch. But, instead of using your fingers again, you get on your knees fully, your gaze admiring that tight asshole.")
 
 		saynn("Without hesitation, you bury your face between Avy's spread buttcheeks, your tongue eagerly exploring the sensitive skin around her little star. The sudden shift from fingering to rimming sends shockwaves of pleasure through Avy, her muffled moans fill the air.")
 
@@ -407,7 +407,7 @@ func _run():
 		addButton("Continue", "That was fun", "main")
 	if(state == "finger_condom_cum"):
 		playAnimation(StageScene.SlutwallSexOral, "tease", {pc="avy", bodyState={naked=true, hard=true, condom=true}})
-		saynn("You recognize the signs of her climax that is about to happen and decide to do something interesting with that. Avy whines as you withdraw your fingers out of her ass. Then you produce one of your packaged condoms and quickly open it before dragging it over the length of Avy's cock")
+		saynn("You _recognize the signs of her climax that is about to happen and decide to do something interesting with that. Avy whines as you withdraw your fingers out of her ass. Then you produce one of your packaged condoms and quickly open it before dragging it over the length of Avy's cock")
 
 		if (howBroken < 0.5):
 			saynn("[say=avy]What are you.. Ah-h-h, fuck!..[/say]")
@@ -794,7 +794,7 @@ func _react_scene_end(_tag, _result):
 			getCharacter("avy").getInventory().removeItemFromSlot(InventorySlot.Penis)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["isCaged"] = isCaged
 	data["howBroken"] = howBroken
@@ -804,7 +804,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	isCaged = SAVE.loadVar(data, "isCaged", false)
 	howBroken = SAVE.loadVar(data, "howBroken", 0.0)

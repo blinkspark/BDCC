@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name TFHolder
 
 var charRef:WeakRef
@@ -71,7 +71,7 @@ func startTransformation(_tfID:String, _args:Dictionary={}):
 	return newTF
 
 func hasActiveTransformations() -> bool:
-	return !transformations.empty()
+	return !transformations.is_empty()
 
 func hasTF(tfID:String) -> bool:
 	for tf in transformations:
@@ -127,7 +127,7 @@ func undoTransformation(tf):
 			effects.remove(effectsSize - _i - 1)
 			
 	applyAllTransformationEffects()
-	if(transformations.empty()):
+	if(transformations.is_empty()):
 		originalParts.clear()
 		originalCharData.clear()
 
@@ -249,7 +249,7 @@ func addEffect(effect):
 	effects.append(effect)
 
 func grabCharOriginalData():
-	if(originalCharData.empty()):
+	if(originalCharData.is_empty()):
 		var theChar = getChar()
 		if(theChar == null):
 			return {}
@@ -382,11 +382,11 @@ func shouldAlwaysUpdateNPC() -> bool:
 	return false
 
 func shouldSaveData() -> bool:
-	if(!originalParts.empty() || !originalCharData.empty()):
+	if(!originalParts.is_empty() || !originalCharData.is_empty()):
 		return true
-	if(!transformations.empty() || !effects.empty()):
+	if(!transformations.is_empty() || !effects.is_empty()):
 		return true
-	if(!affectedParts.empty()):
+	if(!affectedParts.is_empty()):
 		return true
 	
 	return false
@@ -405,7 +405,7 @@ func checkOrigParts():
 			continue
 		var theEntry:Dictionary = originalParts[theSlot]
 		
-		if(theEntry.empty() || theEntry.get("bodypartID", null) == null):
+		if(theEntry.is_empty() || theEntry.get("bodypartID", null) == null):
 			toRemove.append(theSlot)
 	
 	for theSlot in toRemove:

@@ -23,4 +23,4 @@ func npcGenerationWeight(_dynamicCharacter):
 		if(!theSpecies.supportsMane()):
 			return 0.0
 			
-	return .npcGenerationWeight(_dynamicCharacter)
+	return super.npcGenerationWeight(_dynamicCharacter)

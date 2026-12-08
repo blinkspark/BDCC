@@ -9,7 +9,7 @@ func _init():
 
 func trySubEventStart(_event, _tag:String, _args:Array, _context:Dictionary) -> bool:
 	var allPossible := getPossibleLocks()
-	if(allPossible.empty()):
+	if(allPossible.is_empty()):
 		return false
 	
 	pickedLock = RNG.pick(allPossible)
@@ -92,13 +92,13 @@ func start():
 	addContinue("endEvent")
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	
 	data["pickedLock"] = pickedLock
 	
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	pickedLock = SAVE.loadVar(_data, "pickedLock", "")

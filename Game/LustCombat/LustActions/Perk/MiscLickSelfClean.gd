@@ -25,7 +25,7 @@ func canDo(_lustState: LustCombatState, _args):
 	if(!pc.hasEffect(StatusEffect.CoveredInCum)):
 		return [false, "You need to be covered in something to do this"]
 	
-	return .canDo(_lustState, _args)
+	return super.canDo(_lustState, _args)
 
 func getVisibleName(_lustState: LustCombatState, _args):
 	return "Lick self clean"
@@ -61,7 +61,7 @@ func doAction(_lustState: LustCombatState, _args):
 		text += "You make sure to show off how much you enjoy licking fluids off yourself while keeping an eye contact with your enemy."
 		text += "\n\n"
 
-	text += Util.join(extraMessages, " ")+"\n\n"
+	text += extraMessages, " ".join(Util)+"\n\n"
 
 	return {
 		text = text,

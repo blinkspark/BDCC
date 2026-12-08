@@ -100,7 +100,7 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{inmate.name} is unconscious and being transported to medical by {nurse.name}.."
 	if(_role == "nurse"):
 		return "{nurse.name} is pushing a stretcher with {inmate.name} to medical."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func getActivityIconForRole(_role:String):
 	if(_role == "nurse"):

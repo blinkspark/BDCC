@@ -59,7 +59,7 @@ func getPositiveReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String
 			'This one’s going to get a lot of use!',
 		])
 	
-	return .getPositiveReaction(_char, _slaveTraits)
+	return super.getPositiveReaction(_char, _slaveTraits)
 
 func getNegativeReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String:
 	if(_slaveTraits.has("VaginaTight") && _slaveTraits["VaginaTight"] > 0.0):
@@ -81,4 +81,4 @@ func getNegativeReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String
 			'A pussy that’s seen so much action? Nah, I’m out.',
 		])
 	
-	return .getNegativeReaction(_char, _slaveTraits)
+	return super.getNegativeReaction(_char, _slaveTraits)

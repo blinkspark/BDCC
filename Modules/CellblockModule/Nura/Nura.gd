@@ -6,9 +6,9 @@ func _init():
 	npcCharacterType = CharacterType.Nurse
 	
 	pickedSkin="FerriSkin"
-	pickedSkinRColor=Color("ffecfffe")
-	pickedSkinGColor=Color("ffffffff")
-	pickedSkinBColor=Color("ff30dae6")
+	pickedSkinRColor=Color("#ecfffeff")
+	pickedSkinGColor=Color("#ffffffff")
+	pickedSkinBColor=Color("#30dae6ff")
 	npcSkinData={
 	}
 	

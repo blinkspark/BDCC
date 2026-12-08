@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.MilkingStallDuo
@@ -68,26 +68,26 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "start"):
-		state_machine.travel("MilkingSoloStart_1-loop")
-		state_machine2.travel("MilkingSoloStart_2-loop")
+		state_machine.travel("MilkingSoloStart_1")
+		state_machine2.travel("MilkingSoloStart_2")
 	if(animID == "milk"):
-		state_machine.travel("MilkingSolo_1-loop")
-		state_machine2.travel("BreastSize_2-loop")
+		state_machine.travel("MilkingSolo_1")
+		state_machine2.travel("BreastSize_2")
 	if(animID == "fast"):
-		state_machine.travel("MilkingSoloFast_1-loop")
-		state_machine2.travel("BreastSize_2-loop")
+		state_machine.travel("MilkingSoloFast_1")
+		state_machine2.travel("BreastSize_2")
 	if(animID == "cum"):
-		state_machine.travel("MilkingSoloCum_1-loop")
-		state_machine2.travel("BreastSize_2-loop")
+		state_machine.travel("MilkingSoloCum_1")
+		state_machine2.travel("BreastSize_2")
 	if(animID == "watch"):
-		state_machine.travel("MilkingSolo_1-loop")
-		state_machine2.travel("MilkingSoloStart_2-loop")
+		state_machine.travel("MilkingSolo_1")
+		state_machine2.travel("MilkingSoloStart_2")
 	if(animID == "watchfast"):
-		state_machine.travel("MilkingSoloFast_1-loop")
-		state_machine2.travel("MilkingSoloStart_2-loop")
+		state_machine.travel("MilkingSoloFast_1")
+		state_machine2.travel("MilkingSoloStart_2")
 	if(animID == "watchcum"):
-		state_machine.travel("MilkingSoloCum_1-loop")
-		state_machine2.travel("MilkingSoloStart_2-loop")
+		state_machine.travel("MilkingSoloCum_1")
+		state_machine2.travel("MilkingSoloStart_2")
 
 
 func canTransitionTo(_actionID, _args = []):
@@ -113,4 +113,4 @@ func getChainPoint(_pointID):
 		return $TopPipe
 	if(_pointID == "bottompipe"):
 		return $BottomPipe
-	return .getChainPoint(_pointID)
+	return super.getChainPoint(_pointID)

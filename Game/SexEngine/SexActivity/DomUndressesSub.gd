@@ -36,7 +36,7 @@ func getActivityScore(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	var theMult:float = 1.0
 	if(_subInfo.isFunctionallyNaked()):
 		theMult *= 0.1
-	return .getActivityScore(_sexEngine, _domInfo, _subInfo)*theMult
+	return super.getActivityScore(_sexEngine, _domInfo, _subInfo)*theMult
 
 func getTags(_indx:int) -> Array:
 	if(_indx == SUB_0):
@@ -87,7 +87,7 @@ func addDisplaceActionsFor(_item:ItemBase, _context:Dictionary, _scoreMult:float
 		addStartAction([_item, theEntry], theEntry[1], theEntry[2], theEntry[3]*_scoreMult, {A_CATEGORY: ["Undress", "Sub (specific)"]})
 
 func startActivity(_args):
-	if(_args.empty()):
+	if(_args.is_empty()):
 		displaceAction = ["def_takeoff", "", "", 1.0]
 		var itemToUndress = getItemToRemove(getSub())
 		if(itemToUndress == null):
@@ -103,7 +103,7 @@ func startActivity(_args):
 	#affectSub(getSubInfo().fetishScore({Fetish.Bodywritings: 1.0}, -0.25), 0.01, 0.0, -0.2, -0.02)
 	var itemToUndress = _args[0]
 	displaceAction = _args[1] if _args.size() > 1 else []
-	if(!itemToUndress || displaceAction.empty()):
+	if(!itemToUndress || displaceAction.is_empty()):
 		endActivity()
 		return
 	var casualName:String = str(itemToUndress.getCasualName())
@@ -200,7 +200,7 @@ func getItemToRemove(character):
 	return RNG.pick(canRemoveItems)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["itemIDToRemove"] = itemIDToRemove
 	data["tick"] = tick
@@ -209,7 +209,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	itemIDToRemove = SAVE.loadVar(data, "itemIDToRemove", "")
 	tick = SAVE.loadVar(data, "tick", 0)

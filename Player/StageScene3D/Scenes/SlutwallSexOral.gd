@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SlutwallSexOral
@@ -68,29 +68,29 @@ func playAnimation(animID, _args = {}):
 			doll2.setTemporaryState("mouth", "open")
 
 	if(animID == "tease"):
-		state_machine.travel("SlutwallOralIdle_1-loop")
-		state_machine2.travel("SlutwallOralIdle_2-loop")
+		state_machine.travel("SlutwallOralIdle_1")
+		state_machine2.travel("SlutwallOralIdle_2")
 	if(animID == "lick"):
-		state_machine.travel("SlutwallLick_1-loop")
-		state_machine2.travel("SlutwallLick_2-loop")
+		state_machine.travel("SlutwallLick_1")
+		state_machine2.travel("SlutwallLick_2")
 	if(animID == "lickfast"):
-		state_machine.travel("SlutwallLickFast_1-loop")
-		state_machine2.travel("SlutwallLickFast_2-loop")
+		state_machine.travel("SlutwallLickFast_1")
+		state_machine2.travel("SlutwallLickFast_2")
 	if(animID == "lickinside"):
-		state_machine.travel("SlutwallLickInside_1-loop")
-		state_machine2.travel("SlutwallLickInside_2-loop")
+		state_machine.travel("SlutwallLickInside_1")
+		state_machine2.travel("SlutwallLickInside_2")
 	if(animID == "blowjob"):
-		state_machine.travel("SlutwallOral_1-loop")
-		state_machine2.travel("SlutwallOral_2-loop")
+		state_machine.travel("SlutwallOral_1")
+		state_machine2.travel("SlutwallOral_2")
 	if(animID == "blowjobfast"):
-		state_machine.travel("SlutwallOralFast_1-loop")
-		state_machine2.travel("SlutwallOralFast_2-loop")
+		state_machine.travel("SlutwallOralFast_1")
+		state_machine2.travel("SlutwallOralFast_2")
 	if(animID == "blowjobinside"):
-		state_machine.travel("SlutwallOralInside_1-loop")
-		state_machine2.travel("SlutwallOralInside_2-loop")
+		state_machine.travel("SlutwallOralInside_1")
+		state_machine2.travel("SlutwallOralInside_2")
 	if(animID == "handjob"):
-		state_machine.travel("SlutwallHandjob_1-loop")
-		state_machine2.travel("SlutwallHandjob_2-loop")
+		state_machine.travel("SlutwallHandjob_1")
+		state_machine2.travel("SlutwallHandjob_2")
 		doll2.setTemporaryState("hands", "fists")
 
 

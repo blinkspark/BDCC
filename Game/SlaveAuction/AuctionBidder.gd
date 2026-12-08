@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name AuctionBidder
 
 const TRAIT_UNDISCOVERED = 0
@@ -89,7 +89,7 @@ func discoverRandomTrait(_auction) -> bool:
 		
 		if(dislikes[traitID] == TRAIT_UNDISCOVERED):
 			possible.append([traitID, 1.0 + weightBonus])
-	if(possible.empty()):
+	if(possible.is_empty()):
 		return false
 	return discoverTrait(_auction, RNG.pickWeightedPairs(possible))
 
@@ -103,7 +103,7 @@ func discoverRandomRelevantTrait(_auction) -> bool:
 	for traitID in dislikes:
 		if(dislikes[traitID] == TRAIT_UNDISCOVERED && slaveTraits.has(traitID) && slaveTraits[traitID] > 0.0):
 			possible.append(traitID)
-	if(possible.empty()):
+	if(possible.is_empty()):
 		return false
 	return discoverTrait(_auction, RNG.pick(possible))
 
@@ -127,7 +127,7 @@ func discoverRandomTraitOfType(_auction, _traitType) -> bool:
 		
 		if(dislikes[traitID] == TRAIT_UNDISCOVERED):
 			possible.append(traitID)
-	if(possible.empty()):
+	if(possible.is_empty()):
 		return false
 	return discoverTrait(_auction, RNG.pick(possible))
 
@@ -259,14 +259,14 @@ func getBidderInfo() -> Array:
 				knownDislikes.append("[color=#"+getTraitColor(traitID).to_html(false)+"]"+theTrait.getName(traitID)+"[/color]")
 	
 	resultAr.append(name+". "+ "Desire to bid: " + str(Util.roundF(getFinalDesire()*100.0, 1))+"% "+"Current bid: " + ("[color=#FFD677][b]" if hasWinningBid else "") + str(currentBid)+" credits"+("[/b][/color]" if hasWinningBid else ""))
-	if(likes.empty()):
+	if(likes.is_empty()):
 		resultAr.append("- Prefers: Nothing")
 	else:
-		resultAr.append("- Prefers: "+str(Util.join(knownLikes, ", "))+(", " if !knownLikes.empty() && hiddenLikesAmount > 0 else "")+((str(hiddenLikesAmount)+" undiscovered") if hiddenLikesAmount > 0 else "")) # + "   ("+str(Util.join(likes.keys(), ", "))+")"
-	if(dislikes.empty()):
+		resultAr.append("- Prefers: "+knownLikes, ", ".join(str(Util))+(", " if !knownLikes.is_empty() && hiddenLikesAmount > 0 else "")+((str(hiddenLikesAmount)+" undiscovered") if hiddenLikesAmount > 0 else "")) # + "   ("+likes.keys(.join(str(Util), ", "))+")"
+	if(dislikes.is_empty()):
 		resultAr.append("- Dislikes: Nothing")
 	else:
-		resultAr.append("- Dislikes: "+str(Util.join(knownDislikes, ", "))+(", " if !knownDislikes.empty() && hiddenDislikesAmount > 0 else "")+((str(hiddenDislikesAmount)+" undiscovered") if hiddenDislikesAmount > 0 else "")) # + "   ("+str(Util.join(dislikes.keys(), ", "))+")"
+		resultAr.append("- Dislikes: "+knownDislikes, ", ".join(str(Util))+(", " if !knownDislikes.is_empty() && hiddenDislikesAmount > 0 else "")+((str(hiddenDislikesAmount)+" undiscovered") if hiddenDislikesAmount > 0 else "")) # + "   ("+dislikes.keys(.join(str(Util), ", "))+")"
 	
 	return resultAr
 
@@ -293,23 +293,23 @@ func getBidderInfoNoAuction() -> Array:
 				knownDislikes.append("[color=#"+getTraitColor(traitID).to_html(false)+"]"+theTrait.getName(traitID)+"[/color]")
 	
 	resultAr.append(name)
-	if(likes.empty()):
+	if(likes.is_empty()):
 		resultAr.append("- Prefers: Nothing")
 	else:
-		resultAr.append("- Prefers: "+str(Util.join(knownLikes, ", "))+(", " if !knownLikes.empty() && hiddenLikesAmount > 0 else "")+((str(hiddenLikesAmount)+" undiscovered") if hiddenLikesAmount > 0 else "")) # + "   ("+str(Util.join(likes.keys(), ", "))+")"
-	if(dislikes.empty()):
+		resultAr.append("- Prefers: "+knownLikes, ", ".join(str(Util))+(", " if !knownLikes.is_empty() && hiddenLikesAmount > 0 else "")+((str(hiddenLikesAmount)+" undiscovered") if hiddenLikesAmount > 0 else "")) # + "   ("+likes.keys(.join(str(Util), ", "))+")"
+	if(dislikes.is_empty()):
 		resultAr.append("- Dislikes: Nothing")
 	else:
-		resultAr.append("- Dislikes: "+str(Util.join(knownDislikes, ", "))+(", " if !knownDislikes.empty() && hiddenDislikesAmount > 0 else "")+((str(hiddenDislikesAmount)+" undiscovered") if hiddenDislikesAmount > 0 else "")) # + "   ("+str(Util.join(dislikes.keys(), ", "))+")"
+		resultAr.append("- Dislikes: "+knownDislikes, ", ".join(str(Util))+(", " if !knownDislikes.is_empty() && hiddenDislikesAmount > 0 else "")+((str(hiddenDislikesAmount)+" undiscovered") if hiddenDislikesAmount > 0 else "")) # + "   ("+dislikes.keys(.join(str(Util), ", "))+")"
 	
 	return resultAr
 
 func getTraitColor(_traitID:String) -> Color:
 	var theAuction = getAuction()
 	if(theAuction == null):
-		return Color.white
+		return Color.WHITE
 	if(!theAuction.slaveTraits.has(_traitID) || theAuction.slaveTraits[_traitID] <= 0.0):
-		return Color.darkgray
+		return Color.DARK_GRAY
 	
 	if(likes.has(_traitID)):
 		if(likes[_traitID] == TRAIT_HIT):
@@ -319,7 +319,7 @@ func getTraitColor(_traitID:String) -> Color:
 		if(dislikes[_traitID] == TRAIT_HIT):
 			return Color("#FF554C")
 		return Color("#FFB0A0")
-	return Color.red
+	return Color.RED
 
 func getOutbidReaction():
 	var possible:Array = [

@@ -9,14 +9,14 @@ var data = {
 func updatePersData():
 	Util.delete_children($VBoxContainer)
 	for statID in PersonalityStat.getAll():
-		var newStat = singleStatScene.instance()
+		var newStat = singleStatScene.instantiate()
 		$VBoxContainer.add_child(newStat)
 		newStat.id = statID
 		newStat.setData({
 			"personalityStat": statID,
 			"value": (data[statID] if data.has(statID) else 0.0),
 		})
-		newStat.connect("onValueChange", self, "onPersonalitySingleChange")
+		newStat.connect("onValueChange", Callable(self, "onPersonalitySingleChange"))
 
 func onPersonalitySingleChange(_id, _value):
 	data[_id] = _value

@@ -7,7 +7,7 @@ func _run():
 	if(state == ""):
 		saynn("Do you wanna reset the main route? You will be able to try another main route if you do so. But you [b]can't undo[/b] this action!")
 		
-		if(!GM.main.MRH.history.empty()):
+		if(!GM.main.MRH.history.is_empty()):
 			sayn("History of your endings:")
 			for theEnding in GM.main.MRH.history:
 				sayn("Day "+str(theEnding.day)+": "+MainRouteEnding.getName(theEnding.ending))

@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name MissionBase
 
 var id:String
@@ -114,15 +114,15 @@ func getRewardString() -> String:
 		result.append(str(rewardExp)+" Experience")
 	if(rewardCredits != 0):
 		result.append(str(rewardCredits)+"x Credits")
-	if(!rewardItems.empty()):
+	if(!rewardItems.is_empty()):
 		for theItemID in rewardItems:
 			var theItemRef = GlobalRegistry.getItemRef(theItemID)
 			if(!theItemRef):
 				continue
 			result.append(theItemRef.getName())
-	if(!rewardExtra.empty()):
+	if(!rewardExtra.is_empty()):
 		result.append(rewardExtra)
-	return Util.join(result, ", ")
+	return result, ", ".join(Util)
 
 func giveRewardFinal(_isRepeat:bool):
 	var finalRewardExp:int = rewardExp if !_isRepeat else int(rewardRepeatRate*rewardExp)

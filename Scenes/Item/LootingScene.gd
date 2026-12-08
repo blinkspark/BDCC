@@ -33,12 +33,12 @@ func _run():
 				theItems.append(workCredits)
 			theItems.append_array(inv.getItems())
 			
-			var inventory = inventoryScreenScene.instance()
+			var inventory = inventoryScreenScene.instantiate()
 			inventory.shouldGrabInput = false
 			GM.ui.addFullScreenCustomControl("inventory", inventory)
 			inventory.setItems(theItems, "loot")
 			#var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-			var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
+			var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
 			
 			if(savedCredits > 0 || !inv.isEmpty()):
 				addButton("Take all", "Take everything and leave", "grabAllAndLeave")
@@ -143,7 +143,7 @@ func onInventoryItemInteracted(item: ItemBase):
 		GM.main.pickOption("grabItem", [item.getUniqueID()])
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["inventory"] = inv.saveData()
 	data["savedCredits"] = savedCredits
@@ -151,7 +151,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	inv.loadData(SAVE.loadVar(data, "inventory", {}))
 	savedCredits = SAVE.loadVar(data, "savedCredits", 0)

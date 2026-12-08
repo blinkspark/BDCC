@@ -1,10 +1,10 @@
 extends Control
 
 signal onClosePressed
-onready var langList = $VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2/LanguageList
-onready var translatorsList = $VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer6/TranslatorsList
+@onready var langList = $VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2/LanguageList
+@onready var translatorsList = $VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer6/TranslatorsList
 func _ready():
-	AutoTranslation.connect("translator_recreated", self, "_on_AutoTranslation_translator_recreated")
+	AutoTranslation.connect("translator_recreated", Callable(self, "_on_AutoTranslation_translator_recreated"))
 	
 	var allLangs = TranslationLanguage.getAll()
 	var _i = 0
@@ -16,10 +16,10 @@ func _ready():
 	
 	refreshTranslatorOrder()
 
-	$VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/EnableTranslationBox.pressed = AutoTranslation.shouldTranslate()
-	$VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer3/EnableManualTranslateButton.pressed = AutoTranslation.shouldHaveManualTranslateButton()
-	$VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer4/TranslateButtonsButton.pressed = AutoTranslation.shouldTranslateButtons
-	$VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer5/KeepBBTagCheckbox.pressed = AutoTranslation.shouldKeepBBTags
+	$VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer/EnableTranslationBox.button_pressed = AutoTranslation.shouldTranslate()
+	$VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer3/EnableManualTranslateButton.button_pressed = AutoTranslation.shouldHaveManualTranslateButton()
+	$VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer4/TranslateButtonsButton.button_pressed = AutoTranslation.shouldTranslateButtons
+	$VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer5/KeepBBTagCheckbox.button_pressed = AutoTranslation.shouldKeepBBTags
 
 func _on_AutoTranslation_translator_recreated():
 	refreshTranslatorOrder()

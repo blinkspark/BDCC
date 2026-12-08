@@ -4,13 +4,13 @@ func _init():
 	id = "announcer"
 	
 	pickedSkin="HumanSkin"
-	pickedSkinRColor=Color("ff593737")
-	pickedSkinGColor=Color("ff423028")
-	pickedSkinBColor=Color("ffa87d57")
+	pickedSkinRColor=Color("#593737ff")
+	pickedSkinGColor=Color("#423028ff")
+	pickedSkinBColor=Color("#a87d57ff")
 	npcSkinData={
-	"hair": {"r": Color("ff000000"),"g": Color("ff322727"),"b": Color("ff090909"),},
-	"ears": {"b": Color("ff413937"),},
-	"penis": {"g": Color("ff5e3c3c"),"b": Color("ff412a2a"),},
+	"hair": {"r": Color("#000000ff"),"g": Color("#322727ff"),"b": Color("#090909ff"),},
+	"ears": {"b": Color("#413937ff"),},
+	"penis": {"g": Color("#5e3c3cff"),"b": Color("#412a2aff"),},
 	}
 	
 	npcLevel = 1

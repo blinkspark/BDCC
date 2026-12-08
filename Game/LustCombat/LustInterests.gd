@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name LustInterests
 
 var interests = {}
@@ -175,7 +175,7 @@ func reactLustAction(_pc, _actionInterests, _maxUnlocks = 1):
 		if(playerValue >= 0.01):
 			bestTopics.append([topicID, interestLikes, abs(addValue)])
 		
-	bestTopics.sort_custom(self, "customBestTopicComparison")
+	bestTopics.sort_custom(Callable(self, "customBestTopicComparison"))
 	#print(bestTopics)
 	
 	var pcLearned = []

@@ -38,7 +38,7 @@ func _run():
 		
 		if(GM.main.isDebuggingIS):
 			sayn("[b]Debug info[/b]:")
-			saynn(Util.join(pawn.getDebugInfo(), "\n"))
+			pawn.getDebugInfo(.join(saynn(Util), "\n"))
 		
 		addButtonAt(14, "End", "Enough spying", "endthescene")
 		
@@ -47,7 +47,7 @@ func _run():
 			if(theRelativeActionsInfo.size() > 1):
 				var curPawn := interaction.getCurrentPawn()
 				if(curPawn):
-					saynn(curPawn.getChar().getName()+"'s actions:\n"+Util.join(theRelativeActionsInfo, "\n"))
+					saynn(curPawn.getChar().getName()+"'s actions:\n"+theRelativeActionsInfo, "\n".join(Util))
 
 		addButton("Continue", "See what happens next", "progress_interaction")
 	
@@ -127,17 +127,17 @@ func resolveCustomCharacterName(_charID):
 	
 	if(interaction.involvedPawns.has(_charID)):
 		return interaction.involvedPawns[_charID]
-	return .resolveCustomCharacterName(_charID)
+	return super.resolveCustomCharacterName(_charID)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["pawnID"] = pawnID
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	pawnID = SAVE.loadVar(data, "pawnID", "")
 

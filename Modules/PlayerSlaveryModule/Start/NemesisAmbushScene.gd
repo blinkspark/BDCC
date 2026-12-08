@@ -54,7 +54,7 @@ func _reactInit():
 		var possibleRestraints:Array = ["basketmuzzle", "blindfold", "bondagemittens", "inmateanklecuffs", "inmatewristcuffs"]
 		possibleRestraints.shuffle()
 		var addedList := GM.pc.getInventory().forceRestraintsList(possibleRestraints, 2)
-		if(addedList.empty()):
+		if(addedList.is_empty()):
 			addMessage("Looks like they didn't really manage to add more bondage gear onto you..")
 		elif(addedList.size() == 1):
 			addMessage("Looks like they only managed to add one piece of bondage gear onto you..")
@@ -528,7 +528,7 @@ func sayOutcomeIfFail():
 		saynn("If you lose or submit, you will probably be [b]sold off on an auction[/b]..")
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["ambushType"] = ambushType
 	data["ambushPlace"] = ambushPlace
@@ -541,7 +541,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	ambushType = SAVE.loadVar(data, "ambushType", "")
 	ambushPlace = SAVE.loadVar(data, "ambushPlace", "")
@@ -558,7 +558,7 @@ func transferAllItems(_charFrom, _charTo):
 	if(!_charFrom || !_charTo):
 		return
 	var theItems:Array = _charFrom.getInventory().getItems()
-	while(!theItems.empty()):
+	while(!theItems.is_empty()):
 		var theItem = theItems[0]
 		
 		_charFrom.getInventory().removeItem(theItem)

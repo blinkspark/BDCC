@@ -1,14 +1,14 @@
 extends "res://Player/Player3D/Parts/Part3D.gd"
 
-onready var bodywidepng = $bodywidepng
-onready var legup_deformable = $legupDeformable
+@onready var bodywidepng = $bodywidepng
+@onready var legup_deformable = $legupDeformable
 
 func setColor(newColor):
 	for theMesh in [bodywidepng, legup_deformable]:
 		var theMat:ShaderMaterial = getShaderMatUnique(theMesh)
 		if(!theMat):
 			continue
-		theMat.set_shader_param("color_r", newColor)
+		theMat.set_shader_parameter("color_r", newColor)
 
 func updateFromItem(_item):
 	if(!(_item.itemState is PantiesState)):
@@ -23,4 +23,4 @@ func updateFromItem(_item):
 		var theMat:ShaderMaterial = getShaderMatUnique(theMesh)
 		if(!theMat):
 			continue
-		theMat.set_shader_param("damage", 0.25 if _dam else 0.0)
+		theMat.set_shader_parameter("damage", 0.25 if _dam else 0.0)

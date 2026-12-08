@@ -3,12 +3,12 @@ extends Control
 var currentCharacter = null
 var characters = {}
 
-onready var nameLabel = $VBoxContainer2/Control/MarginContainer/VBoxContainer/NameLabel
-onready var textureRect = $VBoxContainer2/Control/TextureRect
-onready var textureRect2 = $VBoxContainer2/Control/TextureRect2
-onready var textureRect3 = $VBoxContainer2/Control/TextureRect3
-onready var characterStatusGrid = $VBoxContainer2/CharacterStatusGrid
-onready var nextCharacterButton = $VBoxContainer2/Control/MarginContainer/VBoxContainer/HBoxContainer/NextButton
+@onready var nameLabel = $VBoxContainer2/Control/MarginContainer/VBoxContainer/NameLabel
+@onready var textureRect = $VBoxContainer2/Control/TextureRect
+@onready var textureRect2 = $VBoxContainer2/Control/TextureRect2
+@onready var textureRect3 = $VBoxContainer2/Control/TextureRect3
+@onready var characterStatusGrid = $VBoxContainer2/CharacterStatusGrid
+@onready var nextCharacterButton = $VBoxContainer2/Control/MarginContainer/VBoxContainer/HBoxContainer/NextButton
 
 func _ready():
 	clear()
@@ -146,13 +146,13 @@ func updateImages():
 func updateMainCharacter():
 	if(currentCharacter == null):
 		nameLabel.text = ""
-		nameLabel.self_modulate = Color.white
+		nameLabel.self_modulate = Color.WHITE
 		return
 	
 	var character:Character = GlobalRegistry.getCharacter(currentCharacter)
 	if(character == null):
 		nameLabel.text = "???"
-		nameLabel.self_modulate = Color.white
+		nameLabel.self_modulate = Color.WHITE
 		return
 	nameLabel.text = character.getName()
 	nameLabel.self_modulate = character.getChatColor()

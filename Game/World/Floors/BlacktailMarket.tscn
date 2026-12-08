@@ -25,7 +25,7 @@ roomName = "Corridor"
 roomID = "market_nearmirri"
 roomDescription = "You are following a dark corridor. Red trims follow the slick walls. The main materials are wood and metal with occasional golden accents catching your eye.
 
-Occasionally you meet a painting or two of people that you don't recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
+Occasionally you meet a painting or two of people that you don't _recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
 
 There is a door that leads to Mirri's room here."
 roomColor = 2
@@ -37,7 +37,7 @@ roomName = "Corridor"
 roomID = "market_corridor3"
 roomDescription = "You are following a dark corridor. Red trims follow the slick walls. The main materials are wood and metal with occasional golden accents catching your eye.
 
-Occasionally you meet a painting or two of people that you don't recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
+Occasionally you meet a painting or two of people that you don't _recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
 
 There are doors on both sides of the corridor but all of them seem to be locked."
 roomColor = 2
@@ -49,7 +49,7 @@ roomName = "Corridor"
 roomID = "market_corridor4"
 roomDescription = "You are following a dark corridor. Red trims follow the slick walls. The main materials are wood and metal with occasional golden accents catching your eye.
 
-Occasionally you meet a painting or two of people that you don't recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
+Occasionally you meet a painting or two of people that you don't _recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
 
 The corridor turns here, leading into some kind of big space."
 roomColor = 2
@@ -61,7 +61,7 @@ roomName = "Corridor"
 roomID = "market_corridor2"
 roomDescription = "You are following a dark corridor. Red trims follow the slick walls. The main materials are wood and metal with occasional golden accents catching your eye.
 
-Occasionally you meet a painting or two of people that you don't recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
+Occasionally you meet a painting or two of people that you don't _recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
 
 There are doors on both sides of the corridor but all of them seem to be locked."
 roomColor = 2
@@ -73,7 +73,7 @@ roomName = "Corridor"
 roomID = "market_corridor1"
 roomDescription = "You are following a dark corridor. Red trims follow the slick walls. The main materials are wood and metal with occasional golden accents catching your eye.
 
-Occasionally you meet a painting or two of people that you don't recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
+Occasionally you meet a painting or two of people that you don't _recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
 
 There are doors on both sides of the corridor but all of them seem to be locked."
 roomColor = 2
@@ -85,7 +85,7 @@ roomName = "Corridor end"
 roomID = "market_near_luxe"
 roomDescription = "You are following a dark corridor. Red trims follow the slick walls. The main materials are wood and metal with occasional golden accents catching your eye.
 
-Occasionally you meet a painting or two of people that you don't recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
+Occasionally you meet a painting or two of people that you don't _recognize. The thing that unites them is their fur color, all of them have a black or dark-gray fur pattern.
 
 There is a door at the end of the corridor, this one different from the rest, bigger and more expensive looking."
 canWest = false

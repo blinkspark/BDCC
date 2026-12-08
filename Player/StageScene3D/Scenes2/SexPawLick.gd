@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexPawLick
@@ -69,28 +69,28 @@ func playAnimation(animID, _args = {}):
 		startCumPenis(doll2)
 
 	if(animID == "tease"):
-		state_machine.travel("SexPawLickTease_1-loop")
-		state_machine2.travel("SexPawLickTease_2-loop")
+		state_machine.travel("SexPawLickTease_1")
+		state_machine2.travel("SexPawLickTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SexPawLickInside_1-loop")
-		state_machine2.travel("SexPawLickInside_2-loop")
+		state_machine.travel("SexPawLickInside_1")
+		state_machine2.travel("SexPawLickInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SexPawLick_1-loop")
-		state_machine2.travel("SexPawLick_2-loop")
+		state_machine.travel("SexPawLick_1")
+		state_machine2.travel("SexPawLick_2")
 	if(animID == "fast"):
-		state_machine.travel("SexPawLickFast_1-loop")
-		state_machine2.travel("SexPawLickFast_2-loop")
+		state_machine.travel("SexPawLickFast_1")
+		state_machine2.travel("SexPawLickFast_2")
 	if(animID == "stroketease"):
-		state_machine.travel("SexPawLickStrokeTease_1-loop")
+		state_machine.travel("SexPawLickStrokeTease_1")
 		state_machine2.travel("SexPawLickTease_2-loop 2")
 	if(animID == "strokeinside"):
-		state_machine.travel("SexPawLickStrokeInside_1-loop")
+		state_machine.travel("SexPawLickStrokeInside_1")
 		state_machine2.travel("SexPawLickInside_2-loop 2")
 	if(animID == "strokesex"):
-		state_machine.travel("SexPawLickStroke_1-loop")
+		state_machine.travel("SexPawLickStroke_1")
 		state_machine2.travel("SexPawLick_2-loop 2")
 	if(animID == "strokefast"):
-		state_machine.travel("SexPawLickStrokeFast_1-loop")
+		state_machine.travel("SexPawLickStrokeFast_1")
 		state_machine2.travel("SexPawLickFast_2-loop 2")
 
 

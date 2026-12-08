@@ -39,7 +39,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(_subInfo.getChar().hasBoundArms() || _subInfo.getChar().hasBlockedHands()):
 		return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func startActivity(_args):
 	var itemToUndress:ItemBase = getItemToRemove(getSub())
@@ -119,7 +119,7 @@ func getItemToRemove(character):
 	return RNG.pick(canRemoveItems)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["itemIDToRemove"] = itemIDToRemove
 	data["tick"] = tick
@@ -128,7 +128,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	itemIDToRemove = SAVE.loadVar(data, "itemIDToRemove", "")
 	tick = SAVE.loadVar(data, "tick", 0)

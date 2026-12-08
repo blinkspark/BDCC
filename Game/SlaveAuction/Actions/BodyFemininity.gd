@@ -74,4 +74,4 @@ func getPositiveReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String
 			'A true beauty.',
 		])
 	
-	return .getPositiveReaction(_char, _slaveTraits)
+	return super.getPositiveReaction(_char, _slaveTraits)

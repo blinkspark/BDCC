@@ -2,16 +2,16 @@
 
 [ext_resource path="res://Player/Player3D/DollSkeleton.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/Player3D/Doll3D.gd" type="Script" id=2]
-[ext_resource path="res://Player/Player3D/Particles/cum_lq.png" type="Texture" id=3]
+[ext_resource path="res://Player/Player3D/Particles/cum_lq.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/Player3D/Parts/MyBoneAttachment.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Player/Player3D/Doll3DTooltip.tscn" type="PackedScene" id=5]
 [ext_resource path="res://Player/Player3D/JiggleBone.gd" type="Script" id=6]
 [ext_resource path="res://Player/Player3D/DollSkeleton2.glb" type="PackedScene" id=7]
-[ext_resource path="res://Player/Player3D/Particles/cumsingle_lq.png" type="Texture" id=8]
+[ext_resource path="res://Player/Player3D/Particles/cumsingle_lq.png" type="Texture2D" id=8]
 [ext_resource path="res://Player/Player3D/DollSkeleton3.glb" type="PackedScene" id=9]
 [ext_resource path="res://Player/Player3D/DollSkeletonCombat.glb" type="PackedScene" id=10]
 
-[sub_resource type="SpatialMaterial" id=6]
+[sub_resource type="StandardMaterial3D" id=6]
 flags_transparent = true
 flags_unshaded = true
 params_cull_mode = 2
@@ -22,7 +22,7 @@ albedo_texture = ExtResource( 8 )
 [sub_resource type="Curve" id=7]
 _data = [ Vector2( 0, 0 ), 0.0, -0.0950416, 0, 0, Vector2( 0.0456853, 1 ), 0.0, 0.0, 0, 0, Vector2( 0.765217, 0.990909 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
 
-[sub_resource type="SpatialMaterial" id=4]
+[sub_resource type="StandardMaterial3D" id=4]
 flags_transparent = true
 flags_unshaded = true
 params_cull_mode = 2
@@ -35,31 +35,31 @@ albedo_texture = ExtResource( 3 )
 [sub_resource type="Curve" id=3]
 _data = [ Vector2( 0, 0 ), 0.0, -0.0950416, 0, 0, Vector2( 0.192893, 1 ), 0.0, 0.0, 0, 0, Vector2( 0.765217, 0.990909 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
 
-[node name="Doll3D" type="Spatial"]
+[node name="Doll3D" type="Node3D"]
 script = ExtResource( 2 )
 
 [node name="DollSkeleton" parent="." instance=ExtResource( 1 )]
 unique_name_in_owner = true
 
-[node name="BreastsJiggleBone" type="Spatial" parent="DollSkeleton"]
+[node name="BreastsJiggleBone" type="Node3D" parent="DollSkeleton"]
 script = ExtResource( 6 )
 bone_name = "DeformBreasts"
 stiffness = 0.1
 damping = 0.3
 gravity = Vector3( 0, -1, 0 )
 forward_axis = 1
-skeletonPath = NodePath("../Doll3D/Skeleton")
+skeletonPath = NodePath("../Doll3D/Skeleton3D")
 
-[node name="BellyJiggleBone" type="Spatial" parent="DollSkeleton"]
+[node name="BellyJiggleBone" type="Node3D" parent="DollSkeleton"]
 script = ExtResource( 6 )
 bone_name = "DeformBelly"
 stiffness = 0.2
 damping = 0.3
 gravity = Vector3( 0, -1, 0 )
 forward_axis = 1
-skeletonPath = NodePath("../Doll3D/Skeleton")
+skeletonPath = NodePath("../Doll3D/Skeleton3D")
 
-[node name="ButtJiggleBone" type="Spatial" parent="DollSkeleton"]
+[node name="ButtJiggleBone" type="Node3D" parent="DollSkeleton"]
 script = ExtResource( 6 )
 bone_name = "DeformButt"
 stiffness = 0.15
@@ -67,42 +67,42 @@ damping = 2.0
 gravity = Vector3( 0, -1, 0 )
 forward_axis = 4
 directionVector = Vector3( 0, -1, 0 )
-skeletonPath = NodePath("../Doll3D/Skeleton")
+skeletonPath = NodePath("../Doll3D/Skeleton3D")
 
-[node name="Camera" type="Camera" parent="."]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.141, 50 )
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.141, 50 )
 projection = 1
 size = 10.0
 
-[node name="BoneAttachments" type="Spatial" parent="."]
+[node name="BoneAttachments" type="Node3D" parent="."]
 unique_name_in_owner = true
 
 [node name="HeadBoneAttachment" parent="BoneAttachments" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.097, 7.152, 0 )
-skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton")
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.097, 7.152, 0 )
+skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "Head"
 
 [node name="Doll3DTooltip" parent="BoneAttachments/HeadBoneAttachment" instance=ExtResource( 5 )]
 bodypartID = "head"
 
 [node name="BreastsBoneAttachment" parent="BoneAttachments" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.691565, 5.6924, 0 )
-skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton")
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.691565, 5.6924, 0 )
+skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "Chest"
 
 [node name="Doll3DTooltip" parent="BoneAttachments/BreastsBoneAttachment" instance=ExtResource( 5 )]
 bodypartID = "breasts"
 
 [node name="PenisBoneAttachment" parent="BoneAttachments" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12645, 3.94567, 0 )
-skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton")
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12645, 3.94567, 0 )
+skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "Penis"
 
 [node name="Doll3DTooltip" parent="BoneAttachments/PenisBoneAttachment" instance=ExtResource( 5 )]
 bodypartID = "penis"
 
-[node name="ChastityCumParticles" type="CPUParticles" parent="BoneAttachments/PenisBoneAttachment"]
-transform = Transform( 0.870253, -0.492606, 0, 0.492606, 0.870253, 0, 0, 0, 1, 0.744795, -0.12412, 0 )
+[node name="ChastityCumParticles" type="CPUParticles3D" parent="BoneAttachments/PenisBoneAttachment"]
+transform = Transform3D( 0.870253, -0.492606, 0, 0.492606, 0.870253, 0, 0, 0, 1, 0.744795, -0.12412, 0 )
 material_override = SubResource( 6 )
 emitting = false
 amount = 16
@@ -129,12 +129,12 @@ scale_amount_random = 0.83
 scale_amount_curve = SubResource( 7 )
 
 [node name="PenisTipAttachment" parent="BoneAttachments" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.44485, 3.85235, 0 )
-skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton")
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.44485, 3.85235, 0 )
+skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "Penis3"
 
-[node name="PenisCumParticles" type="CPUParticles" parent="BoneAttachments/PenisTipAttachment"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.059 )
+[node name="PenisCumParticles" type="CPUParticles3D" parent="BoneAttachments/PenisTipAttachment"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.059 )
 material_override = SubResource( 6 )
 emitting = false
 amount = 16
@@ -160,8 +160,8 @@ scale_amount = 2.0
 scale_amount_random = 0.83
 scale_amount_curve = SubResource( 7 )
 
-[node name="PenisCumParticles2" type="CPUParticles" parent="BoneAttachments/PenisTipAttachment"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.059 )
+[node name="PenisCumParticles2" type="CPUParticles3D" parent="BoneAttachments/PenisTipAttachment"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.059 )
 material_override = SubResource( 6 )
 emitting = false
 amount = 16
@@ -188,19 +188,19 @@ scale_amount_random = 0.83
 scale_amount_curve = SubResource( 7 )
 
 [node name="VaginaBoneAttachment" parent="BoneAttachments" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.177234, 3.98406, 0 )
-skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton")
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.177234, 3.98406, 0 )
+skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "Hips"
 
 [node name="Doll3DTooltip" parent="BoneAttachments/VaginaBoneAttachment" instance=ExtResource( 5 )]
 bodypartID = "vagina"
 
 [node name="Doll3DTooltip2" parent="BoneAttachments/VaginaBoneAttachment" instance=ExtResource( 5 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90518, -0.0511401, 0.00700498 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.90518, -0.0511401, 0.00700498 )
 bodypartID = "anus"
 
-[node name="PussyParticles" type="CPUParticles" parent="BoneAttachments/VaginaBoneAttachment"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.083, -0.047, 0 )
+[node name="PussyParticles" type="CPUParticles3D" parent="BoneAttachments/VaginaBoneAttachment"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.083, -0.047, 0 )
 material_override = SubResource( 4 )
 emitting = false
 amount = 4
@@ -221,8 +221,8 @@ scale_amount_curve = SubResource( 3 )
 anim_offset = 1.0
 anim_offset_random = 1.0
 
-[node name="PussyCumInsideParticles" type="CPUParticles" parent="BoneAttachments/VaginaBoneAttachment"]
-transform = Transform( -0.0286021, -7.97858e-08, 0.999591, 0.999591, 1.48775e-07, 0.0286021, -1.50996e-07, 1, 7.54979e-08, 0.335, -0.222, 0 )
+[node name="PussyCumInsideParticles" type="CPUParticles3D" parent="BoneAttachments/VaginaBoneAttachment"]
+transform = Transform3D( -0.0286021, -7.97858e-08, 0.999591, 0.999591, 1.48775e-07, 0.0286021, -1.50996e-07, 1, 7.54979e-08, 0.335, -0.222, 0 )
 material_override = SubResource( 6 )
 emitting = false
 amount = 16
@@ -247,8 +247,8 @@ scale_amount = 2.0
 scale_amount_random = 0.83
 scale_amount_curve = SubResource( 3 )
 
-[node name="AnusParticles" type="CPUParticles" parent="BoneAttachments/VaginaBoneAttachment"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.567, -0.047, 0 )
+[node name="AnusParticles" type="CPUParticles3D" parent="BoneAttachments/VaginaBoneAttachment"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.567, -0.047, 0 )
 material_override = SubResource( 4 )
 emitting = false
 amount = 4
@@ -269,12 +269,12 @@ anim_offset = 1.0
 anim_offset_random = 1.0
 
 [node name="NipplesBoneAttachment" parent="BoneAttachments" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.835279, 5.77813, 0.145566 )
-skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton")
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.835279, 5.77813, 0.145566 )
+skeleton = NodePath("../../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "Nipples"
 
-[node name="NipplesParticles" type="CPUParticles" parent="BoneAttachments/NipplesBoneAttachment"]
-transform = Transform( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0 )
+[node name="NipplesParticles" type="CPUParticles3D" parent="BoneAttachments/NipplesBoneAttachment"]
+transform = Transform3D( 1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0 )
 material_override = SubResource( 4 )
 emitting = false
 amount = 4
@@ -296,7 +296,7 @@ scale_amount_curve = SubResource( 3 )
 anim_offset = 1.0
 anim_offset_random = 1.0
 
-[node name="DollAttachmentZones" type="Spatial" parent="."]
+[node name="DollAttachmentZones" type="Node3D" parent="."]
 unique_name_in_owner = true
 
 [node name="RandomLeakTimer" type="Timer" parent="."]

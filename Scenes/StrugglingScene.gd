@@ -169,7 +169,7 @@ func _run():
 			if(animToPlay != null && animToPlay != ""):
 				playAnimation(StageScene.Solo, animToPlay)
 		
-		var game = minigameScene.instance()
+		var game = minigameScene.instantiate()
 		GM.ui.addFullScreenCustomControl("minigame", game)
 		#GM.ui.addCustomControl("minigame", game)
 		if(OPTIONS.isHardStruggleEnabled()):
@@ -182,7 +182,7 @@ func _run():
 			game.setHasAdvancedPerk(true)
 		
 		game.setDifficulty(restraintData.getLevel())
-		game.connect("minigameCompleted", self, "onMinigameCompleted")
+		game.connect("minigameCompleted", Callable(self, "onMinigameCompleted"))
 		addButton("Give up", "Give up the struggle and lose 10 stamina", "giveupstruggle")
 
 	if(state == "struggleAgainst"):
@@ -468,7 +468,7 @@ func resolveCustomCharacterName(_charID):
 		return "pc"
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["unlockedRestraintID"] = unlockedRestraintID
 	data["actionText"] = actionText
@@ -486,7 +486,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	unlockedRestraintID = SAVE.loadVar(data, "unlockedRestraintID", "")
 	actionText = SAVE.loadVar(data, "actionText", "")

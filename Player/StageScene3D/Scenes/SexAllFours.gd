@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexAllFours
@@ -74,29 +74,29 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("Sex_DoggyTease_1-loop")
-		state_machine2.travel("Sex_DoggyTease_2-loop")
+		state_machine.travel("Sex_DoggyTease_1")
+		state_machine2.travel("Sex_DoggyTease_2")
 	if(animID == "teaseflop"):
-		state_machine.travel("Sex_DoggyFlopTease_1-loop")
-		state_machine2.travel("Sex_DoggyFlopTease_2-loop")
+		state_machine.travel("Sex_DoggyFlopTease_1")
+		state_machine2.travel("Sex_DoggyFlopTease_2")
 	if(animID == "inside"):
-		state_machine.travel("Sex_DoggyInside_1-loop")
-		state_machine2.travel("Sex_DoggyInside_2-loop")
+		state_machine.travel("Sex_DoggyInside_1")
+		state_machine2.travel("Sex_DoggyInside_2")
 	if(animID == "insideflop"):
-		state_machine.travel("Sex_DoggyFlopInside_1-loop")
-		state_machine2.travel("Sex_DoggyFlopInside_2-loop")
+		state_machine.travel("Sex_DoggyFlopInside_1")
+		state_machine2.travel("Sex_DoggyFlopInside_2")
 	if(animID == "sex"):
-		state_machine.travel("Sex_Doggy_1-loop")
-		state_machine2.travel("Sex_Doggy_2-loop")
+		state_machine.travel("Sex_Doggy_1")
+		state_machine2.travel("Sex_Doggy_2")
 	if(animID == "sexflop"):
-		state_machine.travel("Sex_DoggyFlop_1-loop")
-		state_machine2.travel("Sex_DoggyFlop_2-loop")
+		state_machine.travel("Sex_DoggyFlop_1")
+		state_machine2.travel("Sex_DoggyFlop_2")
 	if(animID == "fast"):
-		state_machine.travel("Sex_DoggyFast_1-loop")
-		state_machine2.travel("Sex_DoggyFast_2-loop")
+		state_machine.travel("Sex_DoggyFast_1")
+		state_machine2.travel("Sex_DoggyFast_2")
 	if(animID == "fastflop"):
-		state_machine.travel("Sex_DoggyFlopFast_1-loop")
-		state_machine2.travel("Sex_DoggyFlopFast_2-loop")
+		state_machine.travel("Sex_DoggyFlopFast_1")
+		state_machine2.travel("Sex_DoggyFlopFast_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -117,7 +117,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["onlySub"] = {
 		type = "bool",

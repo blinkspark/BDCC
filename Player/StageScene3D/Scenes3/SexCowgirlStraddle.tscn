@@ -2,27 +2,27 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes3/SexCowgirlStraddle.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=461]
-animation = "SexRideStraddleFast_1-loop"
+animation = "SexRideStraddleFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=462]
-animation = "SexRideStraddleInside_1-loop"
+animation = "SexRideStraddleInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=463]
-animation = "SexRideStraddleTease_1-loop"
+animation = "SexRideStraddleTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=464]
-animation = "SexRideStraddle_1-loop"
+animation = "SexRideStraddle_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=465]
 xfade_time = 0.5
@@ -69,8 +69,8 @@ states/SexRideStraddleTease_1-loop/node = SubResource( 463 )
 states/SexRideStraddleTease_1-loop/position = Vector2( 452, 82 )
 states/SexRideStraddle_1-loop/node = SubResource( 464 )
 states/SexRideStraddle_1-loop/position = Vector2( 643, 195 )
-transitions = [ "SexRideStraddleTease_1-loop", "SexRideStraddleInside_1-loop", SubResource( 465 ), "SexRideStraddleInside_1-loop", "SexRideStraddleTease_1-loop", SubResource( 466 ), "SexRideStraddleTease_1-loop", "SexRideStraddle_1-loop", SubResource( 467 ), "SexRideStraddle_1-loop", "SexRideStraddleTease_1-loop", SubResource( 468 ), "SexRideStraddleTease_1-loop", "SexRideStraddleFast_1-loop", SubResource( 469 ), "SexRideStraddleFast_1-loop", "SexRideStraddleTease_1-loop", SubResource( 470 ), "SexRideStraddleInside_1-loop", "SexRideStraddle_1-loop", SubResource( 471 ), "SexRideStraddle_1-loop", "SexRideStraddleInside_1-loop", SubResource( 472 ), "SexRideStraddleInside_1-loop", "SexRideStraddleFast_1-loop", SubResource( 473 ), "SexRideStraddleFast_1-loop", "SexRideStraddleInside_1-loop", SubResource( 474 ), "SexRideStraddleFast_1-loop", "SexRideStraddle_1-loop", SubResource( 475 ), "SexRideStraddle_1-loop", "SexRideStraddleFast_1-loop", SubResource( 476 ) ]
-start_node = "SexRideStraddleTease_1-loop"
+transitions = [ "SexRideStraddleTease_1", "SexRideStraddleInside_1", SubResource( 465 ), "SexRideStraddleInside_1", "SexRideStraddleTease_1", SubResource( 466 ), "SexRideStraddleTease_1", "SexRideStraddle_1", SubResource( 467 ), "SexRideStraddle_1", "SexRideStraddleTease_1", SubResource( 468 ), "SexRideStraddleTease_1", "SexRideStraddleFast_1", SubResource( 469 ), "SexRideStraddleFast_1", "SexRideStraddleTease_1", SubResource( 470 ), "SexRideStraddleInside_1", "SexRideStraddle_1", SubResource( 471 ), "SexRideStraddle_1", "SexRideStraddleInside_1", SubResource( 472 ), "SexRideStraddleInside_1", "SexRideStraddleFast_1", SubResource( 473 ), "SexRideStraddleFast_1", "SexRideStraddleInside_1", SubResource( 474 ), "SexRideStraddleFast_1", "SexRideStraddle_1", SubResource( 475 ), "SexRideStraddle_1", "SexRideStraddleFast_1", SubResource( 476 ) ]
+start_node = "SexRideStraddleTease_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=448]
 graph_offset = Vector2( -189.156, 41.0513 )
@@ -86,16 +86,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=480]
-animation = "SexRideStraddleFast_2-loop"
+animation = "SexRideStraddleFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=481]
-animation = "SexRideStraddleInside_2-loop"
+animation = "SexRideStraddleInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=482]
-animation = "SexRideStraddleTease_2-loop"
+animation = "SexRideStraddleTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=483]
-animation = "SexRideStraddle_2-loop"
+animation = "SexRideStraddle_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=484]
 xfade_time = 0.5
@@ -142,8 +142,8 @@ states/SexRideStraddleTease_2-loop/node = SubResource( 482 )
 states/SexRideStraddleTease_2-loop/position = Vector2( 449, 51 )
 states/SexRideStraddle_2-loop/node = SubResource( 483 )
 states/SexRideStraddle_2-loop/position = Vector2( 637, 149 )
-transitions = [ "SexRideStraddleTease_2-loop", "SexRideStraddleInside_2-loop", SubResource( 484 ), "SexRideStraddleInside_2-loop", "SexRideStraddleTease_2-loop", SubResource( 485 ), "SexRideStraddleTease_2-loop", "SexRideStraddle_2-loop", SubResource( 486 ), "SexRideStraddle_2-loop", "SexRideStraddleTease_2-loop", SubResource( 487 ), "SexRideStraddleInside_2-loop", "SexRideStraddle_2-loop", SubResource( 488 ), "SexRideStraddle_2-loop", "SexRideStraddleInside_2-loop", SubResource( 489 ), "SexRideStraddleTease_2-loop", "SexRideStraddleFast_2-loop", SubResource( 490 ), "SexRideStraddleFast_2-loop", "SexRideStraddleTease_2-loop", SubResource( 491 ), "SexRideStraddleInside_2-loop", "SexRideStraddleFast_2-loop", SubResource( 492 ), "SexRideStraddleFast_2-loop", "SexRideStraddleInside_2-loop", SubResource( 493 ), "SexRideStraddleFast_2-loop", "SexRideStraddle_2-loop", SubResource( 494 ), "SexRideStraddle_2-loop", "SexRideStraddleFast_2-loop", SubResource( 495 ) ]
-start_node = "SexRideStraddleTease_2-loop"
+transitions = [ "SexRideStraddleTease_2", "SexRideStraddleInside_2", SubResource( 484 ), "SexRideStraddleInside_2", "SexRideStraddleTease_2", SubResource( 485 ), "SexRideStraddleTease_2", "SexRideStraddle_2", SubResource( 486 ), "SexRideStraddle_2", "SexRideStraddleTease_2", SubResource( 487 ), "SexRideStraddleInside_2", "SexRideStraddle_2", SubResource( 488 ), "SexRideStraddle_2", "SexRideStraddleInside_2", SubResource( 489 ), "SexRideStraddleTease_2", "SexRideStraddleFast_2", SubResource( 490 ), "SexRideStraddleFast_2", "SexRideStraddleTease_2", SubResource( 491 ), "SexRideStraddleInside_2", "SexRideStraddleFast_2", SubResource( 492 ), "SexRideStraddleFast_2", "SexRideStraddleInside_2", SubResource( 493 ), "SexRideStraddleFast_2", "SexRideStraddle_2", SubResource( 494 ), "SexRideStraddle_2", "SexRideStraddleFast_2", SubResource( 495 ) ]
+start_node = "SexRideStraddleTease_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=449]
 graph_offset = Vector2( -189.156, 41.0513 )
@@ -162,16 +162,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.544988, 0.528924 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.544988, 0.528924 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.722577, 0.890421, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.722577, 0.890421, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, -0.722577, 0.890421, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, -0.722577, 0.890421, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 448 )

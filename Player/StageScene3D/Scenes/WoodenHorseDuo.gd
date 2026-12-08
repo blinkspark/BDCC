@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.WoodenHorseDuo
@@ -52,23 +52,23 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "idle"):
-		state_machine.travel("WoodenHorseIdle-loop")
+		state_machine.travel("WoodenHorseIdle")
 	if(animID == "lightstruggle"):
-		state_machine.travel("WoodenHorseStruggleLight-loop")
+		state_machine.travel("WoodenHorseStruggleLight")
 	if(animID == "struggle"):
-		state_machine.travel("WoodenHorseStruggle-loop")
+		state_machine.travel("WoodenHorseStruggle")
 
 	if(_args.has("npcAction")):
 		var npcAnimID = _args["npcAction"]
 
 		if(npcAnimID == "idle"):
-			state_machine2.travel("WoodenHorseIdle-loop")
+			state_machine2.travel("WoodenHorseIdle")
 		if(npcAnimID == "lightstruggle"):
-			state_machine2.travel("WoodenHorseStruggleLight-loop")
+			state_machine2.travel("WoodenHorseStruggleLight")
 		if(npcAnimID == "struggle"):
-			state_machine2.travel("WoodenHorseStruggle-loop")
+			state_machine2.travel("WoodenHorseStruggle")
 	else:
-		state_machine2.travel("WoodenHorseIdle-loop")
+		state_machine2.travel("WoodenHorseIdle")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -89,7 +89,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["npcAction"] = {
 		type = "action",

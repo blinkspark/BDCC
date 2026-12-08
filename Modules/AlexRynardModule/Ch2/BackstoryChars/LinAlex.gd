@@ -4,11 +4,11 @@ func _init():
 	id = "lin_alex"
 	
 	pickedSkin="WildSkin"
-	pickedSkinRColor=Color("ffc3671c")
-	pickedSkinGColor=Color("ffffc898")
-	pickedSkinBColor=Color("ff97431c")
+	pickedSkinRColor=Color("#c3671cff")
+	pickedSkinGColor=Color("#ffc898ff")
+	pickedSkinBColor=Color("#97431cff")
 	npcSkinData={
-	"hair": {"r": Color("ff000000"),"g": Color("ff152054"),"b": Color("ff1e2d70"),},
+	"hair": {"r": Color("#000000ff"),"g": Color("#152054ff"),"b": Color("#1e2d70ff"),},
 	"tail": {"skin": "TaviSkin",},
 	}
 	

@@ -99,7 +99,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(usedBodypart == BodypartSlot.Anus && !_domInfo.getChar().hasReachableAnus()):
 		return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func isActivityImpossibleShouldStop() -> bool:
 	if(!getSub().hasReachablePenis() && !getSub().isWearingStrapon()):
@@ -918,7 +918,7 @@ func doJoinAction(_sexInfo:SexInfoBase, _args):
 	
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["waitTimer"] = waitTimer
 	data["currentPose"] = currentPose
@@ -927,7 +927,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	waitTimer = SAVE.loadVar(data, "waitTimer", 0)
 	currentPose = SAVE.loadVar(data, "currentPose", "")

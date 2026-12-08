@@ -17,7 +17,7 @@ func _run():
 		for item in items:
 			itemNames.append(item.getVisibleName())
 		say("Items in the stash:\n")
-		say(Util.join(itemNames, ", "))
+		itemNames, ", ".join(say(Util))
 		say("\n\n")
 		
 		items = GM.pc.getInventory().getAllItems()
@@ -25,7 +25,7 @@ func _run():
 		for item in items:
 			itemNames.append(item.getVisibleName())
 		say("Your items:\n")
-		say(Util.join(itemNames, ", "))
+		itemNames, ", ".join(say(Util))
 		
 		addButton("Stash item", "Hide an item", "hideitemmenu")
 		addButton("Take item", "Take an item", "takeitemmenu")
@@ -38,21 +38,21 @@ func _run():
 			credsItem.setAmount(GM.pc.getCredits())
 			theItems.append(credsItem)
 		
-		var inventory = inventoryScreenScene.instance()
+		var inventory = inventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setItems(theItems, "stash")
-		var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
-		var _ok3 = inventory.connect("onInteractWithGroup", self, "onInventoryItemGroupInteracted")
+		var _ok = inventory.connect("onItemSelected", Callable(self, "onInventoryItemSelected"))
+		var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
+		var _ok3 = inventory.connect("onInteractWithGroup", Callable(self, "onInventoryItemGroupInteracted"))
 		addButton("Back", "Go back", "")
 	
 	if(state == "takeitemmenu"):
-		var inventory = inventoryScreenScene.instance()
+		var inventory = inventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setItems(GlobalRegistry.getCharacter("playerstash").getInventory().getAllItems(), "take")
-		var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
-		var _ok3 = inventory.connect("onInteractWithGroup", self, "onInventoryItemGroupInteracted")
+		var _ok = inventory.connect("onItemSelected", Callable(self, "onInventoryItemSelected"))
+		var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
+		var _ok3 = inventory.connect("onInteractWithGroup", Callable(self, "onInventoryItemGroupInteracted"))
 		addButton("Back", "Go back", "")
 
 func _react(_action: String, _args):

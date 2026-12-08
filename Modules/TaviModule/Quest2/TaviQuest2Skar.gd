@@ -12,7 +12,7 @@ func _run():
 	if(state == ""):
 		saynn("The captain’s office is in sight. But the door is guarded by one of the guards, clearly a wolf. But you notice that his appearance is quite unique.")
 
-		saynn("Light brown fur, black hair gathered into a careful ponytail, strong build and a medium height, about 1.7 meters tall. What intrigues you is his massive amount of prosthetics, his eyes seem to be fully replaced with white digital irises, the red glowing sclera around them gives the guy a very mean look, his lower jaw is replaced with a bulky angular prosthetic and his arms look like they are armored but they’re actually replaced too. Otherwise he is wearing a set of default guard armor and equipment.")
+		saynn("Light3D brown fur, black hair gathered into a careful ponytail, strong build and a medium height, about 1.7 meters tall. What intrigues you is his massive amount of prosthetics, his eyes seem to be fully replaced with white digital irises, the red glowing sclera around them gives the guy a very mean look, his lower jaw is replaced with a bulky angular prosthetic and his arms look like they are armored but they’re actually replaced too. Otherwise he is wearing a set of default guard armor and equipment.")
 
 		saynn("He stands in the way and has clearly noticed you. Though he is not doing much about it, he is just standing still with his arms crossed, probably waiting for you to do the first move.")
 

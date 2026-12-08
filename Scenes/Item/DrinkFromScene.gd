@@ -35,7 +35,7 @@ func _reactInit():
 			extraMessages.append(swallowData["text"])
 	
 	fluids.transferTo(GM.pc.getBodypart(BodypartSlot.Head), 1.0)
-	savedEffects = Util.join(extraMessages, " ")
+	savedEffects = extraMessages, " ".join(Util)
 
 func _run():
 	if(state == ""):
@@ -63,7 +63,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["uniqueItemID"] = uniqueItemID
 	data["savedEffects"] = savedEffects
@@ -71,7 +71,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	uniqueItemID = SAVE.loadVar(data, "uniqueItemID", "")
 	savedEffects = SAVE.loadVar(data, "savedEffects", "")

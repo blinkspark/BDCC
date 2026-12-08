@@ -1,7 +1,7 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var doll = $Doll3D
 
 var savedAnim = ""
 
@@ -35,7 +35,7 @@ func playAnimation(animID, _args = {}):
 	savedAnim = animID
 	var state_machine = animationTree["parameters/StateMachine/playback"]
 	if(animID == "plow"):
-		state_machine.travel("YogaPlow-loop")
+		state_machine.travel("YogaPlow")
 	else:
 		Log.printerr("Action "+str(animID)+" is not found for stage "+str(id))
 

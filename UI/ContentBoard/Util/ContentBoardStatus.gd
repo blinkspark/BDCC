@@ -12,15 +12,15 @@ const Unavailable := 7
 const Completedish := 8
 
 const StatusToColor:Dictionary = {
-	Unknown: Color.red,
-	ConditionsNotMet: Color.orange,
-	NotStarted: Color.lightblue,
-	InProgress: Color.yellow,
-	Completed: Color.green,
-	Impossible: Color.firebrick,
-	Cancelled: Color.darkgray,
-	Unavailable: Color.gray,
-	Completedish: Color.green,
+	Unknown: Color.RED,
+	ConditionsNotMet: Color.ORANGE,
+	NotStarted: Color.LIGHT_BLUE,
+	InProgress: Color.YELLOW,
+	Completed: Color.GREEN,
+	Impossible: Color.FIREBRICK,
+	Cancelled: Color.DARK_GRAY,
+	Unavailable: Color.GRAY,
+	Completedish: Color.GREEN,
 }
 const StatusToText:Dictionary = {
 	Unknown: "Unknown",
@@ -35,7 +35,7 @@ const StatusToText:Dictionary = {
 }
 
 static func getColor(_status:int) -> Color:
-	return StatusToColor.get(_status, Color.red)
+	return StatusToColor.get(_status, Color.RED)
 
 static func getText(_status:int) -> String:
 	return StatusToText.get(_status, "Impossible")

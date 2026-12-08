@@ -1,14 +1,14 @@
 [gd_scene load_steps=13 format=2]
 
-[ext_resource path="res://Fonts/Titillium-Regular.otf" type="DynamicFontData" id=1]
+[ext_resource path="res://Fonts/Titillium-Regular.otf" type="FontFile" id=1]
 [ext_resource path="res://Game/UI/CharacterPanel/CharacterPanel.gd" type="Script" id=2]
 [ext_resource path="res://UI/StatusEffectsPanel/StatusEffectsPanel.tscn" type="PackedScene" id=3]
 [ext_resource path="res://UI/LabeledProgressBar.tscn" type="PackedScene" id=4]
 
-[sub_resource type="DynamicFontData" id=12]
+[sub_resource type="FontFile" id=12]
 font_path = "res://Fonts/SourceCodePro/SourceCodePro-Regular.otf"
 
-[sub_resource type="DynamicFont" id=7]
+[sub_resource type="FontFile" id=7]
 size = 28
 outline_size = 2
 outline_color = Color( 0, 0, 0, 1 )
@@ -19,27 +19,27 @@ fallback/0 = SubResource( 12 )
 
 [sub_resource type="Gradient" id=10]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.172549, 0.345098, 0.545098, 1, 0.172549, 0.345098, 0.545098, 1 )
+colors = PackedColorArray( 0.172549, 0.345098, 0.545098, 1, 0.172549, 0.345098, 0.545098, 1 )
 
 [sub_resource type="Gradient" id=8]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.545098, 0.172549, 0.313726, 1, 0.352941, 0, 0.921569, 1 )
+colors = PackedColorArray( 0.545098, 0.172549, 0.313726, 1, 0.352941, 0, 0.921569, 1 )
 
 [sub_resource type="Gradient" id=13]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.545098, 0.172549, 0.313726, 1, 0.352941, 0, 0.921569, 1 )
+colors = PackedColorArray( 0.545098, 0.172549, 0.313726, 1, 0.352941, 0, 0.921569, 1 )
 
 [sub_resource type="Gradient" id=9]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.270588, 0.172549, 0.545098, 1, 0.678431, 0, 0.870588, 1 )
+colors = PackedColorArray( 0.270588, 0.172549, 0.545098, 1, 0.678431, 0, 0.870588, 1 )
 
 [sub_resource type="Gradient" id=14]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.270588, 0.172549, 0.545098, 1, 0.678431, 0, 0.870588, 1 )
+colors = PackedColorArray( 0.270588, 0.172549, 0.545098, 1, 0.678431, 0, 0.870588, 1 )
 
 [sub_resource type="Gradient" id=11]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.172549, 0.345098, 0.545098, 1, 0.172549, 0.345098, 0.545098, 1 )
+colors = PackedColorArray( 0.172549, 0.345098, 0.545098, 1, 0.172549, 0.345098, 0.545098, 1 )
 
 [node name="CharacterPanel" type="VBoxContainer"]
 anchor_right = 1.0
@@ -48,18 +48,18 @@ size_flags_horizontal = 3
 script = ExtResource( 2 )
 
 [node name="NameLabel" type="Label" parent="."]
-margin_right = 1280.0
-margin_bottom = 28.0
-custom_fonts/font = SubResource( 7 )
+offset_right = 1280.0
+offset_bottom = 28.0
+theme_override_fonts/font = SubResource( 7 )
 text = "Character name"
 autowrap = true
 
 [node name="LevelBar" parent="." instance=ExtResource( 4 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 32.0
-margin_right = 1280.0
-margin_bottom = 48.0
+offset_top = 32.0
+offset_right = 1280.0
+offset_bottom = 48.0
 mouse_filter = 2
 colorGradient = SubResource( 10 )
 propertyName = "Level"
@@ -67,9 +67,9 @@ propertyName = "Level"
 [node name="PainBar" parent="." instance=ExtResource( 4 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 52.0
-margin_right = 1280.0
-margin_bottom = 68.0
+offset_top = 52.0
+offset_right = 1280.0
+offset_bottom = 68.0
 mouse_filter = 2
 colorGradient = SubResource( 8 )
 propertyName = "Pain"
@@ -77,25 +77,25 @@ propertyName = "Pain"
 [node name="ConsciousnessBar" parent="." instance=ExtResource( 4 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 72.0
-margin_right = 1280.0
-margin_bottom = 88.0
+offset_top = 72.0
+offset_right = 1280.0
+offset_bottom = 88.0
 mouse_filter = 2
 colorGradient = SubResource( 13 )
 propertyName = "Consciousness"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
-margin_top = 92.0
-margin_right = 1280.0
-margin_bottom = 108.0
+offset_top = 92.0
+offset_right = 1280.0
+offset_bottom = 108.0
 mouse_filter = 2
 size_flags_horizontal = 3
 
 [node name="LustBar" parent="HBoxContainer" instance=ExtResource( 4 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_right = 638.0
-margin_bottom = 16.0
+offset_right = 638.0
+offset_bottom = 16.0
 mouse_filter = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -105,9 +105,9 @@ propertyName = "Lust"
 [node name="ArousalBar" parent="HBoxContainer" instance=ExtResource( 4 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_left = 642.0
-margin_right = 1280.0
-margin_bottom = 16.0
+offset_left = 642.0
+offset_right = 1280.0
+offset_bottom = 16.0
 mouse_filter = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -117,9 +117,9 @@ propertyName = "Arousal"
 [node name="StaminaBar" parent="." instance=ExtResource( 4 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 112.0
-margin_right = 1280.0
-margin_bottom = 128.0
+offset_top = 112.0
+offset_right = 1280.0
+offset_bottom = 128.0
 mouse_filter = 2
 colorGradient = SubResource( 11 )
 propertyName = "Stamina"
@@ -127,9 +127,9 @@ propertyName = "Stamina"
 [node name="StatusEffectsPanel" parent="." instance=ExtResource( 3 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 132.0
-margin_right = 1280.0
-margin_bottom = 132.0
-rect_min_size = Vector2( 0, 0 )
+offset_top = 132.0
+offset_right = 1280.0
+offset_bottom = 132.0
+custom_minimum_size = Vector2( 0, 0 )
 mouse_filter = 1
 showTooltipBelow = true

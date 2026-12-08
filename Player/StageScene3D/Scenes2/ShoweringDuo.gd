@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.ShoweringDuo
@@ -61,11 +61,11 @@ func playAnimation(animID, _args = {}):
 	
 	if(_args.has("noShower") && _args["noShower"]):
 		$Sprite3D3.visible = false
-		$CPUParticles.visible = false
+		$CPUParticles3D.visible = false
 		$Sprite3D2.visible = false
 	else:
 		$Sprite3D3.visible = true
-		$CPUParticles.visible = true
+		$CPUParticles3D.visible = true
 		$Sprite3D2.visible = true
 	
 	updateSubAnims()
@@ -74,20 +74,20 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("ShoweringDuoTease_1-loop")
-		state_machine2.travel("ShoweringDuoTease_2-loop")
+		state_machine.travel("ShoweringDuoTease_1")
+		state_machine2.travel("ShoweringDuoTease_2")
 	if(animID == "shower"):
-		state_machine.travel("ShoweringDuo_1-loop")
-		state_machine2.travel("ShoweringDuo_2-loop")
+		state_machine.travel("ShoweringDuo_1")
+		state_machine2.travel("ShoweringDuo_2")
 	if(animID == "stroke"):
-		state_machine.travel("ShoweringDuoStroke_1-loop")
-		state_machine2.travel("ShoweringDuoStroke_2-loop")
+		state_machine.travel("ShoweringDuoStroke_1")
+		state_machine2.travel("ShoweringDuoStroke_2")
 	if(animID == "rub"):
-		state_machine.travel("ShoweringDuoRub_1-loop")
-		state_machine2.travel("ShoweringDuoRub_2-loop")
+		state_machine.travel("ShoweringDuoRub_1")
+		state_machine2.travel("ShoweringDuoRub_2")
 	if(animID == "teasehug"):
-		state_machine.travel("ShoweringDuoTease_1-loop")
-		state_machine2.travel("ShoweringDuo_2-loop")
+		state_machine.travel("ShoweringDuoTease_1")
+		state_machine2.travel("ShoweringDuo_2")
 		
 
 func canTransitionTo(_actionID, _args = []):
@@ -109,7 +109,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["noShower"] = {
 		type = "bool",

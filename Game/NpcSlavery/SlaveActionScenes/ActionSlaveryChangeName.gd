@@ -40,7 +40,7 @@ func _run():
 		addButton("Back", "Go back", "endthescene")
 	
 	if(state == "pick_chatcolor"):
-		var colorPicker = colorPickerScene.instance()
+		var colorPicker = colorPickerScene.instantiate()
 		GM.ui.addFullScreenCustomControl("colorpicker", colorPicker)
 		colorPicker.setCurrentColor(npc.getChatColor())
 			
@@ -53,7 +53,7 @@ func _run():
 		
 		var textBox:LineEdit = addTextbox("npc_name")
 		textBox.text = npc.getName()
-		var _ok = textBox.connect("text_entered", self, "onNameTextBoxEnterPressed")
+		var _ok = textBox.connect("text_submitted", Callable(self, "onNameTextBoxEnterPressed"))
 		
 		addButton("Confirm", "Change the name", "do_pick_name")
 		addButton("Cancel", "You changed your mind", "")
@@ -157,14 +157,14 @@ func setSlaveDescTo(newname:String):
 	return true
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["npcID"] = npcID
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	npcID = SAVE.loadVar(data, "npcID", "")
 	npc = GlobalRegistry.getCharacter(npcID)

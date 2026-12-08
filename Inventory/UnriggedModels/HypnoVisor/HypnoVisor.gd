@@ -1,4 +1,4 @@
-extends Spatial
+extends Node3D
 
 var tween1
 var tween2
@@ -12,7 +12,7 @@ func tweenModuleTo(theSprite:Sprite3D, targetColor:Color, howLong, theTween, cal
 		theTween.kill()
 	theTween = create_tween()
 	theTween.tween_property(theSprite, "modulate", targetColor, howLong).set_delay(0.5)
-	theTween.tween_callback(self, callbackfunc)
+	theTween.tween_callback(Callable(self, callbackfunc))
 
 func randomColorTween():
 	tweenModuleTo($Lines1, Color.from_hsv(RNG.randf_range(0.0, 1.0), 1.0, 1.0), RNG.randf_range(0.5, 1.5), tween1, "randomColorTween")

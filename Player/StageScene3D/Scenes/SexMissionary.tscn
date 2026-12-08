@@ -2,27 +2,27 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/SexMissionary.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=35]
-animation = "Sex_MissionaryFast_1-loop"
+animation = "Sex_MissionaryFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=53]
-animation = "Sex_MissionaryInside_1-loop"
+animation = "Sex_MissionaryInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=36]
-animation = "Sex_MissionaryTease_1-loop"
+animation = "Sex_MissionaryTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=37]
-animation = "Sex_Missionary_1-loop"
+animation = "Sex_Missionary_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=40]
 xfade_time = 0.5
@@ -51,8 +51,8 @@ states/Sex_MissionaryTease_1-loop/node = SubResource( 36 )
 states/Sex_MissionaryTease_1-loop/position = Vector2( 285, 0 )
 states/Sex_Missionary_1-loop/node = SubResource( 37 )
 states/Sex_Missionary_1-loop/position = Vector2( 285, 140 )
-transitions = [ "Sex_Missionary_1-loop", "Sex_MissionaryFast_1-loop", SubResource( 40 ), "Sex_MissionaryFast_1-loop", "Sex_Missionary_1-loop", SubResource( 41 ), "Sex_MissionaryTease_1-loop", "Sex_MissionaryInside_1-loop", SubResource( 54 ), "Sex_MissionaryInside_1-loop", "Sex_MissionaryTease_1-loop", SubResource( 55 ), "Sex_MissionaryInside_1-loop", "Sex_Missionary_1-loop", SubResource( 56 ), "Sex_Missionary_1-loop", "Sex_MissionaryInside_1-loop", SubResource( 57 ) ]
-start_node = "Sex_MissionaryTease_1-loop"
+transitions = [ "Sex_Missionary_1", "Sex_MissionaryFast_1", SubResource( 40 ), "Sex_MissionaryFast_1", "Sex_Missionary_1", SubResource( 41 ), "Sex_MissionaryTease_1", "Sex_MissionaryInside_1", SubResource( 54 ), "Sex_MissionaryInside_1", "Sex_MissionaryTease_1", SubResource( 55 ), "Sex_MissionaryInside_1", "Sex_Missionary_1", SubResource( 56 ), "Sex_Missionary_1", "Sex_MissionaryInside_1", SubResource( 57 ) ]
+start_node = "Sex_MissionaryTease_1"
 graph_offset = Vector2( -90, -75 )
 
 [sub_resource type="AnimationNodeBlendTree" id=43]
@@ -69,16 +69,16 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=45]
-animation = "Sex_MissionaryFast_2-loop"
+animation = "Sex_MissionaryFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=58]
-animation = "Sex_MissionaryTease_2-loop"
+animation = "Sex_MissionaryTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=46]
-animation = "Sex_MissionaryTease_2-loop"
+animation = "Sex_MissionaryTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=47]
-animation = "Sex_Missionary_2-loop"
+animation = "Sex_Missionary_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=50]
 xfade_time = 0.5
@@ -107,8 +107,8 @@ states/Sex_MissionaryTease_2-loop/node = SubResource( 46 )
 states/Sex_MissionaryTease_2-loop/position = Vector2( 247, 30 )
 states/Sex_Missionary_2-loop/node = SubResource( 47 )
 states/Sex_Missionary_2-loop/position = Vector2( 247, 166 )
-transitions = [ "Sex_Missionary_2-loop", "Sex_MissionaryFast_2-loop", SubResource( 50 ), "Sex_MissionaryFast_2-loop", "Sex_Missionary_2-loop", SubResource( 51 ), "Sex_MissionaryTease_2-loop", "Sex_MissionaryInside_2-loop", SubResource( 59 ), "Sex_MissionaryInside_2-loop", "Sex_MissionaryTease_2-loop", SubResource( 60 ), "Sex_Missionary_2-loop", "Sex_MissionaryInside_2-loop", SubResource( 61 ), "Sex_MissionaryInside_2-loop", "Sex_Missionary_2-loop", SubResource( 62 ) ]
-start_node = "Sex_MissionaryTease_2-loop"
+transitions = [ "Sex_Missionary_2", "Sex_MissionaryFast_2", SubResource( 50 ), "Sex_MissionaryFast_2", "Sex_Missionary_2", SubResource( 51 ), "Sex_MissionaryTease_2", "Sex_MissionaryInside_2", SubResource( 59 ), "Sex_MissionaryInside_2", "Sex_MissionaryTease_2", SubResource( 60 ), "Sex_Missionary_2", "Sex_MissionaryInside_2", SubResource( 61 ), "Sex_MissionaryInside_2", "Sex_Missionary_2", SubResource( 62 ) ]
+start_node = "Sex_MissionaryTease_2"
 graph_offset = Vector2( -186, -125 )
 
 [sub_resource type="AnimationNodeBlendTree" id=44]
@@ -128,7 +128,7 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
@@ -136,7 +136,7 @@ region_rect = Rect2( 1, 1, 1022, 62 )
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 43 )

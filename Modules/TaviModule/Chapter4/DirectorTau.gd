@@ -6,11 +6,11 @@ func _init():
 	disableSerialization = true
 	
 	pickedSkin="HumanSkin"
-	pickedSkinRColor=Color("ffdbb3a2")
-	pickedSkinGColor=Color("ff9c544f")
-	pickedSkinBColor=Color("ff9c544f")
+	pickedSkinRColor=Color("#dbb3a2ff")
+	pickedSkinGColor=Color("#9c544fff")
+	pickedSkinBColor=Color("#9c544fff")
 	npcSkinData={
-	"hair": {"r": Color("ffffffff"),"g": Color("ffd3d3d3"),"b": Color("ffa9a9a9"),},
+	"hair": {"r": Color("#ffffffff"),"g": Color("#d3d3d3ff"),"b": Color("#a9a9a9ff"),},
 	}
 	
 func _getName():

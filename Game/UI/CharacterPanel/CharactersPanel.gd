@@ -2,7 +2,7 @@ extends VBoxContainer
 
 var characterPanelScane = preload("res://Game/UI/CharacterPanel/CharacterPanelSmall.tscn")
 var addedCharacters: Dictionary = {}
-onready var charactersBox = $ScrollContainer/CharactersBox
+@onready var charactersBox = $ScrollContainer/CharactersBox
 
 func _ready():
 	clear()
@@ -11,11 +11,11 @@ func addCharacter(charID: String):
 	if(addedCharacters.has(charID)):
 		return
 	
-	var panel = characterPanelScane.instance()
+	var panel = characterPanelScane.instantiate()
 	charactersBox.add_child(panel)
 	panel.setCharacterID(charID)
-	panel.connect("mouse_entered", self, "onCharacterMouseEntered", [panel])
-	panel.connect("mouse_exited", self, "onCharacterMouseExited")
+	panel.connect("mouse_entered", Callable(self, "onCharacterMouseEntered").bind(panel))
+	panel.connect("mouse_exited", Callable(self, "onCharacterMouseExited"))
 	
 	addedCharacters[charID] = panel
 	

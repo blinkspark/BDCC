@@ -81,7 +81,7 @@ func getPositiveReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String
 			'The bigger, the better.',
 		])
 	
-	return .getPositiveReaction(_char, _slaveTraits)
+	return super.getPositiveReaction(_char, _slaveTraits)
 
 func getNegativeReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String:
 	if(_slaveTraits.has("PenisSmall") && _slaveTraits["PenisSmall"] > 0.0):
@@ -111,7 +111,7 @@ func getNegativeReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String
 			'Looks impressive, but that’s not what I need in a slave.',
 		])
 	
-	return .getNegativeReaction(_char, _slaveTraits)
+	return super.getNegativeReaction(_char, _slaveTraits)
 
 func getSlaveReaction(_char:BaseCharacter, _reactionType) -> String:
 	if(_reactionType == AuctionSlaveReaction.Obedient):

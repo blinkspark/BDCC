@@ -20,7 +20,7 @@ func _run():
 
 		saynn("[say=elizaMom]I'm starting to think that this was a mistake.[/say]")
 
-		saynn("A slightly raspy voice, a streaks of dignified silver in her fur and hair, official clothes.. the woman near Eliza is radiating sheer levels of authority that makes even the nurses try to stay away. Near her are two guards.. ones that you don't recognize.")
+		saynn("A slightly raspy voice, a streaks of dignified silver in her fur and hair, official clothes.. the woman near Eliza is radiating sheer levels of authority that makes even the nurses try to stay away. Near her are two guards.. ones that you don't _recognize.")
 
 		saynn("[say=eliza]But Mom![/say]")
 

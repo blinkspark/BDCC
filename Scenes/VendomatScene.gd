@@ -48,7 +48,7 @@ func updateSellingItems():
 		}
 		sortedItemsIds.append(itemID)
 		finalSellingItemsObjects.append(itemObject)
-	sortedItemsIds.sort_custom(self, "sort_stock")	
+	sortedItemsIds.sort_custom(Callable(self, "sort_stock"))	
 	
 func sort_stock(a, b):
 	if sellItemsData[a]["price"] < sellItemsData[b]["price"]:
@@ -67,21 +67,21 @@ func _run():
 		addButton("Step away", "Step away from the machine", "endthescene")
 	
 	if(state == "buymenu"):
-		var inventory = inventoryScreenScene.instance()
+		var inventory = inventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setItems(finalSellingItemsObjects, "buy")
-		var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
+		var _ok = inventory.connect("onItemSelected", Callable(self, "onInventoryItemSelected"))
+		var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
 
 		addButton("Back", "Don't buy anything", "")
 
 	if(state == "sellmenu"):
-		var inventory = inventoryScreenScene.instance()
+		var inventory = inventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setItems(GM.pc.getInventory().getAllSellableItems(), "sell")
-		var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
-		var _ok3 = inventory.connect("onInteractWithGroup", self, "onInventoryItemGroupInteracted")
+		var _ok = inventory.connect("onItemSelected", Callable(self, "onInventoryItemSelected"))
+		var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
+		var _ok3 = inventory.connect("onInteractWithGroup", Callable(self, "onInventoryItemGroupInteracted"))
 
 		addButton("Back", "Don't sell anything", "")
 		
@@ -168,14 +168,14 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["lockedInto"] = lockedInto
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	lockedInto = SAVE.loadVar(data, "lockedInto", false)
 	

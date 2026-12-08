@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 var altState = ""
 
@@ -65,16 +65,16 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("BreastFeedingTease_1-loop")
-		state_machine2.travel("BreastFeedingTease_2-loop")
+		state_machine.travel("BreastFeedingTease_1")
+		state_machine2.travel("BreastFeedingTease_2")
 		altState = "t"
 	if(animID == "feed"):
 		state_machine.travel("Feeding")
 		state_machine2.travel("Feeding")
 		altState = "t"
 	if(animID == "teasealt"):
-		state_machine.travel("BreastFeedingAltTease_1-loop")
-		state_machine2.travel("BreastFeedingAltTease_2-loop")
+		state_machine.travel("BreastFeedingAltTease_1")
+		state_machine2.travel("BreastFeedingAltTease_2")
 		altState = "alt"
 	if(animID == "feedalt"):
 		state_machine.travel("FeedingAlt")

@@ -21,7 +21,7 @@ var cells: Dictionary = {}
 var roomDict: Dictionary = {}
 var floorDict: Dictionary = {}
 const gridsize = 64
-onready var camera = $Camera2D
+@onready var camera = $Camera2D
 var highlightedRoom: Node2D
 var lastAimedRoomID = null
 
@@ -30,7 +30,7 @@ var entities:Dictionary = {}
 var missionRooms:Array = []
 
 var roomConnectionScene = preload("res://Game/World/RoomConnection.tscn")
-onready var worldFloorScene = load("res://Game/World/WorldFloor.tscn")
+@onready var worldFloorScene = load("res://Game/World/WorldFloor.tscn")
 var worldPawnScene = preload("res://Game/World/WorldPawn.tscn")
 var worldEntityScene = preload("res://Game/World/WorldEntity.tscn")
 
@@ -135,7 +135,7 @@ func addRoom(floorID:String, roomID:String, roomPosition:Vector2, roomData:Dicti
 	
 	if(roomScene == null):
 		roomScene = load("res://Game/World/GameRoom.tscn")
-	var newCell = roomScene.instance()
+	var newCell = roomScene.instantiate()
 	floorObject.add_child(newCell)
 	newCell.global_position = mapRoomPos
 	
@@ -173,7 +173,7 @@ func clearFloor(floorID:String):
 
 func addTransitions(floorIDs:Array = []):
 	#Util.delete_children(connections)
-	if(floorIDs.empty()):
+	if(floorIDs.is_empty()):
 		floorIDs = cells.keys()
 	
 	for floorid in floorIDs:
@@ -188,7 +188,7 @@ func addTransitions(floorIDs:Array = []):
 			
 			if(canGo(floorid, pos, Direction.EAST)):
 				#print("ADD TRANSITION FROM "+str(pos)+" TO EAST")
-				var transitionLine = roomConnectionScene.instance()
+				var transitionLine = roomConnectionScene.instantiate()
 				_room.add_child(transitionLine)
 				transitionLine.global_position = (pos + Vector2(0.5, 0))*gridsize
 				
@@ -199,7 +199,7 @@ func addTransitions(floorIDs:Array = []):
 				
 			if(canGo(floorid, pos, Direction.SOUTH)):
 				#print("ADD TRANSITION FROM "+str(pos)+" TO SOUTH")
-				var transitionLine = roomConnectionScene.instance()
+				var transitionLine = roomConnectionScene.instantiate()
 				transitionLine.rotation_degrees = 90
 				_room.add_child(transitionLine)
 				transitionLine.global_position = (pos + Vector2(0, 0.5))*gridsize
@@ -223,9 +223,9 @@ func _ready():
 	var mapFloors = GlobalRegistry.getMapFloors()
 	for mapID in mapFloors:
 		var mapPath = mapFloors[mapID]
-		var mapObject = load(mapPath).instance()
+		var mapObject = load(mapPath).instantiate()
 		
-		var newWorldFloor = worldFloorScene.instance()
+		var newWorldFloor = worldFloorScene.instantiate()
 		newWorldFloor.id = mapID
 		
 		add_child(newWorldFloor)
@@ -361,12 +361,12 @@ func zoomReset():
 	camera.zoom = Vector2(1.0, 1.0)
 	updateDarknessSize()
 
-onready var darkness_control = $CanvasLayer/DarknessControl
-onready var d_center = $CanvasLayer/DarknessControl/DCenter
-onready var d_top = $CanvasLayer/DarknessControl/DTop
-onready var d_bottom = $CanvasLayer/DarknessControl/DBottom
-onready var d_left = $CanvasLayer/DarknessControl/DLeft
-onready var d_right = $CanvasLayer/DarknessControl/DRight
+@onready var darkness_control = $CanvasLayer/DarknessControl
+@onready var d_center = $CanvasLayer/DarknessControl/DCenter
+@onready var d_top = $CanvasLayer/DarknessControl/DTop
+@onready var d_bottom = $CanvasLayer/DarknessControl/DBottom
+@onready var d_left = $CanvasLayer/DarknessControl/DLeft
+@onready var d_right = $CanvasLayer/DarknessControl/DRight
 
 func setDarknessVisible(vis):
 	darkness_control.visible = vis
@@ -379,15 +379,15 @@ func setDarknessSize(darknessSize):
 func updateDarknessSize():
 	var darknessSize:float = savedDarknessSize * 2.0 / max(camera.zoom.x, 0.1)
 	
-	d_center.margin_left = -darknessSize
-	d_center.margin_top = -darknessSize
-	d_center.margin_right = darknessSize
-	d_center.margin_bottom = darknessSize
+	d_center.offset_left = -darknessSize
+	d_center.offset_top = -darknessSize
+	d_center.offset_right = darknessSize
+	d_center.offset_bottom = darknessSize
 
-	d_top.margin_bottom = -darknessSize + 0.5
-	d_bottom.margin_top = darknessSize - 0.5
-	d_left.margin_right = -darknessSize + 0.5
-	d_right.margin_left = darknessSize - 0.5
+	d_top.offset_bottom = -darknessSize + 0.5
+	d_bottom.offset_top = darknessSize - 0.5
+	d_left.offset_right = -darknessSize + 0.5
+	d_right.offset_left = darknessSize - 0.5
 
 func clearEntities():
 	for entityID in entities:
@@ -432,14 +432,14 @@ func deleteEntity(_theID:String):
 	entities[_theID].queue_free()
 	entities.erase(_theID)
 
-func createEntity(theID:String, theTexture:Texture, loc:String, _customOffset:bool = false, _theOffset:Vector2 = Vector2(0.0, 0.0)):
+func createEntity(theID:String, theTexture:Texture2D, loc:String, _customOffset:bool = false, _theOffset:Vector2 = Vector2(0.0, 0.0)):
 	if(entities.has(theID)):
 		entities[theID].queue_free()
 		var _ok = entities.erase(theID)
 	var room = getRoomByID(loc)
 	var roomFloor = room.getFloor()
 	
-	var newWorldEntity = worldEntityScene.instance()
+	var newWorldEntity = worldEntityScene.instantiate()
 	roomFloor.add_child(newWorldEntity)
 	newWorldEntity.loc = loc
 	newWorldEntity.id = theID
@@ -452,7 +452,7 @@ func createEntity(theID:String, theTexture:Texture, loc:String, _customOffset:bo
 	newWorldEntity.setTexture(theTexture)
 	entities[theID] = newWorldEntity
 
-func setEntityTexture(_theID:String, _theTexture:Texture):
+func setEntityTexture(_theID:String, _theTexture:Texture2D):
 	if(!entities.has(_theID)):
 		return
 	entities[_theID].setTexture(_theTexture)
@@ -510,7 +510,7 @@ func createWorldPawn(charID, pawn, loc):
 	var room = getRoomByID(loc)
 	var roomFloor = room.getFloor()
 	
-	var newWorldPawn = worldPawnScene.instance()
+	var newWorldPawn = worldPawnScene.instantiate()
 	#room.add_child(newWorldPawn)
 	roomFloor.add_child(newWorldPawn)
 	newWorldPawn.pawn = pawn
@@ -617,7 +617,7 @@ func getSafeLoc(theLoc:String) -> String:
 	
 	var dirs = getAllDirections()
 	
-	while(!toTest.empty()):
+	while(!toTest.is_empty()):
 		var nextLoc:String = toTest.pop_front()
 		var room = getRoomByID(nextLoc)
 		
@@ -647,7 +647,7 @@ func getConnectedRoomsNear(theLoc:String, maxDepth:int) -> Array:
 	var toTest:Array = [theLoc]
 	var toDepth:Array = [0]
 	
-	while(!toTest.empty()):
+	while(!toTest.is_empty()):
 		var nextLoc:String = toTest.pop_front()
 		var nextDepth:int = toDepth.pop_front()
 		var room = getRoomByID(nextLoc)
@@ -684,7 +684,7 @@ func getConnectedRoomsNearLimitDistance(theLoc:String, maxDepth:int, maxDistance
 	var toTest:Array = [theLoc]
 	var toDepth:Array = [0]
 	
-	while(!toTest.empty()):
+	while(!toTest.is_empty()):
 		var nextLoc:String = toTest.pop_front()
 		var nextDepth:int = toDepth.pop_front()
 		var room = getRoomByID(nextLoc)

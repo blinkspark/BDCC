@@ -1,9 +1,9 @@
 extends Node
 class_name RoomAction
 
-export(String) var ActionName
-export(String) var ActionTooltip
-export(String) var ActionScene
+@export var ActionName: String
+@export var ActionTooltip: String
+@export var ActionScene: String
 
 func _canRun() -> bool:
 	return true

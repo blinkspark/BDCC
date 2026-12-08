@@ -1,7 +1,7 @@
 extends HBoxContainer
 
-onready var label = $Label
-onready var option_button = $OptionButton
+@onready var label = $Label
+@onready var option_button = $OptionButton
 
 var missionID:String
 var decisionID:String

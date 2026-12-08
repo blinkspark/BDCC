@@ -9,12 +9,12 @@ func _init():
 	npcCharacterType = CharacterType.Inmate
 	
 	pickedSkin="WoonaSkin"
-	pickedSkinRColor=Color("ff868686")
-	pickedSkinGColor=Color("ff3b3b3b")
-	pickedSkinBColor=Color("ffcbcbcb")
+	pickedSkinRColor=Color("#868686ff")
+	pickedSkinGColor=Color("#3b3b3bff")
+	pickedSkinBColor=Color("#cbcbcbff")
 	npcSkinData={
-	"hair": {"r": Color("ffffffff"),"g": Color("ffd3d3d3"),"b": Color("ffa9a9a9"),},
-	"penis": {"g": Color("ff732a2a"),"b": Color("ffd14747"),},
+	"hair": {"r": Color("#ffffffff"),"g": Color("#d3d3d3ff"),"b": Color("#a9a9a9ff"),},
+	"penis": {"g": Color("#732a2aff"),"b": Color("#d14747ff"),},
 	}
 	
 	npcLustInterests = {
@@ -112,7 +112,7 @@ func getFightIntro(_battleName):
 		
 		return text
 	else:
-		return .getFightIntro(_battleName)
+		return super.getFightIntro(_battleName)
 
 func getThickness() -> int:
 	return 50

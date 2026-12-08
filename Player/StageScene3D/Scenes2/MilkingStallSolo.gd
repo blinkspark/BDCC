@@ -1,7 +1,7 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var doll = $Doll3D
 
 func _init():
 	id = StageScene.MilkingStallSolo
@@ -32,13 +32,13 @@ func playAnimation(animID, _args = {}):
 	#updateSubAnims()
 	var state_machine = animationTree["parameters/StateMachine/playback"]
 	if(animID == "start"):
-		state_machine.travel("MilkingSoloStart_1-loop")
+		state_machine.travel("MilkingSoloStart_1")
 	elif(animID == "milking"):
-		state_machine.travel("MilkingSolo_1-loop")
+		state_machine.travel("MilkingSolo_1")
 	elif(animID == "fast"):
-		state_machine.travel("MilkingSoloFast_1-loop")
+		state_machine.travel("MilkingSoloFast_1")
 	elif(animID == "cum"):
-		state_machine.travel("MilkingSoloCum_1-loop")
+		state_machine.travel("MilkingSoloCum_1")
 	else:
 		Log.printerr("Action "+str(animID)+" is not found for stage "+str(id))
 
@@ -64,4 +64,4 @@ func getChainPoint(_pointID):
 		return $BottomPipe
 	if(_pointID == "milktank"):
 		return $MilkTank
-	return .getChainPoint(_pointID)
+	return super.getChainPoint(_pointID)

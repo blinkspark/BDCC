@@ -1,9 +1,9 @@
 extends VBoxContainer
 
-onready var translatorList = $ScrollContainer/TranslatorList
+@onready var translatorList = $ScrollContainer/TranslatorList
 
-export var labelText = "Some text"
-export var smallContainer = true
+@export var labelText = "Some text"
+@export var smallContainer = true
 
 signal onUpPressed(id)
 signal onDownPressed(id)
@@ -14,9 +14,9 @@ var translatorItemScene = preload("res://UI/AutoTranslatorMenu/TranslatorItem.ts
 
 func _ready():
 	if(smallContainer):
-		$ScrollContainer.rect_min_size.y = 100
+		$ScrollContainer.custom_minimum_size.y = 100
 	else:
-		$ScrollContainer.rect_min_size.y = 200
+		$ScrollContainer.custom_minimum_size.y = 200
 
 func clearTranslators():
 	translators.clear()
@@ -31,14 +31,14 @@ func updateTranslators():
 
 	var _i = 0
 	for translator in translators:
-		var newItem = translatorItemScene.instance()
+		var newItem = translatorItemScene.instantiate()
 		translatorList.add_child(newItem)
 		newItem.setText(translator)
 		newItem.id = _i
 		_i += 1
 
-		newItem.connect("onUpButton", self, "onTranslatorUpPressed")
-		newItem.connect("onDownButton", self, "onTranslatorDownPressed")
+		newItem.connect("onUpButton", Callable(self, "onTranslatorUpPressed"))
+		newItem.connect("onDownButton", Callable(self, "onTranslatorDownPressed"))
 
 func onTranslatorUpPressed(id, _data):
 	if id == 0:

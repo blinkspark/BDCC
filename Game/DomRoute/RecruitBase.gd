@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name RecruitBase
 
 var id:String = ""
@@ -77,7 +77,7 @@ func isArSame(_ar1:Array, _ar2:Array) -> bool:
 	return true
 	
 func needsToBeSaved() -> bool:
-	if(completed || !history.empty()):
+	if(completed || !history.is_empty()):
 		return true
 	return false
 
@@ -201,7 +201,7 @@ func getColorStringForChoices(_choices:Array) -> String:
 		var theColor:Color = RecruitChoiceResult.getColor(theEntry[0])
 		result.append("[color=#"+theColor.to_html(false)+"]"+theEntry[1]+"[/color]")
 	
-	return Util.join(result, " - ")
+	return result, " - ".join(Util)
 
 func getStringForChoices(_choices:Array) -> String:
 	var theStuff := getResultsAndNamesForChoices(_choices)
@@ -209,7 +209,7 @@ func getStringForChoices(_choices:Array) -> String:
 	for theEntry in theStuff:
 		result.append(theEntry[1])
 	
-	return Util.join(result, " - ")
+	return result, " - ".join(Util)
 
 func onContext(_context:RecruitContext):
 	history.erase(_context.choices)
@@ -218,16 +218,16 @@ func onContext(_context:RecruitContext):
 		history.pop_front()
 
 func hasHistory() -> bool:
-	return !history.empty()
+	return !history.is_empty()
 
 func getHistoryString() -> String:
-	if(history.empty()):
+	if(history.is_empty()):
 		return ""
 	var result:Array = ["Previous plans:"]
 	for theEntry in history:
 		result.append(getColorStringForChoices(theEntry))
 	
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func getStraponOptions() -> Array:
 	var result:Array = [

@@ -143,11 +143,11 @@ func getChildBigReportString(_childs:Array) -> String:
 		
 		var theExtras:Array = []
 		var theMono:String = child.getMonozygotic()
-		if(!theMono.empty()):
+		if(!theMono.is_empty()):
 			theExtras.append(theMono)
 		if(child.bigEgg):
 			theExtras.append("Egg")
-		if(!child.laidByID.empty()):
+		if(!child.laidByID.is_empty()):
 			var theLaidByChar = GlobalRegistry.getCharacter(child.laidByID)
 			if(theLaidByChar):
 				theExtras.append("Laid by "+theLaidByChar.getName())
@@ -158,7 +158,7 @@ func getChildBigReportString(_childs:Array) -> String:
 		resultTable += "[cell]"+ageStr+"[/cell]"
 		resultTable += "[cell]"+child.getMotherName()+"[/cell]"
 		resultTable += "[cell]"+child.getFatherName()+"[/cell]"
-		resultTable += "[cell]"+Util.join(theExtras, ", ")+"[/cell]"
+		resultTable += "[cell]"+theExtras, ", ".join(Util)+"[/cell]"
 		
 	resultTable += "[/table][/font]"
 	return resultTable

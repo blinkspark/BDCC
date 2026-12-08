@@ -3,8 +3,8 @@ extends BodypartPenis
 func _init():
 	visibleName = "knotted penis"
 	id = "caninepenis"
-	pickedGColor = Color.red
-	pickedBColor = Color.darkred
+	pickedGColor = Color.RED
+	pickedBColor = Color.DARK_RED
 
 func getCompatibleSpecies():
 	return [Species.Any]

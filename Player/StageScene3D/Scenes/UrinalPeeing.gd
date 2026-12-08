@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.UrinalPeeing
@@ -62,18 +62,18 @@ func playAnimation(animID, _args = {}):
 		pcAnim = _args["pcAction"]
 	
 	if(pcAnim == "idle2"):
-		state_machine.travel("UrinalIdle2-loop")
+		state_machine.travel("UrinalIdle2")
 	elif(pcAnim == "idle"):
-		state_machine.travel("UrinalIdle-loop")
+		state_machine.travel("UrinalIdle")
 
 	if(animID == "idle"):
-		state_machine2.travel("UrinalStrokingIdle_2-loop")
+		state_machine2.travel("UrinalStrokingIdle_2")
 	if(animID == "stroke"):
-		state_machine2.travel("UrinalStroking_2-loop")
+		state_machine2.travel("UrinalStroking_2")
 	if(animID == "pee"):
-		state_machine2.travel("UrinalPeeing_2-loop")
+		state_machine2.travel("UrinalPeeing_2")
 	if(animID == "peefemale"):
-		state_machine2.travel("UrinalPeeingFemale_2-loop")
+		state_machine2.travel("UrinalPeeingFemale_2")
 
 
 func canTransitionTo(_actionID, _args = []):
@@ -95,7 +95,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["pcAction"] = {
 		type = "action",

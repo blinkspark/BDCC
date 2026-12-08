@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name ImagePack
 
 var id = "error"
@@ -18,7 +18,7 @@ func addCharacter(characterID:String, variant:Array, path):
 	var subIndex = "default"
 	if(variant.size() > 0):
 		variant.sort()
-		subIndex = Util.join(variant, "-")
+		subIndex = variant, "-".join(Util)
 	
 	characters[characterID][subIndex] = path
 
@@ -83,7 +83,7 @@ func getCharacterImage(characterID: String, variant: Array):
 	var subIndex = "default"
 	if(variant.size() > 0):
 		variant.sort()
-		subIndex = Util.join(variant, "-")
+		subIndex = variant, "-".join(Util)
 		
 	if(!characters[characterID].has(subIndex)):
 		if(!characters[characterID].has("default")):

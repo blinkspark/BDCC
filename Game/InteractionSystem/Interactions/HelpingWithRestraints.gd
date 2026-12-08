@@ -227,7 +227,7 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{starter.name} is being helped by {reacter.name}."
 	if(_role == "reacter"):
 		return "{reacter.name} is helping {starter.name} with restraints."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func doHelpStruggleForStarter():
 	var restraintData = getRoleChar("starter").getNextRestraintToStruggleOutOf(deterministicOrderHashInt)
@@ -235,7 +235,7 @@ func doHelpStruggleForStarter():
 
 	var theStarter = getRoleChar("starter")
 	var struggleData:Dictionary = theStarter.doStruggleOutOfRestraints(false, true, getRoleChar("reacter"), 1.0, deterministicOrderHashInt)
-	if(struggleData.empty()):
+	if(struggleData.is_empty()):
 		struggleText = "Something happened.."
 	else:
 		struggleText = struggleData["text"]
@@ -264,7 +264,7 @@ func getRestraintIsPlural(item:ItemBase) -> bool:
 	return ( item.getClothingSlotSafe() in [InventorySlot.Wrists, InventorySlot.Hands, InventorySlot.Ankles] )
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["surrendered"] = surrendered
 	data["struggleText"] = struggleText
@@ -276,7 +276,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	surrendered = SAVE.loadVar(_data, "surrendered", false)
 	struggleText = SAVE.loadVar(_data, "struggleText", "")

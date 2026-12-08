@@ -1,10 +1,10 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
 #onready var doll2 = $Doll3D2
-onready var tentacles = $Tentacles
+@onready var tentacles = $Tentacles
 
 func _init():
 	id = StageScene.TentaclesBondage
@@ -56,32 +56,32 @@ func playAnimation(animID, _args = {}):
 	var state_machine2:AnimationNodeStateMachinePlayback = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "start"):
-		state_machine.travel("TentBondageStart_1-loop")
-		state_machine2.travel("TentBondageStart_2-loop")
+		state_machine.travel("TentBondageStart_1")
+		state_machine2.travel("TentBondageStart_2")
 	if(animID == "bondage"):
-		state_machine.travel("TentBondage_1-loop")
-		state_machine2.travel("TentBondage_2-loop")
+		state_machine.travel("TentBondage_1")
+		state_machine2.travel("TentBondage_2")
 	if(animID == "kneel"):
-		state_machine.travel("TentBondageKneel_1-loop")
-		state_machine2.travel("TentBondageKneel_2-loop")
+		state_machine.travel("TentBondageKneel_1")
+		state_machine2.travel("TentBondageKneel_2")
 	if(animID == "tease"):
-		state_machine.travel("TentBondageSexTease_1-loop")
-		state_machine2.travel("TentBondageSexTease_2-loop")
+		state_machine.travel("TentBondageSexTease_1")
+		state_machine2.travel("TentBondageSexTease_2")
 	if(animID == "inside"):
-		state_machine.travel("TentBondageSexInside_1-loop")
-		state_machine2.travel("TentBondageSexInside_2-loop")
+		state_machine.travel("TentBondageSexInside_1")
+		state_machine2.travel("TentBondageSexInside_2")
 	if(animID == "sex"):
-		state_machine.travel("TentBondageSex_1-loop")
-		state_machine2.travel("TentBondageSex_2-loop")
+		state_machine.travel("TentBondageSex_1")
+		state_machine2.travel("TentBondageSex_2")
 	if(animID == "fast"):
-		state_machine.travel("TentBondageSexFast_1-loop")
-		state_machine2.travel("TentBondageSexFast_2-loop")
+		state_machine.travel("TentBondageSexFast_1")
+		state_machine2.travel("TentBondageSexFast_2")
 	if(animID == "stroke"):
-		state_machine.travel("TentBondageStroke_1-loop")
-		state_machine2.travel("TentBondageStroke_2-loop")
+		state_machine.travel("TentBondageStroke_1")
+		state_machine2.travel("TentBondageStroke_2")
 	if(animID == "strokefast"):
-		state_machine.travel("TentBondageStrokeFast_1-loop")
-		state_machine2.travel("TentBondageStrokeFast_2-loop")
+		state_machine.travel("TentBondageStrokeFast_1")
+		state_machine2.travel("TentBondageStrokeFast_2")
 
 
 func canTransitionTo(_actionID, _args = []):
@@ -100,7 +100,7 @@ func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["plant"] = {
 		type = "bool",

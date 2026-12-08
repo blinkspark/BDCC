@@ -1,6 +1,6 @@
 extends VBoxContainer
-onready var blocks_list = $BlocksList
-onready var block_catcher_panel = $BlockCatcherPanel
+@onready var blocks_list = $BlocksList
+@onready var block_catcher_panel = $BlockCatcherPanel
 
 var smallCatchPanel = preload("res://Game/Datapacks/UI/CrotchCode/VisualSlots/BlockCatcherPanelSmall.tscn")
 
@@ -15,11 +15,11 @@ func _ready():
 
 func setSlotCalls(theSlotCalls):
 	if(slotCalls != null):
-		slotCalls.disconnect("onBlockAdded", self, "onNewBlockAdded")
-		slotCalls.disconnect("onBlockRemoved", self, "onBlockRemoved")
+		slotCalls.disconnect("onBlockAdded", Callable(self, "onNewBlockAdded"))
+		slotCalls.disconnect("onBlockRemoved", Callable(self, "onBlockRemoved"))
 	slotCalls = theSlotCalls
-	slotCalls.connect("onBlockAdded", self, "onNewBlockAdded")
-	slotCalls.connect("onBlockRemoved", self, "onBlockRemoved")
+	slotCalls.connect("onBlockAdded", Callable(self, "onNewBlockAdded"))
+	slotCalls.connect("onBlockRemoved", Callable(self, "onBlockRemoved"))
 	requestFullUpdate()
 
 
@@ -48,16 +48,16 @@ func updateLittleAdders():
 	for block in slotCalls.getBlocks():
 		var blockVisualNode = blockToVisualBlock[block]
 		
-		var newSmallAdder = smallCatchPanel.instance()
+		var newSmallAdder = smallCatchPanel.instantiate()
 		blocks_list.add_child(newSmallAdder)
 		blocks_list.move_child(newSmallAdder, blockVisualNode.get_index())
 		newSmallAdder.dropIndex = _i
-		newSmallAdder.connect("onBlockDraggedOnto", self, "_on_BlockCatcherPanel_onBlockDraggedOnto")
+		newSmallAdder.connect("onBlockDraggedOnto", Callable(self, "_on_BlockCatcherPanel_onBlockDraggedOnto"))
 		littleAdders.append(newSmallAdder)
 		_i += 1
 
 func addVisBlockToList(theCodeBlock, index):
-	var newVisualBlock = preload("res://Game/Datapacks/UI/CrotchCode/CrotchBlockVisual.tscn").instance()
+	var newVisualBlock = preload("res://Game/Datapacks/UI/CrotchCode/CrotchBlockVisual.tscn").instantiate()
 	newVisualBlock.editor = editor
 	var _cm = blocks_list.get_child_count()
 	blocks_list.add_child(newVisualBlock)

@@ -1,9 +1,9 @@
 extends "res://Player/StageScene3D/BaseStageScene3D.gd"
 
-onready var animationTree = $AnimationTree
-onready var doll = $Doll3D
-onready var flipper = $"%Flipper"
-onready var chair = $"%Chair"
+@onready var animationTree = $AnimationTree
+@onready var doll = $Doll3D
+@onready var flipper = $"%Flipper"
+@onready var chair = $"%Chair"
 
 func _init():
 	id = StageScene.Solo
@@ -84,7 +84,7 @@ func getChainPoint(_pointID):
 		return $Flipper/Above
 	if(_pointID == "floor"):
 		return $Flipper/Floor
-	return .getChainPoint(_pointID)
+	return super.getChainPoint(_pointID)
 
 func getVarNpcs():
 	return ["pc"]

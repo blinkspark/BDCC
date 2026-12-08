@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexFeetPlay
@@ -63,14 +63,14 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "pin"):
-		state_machine.travel("Sex_FootPin_1-loop")
-		state_machine2.travel("Sex_FootPin_2-loop")
+		state_machine.travel("Sex_FootPin_1")
+		state_machine2.travel("Sex_FootPin_2")
 	if(animID == "head"):
-		state_machine.travel("Sex_FootHeadPin_1-loop")
-		state_machine2.travel("Sex_FootHeadPin_2-loop")
+		state_machine.travel("Sex_FootHeadPin_1")
+		state_machine2.travel("Sex_FootHeadPin_2")
 	if(animID == "crotch"):
-		state_machine.travel("Sex_FootCrotch_1-loop")
-		state_machine2.travel("Sex_FootCrotch_2-loop")
+		state_machine.travel("Sex_FootCrotch_1")
+		state_machine2.travel("Sex_FootCrotch_2")
 
 
 func canTransitionTo(_actionID, _args = []):

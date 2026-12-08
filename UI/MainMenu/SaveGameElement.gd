@@ -1,7 +1,7 @@
 extends HBoxContainer
 
 var saveFile:String = ""
-onready var saveNameLabel = $SaveNameLabel
+@onready var saveNameLabel = $SaveNameLabel
 signal onLoadButtonPressed(saveFile)
 signal onDeleteButtonPressed(saveFile)
 signal onExportButtonPressed(saveFile)
@@ -32,7 +32,7 @@ func setSaveFile(path):
 	
 	var isExternal:bool = !saveFile.begins_with("user://")
 	
-	saveNameLabel.bbcode_text = ("(External) " if isExternal else "") + "[b]" + saveFile.get_file() + "[/b] - " + fileModifTimeString + "\n"+extra
+	saveNameLabel.text = ("(External) " if isExternal else "") + "[b]" + saveFile.get_file() + "[/b] - " + fileModifTimeString + "\n"+extra
 
 func _on_LoadButton_pressed():
 	emit_signal("onLoadButtonPressed", saveFile)

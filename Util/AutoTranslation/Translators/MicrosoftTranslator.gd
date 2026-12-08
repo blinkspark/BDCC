@@ -26,7 +26,7 @@ func _get_token(req: HTTPRequest, force_refresh = false):
 	if(response != OK):
 		return ""
 	
-	var theData = yield(req, "request_completed")
+	var theData = await req.request_completed
 	if(theData == null || !(theData is Array) || theData.size() != 4):
 		return ""
 	
@@ -60,7 +60,7 @@ func translate(_targetLanguage, _inputText):
 	var tk  = ""
 	
 	if get_token is GDScriptFunctionState:
-		tk = yield(get_token, "completed")
+		tk = await get_token.completed
 	else:
 		tk = get_token
 	
@@ -78,7 +78,7 @@ func translate(_targetLanguage, _inputText):
 		"User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36 Edg/113.0.1774.42",
 	]
 	
-	var body = JSON.print([{
+	var body = JSON.stringify([{
 		"Text": _inputText
 	}])
 	
@@ -89,7 +89,7 @@ func translate(_targetLanguage, _inputText):
 		theResult["errorMessage"] = "An error occurred in the HTTP request."
 		return theResult
 	
-	var theData = yield(newreq, "request_completed")
+	var theData = await newreq.request_completed
 	
 	if(theData == null || !(theData is Array) || theData.size() != 4):
 		theResult["error"] = true
@@ -107,11 +107,13 @@ func translate(_targetLanguage, _inputText):
 
 	#print(body.get_string_from_utf8())
 	#var theResultText:String = body.get_string_from_utf8()
-	if(theResultText.empty()):
+	if(theResultText.is_empty()):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Empty response"
 		return theResult
-	var jsonResult = JSON.parse(theResultText)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(theResultText)
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"

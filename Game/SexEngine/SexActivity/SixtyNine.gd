@@ -25,7 +25,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(_subInfo.getChar().isOralBlocked()):
 		return false
 		
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func isActivityImpossibleShouldStop() -> bool:
 	if(domFocus == BodypartSlot.Vagina && !getSub().hasReachableVagina()):
@@ -462,7 +462,7 @@ func getSubBiteChance(baseChance:float, domAngerRemoval:float) -> float:
 	return max(theChance, 5.0)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["cumAmount"] = cumAmount
 	data["domFocus"] = domFocus
@@ -471,7 +471,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	cumAmount = SAVE.loadVar(data, "cumAmount", 0)
 	domFocus = SAVE.loadVar(data, "domFocus", BodypartSlot.Vagina)

@@ -4,7 +4,7 @@ extends EditorScenePostImport
 # This sample changes all node names
 
 # Called right after the scene is imported and gets the root node
-func post_import(scene):
+func _post_import(scene):
 	# Change all node names to "modified_[oldnodename]"
 	iterate(scene, true)
 	return scene # Remember to return the imported scene

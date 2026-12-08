@@ -102,10 +102,10 @@ func resolveCustomCharacterName(_charID):
 		return charID
 	if(_charID == "presenter"):
 		return slaveAuction.getPresenterID()
-	return .resolveCustomCharacterName(_charID)
+	return super.resolveCustomCharacterName(_charID)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["charID"] = charID
 	data["currentActionType"] = currentActionType
@@ -115,7 +115,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	charID = SAVE.loadVar(data, "charID", "")
 	currentActionType = SAVE.loadVar(data, "currentActionType", AuctionActionType.NoType)

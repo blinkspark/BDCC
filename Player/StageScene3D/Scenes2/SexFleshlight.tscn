@@ -2,27 +2,27 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/SexFleshlight.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=497]
-animation = "SexFleshlightFast_1-loop"
+animation = "SexFleshlightFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=498]
-animation = "SexFleshlightInside_1-loop"
+animation = "SexFleshlightInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=499]
-animation = "SexFleshlightTease_1-loop"
+animation = "SexFleshlightTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=500]
-animation = "SexFleshlight_1-loop"
+animation = "SexFleshlight_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=501]
 xfade_time = 0.5
@@ -51,8 +51,8 @@ states/SexFleshlightTease_1-loop/node = SubResource( 499 )
 states/SexFleshlightTease_1-loop/position = Vector2( 481, 68 )
 states/SexFleshlight_1-loop/node = SubResource( 500 )
 states/SexFleshlight_1-loop/position = Vector2( 481, 227 )
-transitions = [ "SexFleshlightTease_1-loop", "SexFleshlightInside_1-loop", SubResource( 501 ), "SexFleshlightInside_1-loop", "SexFleshlightTease_1-loop", SubResource( 502 ), "SexFleshlightInside_1-loop", "SexFleshlight_1-loop", SubResource( 503 ), "SexFleshlight_1-loop", "SexFleshlightInside_1-loop", SubResource( 504 ), "SexFleshlight_1-loop", "SexFleshlightFast_1-loop", SubResource( 505 ), "SexFleshlightFast_1-loop", "SexFleshlight_1-loop", SubResource( 506 ) ]
-start_node = "SexFleshlightTease_1-loop"
+transitions = [ "SexFleshlightTease_1", "SexFleshlightInside_1", SubResource( 501 ), "SexFleshlightInside_1", "SexFleshlightTease_1", SubResource( 502 ), "SexFleshlightInside_1", "SexFleshlight_1", SubResource( 503 ), "SexFleshlight_1", "SexFleshlightInside_1", SubResource( 504 ), "SexFleshlight_1", "SexFleshlightFast_1", SubResource( 505 ), "SexFleshlightFast_1", "SexFleshlight_1", SubResource( 506 ) ]
+start_node = "SexFleshlightTease_1"
 graph_offset = Vector2( -4, -40 )
 
 [sub_resource type="AnimationNodeBlendTree" id=508]
@@ -69,16 +69,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=510]
-animation = "SexFleshlightFast_2-loop"
+animation = "SexFleshlightFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=511]
-animation = "SexFleshlightInside_2-loop"
+animation = "SexFleshlightInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=512]
-animation = "SexFleshlightTease_2-loop"
+animation = "SexFleshlightTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=513]
-animation = "SexFleshlight_2-loop"
+animation = "SexFleshlight_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=514]
 xfade_time = 0.5
@@ -107,8 +107,8 @@ states/SexFleshlightTease_2-loop/node = SubResource( 512 )
 states/SexFleshlightTease_2-loop/position = Vector2( 506, 83 )
 states/SexFleshlight_2-loop/node = SubResource( 513 )
 states/SexFleshlight_2-loop/position = Vector2( 506, 258 )
-transitions = [ "SexFleshlightTease_2-loop", "SexFleshlightInside_2-loop", SubResource( 514 ), "SexFleshlightInside_2-loop", "SexFleshlightTease_2-loop", SubResource( 515 ), "SexFleshlight_2-loop", "SexFleshlightInside_2-loop", SubResource( 516 ), "SexFleshlightInside_2-loop", "SexFleshlight_2-loop", SubResource( 517 ), "SexFleshlight_2-loop", "SexFleshlightFast_2-loop", SubResource( 518 ), "SexFleshlightFast_2-loop", "SexFleshlight_2-loop", SubResource( 519 ) ]
-start_node = "SexFleshlightTease_2-loop"
+transitions = [ "SexFleshlightTease_2", "SexFleshlightInside_2", SubResource( 514 ), "SexFleshlightInside_2", "SexFleshlightTease_2", SubResource( 515 ), "SexFleshlight_2", "SexFleshlightInside_2", SubResource( 516 ), "SexFleshlightInside_2", "SexFleshlight_2", SubResource( 517 ), "SexFleshlight_2", "SexFleshlightFast_2", SubResource( 518 ), "SexFleshlightFast_2", "SexFleshlight_2", SubResource( 519 ) ]
+start_node = "SexFleshlightTease_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=509]
 graph_offset = Vector2( -322.532, 74.6842 )
@@ -127,16 +127,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.396103, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.396103, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189878, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189878, -0.120824, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189878, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.189878, -0.120824, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 508 )

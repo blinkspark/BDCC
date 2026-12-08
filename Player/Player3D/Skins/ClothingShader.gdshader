@@ -1,20 +1,20 @@
 // NOTE: Shader automatically converted from Godot Engine 3.6.2.stable's SpatialMaterial.
 
 shader_type spatial;
-render_mode async_visible,blend_mix,depth_draw_alpha_prepass,cull_disabled,diffuse_burley,specular_schlick_ggx,unshaded;
-uniform vec4 albedo : hint_color = vec4(1.0, 1.0, 1.0, 1.0);
-uniform sampler2D texture_albedo : hint_albedo;
+render_mode async_visible,blend_mix,depth_prepass_alpha,cull_disabled,diffuse_burley,specular_schlick_ggx,unshaded;
+uniform vec4 albedo : source_color = vec4(1.0, 1.0, 1.0, 1.0);
+uniform sampler2D texture_albedo : source_color;
 uniform vec2 uv1_scale = vec2(1.0, 1.0);
 uniform vec2 uv1_offset = vec2(0.0, 0.0);
 
-uniform sampler2D texture_colormask : hint_white;
-uniform vec4 color_r : hint_color = vec4(1.0, 0.0, 0.0, 1.0);
-uniform vec4 color_g : hint_color = vec4(0.0, 1.0, 0.0, 1.0);
-uniform vec4 color_b : hint_color = vec4(0.0, 0.0, 1.0, 1.0);
+uniform sampler2D texture_colormask : hint_default_white;
+uniform vec4 color_r : source_color = vec4(1.0, 0.0, 0.0, 1.0);
+uniform vec4 color_g : source_color = vec4(0.0, 1.0, 0.0, 1.0);
+uniform vec4 color_b : source_color = vec4(0.0, 0.0, 1.0, 1.0);
 
-uniform sampler2D texture_damage : hint_white;
+uniform sampler2D texture_damage : hint_default_white;
 uniform float damage = 0.0;
-uniform vec4 damage_color : hint_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform vec4 damage_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 
 void vertex() {
 	UV=UV*uv1_scale.xy+uv1_offset.xy;

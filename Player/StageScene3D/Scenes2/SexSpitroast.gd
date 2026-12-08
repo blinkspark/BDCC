@@ -1,11 +1,11 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var doll3 = $Doll3D3
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var doll3 = $Doll3D3
 
 func _init():
 	id = StageScene.SexSpitroast
@@ -82,27 +82,27 @@ func playAnimation(animID, _args = {}):
 	var state_machine3 = animationTree3["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SexSpitroastTease_1-loop")
-		state_machine2.travel("SexSpitroastTease_2-loop")
-		state_machine3.travel("SexSpitroastTease_3-loop")
+		state_machine.travel("SexSpitroastTease_1")
+		state_machine2.travel("SexSpitroastTease_2")
+		state_machine3.travel("SexSpitroastTease_3")
 	if(animID == "inside"):
-		state_machine.travel("SexSpitroastInside_1-loop")
-		state_machine2.travel("SexSpitroastInside_2-loop")
-		state_machine3.travel("SexSpitroastInside_3-loop")
+		state_machine.travel("SexSpitroastInside_1")
+		state_machine2.travel("SexSpitroastInside_2")
+		state_machine3.travel("SexSpitroastInside_3")
 		doll3.clampPenisScale(0.95, 1.1)
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 	if(animID == "sex"):
-		state_machine.travel("SexSpitroast_1-loop")
-		state_machine2.travel("SexSpitroast_2-loop")
-		state_machine3.travel("SexSpitroast_3-loop")
+		state_machine.travel("SexSpitroast_1")
+		state_machine2.travel("SexSpitroast_2")
+		state_machine3.travel("SexSpitroast_3")
 		doll3.clampPenisScale(0.95, 1.1)
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 	if(animID == "fast"):
-		state_machine.travel("SexSpitroastFast_1-loop")
-		state_machine2.travel("SexSpitroastFast_2-loop")
-		state_machine3.travel("SexSpitroastFast_3-loop")
+		state_machine.travel("SexSpitroastFast_1")
+		state_machine2.travel("SexSpitroastFast_2")
+		state_machine3.travel("SexSpitroastFast_3")
 		doll3.clampPenisScale(0.95, 1.1)
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")

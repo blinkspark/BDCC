@@ -2,15 +2,15 @@ extends Control
 
 signal onClose
 
-onready var main_h_box = $"%MainHBox"
+@onready var main_h_box = $"%MainHBox"
 
 func _on_CloseButton_pressed():
 	emit_signal("onClose")
 
-onready var debug_panel_container = $"%DebugPanelContainer"
-onready var debug_text_edit = $"%DebugTextEdit"
-onready var save_debug_to_file_button = $"%SaveDebugToFileButton"
-onready var log_text_edit = $"%LogTextEdit"
+@onready var debug_panel_container = $"%DebugPanelContainer"
+@onready var debug_text_edit = $"%DebugTextEdit"
+@onready var save_debug_to_file_button = $"%SaveDebugToFileButton"
+@onready var log_text_edit = $"%LogTextEdit"
 
 func _ready():
 	debug_panel_container.visible = false
@@ -67,8 +67,8 @@ func _on_SaveDebugToFileButton_pressed():
 	debug_text_edit.text = "FILE IS SAVED TO: "+str(finalDir)+"\nPlease send this file to Rahi"
 
 
-onready var view_logs_container = $"%ViewLogsContainer"
-onready var logs_item_list = $"%LogsItemList"
+@onready var view_logs_container = $"%ViewLogsContainer"
+@onready var logs_item_list = $"%LogsItemList"
 
 var logFilesList:Array = []
 var selectedLogFile:String = ""
@@ -96,9 +96,9 @@ func _on_LogsItemList_item_selected(index:int):
 	var theText:String = Util.readFile(selectedLogFile)
 	log_text_edit.text = theText
 
-onready var manage_files_container = $"%ManageFilesContainer"
-onready var manage_file_list = $"%ManageFileList"
-onready var file_info_label = $"%FileInfoLabel"
+@onready var manage_files_container = $"%ManageFilesContainer"
+@onready var manage_file_list = $"%ManageFileList"
+@onready var file_info_label = $"%FileInfoLabel"
 
 var selectedManageFile:String = ""
 
@@ -112,7 +112,7 @@ func _on_ManageFilesButton_pressed():
 	manage_files_container.visible = true
 	updateManageFileList()
 
-onready var filter_file_line_edit = $"%FilterFileLineEdit"
+@onready var filter_file_line_edit = $"%FilterFileLineEdit"
 
 func updateManageFileList():
 	manageFiles = Util.getFilesInFoldersRecursive("user://")
@@ -142,7 +142,7 @@ func _on_ManageFileList_item_selected(index:int):
 	
 	var file:File = File.new()
 	if(file.open(selectedManageFile, File.READ) == OK):
-		var theSize:int = file.get_len()
+		var theSize:int = file.get_length()
 		file_info_label.text += "\nSize: "+ String.humanize_size(theSize)
 		file.close()
 	else:
@@ -151,7 +151,7 @@ func _on_ManageFileList_item_selected(index:int):
 func _on_DeleteFileButton_pressed():
 	if(selectedManageFile == ""):
 		return
-	var d:Directory = Directory.new()
+	var d:DirAccess = DirAccess.new()
 	if(!d.file_exists(selectedManageFile)):
 		showMessage("Error: File doesn't exist")
 		return
@@ -165,7 +165,7 @@ func _on_ExportFileButton_pressed():
 		return
 	var externalDir:String = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS) if OS.get_name() != "Android" else Util.getAndroidSaveFolder()
 	var finalDir:String = externalDir.plus_file(selectedManageFile.get_file())
-	var d:Directory = Directory.new()
+	var d:DirAccess = DirAccess.new()
 	if(!d.file_exists(selectedManageFile)):
 		showMessage("Error: File doesn't exist")
 		return
@@ -178,15 +178,15 @@ func showMessage(mes:String):
 func _on_EditFileContentsButton_pressed():
 	if(selectedManageFile == ""):
 		return
-	var d:Directory = Directory.new()
+	var d:DirAccess = DirAccess.new()
 	if(!d.file_exists(selectedManageFile)):
 		showMessage("Error: File doesn't exist")
 		return
 	startEditingFile(selectedManageFile)
 
 var editingFilePath:String = ""
-onready var edit_file_container = $"%EditFileContainer"
-onready var file_text_edit = $"%FileTextEdit"
+@onready var edit_file_container = $"%EditFileContainer"
+@onready var file_text_edit = $"%FileTextEdit"
 
 func startEditingFile(_filepath:String):
 	edit_file_container.visible = true
@@ -218,8 +218,8 @@ func _on_ResetRenderButton_pressed():
 	OPTIONS.resetRenderSettings()
 	showAlert("Restart the game for this to have an effect.")
 
-onready var alert_window_dialog = $"%AlertWindowDialog"
-onready var alert_label = $"%AlertLabel"
+@onready var alert_window_dialog = $"%AlertWindowDialog"
+@onready var alert_label = $"%AlertLabel"
 
 func _on_ConfirmAlertButton_pressed():
 	alert_window_dialog.visible = false

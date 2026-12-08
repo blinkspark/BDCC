@@ -1,7 +1,7 @@
 extends Control
 
-onready var savesContainer = $VBoxContainer/ScrollContainer/ScrollVBox/SavesContainer
-onready var saveFileNameInput = $VBoxContainer/ScrollContainer/ScrollVBox/HBoxContainer/SaveFileNameInput
+@onready var savesContainer = $VBoxContainer/ScrollContainer/ScrollVBox/SavesContainer
+@onready var saveFileNameInput = $VBoxContainer/ScrollContainer/ScrollVBox/HBoxContainer/SaveFileNameInput
 var saveGameElemenetScene = preload("res://UI/MainMenu/SaveGameElement.tscn")
 signal onClosePressed
 var inDeleteMode = false
@@ -15,11 +15,11 @@ func updateSaves():
 	var savesPaths = SAVE.getSavesSortedByDate()
 	
 	for savePath in savesPaths:
-		var saveGameElementObject = saveGameElemenetScene.instance()
+		var saveGameElementObject = saveGameElemenetScene.instantiate()
 		savesContainer.add_child(saveGameElementObject)
 		saveGameElementObject.setSaveFile(savePath)
-		saveGameElementObject.connect("onLoadButtonPressed", self, "onSaveLoadButtonClicked")
-		saveGameElementObject.connect("onDeleteButtonPressed", self, "onDeleteButtonClicked")
+		saveGameElementObject.connect("onLoadButtonPressed", Callable(self, "onSaveLoadButtonClicked"))
+		saveGameElementObject.connect("onDeleteButtonPressed", Callable(self, "onDeleteButtonClicked"))
 		saveGameElementObject.setDeleteMode(inDeleteMode)
 		saveGameElementObject.setShowLoadButton(false)
 		
@@ -56,6 +56,6 @@ func _on_SaveButton_pressed():
 
 
 func _on_SaveFileNameInput_text_changed(new_text):
-	var old_caret_position = saveFileNameInput.caret_position
+	var old_caret_position = saveFileNameInput.caret_column
 	saveFileNameInput.text = Util.stripBadFilenameCharacters(new_text)
-	saveFileNameInput.caret_position = old_caret_position
+	saveFileNameInput.caret_column = old_caret_position

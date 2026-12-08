@@ -26,7 +26,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
+				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
 			else:
 				saynn("Contents: Empty")
 			
@@ -86,7 +86,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
+				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
 			else:
 				saynn("Contents: Empty")
 		
@@ -98,7 +98,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
+				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
 			else:
 				saynn("Contents: Empty")
 		
@@ -106,7 +106,7 @@ func _run():
 			saynn("Enter how much you wanna transfer in ml")
 			
 			var textBox:LineEdit = addTextbox("transfer_ml")
-			var _ok = textBox.connect("text_entered", self, "onFillMLEnterPressed")
+			var _ok = textBox.connect("text_submitted", Callable(self, "onFillMLEnterPressed"))
 			addButton("Confirm", "pick this amount", "confirmtextfill")
 			
 			addButton("Back", "Go back a menu", "fillWithFluids")
@@ -151,7 +151,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
+				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
 			else:
 				saynn("Contents: Empty")
 		
@@ -163,7 +163,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
+				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
 			else:
 				saynn("Contents: Empty")
 		
@@ -171,7 +171,7 @@ func _run():
 			saynn("Enter how much you wanna transfer in ml")
 			
 			var textBox:LineEdit = addTextbox("transfer_ml")
-			var _ok = textBox.connect("text_entered", self, "onTransferMLEnterPressed")
+			var _ok = textBox.connect("text_submitted", Callable(self, "onTransferMLEnterPressed"))
 			addButton("Confirm", "pick this amount", "confirmtexttransfer")
 			
 			addButton("Back", "Go back a menu", "transferFluids")
@@ -242,7 +242,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["uniqueItemID"] = uniqueItemID
 	data["interactionItemID"] = interactionItemID
@@ -250,7 +250,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	uniqueItemID = SAVE.loadVar(data, "uniqueItemID", "")
 	interactionItemID = SAVE.loadVar(data, "interactionItemID", "")

@@ -4,13 +4,13 @@ func _init():
 	id = "novaArena"
 	
 	pickedSkin="NovaSkin"
-	pickedSkinRColor=Color("ffc5c4c4")
-	pickedSkinGColor=Color("ff414241")
-	pickedSkinBColor=Color("ff747474")
+	pickedSkinRColor=Color("#c5c4c4ff")
+	pickedSkinGColor=Color("#414241ff")
+	pickedSkinBColor=Color("#747474ff")
 	npcSkinData={
-	"hair": {"r": Color("ffd9d9d9"),"g": Color("ff0f5fdb"),"b": Color("ff0f5fdb"),},
-	"ears": {"r": Color("ff737373"),"g": Color("ffb5b5b5"),"b": Color("ffb8b8b8"),},
-	"penis": {"g": Color("ffd12020"),"b": Color("ff8b0000"),},
+	"hair": {"r": Color("#d9d9d9ff"),"g": Color("#0f5fdbff"),"b": Color("#0f5fdbff"),},
+	"ears": {"r": Color("#737373ff"),"g": Color("#b5b5b5ff"),"b": Color("#b8b8b8ff"),},
+	"penis": {"g": Color("#d12020ff"),"b": Color("#8b0000ff"),},
 	}
 	
 	npcArmor = {

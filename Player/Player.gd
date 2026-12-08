@@ -54,8 +54,8 @@ func _ready():
 	tfHolder = TFHolder.new()
 	tfHolder.setCharacter(self)
 	
-	var _ok = menstrualCycle.connect("readyToGiveBirthOnce", self, "onPlayerReadyToGiveBirth")
-	var _ok2 = menstrualCycle.connect("visiblyPregnant", self, "onPlayerVisiblyPregnant")
+	var _ok = menstrualCycle.connect("readyToGiveBirthOnce", Callable(self, "onPlayerReadyToGiveBirth"))
+	var _ok2 = menstrualCycle.connect("visiblyPregnant", Callable(self, "onPlayerVisiblyPregnant"))
 	
 	getInventory().clear()
 	giveBodypart(GlobalRegistry.createBodypart("digilegs"))
@@ -93,19 +93,19 @@ func getID():
 
 func addPain(_p: int):
 	var initialPain := pain
-	.addPain(_p)
+	super.addPain(_p)
 	if(SexToyManager.enabled && initialPain != pain):
 		SexToyManager.sendTrigger(SexToyTrigger.OnPainGain, [pain-initialPain])
 
 func addLust(_l: int):
 	var initialLust := lust
-	.addLust(_l)
+	super.addLust(_l)
 	if(SexToyManager.enabled && initialLust != lust):
 		SexToyManager.sendTrigger(SexToyTrigger.OnLustGain, [lust-initialLust])
 
 func addArousal(adda:float):
 	var initialArousal := arousal
-	.addArousal(adda)
+	super.addArousal(adda)
 	if(SexToyManager.enabled && initialArousal != arousal):
 		SexToyManager.sendTrigger(SexToyTrigger.OnArousalGain, [arousal-initialArousal])
 
@@ -240,20 +240,20 @@ func updateNonBattleEffects():
 		removeEffect(StatusEffect.Exposed)
 
 func processBattleTurn():
-	.processBattleTurn()
+	super.processBattleTurn()
 	skillsHolder.giveSkillExperienceBattleTurn()
 
 	GM.GES.callGameExtenders(ExtendGame.pcProcessBattleTurn, [self])
 
 func beforeFightStarted():
-	.beforeFightStarted()
+	super.beforeFightStarted()
 	if(lustCombatState != null):
 		lustCombatState.enteredBattle()
 	
 	GM.GES.callGameExtenders(ExtendGame.pcBeforeFightStarted, [self])
 
 func afterFightEnded():
-	.afterFightEnded()
+	super.afterFightEnded()
 	
 	if(lustCombatState != null):
 		lustCombatState.exitedBattle()
@@ -923,7 +923,7 @@ func getEncounterChanceModifierInmates():
 	return clamp(buffsHolder.getCustom(BuffAttribute.EncounterChanceModifierInmates) + 1.0, 0.1, 10.0)
 
 func giveBirth():
-	var bornChildren = .giveBirth()
+	var bornChildren = super.giveBirth()
 	
 	var bornChildAmount:int = bornChildren.size()
 	addSkillExperience(Skill.Fertility, 90 + Util.mini(210, bornChildAmount * 10))
@@ -998,7 +998,7 @@ func applyTFData(_data):
 		bodypart.applySkinData(partSkinData[bodypartSlot] if partSkinData.has(bodypartSlot) else {})
 
 func onSexEvent(_event : SexEvent):
-	.onSexEvent(_event)
+	super.onSexEvent(_event)
 	
 	if(GM.main != null && GM.main.SCI != null):
 		GM.main.SCI.handleSexEvent(_event)

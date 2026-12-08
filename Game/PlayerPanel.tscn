@@ -3,15 +3,15 @@
 [ext_resource path="res://GlobalTheme.tres" type="Theme" id=2]
 [ext_resource path="res://UI/StatusEffectsPanel/StatusEffectsPanel.tscn" type="PackedScene" id=3]
 [ext_resource path="res://Game/PlayerPanel.gd" type="Script" id=4]
-[ext_resource path="res://Fonts/Titillium-Regular.otf" type="DynamicFontData" id=6]
+[ext_resource path="res://Fonts/Titillium-Regular.otf" type="FontFile" id=6]
 [ext_resource path="res://UI/LabeledProgressBar.tscn" type="PackedScene" id=7]
 [ext_resource path="res://UI/CustomViewportControl.tscn" type="PackedScene" id=8]
 [ext_resource path="res://Player/Stage3D/Stage3D.tscn" type="PackedScene" id=9]
 
-[sub_resource type="DynamicFontData" id=9]
+[sub_resource type="FontFile" id=9]
 font_path = "res://Fonts/SourceCodePro/SourceCodePro-Regular.otf"
 
-[sub_resource type="DynamicFont" id=1]
+[sub_resource type="FontFile" id=1]
 size = 28
 outline_size = 2
 outline_color = Color( 0, 0, 0, 1 )
@@ -22,79 +22,79 @@ fallback/0 = SubResource( 9 )
 
 [sub_resource type="Gradient" id=5]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.172549, 0.345098, 0.545098, 1, 0.172549, 0.345098, 0.545098, 1 )
+colors = PackedColorArray( 0.172549, 0.345098, 0.545098, 1, 0.172549, 0.345098, 0.545098, 1 )
 
 [sub_resource type="Gradient" id=3]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.545098, 0.172549, 0.313726, 1, 0.352941, 0, 0.921569, 1 )
+colors = PackedColorArray( 0.545098, 0.172549, 0.313726, 1, 0.352941, 0, 0.921569, 1 )
 
 [sub_resource type="Gradient" id=4]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.270588, 0.172549, 0.545098, 1, 0.678431, 0, 0.870588, 1 )
+colors = PackedColorArray( 0.270588, 0.172549, 0.545098, 1, 0.678431, 0, 0.870588, 1 )
 
 [sub_resource type="Gradient" id=6]
 resource_local_to_scene = true
-colors = PoolColorArray( 0.172549, 0.345098, 0.545098, 1, 0.172549, 0.345098, 0.545098, 1 )
+colors = PackedColorArray( 0.172549, 0.345098, 0.545098, 1, 0.172549, 0.345098, 0.545098, 1 )
 
 [sub_resource type="Environment" id=8]
 
 [sub_resource type="ViewportTexture" id=7]
-viewport_path = NodePath("ViewportWrapper/Viewport")
+viewport_path = NodePath("ViewportWrapper/SubViewport")
 
 [node name="PlayerPanel" type="VBoxContainer"]
-margin_right = 279.0
-margin_bottom = 720.0
-rect_min_size = Vector2( 240, 0 )
+offset_right = 279.0
+offset_bottom = 720.0
+custom_minimum_size = Vector2( 240, 0 )
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.4
 theme = ExtResource( 2 )
 script = ExtResource( 4 )
 
 [node name="NameLabel" type="Label" parent="."]
-margin_right = 354.0
-margin_bottom = 28.0
-custom_fonts/font = SubResource( 1 )
+offset_right = 354.0
+offset_bottom = 28.0
+theme_override_fonts/font = SubResource( 1 )
 text = "Player name"
 clip_text = true
 
 [node name="LevelBar" parent="." instance=ExtResource( 7 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 32.0
-margin_right = 354.0
-margin_bottom = 54.0
+offset_top = 32.0
+offset_right = 354.0
+offset_bottom = 54.0
 colorGradient = SubResource( 5 )
 propertyName = "Level"
 
 [node name="PainBar" parent="." instance=ExtResource( 7 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 58.0
-margin_right = 354.0
-margin_bottom = 80.0
+offset_top = 58.0
+offset_right = 354.0
+offset_bottom = 80.0
 colorGradient = SubResource( 3 )
 propertyName = "Pain"
 
 [node name="ConsciousnessBar" parent="." instance=ExtResource( 7 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 84.0
-margin_right = 354.0
-margin_bottom = 106.0
+offset_top = 84.0
+offset_right = 354.0
+offset_bottom = 106.0
 colorGradient = SubResource( 3 )
 propertyName = "Consciousness"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
-margin_top = 110.0
-margin_right = 354.0
-margin_bottom = 132.0
+offset_top = 110.0
+offset_right = 354.0
+offset_bottom = 132.0
 size_flags_horizontal = 3
 
 [node name="LustBar" parent="HBoxContainer" instance=ExtResource( 7 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_right = 175.0
-margin_bottom = 22.0
+offset_right = 175.0
+offset_bottom = 22.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 colorGradient = SubResource( 4 )
@@ -103,9 +103,9 @@ propertyName = "Lust"
 [node name="ArousalBar" parent="HBoxContainer" instance=ExtResource( 7 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_left = 179.0
-margin_right = 354.0
-margin_bottom = 22.0
+offset_left = 179.0
+offset_right = 354.0
+offset_bottom = 22.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 colorGradient = SubResource( 4 )
@@ -114,35 +114,35 @@ propertyName = "Arousal"
 [node name="StaminaBar" parent="." instance=ExtResource( 7 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 136.0
-margin_right = 354.0
-margin_bottom = 158.0
+offset_top = 136.0
+offset_right = 354.0
+offset_bottom = 158.0
 colorGradient = SubResource( 6 )
 propertyName = "Stamina"
 
 [node name="CreditsLabel" type="Label" parent="."]
-margin_top = 162.0
-margin_right = 354.0
-margin_bottom = 182.0
+offset_top = 162.0
+offset_right = 354.0
+offset_bottom = 182.0
 text = "Credits"
 
 [node name="ViewportWrapper" type="Control" parent="."]
-margin_top = 186.0
-margin_right = 354.0
-margin_bottom = 632.0
+offset_top = 186.0
+offset_right = 354.0
+offset_bottom = 632.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Viewport" type="Viewport" parent="ViewportWrapper"]
+[node name="SubViewport" type="SubViewport" parent="ViewportWrapper"]
 size = Vector2( 279, 472 )
 hdr = false
 render_target_v_flip = true
 render_target_update_mode = 3
 
-[node name="Stage3D" parent="ViewportWrapper/Viewport" instance=ExtResource( 9 )]
+[node name="Stage3D" parent="ViewportWrapper/SubViewport" instance=ExtResource( 9 )]
 
-[node name="Camera" type="Camera" parent="ViewportWrapper/Viewport"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.141, 50 )
+[node name="Camera3D" type="Camera3D" parent="ViewportWrapper/SubViewport"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.141, 50 )
 environment = SubResource( 8 )
 projection = 1
 current = true
@@ -152,21 +152,21 @@ size = 10.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = SubResource( 7 )
-viewportPath = NodePath("../Viewport")
+viewportPath = NodePath("../SubViewport")
 
 [node name="StatusEffectsLabel" type="Label" parent="."]
-margin_top = 636.0
-margin_right = 354.0
-margin_bottom = 656.0
+offset_top = 636.0
+offset_right = 354.0
+offset_bottom = 656.0
 text = "Status Effects"
 
 [node name="FlexGridContainer" parent="." instance=ExtResource( 3 )]
 anchor_right = 0.0
 anchor_bottom = 0.0
-margin_top = 660.0
-margin_right = 354.0
-margin_bottom = 720.0
-rect_min_size = Vector2( 0, 60 )
+offset_top = 660.0
+offset_right = 354.0
+offset_bottom = 720.0
+custom_minimum_size = Vector2( 0, 60 )
 
 [connection signal="gui_input" from="ViewportWrapper" to="." method="_on_ViewportWrapper_gui_input"]
 [connection signal="mouse_entered" from="ViewportWrapper/CustomViewportControl" to="." method="_on_ViewportContainer_mouse_entered"]

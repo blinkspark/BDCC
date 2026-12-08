@@ -2,30 +2,30 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/TFLook.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=461]
-animation = "TFLookBreasts-loop"
+animation = "TFLookBreasts"
 
 [sub_resource type="AnimationNodeAnimation" id=462]
-animation = "TFLookCrotch-loop"
+animation = "TFLookCrotch"
 
 [sub_resource type="AnimationNodeAnimation" id=463]
-animation = "TFLookHands-loop"
+animation = "TFLookHands"
 
 [sub_resource type="AnimationNodeAnimation" id=464]
-animation = "TFLookHead-loop"
+animation = "TFLookHead"
 
 [sub_resource type="AnimationNodeAnimation" id=465]
-animation = "TFLookStart-loop"
+animation = "TFLookStart"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=466]
 xfade_time = 0.5
@@ -98,8 +98,8 @@ states/TFLookHead-loop/node = SubResource( 464 )
 states/TFLookHead-loop/position = Vector2( 762, 126 )
 states/TFLookStart-loop/node = SubResource( 465 )
 states/TFLookStart-loop/position = Vector2( 454, 30 )
-transitions = [ "TFLookStart-loop", "TFLookBreasts-loop", SubResource( 466 ), "TFLookStart-loop", "TFLookCrotch-loop", SubResource( 467 ), "TFLookStart-loop", "TFLookHands-loop", SubResource( 468 ), "TFLookStart-loop", "TFLookHead-loop", SubResource( 469 ), "TFLookHead-loop", "TFLookStart-loop", SubResource( 470 ), "TFLookHands-loop", "TFLookStart-loop", SubResource( 471 ), "TFLookCrotch-loop", "TFLookStart-loop", SubResource( 472 ), "TFLookBreasts-loop", "TFLookStart-loop", SubResource( 473 ), "TFLookBreasts-loop", "TFLookCrotch-loop", SubResource( 476 ), "TFLookCrotch-loop", "TFLookBreasts-loop", SubResource( 477 ), "TFLookCrotch-loop", "TFLookHands-loop", SubResource( 478 ), "TFLookHands-loop", "TFLookCrotch-loop", SubResource( 479 ), "TFLookHands-loop", "TFLookHead-loop", SubResource( 480 ), "TFLookHead-loop", "TFLookHands-loop", SubResource( 481 ), "TFLookBreasts-loop", "TFLookHands-loop", SubResource( 482 ), "TFLookHands-loop", "TFLookBreasts-loop", SubResource( 483 ), "TFLookHead-loop", "TFLookBreasts-loop", SubResource( 484 ), "TFLookBreasts-loop", "TFLookHead-loop", SubResource( 485 ), "TFLookCrotch-loop", "TFLookHead-loop", SubResource( 486 ), "TFLookHead-loop", "TFLookCrotch-loop", SubResource( 487 ) ]
-start_node = "TFLookStart-loop"
+transitions = [ "TFLookStart", "TFLookBreasts", SubResource( 466 ), "TFLookStart", "TFLookCrotch", SubResource( 467 ), "TFLookStart", "TFLookHands", SubResource( 468 ), "TFLookStart", "TFLookHead", SubResource( 469 ), "TFLookHead", "TFLookStart", SubResource( 470 ), "TFLookHands", "TFLookStart", SubResource( 471 ), "TFLookCrotch", "TFLookStart", SubResource( 472 ), "TFLookBreasts", "TFLookStart", SubResource( 473 ), "TFLookBreasts", "TFLookCrotch", SubResource( 476 ), "TFLookCrotch", "TFLookBreasts", SubResource( 477 ), "TFLookCrotch", "TFLookHands", SubResource( 478 ), "TFLookHands", "TFLookCrotch", SubResource( 479 ), "TFLookHands", "TFLookHead", SubResource( 480 ), "TFLookHead", "TFLookHands", SubResource( 481 ), "TFLookBreasts", "TFLookHands", SubResource( 482 ), "TFLookHands", "TFLookBreasts", SubResource( 483 ), "TFLookHead", "TFLookBreasts", SubResource( 484 ), "TFLookBreasts", "TFLookHead", SubResource( 485 ), "TFLookCrotch", "TFLookHead", SubResource( 486 ), "TFLookHead", "TFLookCrotch", SubResource( 487 ) ]
+start_node = "TFLookStart"
 graph_offset = Vector2( 2, -21 )
 
 [sub_resource type="AnimationNodeBlendTree" id=475]
@@ -119,13 +119,13 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.308715, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.308715, -0.041567, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2"]
 tree_root = SubResource( 475 )

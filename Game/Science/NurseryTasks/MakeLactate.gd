@@ -28,7 +28,7 @@ func generatePossibleTasks() -> Array:
 		var poolID:String = RNG.pick([CharacterPool.Inmates, CharacterPool.Inmates, CharacterPool.Inmates, CharacterPool.Guards, CharacterPool.Nurses, CharacterPool.Engineers])
 		
 		var poolChars = GM.main.getDynamicCharacterIDsFromPool(poolID)
-		if(poolChars.empty()):
+		if(poolChars.is_empty()):
 			continue
 			
 		var randomDynamicCharID:String = RNG.pick(poolChars)
@@ -58,13 +58,13 @@ func shouldBeCancelled() -> bool:
 	return false
 
 func saveData() -> Dictionary:
-	var data:Dictionary = .saveData()
+	var data:Dictionary = super.saveData()
 	
 	data["charID"] = charID
 	
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	charID = SAVE.loadVar(_data, "charID", "")

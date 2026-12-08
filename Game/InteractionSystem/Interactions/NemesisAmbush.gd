@@ -185,7 +185,7 @@ func getActivityIconForRole(_role:String):
 	return RoomStuff.PawnActivity.None
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["hasExtra1"] = hasExtra1
 	data["hasExtra2"] = hasExtra2
@@ -195,7 +195,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	hasExtra1 = SAVE.loadVar(_data, "hasExtra1", false)
 	hasExtra2 = SAVE.loadVar(_data, "hasExtra2", false)

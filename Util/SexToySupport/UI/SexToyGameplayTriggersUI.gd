@@ -1,20 +1,20 @@
 extends Control
 
-onready var triggers_item_list = $"%TriggersItemList"
-onready var effect_list = $"%EffectList"
-onready var trigger_name_label = $"%TriggerNameLabel"
-onready var passive_h_box = $"%PassiveHBox"
-onready var start_from_label = $"%StartFromLabel"
-onready var start_from_h_slider = $"%StartFromHSlider"
-onready var info_accept_dialog = $"%InfoAcceptDialog"
-onready var export_text_edit = $"%ExportTextEdit"
-onready var config_import_dialog = $"%ConfigImportDialog"
-onready var import_text_edit = $"%ImportTextEdit"
-onready var info_final_accept_dialog = $"%InfoFinalAcceptDialog"
-onready var scale_with_value = $"%ScaleWithValue"
-onready var scale_with_value_checkbox = $"%ScaleWithValueCheckbox"
-onready var scale_with_value_label = $"%ScaleWithValueLabel"
-onready var scale_with_value_slider = $"%ScaleWithValueSlider"
+@onready var triggers_item_list = $"%TriggersItemList"
+@onready var effect_list = $"%EffectList"
+@onready var trigger_name_label = $"%TriggerNameLabel"
+@onready var passive_h_box = $"%PassiveHBox"
+@onready var start_from_label = $"%StartFromLabel"
+@onready var start_from_h_slider = $"%StartFromHSlider"
+@onready var info_accept_dialog = $"%InfoAcceptDialog"
+@onready var export_text_edit = $"%ExportTextEdit"
+@onready var config_import_dialog = $"%ConfigImportDialog"
+@onready var import_text_edit = $"%ImportTextEdit"
+@onready var info_final_accept_dialog = $"%InfoFinalAcceptDialog"
+@onready var scale_with_value = $"%ScaleWithValue"
+@onready var scale_with_value_checkbox = $"%ScaleWithValueCheckbox"
+@onready var scale_with_value_label = $"%ScaleWithValueLabel"
+@onready var scale_with_value_slider = $"%ScaleWithValueSlider"
 
 var selectedTrigger:int = 0
 
@@ -66,11 +66,11 @@ func updateSelectedTrigger():
 	
 	var _i:int = 0
 	for theEffect in theTriggerEntry.effects:
-		var newEffectUIEntry:Control = effectUIEntryScene.instance()
+		var newEffectUIEntry:Control = effectUIEntryScene.instantiate()
 		effect_list.add_child(newEffectUIEntry)
 	
 		newEffectUIEntry.setEntry(_i+1, theEffect)
-		newEffectUIEntry.connect("onDeleteButton", self, "onDeleteEffectButton")
+		newEffectUIEntry.connect("onDeleteButton", Callable(self, "onDeleteEffectButton"))
 		_i += 1
 
 func updateStartFromSlider():
@@ -151,7 +151,7 @@ func _on_TestEffectButton_pressed():
 
 func _on_ExportConfigButton_pressed():
 	info_accept_dialog.popup_centered()
-	export_text_edit.text = JSON.print(SexToyManager.gameplay.saveData(), "", true)
+	export_text_edit.text = JSON.stringify(SexToyManager.gameplay.saveData(), "", true)
 
 func _on_CopyExportTextButton_pressed():
 	OS.clipboard = export_text_edit.text
@@ -163,7 +163,9 @@ func _on_LoadConfigButton_pressed():
 	config_import_dialog.popup_centered()
 
 func _on_ConfigImportDialog_confirmed():
-	var theJsonResult := JSON.parse(import_text_edit.text if !import_text_edit.text.empty() else "{}")
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(import_text_edit.text if !import_text_edit.text.is_empty() else "{}")
+	var theJsonResult := test_json_conv.get_data()
 	if(!theJsonResult || theJsonResult.error != OK || !(theJsonResult.result is Dictionary)):
 		info_final_accept_dialog.dialog_text = "Bad config. Make sure it looks like JSON."
 		info_final_accept_dialog.popup_centered()
@@ -187,4 +189,4 @@ func _on_ScaleWithValueSlider_value_changed(_value:float):
 	updateScaleWithValueSlider()
 
 func _on_LoadDefaultConfigButton_pressed():
-	import_text_edit.text = JSON.print(SexToyManager.DEFAULT_GAMEPLAY_CONFIG)
+	import_text_edit.text = JSON.stringify(SexToyManager.DEFAULT_GAMEPLAY_CONFIG)

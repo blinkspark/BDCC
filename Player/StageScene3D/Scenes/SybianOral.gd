@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SybianOral
@@ -70,44 +70,44 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "idle"):
-		state_machine.travel("SybianIdle-loop")
-		state_machine2.travel("SybianBJTease_2-loop")
+		state_machine.travel("SybianIdle")
+		state_machine2.travel("SybianBJTease_2")
 	if(animID == "ride"):
-		state_machine.travel("SybianRide-loop")
+		state_machine.travel("SybianRide")
 		state_machine2.travel("SybianBJTease_2-loop 3")
 	if(animID == "intense"):
-		state_machine.travel("SybianIntense-loop")
+		state_machine.travel("SybianIntense")
 		state_machine2.travel("SybianBJTease_2-loop 2")
 	if(animID == "hump"):
-		state_machine.travel("SybianHump-loop")
+		state_machine.travel("SybianHump")
 		state_machine2.travel("SybianBJTease_2-loop 4")
 	if(animID == "humpfast"):
-		state_machine.travel("SybianHumpFast-loop")
+		state_machine.travel("SybianHumpFast")
 		state_machine2.travel("SybianBJTease_2-loop 5")
 	if(animID == "hold"):
 		state_machine.travel("SybianIntense-loop 2")
-		state_machine2.travel("SybianBJHold_2-loop")
+		state_machine2.travel("SybianBJHold_2")
 	if(animID == "stroke"):
 		state_machine.travel("SybianIntense-loop 3")
-		state_machine2.travel("SybianBJStroke_2-loop")
+		state_machine2.travel("SybianBJStroke_2")
 	if(animID == "blowjob"):
-		state_machine.travel("SybianBJ_1-loop")
-		state_machine2.travel("SybianBJ_2-loop")
+		state_machine.travel("SybianBJ_1")
+		state_machine2.travel("SybianBJ_2")
 		doll2.clampPenisScale(0.95, 1.1)
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 	if(animID == "blowjobfast"):
-		state_machine.travel("SybianBJFast_1-loop")
-		state_machine2.travel("SybianBJFast_2-loop")
+		state_machine.travel("SybianBJFast_1")
+		state_machine2.travel("SybianBJFast_2")
 		doll2.clampPenisScale(0.95, 1.1)
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 	if(animID == "lick"):
-		state_machine.travel("SybianLick_1-loop")
-		state_machine2.travel("SybianLick_2-loop")
+		state_machine.travel("SybianLick_1")
+		state_machine2.travel("SybianLick_2")
 	if(animID == "lickfast"):
-		state_machine.travel("SybianLickFast_1-loop")
-		state_machine2.travel("SybianLickFast_2-loop")
+		state_machine.travel("SybianLickFast_1")
+		state_machine2.travel("SybianLickFast_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -128,7 +128,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["chained"] = {
 		type = "bool",

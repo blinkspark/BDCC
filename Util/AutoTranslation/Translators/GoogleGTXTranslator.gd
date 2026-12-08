@@ -15,7 +15,7 @@ func translate(_targetLanguage, _inputText, _sourceLanguage = "en"):
 		resultText = "No text provided",
 	}
 	
-	var raw_result = yield(requestTranslate(_inputText, _sourceLanguage, _targetLanguage), "completed")
+	var raw_result = await requestTranslate(_inputText, _sourceLanguage, _targetLanguage).completed
 	
 	if typeof(raw_result) != TYPE_DICTIONARY and typeof(raw_result) != TYPE_ARRAY:
 		theResult["error"] = true
@@ -25,7 +25,7 @@ func translate(_targetLanguage, _inputText, _sourceLanguage = "en"):
 	var wrapped = wrapResponse(raw_result)
 	if wrapped == null:
 		theResult["error"] = true
-		theResult["errorMessage"] = "Could not parse translation response"
+		theResult["errorMessage"] = "Could not parse position response"
 		return theResult
 	
 	theResult["success"] = true
@@ -67,7 +67,7 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 		http.queue_free()
 		return null
 	
-	var response = yield(http, "request_completed")
+	var response = await http.request_completed
 	var result_code = response[0]
 	var response_code = response[1]
 	var body_response = response[3].get_string_from_utf8()
@@ -77,7 +77,9 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 	if result_code != OK or response_code != 200:
 		return null
 	
-	var json_parse = JSON.parse(body_response)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(body_response)
+	var json_parse = test_json_conv.get_data()
 	if json_parse.error != OK:
 		return null
 	return json_parse.result
@@ -101,8 +103,8 @@ func _buildQueryString(params: Dictionary) -> String:
 	var parts := []
 	for key in params:
 		var value = str(params[key])
-		parts.append(key + "=" + value.percent_encode())
-	return Util.join(parts, "&")
+		parts.append(key + "=" + value.uri_encode())
+	return parts, "&".join(Util)
 
 func ipow(base: int, eexp: int) -> int:
 	var result = 1

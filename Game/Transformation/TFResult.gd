@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name TFResult
 
 var effects:Dictionary = {}
@@ -45,7 +45,7 @@ func getAllTFTexts(connectorStr:String = "\n\n", addMiddleParts:bool = true) -> 
 		results.append(theTFText)
 	
 	if(!addMiddleParts):
-		return Util.join(results, connectorStr)
+		return results, connectorStr.join(Util)
 	var actualResults:Array = []
 	var resLen:int = results.size()
 	for resultText in results:
@@ -68,7 +68,7 @@ func getAllTFTexts(connectorStr:String = "\n\n", addMiddleParts:bool = true) -> 
 			]))
 		resLen -=1
 	
-	return Util.join(actualResults, connectorStr)
+	return actualResults, connectorStr.join(Util)
 
 func getAllTFTextsArray() -> Array:
 	var results:Array = []

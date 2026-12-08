@@ -19,7 +19,7 @@ func getActivityBaseScore(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo:
 	return 0.0
 
 func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: SexSubInfo):
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func getTags(_indx:int) -> Array:
 	if(_indx == DOM_0):
@@ -65,7 +65,7 @@ func getExtraDomText(hasMilk:bool) -> String:
 		]))
 	
 	if(result.size() > 0):
-		return " "+Util.join(result, " ")
+		return " "+result, " ".join(Util)
 	return ""
 
 func processTurn():
@@ -149,7 +149,7 @@ func feeding_processTurn():
 			"{dom.You} {dom.youAre} breastfeeding {sub.you}, making {sub.youHim} consume "+howMuchCollectedStr+".",
 		])
 		if(extraMessages.size() > 0):
-			text += " "+Util.join(extraMessages)
+			text += " "+extraMessages.join(Util)
 		text += getExtraDomText(true)
 		
 		if(getDom().hasEffect(StatusEffect.SoreNipplesAfterMilking)):
@@ -355,7 +355,7 @@ func getAnimation():
 	return [StageScene.BreastFeeding, "feedalt", {pc=DOM_0, npc=SUB_0}]
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["gropeAmount"] = gropeAmount
 	data["kneadBonus"] = kneadBonus
@@ -364,7 +364,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	gropeAmount = SAVE.loadVar(data, "gropeAmount", 0)
 	kneadBonus = SAVE.loadVar(data, "kneadBonus", 0)

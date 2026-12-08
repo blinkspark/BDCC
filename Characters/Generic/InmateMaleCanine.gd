@@ -23,4 +23,4 @@ func getFluidAmount(fluidSource):
 	if(fluidSource == FluidSource.Penis):
 		return RNG.randf_range(200.0, 300.0)
 		
-	return .getFluidAmount(fluidSource)
+	return super.getFluidAmount(fluidSource)

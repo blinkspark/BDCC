@@ -40,7 +40,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(!_domInfo.getChar().isWearingAdvancedStrapon()):
 		return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func startActivity(_args):
 	npcsWithPortals = GM.main.calculateNpcsWithPortalPanties()
@@ -65,18 +65,18 @@ func doAction(_indx:int, _actionID:String, _action:Dictionary):
 		var theStrapon = getDom().getWornStrapon()
 		if(theStrapon && theStrapon.has_method("setPenisTarget")):
 			theStrapon.setPenisTarget(theID)
-			if(theID.empty()):
+			if(theID.is_empty()):
 				addText("{dom.You} {dom.youVerb('select')} the hologram setting on {dom.yourHis} advanced strapon!")
 			else:
 				addText("{dom.You} {dom.youVerb('project')} "+GlobalRegistry.getCharacter(theID).getName()+"'s penis on {dom.yourHis} advanced strapon!")
 		endActivity()
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	npcsWithPortals = GM.main.calculateNpcsWithPortalPanties()

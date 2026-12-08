@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Sleeping
@@ -68,11 +68,11 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "sleep"):
-		state_machine.travel("Sleeping-loop")
-		state_machine2.travel("Sleeping_2-loop")
+		state_machine.travel("Sleeping")
+		state_machine2.travel("Sleeping_2")
 	if(animID == "rub"):
-		state_machine.travel("SleepingRub-loop")
-		state_machine2.travel("SleepingRub_2-loop")
+		state_machine.travel("SleepingRub")
+		state_machine2.travel("SleepingRub_2")
 
 
 func canTransitionTo(_actionID, _args = []):
@@ -94,7 +94,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["hideNPC"] = {
 		type = "bool",

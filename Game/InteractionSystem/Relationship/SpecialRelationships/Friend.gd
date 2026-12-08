@@ -10,7 +10,7 @@ func getBigDescription() -> String:
 	return "Friends are less likely to do something mean with you and are more likely to help you if you are stuck in a pickle. Friends might also occasionally try to protect you from your owners."
 
 func getCategoryColor() -> Color:
-	return Color.greenyellow
+	return Color.GREEN_YELLOW
 
 func canMeetThroughRelationshipMenu() -> bool:
 	return true
@@ -49,7 +49,7 @@ func onSocialEvent(_charActor:String, _charTarget:String, _eventID:int, _args:Ar
 			stopMe()
 
 func onStart(_args:Array):
-	showMessage(getChar().getName()+" became your [b][color=#"+Color.greenyellow.to_html(false)+"]Friend[/color][/b]!")
+	showMessage(getChar().getName()+" became your [b][color=#"+Color.GREEN_YELLOW.to_html(false)+"]Friend[/color][/b]!")
 
 func onEnd():
 	showMessage(getChar().getName()+" is no longer your Friend!")
@@ -92,7 +92,7 @@ func processInteractionActionGenericScore(_scoreType:String, _value:float) -> fl
 	return _value
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	
 	#data["gonnaAmbush"] = gonnaAmbush
 	#data["reason"] = reason
@@ -101,7 +101,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	#gonnaAmbush = SAVE.loadVar(_data, "gonnaAmbush", false)
 	#reason = SAVE.loadVar(_data, "reason", NemesisReason.Generic)

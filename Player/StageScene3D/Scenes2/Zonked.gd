@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Zonked
@@ -69,20 +69,20 @@ func playAnimation(animID, _args = {}):
 	if(_args.has("npcCum") && _args["npcCum"]):
 		startCumPenis(doll2)
 
-	state_machine2.travel("Beg_2-loop")
+	state_machine2.travel("Beg_2")
 
 	if(animID == "tease"):
-		state_machine.travel("Zonked-loop")
+		state_machine.travel("Zonked")
 	if(animID == "cum"):
-		state_machine.travel("ZonkedCum-loop")
+		state_machine.travel("ZonkedCum")
 	if(animID == "stroke"):
-		state_machine.travel("ZonkedStroke-loop")
+		state_machine.travel("ZonkedStroke")
 	if(animID == "strokecum"):
-		state_machine.travel("ZonkedStrokeCum-loop")
+		state_machine.travel("ZonkedStrokeCum")
 	if(animID == "rub"):
-		state_machine.travel("ZonkedRub-loop")
+		state_machine.travel("ZonkedRub")
 	if(animID == "rubcum"):
-		state_machine.travel("ZonkedRubCum-loop")
+		state_machine.travel("ZonkedRubCum")
 		
 
 func canTransitionTo(_actionID, _args = []):
@@ -104,7 +104,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["hideNPC"] = {
 		type = "bool",

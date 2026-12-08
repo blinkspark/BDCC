@@ -1,5 +1,5 @@
-extends WindowDialog
-onready var map_loc_picker_widget = $MapLocPickerWidget
+extends Window
+@onready var map_loc_picker_widget = $MapLocPickerWidget
 
 signal onCancelPressed(window)
 signal onCellSelected(window, newCell)

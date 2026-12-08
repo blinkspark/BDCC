@@ -2,32 +2,32 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/Showering.gd" type="Script" id=4]
-[ext_resource path="res://Player/Props/Shower.png" type="Texture" id=5]
-[ext_resource path="res://Player/Player3D/Particles/water.png" type="Texture" id=6]
+[ext_resource path="res://Player/Props/Shower.png" type="Texture2D" id=5]
+[ext_resource path="res://Player/Player3D/Particles/water.png" type="Texture2D" id=6]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=461]
-animation = "ShoweringBody_1-loop"
+animation = "ShoweringBody_1"
 
 [sub_resource type="AnimationNodeAnimation" id=462]
-animation = "ShoweringCrotch_1-loop"
+animation = "ShoweringCrotch_1"
 
 [sub_resource type="AnimationNodeAnimation" id=463]
-animation = "ShoweringRub_1-loop"
+animation = "ShoweringRub_1"
 
 [sub_resource type="AnimationNodeAnimation" id=464]
-animation = "ShoweringStroke_1-loop"
+animation = "ShoweringStroke_1"
 
 [sub_resource type="AnimationNodeAnimation" id=465]
-animation = "Showering_1-loop"
+animation = "Showering_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=466]
 
@@ -98,8 +98,8 @@ states/ShoweringStroke_1-loop/node = SubResource( 464 )
 states/ShoweringStroke_1-loop/position = Vector2( 799, 74 )
 states/Showering_1-loop/node = SubResource( 465 )
 states/Showering_1-loop/position = Vector2( 124, 84 )
-transitions = [ "ShoweringBody_1-loop", "Showering_1-loop", SubResource( 466 ), "Showering_1-loop", "ShoweringBody_1-loop", SubResource( 467 ), "Showering_1-loop", "ShoweringCrotch_1-loop", SubResource( 468 ), "ShoweringCrotch_1-loop", "Showering_1-loop", SubResource( 469 ), "Showering_1-loop", "ShoweringRub_1-loop", SubResource( 470 ), "ShoweringRub_1-loop", "Showering_1-loop", SubResource( 471 ), "Showering_1-loop", "ShoweringStroke_1-loop", SubResource( 472 ), "ShoweringStroke_1-loop", "Showering_1-loop", SubResource( 473 ), "ShoweringBody_1-loop", "ShoweringStroke_1-loop", SubResource( 474 ), "ShoweringStroke_1-loop", "ShoweringBody_1-loop", SubResource( 475 ), "ShoweringStroke_1-loop", "ShoweringRub_1-loop", SubResource( 476 ), "ShoweringRub_1-loop", "ShoweringStroke_1-loop", SubResource( 477 ), "ShoweringCrotch_1-loop", "ShoweringRub_1-loop", SubResource( 478 ), "ShoweringRub_1-loop", "ShoweringCrotch_1-loop", SubResource( 479 ), "ShoweringBody_1-loop", "ShoweringCrotch_1-loop", SubResource( 480 ), "ShoweringCrotch_1-loop", "ShoweringBody_1-loop", SubResource( 481 ), "ShoweringBody_1-loop", "ShoweringRub_1-loop", SubResource( 482 ), "ShoweringRub_1-loop", "ShoweringBody_1-loop", SubResource( 483 ), "ShoweringCrotch_1-loop", "ShoweringStroke_1-loop", SubResource( 484 ), "ShoweringStroke_1-loop", "ShoweringCrotch_1-loop", SubResource( 485 ) ]
-start_node = "ShoweringBody_1-loop"
+transitions = [ "ShoweringBody_1", "Showering_1", SubResource( 466 ), "Showering_1", "ShoweringBody_1", SubResource( 467 ), "Showering_1", "ShoweringCrotch_1", SubResource( 468 ), "ShoweringCrotch_1", "Showering_1", SubResource( 469 ), "Showering_1", "ShoweringRub_1", SubResource( 470 ), "ShoweringRub_1", "Showering_1", SubResource( 471 ), "Showering_1", "ShoweringStroke_1", SubResource( 472 ), "ShoweringStroke_1", "Showering_1", SubResource( 473 ), "ShoweringBody_1", "ShoweringStroke_1", SubResource( 474 ), "ShoweringStroke_1", "ShoweringBody_1", SubResource( 475 ), "ShoweringStroke_1", "ShoweringRub_1", SubResource( 476 ), "ShoweringRub_1", "ShoweringStroke_1", SubResource( 477 ), "ShoweringCrotch_1", "ShoweringRub_1", SubResource( 478 ), "ShoweringRub_1", "ShoweringCrotch_1", SubResource( 479 ), "ShoweringBody_1", "ShoweringCrotch_1", SubResource( 480 ), "ShoweringCrotch_1", "ShoweringBody_1", SubResource( 481 ), "ShoweringBody_1", "ShoweringRub_1", SubResource( 482 ), "ShoweringRub_1", "ShoweringBody_1", SubResource( 483 ), "ShoweringCrotch_1", "ShoweringStroke_1", SubResource( 484 ), "ShoweringStroke_1", "ShoweringCrotch_1", SubResource( 485 ) ]
+start_node = "ShoweringBody_1"
 graph_offset = Vector2( -84, -72 )
 
 [sub_resource type="AnimationNodeBlendTree" id=487]
@@ -115,7 +115,7 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
-[sub_resource type="SpatialMaterial" id=488]
+[sub_resource type="StandardMaterial3D" id=488]
 flags_transparent = true
 flags_unshaded = true
 albedo_color = Color( 1, 1, 1, 0.196078 )
@@ -125,24 +125,24 @@ albedo_texture = ExtResource( 6 )
 size = Vector2( 0.2, 0.3 )
 
 [node name="Showering" instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.01262, -0.536458, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.01262, -0.536458, 0 )
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sprite3D2" type="Sprite3D" parent="." index="1"]
-transform = Transform( -6.92388e-08, 1.584, 0, -1.584, -6.92388e-08, 0, 0, 0, 1.584, -4.10721, 7.26466, -0.996247 )
+transform = Transform3D( -6.92388e-08, 1.584, 0, -1.584, -6.92388e-08, 0, 0, 0, 1.584, -4.10721, 7.26466, -0.996247 )
 modulate = Color( 0.356863, 0.356863, 0.356863, 1 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570413, 0.0337869, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570413, 0.0337869, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 487 )
@@ -151,11 +151,11 @@ parameters/CuffsBlend/blend_amount = 0
 parameters/StateMachine/playback = SubResource( 460 )
 
 [node name="Sprite3D3" type="Sprite3D" parent="." index="4"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.02365, 5.03947, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -2.02365, 5.03947, 0 )
 texture = ExtResource( 5 )
 
-[node name="CPUParticles" type="CPUParticles" parent="." index="5"]
-transform = Transform( 0.98184, -0.189712, 0, 0.189712, 0.98184, 0, 0, 0, 1, -1.70534, 8.69499, 0.355071 )
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." index="5"]
+transform = Transform3D( 0.98184, -0.189712, 0, 0.189712, 0.98184, 0, 0, 0, 1, -1.70534, 8.69499, 0.355071 )
 material_override = SubResource( 488 )
 amount = 32
 local_coords = false

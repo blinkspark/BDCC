@@ -165,16 +165,16 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{starter.name} is asking for a key from {reacter.name}."
 	if(_role == "reacter"):
 		return "{reacter.name} is being asked by {starter.name}."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["domSatisfaction"] = domSatisfaction
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	domSatisfaction = SAVE.loadVar(_data, "domSatisfaction", 0.0)
 

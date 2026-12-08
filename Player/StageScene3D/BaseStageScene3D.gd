@@ -1,4 +1,4 @@
-extends Spatial
+extends Node3D
 class_name BaseStageScene3D
 
 var id = "error"
@@ -37,23 +37,23 @@ func stateMachineTravel(thedoll, state_machine, animID):
 		pass
 	elif(animID == "walk"):
 		if(!thedoll.getLegsCuffed()):
-			state_machine.travel("Walk-loop")
+			state_machine.travel("Walk")
 		else:
-			state_machine.travel("ShacklesWalk-loop")
+			state_machine.travel("ShacklesWalk")
 	elif(animID == "jog"):
-		state_machine.travel("Jogging-loop")
+		state_machine.travel("Jogging")
 	elif(animID == "stand"):
-		state_machine.travel("Standing-loop")
+		state_machine.travel("Standing")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.R", args[1])
 	elif(animID == "kneel"):
-		state_machine.travel("Kneeling-loop")
+		state_machine.travel("Kneeling")
 	elif(animID == "defeat"):
 		state_machine.travel("Defeat")
 	elif(animID == "knockedDownDefeat"):
 		state_machine.travel("KnockedDownDefeat")
 	elif(animID == "sit"):
-		state_machine.travel("Sitting-loop")
+		state_machine.travel("Sitting")
 	elif(animID == "bite"):
 		state_machine.travel("Bite")
 	elif(animID == "block"):
@@ -69,9 +69,9 @@ func stateMachineTravel(thedoll, state_machine, animID):
 		state_machine.travel("Punch")
 		thedoll.setTemporaryState("hands", "fists")
 	elif(animID == "allfours"):
-		state_machine.travel("AllFours-loop")
+		state_machine.travel("AllFours")
 	elif(animID == "crawl"):
-		state_machine.travel("AllFoursCrawl-loop")
+		state_machine.travel("AllFoursCrawl")
 	elif(animID == "stunbaton"):
 		state_machine.travel("WeaponSwing")
 		if(args.size() > 1):
@@ -85,14 +85,14 @@ func stateMachineTravel(thedoll, state_machine, animID):
 			thedoll.attachTemporaryUnriggedPart("hand.R", args[1])
 		thedoll.setTemporaryState("hands", "fists")
 	elif(animID == "holdpistol"):
-		state_machine.travel("WeaponGunHold-loop")
+		state_machine.travel("WeaponGunHold")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", args[1])
 		else:
 			thedoll.attachTemporaryUnriggedPart("hand.L", "res://Inventory/UnriggedModels/EnergyPistol/EnergyPistolBlue.tscn")
 		thedoll.setTemporaryState("hands", "fists")
 	elif(animID == "aimpistol"):
-		state_machine.travel("WeaponGunAim-loop")
+		state_machine.travel("WeaponGunAim")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", args[1])
 		else:
@@ -115,13 +115,13 @@ func stateMachineTravel(thedoll, state_machine, animID):
 	elif(animID == "shove"):
 		state_machine.travel("Shove")
 	elif(animID == "struggle"):
-		state_machine.travel("StruggleGeneric-loop")
+		state_machine.travel("StruggleGeneric")
 	elif(animID == "struggle_gag"):
-		state_machine.travel("StruggleGag-loop")
+		state_machine.travel("StruggleGag")
 	elif(animID == "struggle_legs"):
-		state_machine.travel("StruggleLegs-loop")
+		state_machine.travel("StruggleLegs")
 	elif(animID == "hold_object"):
-		state_machine.travel("HoldObject-loop")
+		state_machine.travel("HoldObject")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", args[1])
 	else:
@@ -138,17 +138,17 @@ func stateMachineTravelPuppy(_thedoll, state_machine, animID):
 	if(animID == ""):
 		pass
 	elif(animID == "stand"):
-		state_machine.travel("PuppyIdle-loop")
+		state_machine.travel("PuppyIdle")
 	elif(animID == "walk"):
-		state_machine.travel("PuppyWalk-loop")
+		state_machine.travel("PuppyWalk")
 	elif(animID == "sit"):
-		state_machine.travel("PuppySit-loop")
+		state_machine.travel("PuppySit")
 	elif(animID == "paw"):
-		state_machine.travel("PuppySitPaw-loop")
+		state_machine.travel("PuppySitPaw")
 	elif(animID == "back"):
-		state_machine.travel("PuppyOnBack-loop")
+		state_machine.travel("PuppyOnBack")
 	elif(animID == "sad"):
-		state_machine.travel("PuppyIdleSad-loop")
+		state_machine.travel("PuppyIdleSad")
 	else:
 		return false
 	

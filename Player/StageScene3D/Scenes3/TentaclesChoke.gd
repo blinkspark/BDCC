@@ -1,10 +1,10 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
 #onready var doll2 = $Doll3D2
-onready var tentacles = $Tentacles
+@onready var tentacles = $Tentacles
 
 func _init():
 	id = StageScene.TentaclesChoke
@@ -56,26 +56,26 @@ func playAnimation(animID, _args = {}):
 	var state_machine2:AnimationNodeStateMachinePlayback = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("TentChokeTease_1-loop")
-		state_machine2.travel("TentChokeTease_2-loop")
+		state_machine.travel("TentChokeTease_1")
+		state_machine2.travel("TentChokeTease_2")
 	elif(animID == "choke"):
-		state_machine.travel("TentChoke_1-loop")
-		state_machine2.travel("TentChoke_2-loop")
+		state_machine.travel("TentChoke_1")
+		state_machine2.travel("TentChoke_2")
 	elif(animID == "chokefast"):
-		state_machine.travel("TentChokeFast_1-loop")
-		state_machine2.travel("TentChokeFast_2-loop")
+		state_machine.travel("TentChokeFast_1")
+		state_machine2.travel("TentChokeFast_2")
 	elif(animID == "sextease"):
-		state_machine.travel("TentChokeSexTease_1-loop")
-		state_machine2.travel("TentChokeSexTease_2-loop")
+		state_machine.travel("TentChokeSexTease_1")
+		state_machine2.travel("TentChokeSexTease_2")
 	elif(animID == "sexinside"):
-		state_machine.travel("TentChokeSexInside_1-loop")
-		state_machine2.travel("TentChokeSexInside_2-loop")
+		state_machine.travel("TentChokeSexInside_1")
+		state_machine2.travel("TentChokeSexInside_2")
 	elif(animID == "sex"):
-		state_machine.travel("TentChokeSex_1-loop")
-		state_machine2.travel("TentChokeSex_2-loop")
+		state_machine.travel("TentChokeSex_1")
+		state_machine2.travel("TentChokeSex_2")
 	elif(animID == "sexfast"):
-		state_machine.travel("TentChokeSexFast_1-loop")
-		state_machine2.travel("TentChokeSexFast_2-loop")
+		state_machine.travel("TentChokeSexFast_1")
+		state_machine2.travel("TentChokeSexFast_2")
 
 
 func canTransitionTo(_actionID, _args = []):
@@ -94,7 +94,7 @@ func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["plant"] = {
 		type = "bool",

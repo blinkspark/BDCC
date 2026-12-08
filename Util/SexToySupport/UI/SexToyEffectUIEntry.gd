@@ -1,21 +1,21 @@
 extends PanelContainer
 
-onready var label_effect_name = $"%LabelEffectName"
-onready var effect_type_option_button = $"%EffectTypeOptionButton"
+@onready var label_effect_name = $"%LabelEffectName"
+@onready var effect_type_option_button = $"%EffectTypeOptionButton"
 
-onready var sequence_effect = $"%SequenceEffect"
-onready var sequence_line_edit = $"%SequenceLineEdit"
+@onready var sequence_effect = $"%SequenceEffect"
+@onready var sequence_line_edit = $"%SequenceLineEdit"
 
-onready var curve_effect = $"%CurveEffect"
-onready var curve_editor = $"%CurveEditor"
-onready var curve_duration_spin_box = $"%CurveDurationSpinBox"
-onready var toy_group_checkboxes = $"%ToyGroupCheckboxes"
+@onready var curve_effect = $"%CurveEffect"
+@onready var curve_editor = $"%CurveEditor"
+@onready var curve_duration_spin_box = $"%CurveDurationSpinBox"
+@onready var toy_group_checkboxes = $"%ToyGroupCheckboxes"
 
-onready var simple_effect = $"%SimpleEffect"
-onready var intensity_label = $"%IntensityLabel"
-onready var intensity_slider = $"%IntensitySlider"
-onready var time_label = $"%TimeLabel"
-onready var time_slider = $"%TimeSlider"
+@onready var simple_effect = $"%SimpleEffect"
+@onready var intensity_label = $"%IntensityLabel"
+@onready var intensity_slider = $"%IntensitySlider"
+@onready var time_label = $"%TimeLabel"
+@onready var time_slider = $"%TimeSlider"
 
 
 var entry:SexToyEffectEntry
@@ -32,7 +32,7 @@ func _ready():
 		newCheckbox.text = theGroupName
 		toy_group_checkboxes.add_child(newCheckbox)
 		groupCheckboxes.append(newCheckbox)
-		newCheckbox.connect("pressed", self, "onToyGroupToggle", [newCheckbox, theGroup])
+		newCheckbox.connect("pressed", Callable(self, "onToyGroupToggle").bind(newCheckbox, theGroup))
 		#toy_group_option_button.add_item(theGroupName)
 		
 	effect_type_option_button.add_item("Vibrate (Simple)")
@@ -62,7 +62,7 @@ func updateUI():
 	simple_effect.visible = (entry.type == SexToyEffect.SIMPLE)
 	
 	if(entry.type == SexToyEffect.SEQUENCE):
-		sequence_line_edit.text = var2str(entry.sequence).trim_prefix("[").trim_suffix("]")
+		sequence_line_edit.text = var_to_str(entry.sequence).trim_prefix("[").trim_suffix("]")
 	
 	if(entry.type == SexToyEffect.CURVE):
 		curve_editor.set_curve(entry.curve)
@@ -116,7 +116,9 @@ func _on_TimeSlider_value_changed(value:float):
 func _on_SequenceLineEdit_text_changed(_new_text:String):
 	var didFail:bool = false
 	var theArStr:String = "["+sequence_line_edit.text+"]"
-	var theJsonRes := JSON.parse(theArStr)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(theArStr)
+	var theJsonRes := test_json_conv.get_data()
 	if(!theJsonRes || theJsonRes.error != OK):
 		didFail = true
 	else:
@@ -135,9 +137,9 @@ func _on_SequenceLineEdit_text_changed(_new_text:String):
 			entry.sequence = theVal
 		
 	if(didFail):
-		sequence_line_edit["custom_colors/font_color"] = Color.red
+		sequence_line_edit["theme_override_colors/font_color"] = Color.RED
 	else:
-		sequence_line_edit["custom_colors/font_color"] = Color.white
+		sequence_line_edit["theme_override_colors/font_color"] = Color.WHITE
 
 func _on_TestEffectButton_pressed():
 	entry.trigger(100, false)

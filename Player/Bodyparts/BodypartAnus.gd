@@ -45,7 +45,7 @@ func safeWhenExposed():
 
 func getRevealMessage():
 	if(orifice == null):
-		return .getRevealMessage()
+		return super.getRevealMessage()
 	
 	return Util.capitalizeFirstLetter(orifice.getLoosenessString()) + " anus got revealed."
 

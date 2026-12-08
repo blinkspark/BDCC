@@ -1,34 +1,34 @@
 extends Control
 
-onready var http_request = $HTTPRequest
-onready var http_request_mod = $HTTPRequestMod
+@onready var http_request = $HTTPRequest
+@onready var http_request_mod = $HTTPRequestMod
 var modEntryScene = preload("res://UI/ModBrowser/ModBrowserEntry.tscn")
-onready var modSearch = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ModSearch
-onready var modListScrollContainer = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer
-onready var modList = $"%ModList"
-onready var modDescriptionLabel = $"%RichTextLabel"
-onready var downloadingContainer = $DownloadingContrainer
-onready var messageDialog = $MessageDialog
-onready var ai_option_button:OptionButton = $"%AIOptionButton"
-onready var preview_downloading_image = $"%PreviewDownloadingImage"
-onready var preview_texture_rect = $"%PreviewTextureRect"
-onready var full_texture_rect = $"%FullTextureRect"
-onready var filter_option_button = $"%FilterOptionButton"
-onready var category_option_button = $"%CategoryOptionButton"
-onready var download_mods_warning_panel_container = $"%DownloadModsWarningPanelContainer"
-onready var download_mods_warning_item_list = $"%DownloadModsWarningItemList"
-onready var download_mod_and_reqs_button = $"%DownloadModAndReqsButton"
-onready var download_name_label = $"%DownloadNameLabel"
-onready var prev_page_button = $"%PrevPageButton"
-onready var page_label = $"%PageLabel"
-onready var next_page_button = $"%NextPageButton"
+@onready var modSearch = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ModSearch
+@onready var modListScrollContainer = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer
+@onready var modList = $"%ModList"
+@onready var modDescriptionLabel = $"%RichTextLabel"
+@onready var downloadingContainer = $DownloadingContrainer
+@onready var messageDialog = $MessageDialog
+@onready var ai_option_button:OptionButton = $"%AIOptionButton"
+@onready var preview_downloading_image = $"%PreviewDownloadingImage"
+@onready var preview_texture_rect = $"%PreviewTextureRect"
+@onready var full_texture_rect = $"%FullTextureRect"
+@onready var filter_option_button = $"%FilterOptionButton"
+@onready var category_option_button = $"%CategoryOptionButton"
+@onready var download_mods_warning_panel_container = $"%DownloadModsWarningPanelContainer"
+@onready var download_mods_warning_item_list = $"%DownloadModsWarningItemList"
+@onready var download_mod_and_reqs_button = $"%DownloadModAndReqsButton"
+@onready var download_name_label = $"%DownloadNameLabel"
+@onready var prev_page_button = $"%PrevPageButton"
+@onready var page_label = $"%PageLabel"
+@onready var next_page_button = $"%NextPageButton"
 var page:int = 0
 const MAX_MODS_PER_PAGE:int = 50
-onready var page_selector_option_button = $"%PageSelectorOptionButton"
-onready var fav_button = $"%FavButton"
+@onready var page_selector_option_button = $"%PageSelectorOptionButton"
+@onready var fav_button = $"%FavButton"
 
-onready var back_button = $"%BackButton"
-onready var forward_button = $"%ForwardButton"
+@onready var back_button = $"%BackButton"
+@onready var forward_button = $"%ForwardButton"
 
 var idToMod:Dictionary = {} # dict[id, ModEntry]
 var nameToMod:Dictionary = {} # dict[name, ModEntry]
@@ -102,7 +102,7 @@ func resetModListScroll() -> void:
 
 func updateModList():
 	var theMods:Array = allMods
-	if(!categoryFilter.empty()):
+	if(!categoryFilter.is_empty()):
 		if(categoryFilter == "-favs-"):
 			theMods = favoriteModEntries
 		elif(categoryToMods.has(categoryFilter)):
@@ -135,10 +135,10 @@ func updateModList():
 			break
 		var modEntry:ModEntry = filteredMods[_index]
 	#for modEntry in filteredMods:
-		var newBrowserEntry = modEntryScene.instance()
+		var newBrowserEntry = modEntryScene.instantiate()
 		modList.add_child(newBrowserEntry)
 		newBrowserEntry.setModEntry(modEntry)
-		var _ok = newBrowserEntry.connect("onSelected", self, "onModEntrySelected")
+		var _ok = newBrowserEntry.connect("onSelected", Callable(self, "onModEntrySelected"))
 		if(modEntry == pickedModEntry):
 			newBrowserEntry.makeActive()
 		visualModEntries.append(newBrowserEntry)
@@ -149,7 +149,9 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		Log.printerr("[ModBrowser] Couldn't download mods data from github")
 		return
 	
-	var jsonResult = JSON.parse(body.get_string_from_utf8())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(body.get_string_from_utf8())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr("[ModBrowser] Couldn't parse json data from github.")
 		return
@@ -198,7 +200,7 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		
 		incrementModCountForAuthors(newModEntry.authorsData)
 		allMods.append(newModEntry)
-		if(!newModEntry.id.empty()):
+		if(!newModEntry.id.is_empty()):
 			idToMod[newModEntry.id] = newModEntry
 		nameToMod[newModEntry.name] = newModEntry
 		for theCategory in newModEntry.categories:
@@ -207,7 +209,7 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 				categories.append(theCategory)
 			else:
 				categoryToMods[theCategory].append(newModEntry)
-		if(!newModEntry.reqs.empty()):
+		if(!newModEntry.reqs.is_empty()):
 			for theReqID in newModEntry.reqs:
 				if(!modIDUsedByMods.has(theReqID)):
 					modIDUsedByMods[theReqID] = [newModEntry]
@@ -273,7 +275,7 @@ func updatePickedModEntry():
 			visualModEntry.makeInactive()
 	
 	if(pickedModEntry == null):
-		modDescriptionLabel.bbcode_text = "Select a mod on the left"
+		modDescriptionLabel.text = "Select a mod on the left"
 	else:
 		var linkedAuthors:Dictionary = getLinkedAuthors(pickedModEntry.authorsData)
 		var text = ""
@@ -287,13 +289,13 @@ func updatePickedModEntry():
 				text += "Game version: Any\n"
 			else:
 				text += "Game version: " + str(pickedModEntry.gameversion)+"\n"
-		if(!pickedModEntry.categories.empty()):
+		if(!pickedModEntry.categories.is_empty()):
 			if(pickedModEntry.categories.size() == 1):
-				text += "Category: "+str(Util.join(pickedModEntry.categories, ", ")+"\n")
+				text += "Category: "+pickedModEntry.categories, ", ".join(str(Util)+"\n")
 			else:
-				text += "Categories: "+str(Util.join(pickedModEntry.categories, ", ")+"\n")
+				text += "Categories: "+pickedModEntry.categories, ", ".join(str(Util)+"\n")
 		text += "Filename: "+str(pickedModEntry.download.get_file())+"\n"
-		if(!pickedModEntry.reqs.empty()):
+		if(!pickedModEntry.reqs.is_empty()):
 			var _i:int = 1
 			text += "Mod dependencies:\n"
 			for theModID in pickedModEntry.reqs:
@@ -310,16 +312,16 @@ func updatePickedModEntry():
 		text += "\n"
 		text += str(pickedModEntry.description)
 		
-		if(!pickedModEntry.id.empty() && modIDUsedByMods.has(pickedModEntry.id)):
+		if(!pickedModEntry.id.is_empty() && modIDUsedByMods.has(pickedModEntry.id)):
 			var _i:int = 1
 			text += "\n\nThis mod is a requirement for these mods:\n"
 			for theReqMod in modIDUsedByMods[pickedModEntry.id]:
 				text += str(_i)+") [color=#BBCCFF][url="+ViewModByNameUriPreview+theReqMod.name+"]"+theReqMod.name+"[/url][/color]\n"
 				_i += 1
 		
-		modDescriptionLabel.bbcode_text = text
+		modDescriptionLabel.text = text
 	
-	download_mod_and_reqs_button.visible = !pickedModEntry.reqs.empty() if pickedModEntry else false
+	download_mod_and_reqs_button.visible = !pickedModEntry.reqs.is_empty() if pickedModEntry else false
 	updateCurrentPreview()
 	updateFavButton()
 
@@ -374,7 +376,7 @@ func _on_DownloadModAndReqsButton_pressed():
 	# Finding ALL of the dependencies (and dependencies of dependencies)
 	var toCheck:Array = [pickedModEntry]
 	var wereChecked:Dictionary = {}
-	while(!toCheck.empty()):
+	while(!toCheck.is_empty()):
 		var theMod:ModEntry = toCheck.front()
 		toCheck.pop_front()
 		
@@ -419,7 +421,7 @@ func prepareDownloadQueue(_queue:Array) -> bool:
 	for theModEntry in downloadQueue:
 		checkDeleteOld(theModEntry, theMods)
 
-	if(!toDeleteOnSuccess.empty()):
+	if(!toDeleteOnSuccess.is_empty()):
 		download_mods_warning_panel_container.visible = true
 		download_mods_warning_item_list.clear()
 		for theFullPath in toDeleteOnSuccess:
@@ -428,7 +430,7 @@ func prepareDownloadQueue(_queue:Array) -> bool:
 	return true
 
 func checkDeleteOld(theModEntry:ModEntry, theMods:Array):
-	if(!theModEntry || theModEntry.deleteOnDownload.empty()):
+	if(!theModEntry || theModEntry.deleteOnDownload.is_empty()):
 		return
 	var fileName = theModEntry.download.get_file()
 	for theFullModPath in theMods:
@@ -441,7 +443,7 @@ func checkDeleteOld(theModEntry:ModEntry, theMods:Array):
 				break
 
 func startDownloadQueue(_keepOld:bool = false):
-	if(downloadQueue.empty()):
+	if(downloadQueue.is_empty()):
 		return
 	#print(downloadQueue)
 	if(_keepOld):
@@ -454,7 +456,7 @@ func onDownloadQueueSuccess():
 		Util.removeFile(theDeletePath)
 
 func doDownloadModActually():
-	if(downloadQueue.empty()):
+	if(downloadQueue.is_empty()):
 		return
 	var theModEntry:ModEntry = downloadQueue.front()
 	downloadQueue.pop_front()
@@ -482,7 +484,7 @@ func _on_HTTPRequestMod_request_completed(result, _response_code, _headers, _bod
 	
 	Log.print("Mod downloaded")
 	
-	if(downloadQueue.empty()):
+	if(downloadQueue.is_empty()):
 		onDownloadQueueSuccess()
 	else:
 		doDownloadModActually()
@@ -508,10 +510,10 @@ static func sort_oldest(a, b):
 	return false
 
 func sortAll(_method:String):
-	allMods.sort_custom(self, _method)
+	allMods.sort_custom(Callable(self, _method))
 	for theCat in categoryToMods:
-		categoryToMods[theCat].sort_custom(self, _method)
-	favoriteModEntries.sort_custom(self, _method)
+		categoryToMods[theCat].sort_custom(Callable(self, _method))
+	favoriteModEntries.sort_custom(Callable(self, _method))
 
 func _on_SortNameButton_pressed():
 	sortType = "sort_name"
@@ -587,7 +589,7 @@ func filterModsByAIFilter(_mods:Array) -> Array:
 
 # Not needed anymore since we just use the pre-filtered array
 func filterModsByCategoryFilter(_mods:Array) -> Array:
-	if(categoryFilter.empty()):
+	if(categoryFilter.is_empty()):
 		return _mods
 	var modsFound:Array = []
 	for amod in _mods:
@@ -598,7 +600,7 @@ func filterModsByCategoryFilter(_mods:Array) -> Array:
 	return modsFound
 
 func getSearchQueryFilteredMods(_mods:Array) -> Array:
-	if(searchQuery.empty()):
+	if(searchQuery.is_empty()):
 		return _mods
 	var modsFound:Array = []
 	var searchQueryLower:String = searchQuery.to_lower()
@@ -630,15 +632,15 @@ func _on_AIOptionButton_item_selected(index:int):
 	updateModList()
 
 func updateCurrentPreview():
-	if(!pickedModEntry || pickedModEntry.previewLink.empty()):
+	if(!pickedModEntry || pickedModEntry.previewLink.is_empty()):
 		setPreviewLink("")
 		return
 	setPreviewLink(pickedModEntry.previewLink)
 	
-onready var http_request_preview = $HTTPRequestPreview
+@onready var http_request_preview = $HTTPRequestPreview
 var previewCache:Dictionary # dict[link, texture2d]
 func setPreviewLink(_link:String):
-	if(_link.empty()):
+	if(_link.is_empty()):
 		preview_downloading_image.visible = false
 		preview_texture_rect.visible = false
 		return
@@ -647,7 +649,7 @@ func setPreviewLink(_link:String):
 		preview_texture_rect.visible = true
 		preview_texture_rect.texture = previewCache[_link]
 		return
-	if(!currentDownloadLink.empty()):
+	if(!currentDownloadLink.is_empty()):
 		http_request_preview.cancel_request()
 	currentDownloadLink = _link
 	http_request_preview.request(currentDownloadLink)
@@ -743,11 +745,11 @@ func _on_ForwardButton_pressed():
 	goForward()
 
 func updateBackForward():
-	back_button.disabled = backQueue.empty()
-	forward_button.disabled = forwardQueue.empty()
+	back_button.disabled = backQueue.is_empty()
+	forward_button.disabled = forwardQueue.is_empty()
 
 func pushBack(_mod:ModEntry, clearForward:bool = true):
-	if(backQueue.empty() || backQueue.back() != _mod):
+	if(backQueue.is_empty() || backQueue.back() != _mod):
 		backQueue.append(_mod)
 		if(clearForward):
 			forwardQueue.clear()
@@ -760,7 +762,7 @@ func setSelectedEntry(_modEntry:ModEntry, _addOldToBackQueue:bool = true):
 	updatePickedModEntry()
 
 func goBack():
-	if(backQueue.empty()):
+	if(backQueue.is_empty()):
 		return
 	if(pickedModEntry):
 		forwardQueue.append(pickedModEntry)
@@ -769,7 +771,7 @@ func goBack():
 	updateBackForward()
 
 func goForward():
-	if(forwardQueue.empty()):
+	if(forwardQueue.is_empty()):
 		return
 	if(pickedModEntry):
 		backQueue.append(pickedModEntry)
@@ -781,17 +783,19 @@ func _on_FavButton_pressed():
 	toggleCurrentFavStatus()
 
 func saveFavMods():
-	Util.writeFile(FAVORITES_PATH, JSON.print(favorites.keys(), "\t"))
+	Util.writeFile(FAVORITES_PATH, JSON.stringify(favorites.keys(), "\t"))
 
 func loadFavMods():
 	favorites.clear()
 	favoriteModEntries.clear()
 	
 	var theText:String = Util.readFile(FAVORITES_PATH)
-	if(theText.empty()):
+	if(theText.is_empty()):
 		return
 	
-	var theJson:JSONParseResult = JSON.parse(theText)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(theText)
+	var theJson:JSON = test_json_conv.get_data()
 	if(!theJson || theJson.error != OK):
 		return
 	var theRes = theJson.result
@@ -810,32 +814,32 @@ func loadFavMods():
 			var theModEntry:ModEntry = nameToMod[theModName]
 			favoriteModEntries.append(theModEntry)
 	
-	favoriteModEntries.sort_custom(self, sortType)
+	favoriteModEntries.sort_custom(Callable(self, sortType))
 
-const FAV_COLOR:Color = Color.red
+const FAV_COLOR:Color = Color.RED
 func updateFavButton():
 	if(!pickedModEntry || !hasAsFav(pickedModEntry)):
-		fav_button.remove_color_override("font_color")
-		fav_button.remove_color_override("icon_color_pressed")
-		fav_button.remove_color_override("font_color_disabled")
-		fav_button.remove_color_override("font_color_focus")
-		fav_button.remove_color_override("font_color_hover_pressed")
+		fav_button.remove_theme_color_override("font_color")
+		fav_button.remove_theme_color_override("icon_color_pressed")
+		fav_button.remove_theme_color_override("font_color_disabled")
+		fav_button.remove_theme_color_override("font_color_focus")
+		fav_button.remove_theme_color_override("font_color_hover_pressed")
 		return
-	fav_button.add_color_override("font_color", FAV_COLOR)
-	fav_button.add_color_override("icon_color_pressed", FAV_COLOR)
-	fav_button.add_color_override("font_color_disabled", FAV_COLOR)
-	fav_button.add_color_override("font_color_focus", FAV_COLOR)
-	fav_button.add_color_override("font_color_hover_pressed", FAV_COLOR)
+	fav_button.add_theme_color_override("font_color", FAV_COLOR)
+	fav_button.add_theme_color_override("icon_color_pressed", FAV_COLOR)
+	fav_button.add_theme_color_override("font_color_disabled", FAV_COLOR)
+	fav_button.add_theme_color_override("font_color_focus", FAV_COLOR)
+	fav_button.add_theme_color_override("font_color_hover_pressed", FAV_COLOR)
 
 func addCurrentToFavs():
 	if(!pickedModEntry):
 		return
 	if(hasAsFav(pickedModEntry)):
 		return
-	var theIdOrName:String = (pickedModEntry.name if pickedModEntry.id.empty() else pickedModEntry.id)
+	var theIdOrName:String = (pickedModEntry.name if pickedModEntry.id.is_empty() else pickedModEntry.id)
 	favorites[theIdOrName] = true
 	favoriteModEntries.append(pickedModEntry)
-	favoriteModEntries.sort_custom(self, sortType)
+	favoriteModEntries.sort_custom(Callable(self, sortType))
 	if(categoryFilter == "-favs-"):
 		updateModList()
 	updateFavButton()
@@ -864,6 +868,6 @@ func toggleCurrentFavStatus():
 		addCurrentToFavs()
 
 func hasAsFav(_modEntry:ModEntry) -> bool:
-	if((!_modEntry.id.empty() && favorites.has(_modEntry.id)) || favorites.has(_modEntry.name)):
+	if((!_modEntry.id.is_empty() && favorites.has(_modEntry.id)) || favorites.has(_modEntry.name)):
 		return true
 	return false

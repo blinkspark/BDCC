@@ -23,7 +23,7 @@ func getSupportedSexTypes():
 	}
 
 func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: SexSubInfo):
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func getTags(_indx:int) -> Array:
 	if(_indx == DOM_0):
@@ -313,7 +313,7 @@ func getOrgasmHandlePriority(_indx:int) -> int:
 	return -1
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["teasingTimes"] = teasingTimes
 	data["didTeasing"] = didTeasing
@@ -322,7 +322,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	teasingTimes = SAVE.loadVar(_data, "teasingTimes", 0)
 	didTeasing = SAVE.loadVar(_data, "didTeasing", false)

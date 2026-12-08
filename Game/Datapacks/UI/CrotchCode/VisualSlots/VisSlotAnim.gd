@@ -1,6 +1,6 @@
 extends VBoxContainer
 
-onready var open_editor_button = $OpenEditorButton
+@onready var open_editor_button = $OpenEditorButton
 
 var slotAnim
 var editor
@@ -8,7 +8,7 @@ var editor
 var animEditor = preload("res://Game/Datapacks/UI/CrotchCode/UI/AnimPickerWindow.tscn")
 
 func _on_OpenEditorButton_pressed():
-	var newWindow = animEditor.instance()
+	var newWindow = animEditor.instantiate()
 	
 	add_child(newWindow)
 	
@@ -16,8 +16,8 @@ func _on_OpenEditorButton_pressed():
 	for charID in editor.scene.chars:
 		finalCharAliases[charID] = editor.scene.chars[charID]["realid"]
 	
-	newWindow.connect("onCancelPressed", self, "doHideEditor")
-	newWindow.connect("onAnimSelected", self, "doSaveAnimData")
+	newWindow.connect("onCancelPressed", Callable(self, "doHideEditor"))
+	newWindow.connect("onAnimSelected", Callable(self, "doSaveAnimData"))
 	newWindow.getPicker().allPossibleChars = ["pc"] + editor.scene.chars.keys()
 	newWindow.getPicker().charAliases = finalCharAliases
 	newWindow.getPicker().vars = editor.scene.vars.keys()

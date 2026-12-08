@@ -1,20 +1,20 @@
 extends Control
 
-onready var modDescriptionLabel = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/RichTextLabel
-onready var modVList = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer/ModList
-onready var modFileList = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/ModFileList
-onready var modDisableButton = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/HFlowContainer/ModDisableButton
-onready var modCountLabel = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/orderhb/Label
-onready var build_pck_button = $"%BuildPCKButton"
-onready var open_mods_folder = $"%OpenModsFolder"
-onready var search_line_edit = $"%SearchLineEdit"
-onready var android_choose_folder_panel = $"%AndroidChooseFolderPanel"
-onready var building_pck_panel_dark = $"%BuildingPCKPanelDark"
+@onready var modDescriptionLabel = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/RichTextLabel
+@onready var modVList = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer/ModList
+@onready var modFileList = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/ModFileList
+@onready var modDisableButton = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/HFlowContainer/ModDisableButton
+@onready var modCountLabel = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/orderhb/Label
+@onready var build_pck_button = $"%BuildPCKButton"
+@onready var open_mods_folder = $"%OpenModsFolder"
+@onready var search_line_edit = $"%SearchLineEdit"
+@onready var android_choose_folder_panel = $"%AndroidChooseFolderPanel"
+@onready var building_pck_panel_dark = $"%BuildingPCKPanelDark"
 
-onready var debug_button = $"%DebugButton"
-onready var building_pck_panel = $"%BuildingPCKPanel"
+@onready var debug_button = $"%DebugButton"
+@onready var building_pck_panel = $"%BuildingPCKPanel"
 
-onready var troubleshooting_screen = $"%TroubleshootingScreen"
+@onready var troubleshooting_screen = $"%TroubleshootingScreen"
 
 var launchModEntryScene = preload("res://UI/LaunchScreen/LaunchModEntry.tscn")
 
@@ -22,7 +22,7 @@ var currentModOrder:Array = []
 var selectedEntry = null
 var launchModEntries:Array = []
 
-export(Resource) var GlobalTheme
+@export var GlobalTheme: Resource
 
 const modOrderPath = "user://modOrder.json"
 const pckversionPath = "user://bdccpckversion.txt"
@@ -64,12 +64,12 @@ func doStart():
 	var rawModList := GlobalRegistry.getRawModList()
 	if(GlobalRegistry.hasModSupport() && needsThePCKFile && (rawModList.size() > 0 || OPTIONS.shouldShowModdedLauncher())):
 		if(Util.readFile(pckversionPath) != GlobalRegistry.getGameVersionString() || !doesBDCCpckFileExist()):
-			yield(generateBDCCpckFile(), "completed")
+			await generateBDCCpckFile().completed
 			rawModList = GlobalRegistry.getRawModList()
 
 	if(GlobalRegistry.doesLoadLockFileExist()): # Game crashed during loading last time
 		SHOW_THIS_SCREEN_ANYWAY = true
-		debug_button["custom_colors/font_color"] = Color.yellow
+		debug_button["theme_override_colors/font_color"] = Color.YELLOW
 	
 	if(OS.get_name() == "Android" || SHOW_THIS_SCREEN_ANYWAY):
 		build_pck_button.visible = true
@@ -82,7 +82,7 @@ func doStart():
 	if(!SHOW_THIS_SCREEN_ANYWAY && !OPTIONS.shouldShowModdedLauncher()):
 		if(!GlobalRegistry.hasModSupport() || rawModList.size() == 0):
 			#GlobalRegistry.registerEverything()
-			var _ok = get_tree().change_scene("res://UI/LoadingScreen.tscn")#"res://UI/MainMenu/MainMenu.tscn"
+			var _ok = get_tree().change_scene_to_file("res://UI/LoadingScreen.tscn")#"res://UI/MainMenu/MainMenu.tscn"
 
 	checkModOrderAndFillData(rawModList)
 
@@ -132,7 +132,7 @@ func saveOrderIntoFile(saveData):
 			"disabled": modEntry["disabled"],
 		})
 	
-	save_game.store_line(JSON.print(finalData, "\t", true))
+	save_game.store_line(JSON.stringify(finalData, "\t", true))
 	
 	save_game.close()
 
@@ -144,7 +144,9 @@ func loadOrderFromFile() -> Array:
 	
 	save_game.open(modOrderPath, File.READ)
 	#var saveData = parse_json(save_game.get_as_text())
-	var jsonResult = JSON.parse(save_game.get_as_text())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(save_game.get_as_text())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr("LaunchScreen: Error while loading the mod order file, the file is not a valid json")
 		return []
@@ -176,7 +178,7 @@ func loadOrderFromFile() -> Array:
 
 func updateModList():
 	var theFilterText:String = search_line_edit.text.to_lower()
-	var hasFilterText:bool = !theFilterText.empty()
+	var hasFilterText:bool = !theFilterText.is_empty()
 	
 	launchModEntries.clear()
 	Util.delete_children(modVList)
@@ -190,13 +192,13 @@ func updateModList():
 		if(hasFilterText && !(theFilterText in theSearchName)):
 			continue
 		
-		var newEntry = launchModEntryScene.instance()
+		var newEntry = launchModEntryScene.instantiate()
 		modVList.add_child(newEntry)
 		newEntry.entryIndex = modEntryIdx
 		newEntry.setModEntry(modEntry)
-		newEntry.connect("onSelected", self, "onModEntryClicked")
-		newEntry.connect("onDoubleClicked", self, "toggleModEntryDisabled")
-		newEntry.connect("onDragOntoAnotherEntry",self,"modEntryDroppedData")
+		newEntry.connect("onSelected", Callable(self, "onModEntryClicked"))
+		newEntry.connect("onDoubleClicked", Callable(self, "toggleModEntryDisabled"))
+		newEntry.connect("onDragOntoAnotherEntry", Callable(self, "modEntryDroppedData"))
 		launchModEntries.append(newEntry)
 	
 	updateModListSelection()
@@ -230,7 +232,7 @@ func _on_WithModsButton_pressed():
 	
 	GlobalRegistry.loadModOrder(currentModOrder)
 	GlobalRegistry.tempCurrentModOrder = []
-	var _ok = get_tree().change_scene("res://UI/LoadingScreen.tscn")#"res://UI/MainMenu/MainMenu.tscn"
+	var _ok = get_tree().change_scene_to_file("res://UI/LoadingScreen.tscn")#"res://UI/MainMenu/MainMenu.tscn"
 
 func _on_NoModsButton_pressed():
 	if(startedPlaying):
@@ -239,7 +241,7 @@ func _on_NoModsButton_pressed():
 	saveOrderIntoFile(currentModOrder)
 	
 	GlobalRegistry.tempCurrentModOrder = []
-	var _ok = get_tree().change_scene("res://UI/LoadingScreen.tscn")#"res://UI/MainMenu/MainMenu.tscn"
+	var _ok = get_tree().change_scene_to_file("res://UI/LoadingScreen.tscn")#"res://UI/MainMenu/MainMenu.tscn"
 
 func onModEntryClicked(entry):
 	selectedEntry = entry
@@ -248,7 +250,7 @@ func onModEntryClicked(entry):
 
 func updateSelectedEntry():
 	if(selectedEntry == null):
-		modDescriptionLabel.bbcode_text = "No mod selected"
+		modDescriptionLabel.text = "No mod selected"
 		return
 	modDisableButton.text = "Enable" if(selectedEntry['disabled']) else "Disable"
 	
@@ -273,7 +275,7 @@ func updateSelectedEntry():
 		desc += "Mod version: " + str(jsonResult["modversion"])+"\n"
 		desc += "Description: " + str(jsonResult["description"])+"\n"
 
-	modDescriptionLabel.bbcode_text = desc
+	modDescriptionLabel.text = desc
 
 func tryToPopulateFilesList():
 	modFileList.clear()
@@ -302,7 +304,9 @@ func tryToPopulateFilesList():
 			else:
 				var stuff = uncompressed.get_string_from_utf8()
 				
-				var jsonResult = JSON.parse(stuff)
+				var test_json_conv = JSON.new()
+				test_json_conv.parse(stuff)
+				var jsonResult = test_json_conv.get_data()
 				if(jsonResult.error != OK):
 					return "'"+str(jsonFile)+"' is wrong or corrupted"
 				
@@ -391,7 +395,7 @@ func _on_ConfirmationDialog_confirmed():
 	if(selectedEntry == null):
 		return
 	
-	var theFile = Directory.new()
+	var theFile = DirAccess.new()
 	theFile.remove(selectedEntry["path"])
 	currentModOrder.erase(selectedEntry)
 	selectedEntry = null
@@ -405,7 +409,7 @@ func _on_RichTextLabel_meta_clicked(meta):
 
 
 func _on_TestButton_pressed():
-	yield(generateBDCCpckFile(), "completed")
+	await generateBDCCpckFile().completed
 	checkModOrderAndFillData(GlobalRegistry.getRawModList())
 
 func doesBDCCpckFileExist() -> bool:
@@ -415,10 +419,10 @@ func doesBDCCpckFileExist() -> bool:
 func generateBDCCpckFile():
 	building_pck_panel_dark.visible = true
 	building_pck_panel.visible = true
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	var packer = PCKPacker.new()
 	
 	packer.pck_start(androidBDCCPCKPath)
@@ -439,9 +443,9 @@ const ignorePaths = {
 }
 
 func fillFolder(packer, folder):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true, false)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -544,7 +548,7 @@ func getFileSize(_path:String) -> int:
 	var file := File.new()
 	if(file.open(_path, File.READ) != OK):
 		return 0
-	var theSize := file.get_len()
+	var theSize := file.get_length()
 	file.close()
 	return theSize
 
@@ -555,8 +559,8 @@ func checkBrokenModEntry(modEntry:Dictionary, brokenEntry:Dictionary) -> bool:
 	var theSinceField:String = brokenEntry["since"] if (brokenEntry.has("since") && (brokenEntry["since"] is String)) else ""
 	var theBadSizesField:Array = brokenEntry["badsizes"] if (brokenEntry.has("badsizes") && (brokenEntry["badsizes"] is Array)) else []
 	
-	var hasSinceVersion:bool = !theSinceField.empty()
-	var hasSizes:bool = !theBadSizesField.empty()
+	var hasSinceVersion:bool = !theSinceField.is_empty()
+	var hasSizes:bool = !theBadSizesField.is_empty()
 	
 	if(hasSinceVersion && !isOurVersionAffection(theSinceField)):
 		return false
@@ -570,18 +574,18 @@ func checkBrokenModEntry(modEntry:Dictionary, brokenEntry:Dictionary) -> bool:
 	
 	return true
 
-onready var busy_panel = $"%BusyPanel"
-onready var busy_label = $"%BusyLabel"
-onready var busy_close_button = $"%BusyCloseButton"
-onready var http_request_mods:HTTPRequest = $"%HTTPRequestMods"
+@onready var busy_panel = $"%BusyPanel"
+@onready var busy_label = $"%BusyLabel"
+@onready var busy_close_button = $"%BusyCloseButton"
+@onready var http_request_mods:HTTPRequest = $"%HTTPRequestMods"
 
 func setBusyPanel(_text:String, _canClose:bool = false):
-	if(_text.empty()):
+	if(_text.is_empty()):
 		busy_panel.visible = false
 		return
 	
 	busy_panel.visible = true
-	busy_label.bbcode_text = _text
+	busy_label.text = _text
 	busy_close_button.visible = _canClose
 
 func _on_CheckBrokenModsButton_pressed():
@@ -598,12 +602,14 @@ func _on_BusyCloseButton_pressed():
 func _on_BusyLabel_meta_clicked(meta):
 	var _ok = Util.fixed_shell_open(meta)
 
-func _on_HTTPRequestMods_request_completed(_result: int, _response_code: int, _headers: PoolStringArray, _body: PoolByteArray):
+func _on_HTTPRequestMods_request_completed(_result: int, _response_code: int, _headers: PackedStringArray, _body: PackedByteArray):
 	if _result != HTTPRequest.RESULT_SUCCESS:
 		setBusyPanel("[center]Couldn't download a broken mods list from github.[/center]", true)
 		return
 	
-	var jsonResult = JSON.parse(_body.get_string_from_utf8())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(_body.get_string_from_utf8())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		setBusyPanel("[center]Failed to parse broken mods list from github.[/center]", true)
 		return

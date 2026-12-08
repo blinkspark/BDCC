@@ -40,15 +40,15 @@ func _run():
 		
 		if(theItem.hasTag(ItemTag.Strapon)):
 			playAnimation(StageScene.Solo, "stand", {bodyState={exposedCrotch=true}})
-		elif(!theItem.getClothingSlotSafe().empty() && (theItem.getClothingSlotSafe() in [InventorySlot.UnderwearBottom, InventorySlot.UnderwearTop])):
+		elif(!theItem.getClothingSlotSafe().is_empty() && (theItem.getClothingSlotSafe() in [InventorySlot.UnderwearBottom, InventorySlot.UnderwearTop])):
 			playAnimation(StageScene.Solo, "stand", {bodyState={underwear=true}})
 		else:
 			playAnimation(StageScene.Solo, "stand")
 		
-		var colorPicker = colorPickerScene.instance()
+		var colorPicker = colorPickerScene.instantiate()
 		GM.ui.addFullScreenCustomControl("colorpicker", colorPicker)
 		colorPicker.setCurrentColor(theItem.clothesColor)
-		colorPicker.connect("color_changed", self, "changebasecolormenu_colorchanged")
+		colorPicker.connect("color_changed", Callable(self, "changebasecolormenu_colorchanged"))
 		
 		addButtonWithChecks("Confirm", "Pay 5 credits and finalize the color", "do_pay_coloritem", [theItem], [[ButtonChecks.HasCredits, 5]])
 		addButton("Cancel", "You changed your mind", "cancel_dying")
@@ -109,7 +109,7 @@ func _react(_action: String, _args):
 		savedDyedColor = theItem.clothesColor.to_html()
 		if(!GM.pc.getInventory().hasEquippedItemWithUniqueID(dyingItemUniqueID)):
 			var theSlot:String = theItem.getClothingSlotSafe()
-			if(!theSlot.empty()):
+			if(!theSlot.is_empty()):
 				if(GM.pc.getInventory().canEquipSlot(theSlot)):
 					if(GM.pc.getInventory().hasSlotEquipped(theSlot)):
 						if(!GM.pc.getInventory().getEquippedItem(theSlot).isRestraint()):
@@ -158,7 +158,7 @@ func changebasecolormenu_colorchanged(_theColor):
 	if(isChanging):
 		return
 	isChanging = true
-	yield(get_tree().create_timer(0.3), "timeout")
+	await get_tree().create_timer(0.3).timeout
 	if(GM.ui.getCustomControl("colorpicker") == null):
 		isChanging = false
 		return
@@ -171,7 +171,7 @@ func changebasecolormenu_colorchanged(_theColor):
 	isChanging = false
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["dyingItemUniqueID"] = dyingItemUniqueID
 	data["savedDyedColor"] = savedDyedColor
@@ -179,7 +179,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	dyingItemUniqueID = SAVE.loadVar(data, "dyingItemUniqueID", "")
 	savedDyedColor = SAVE.loadVar(data, "savedDyedColor", "")

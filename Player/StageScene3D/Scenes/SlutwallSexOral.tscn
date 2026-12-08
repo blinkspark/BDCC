@@ -2,40 +2,40 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/SlutwallSexOral.gd" type="Script" id=4]
-[ext_resource path="res://Player/Props/Chain.png" type="Texture" id=5]
+[ext_resource path="res://Player/Props/Chain.png" type="Texture2D" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=93]
-animation = "SlutwallHandjob_1-loop"
+animation = "SlutwallHandjob_1"
 
 [sub_resource type="AnimationNodeAnimation" id=117]
-animation = "SlutwallLickFast_1-loop"
+animation = "SlutwallLickFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=118]
-animation = "SlutwallLickInside_1-loop"
+animation = "SlutwallLickInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=94]
-animation = "SlutwallLick_1-loop"
+animation = "SlutwallLick_1"
 
 [sub_resource type="AnimationNodeAnimation" id=119]
-animation = "SlutwallOralFast_1-loop"
+animation = "SlutwallOralFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=95]
-animation = "SlutwallOralIdle_1-loop"
+animation = "SlutwallOralIdle_1"
 
 [sub_resource type="AnimationNodeAnimation" id=120]
-animation = "SlutwallOralInside_1-loop"
+animation = "SlutwallOralInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=96]
-animation = "SlutwallOral_1-loop"
+animation = "SlutwallOral_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=97]
 xfade_time = 0.5
@@ -132,8 +132,8 @@ states/SlutwallOralInside_1-loop/node = SubResource( 120 )
 states/SlutwallOralInside_1-loop/position = Vector2( 169, 287 )
 states/SlutwallOral_1-loop/node = SubResource( 96 )
 states/SlutwallOral_1-loop/position = Vector2( 377, 215 )
-transitions = [ "SlutwallOralIdle_1-loop", "SlutwallHandjob_1-loop", SubResource( 97 ), "SlutwallHandjob_1-loop", "SlutwallOralIdle_1-loop", SubResource( 98 ), "SlutwallOral_1-loop", "SlutwallOralIdle_1-loop", SubResource( 99 ), "SlutwallOralIdle_1-loop", "SlutwallOral_1-loop", SubResource( 100 ), "SlutwallOralIdle_1-loop", "SlutwallLick_1-loop", SubResource( 101 ), "SlutwallLick_1-loop", "SlutwallOralIdle_1-loop", SubResource( 102 ), "SlutwallOral_1-loop", "SlutwallOralInside_1-loop", SubResource( 121 ), "SlutwallOralInside_1-loop", "SlutwallOral_1-loop", SubResource( 122 ), "SlutwallOral_1-loop", "SlutwallOralFast_1-loop", SubResource( 123 ), "SlutwallOralFast_1-loop", "SlutwallOral_1-loop", SubResource( 124 ), "SlutwallOralInside_1-loop", "SlutwallOralFast_1-loop", SubResource( 125 ), "SlutwallOralFast_1-loop", "SlutwallOralInside_1-loop", SubResource( 126 ), "SlutwallOralInside_1-loop", "SlutwallOralIdle_1-loop", SubResource( 127 ), "SlutwallOralIdle_1-loop", "SlutwallOralInside_1-loop", SubResource( 128 ), "SlutwallOralIdle_1-loop", "SlutwallOralFast_1-loop", SubResource( 129 ), "SlutwallOralFast_1-loop", "SlutwallOralIdle_1-loop", SubResource( 130 ), "SlutwallLick_1-loop", "SlutwallLickInside_1-loop", SubResource( 131 ), "SlutwallLickInside_1-loop", "SlutwallLick_1-loop", SubResource( 132 ), "SlutwallLick_1-loop", "SlutwallLickFast_1-loop", SubResource( 133 ), "SlutwallLickFast_1-loop", "SlutwallLick_1-loop", SubResource( 134 ), "SlutwallLickFast_1-loop", "SlutwallLickInside_1-loop", SubResource( 135 ), "SlutwallLickInside_1-loop", "SlutwallLickFast_1-loop", SubResource( 136 ), "SlutwallLickInside_1-loop", "SlutwallOralIdle_1-loop", SubResource( 137 ), "SlutwallOralIdle_1-loop", "SlutwallLickInside_1-loop", SubResource( 138 ), "SlutwallLickFast_1-loop", "SlutwallOralIdle_1-loop", SubResource( 139 ), "SlutwallOralIdle_1-loop", "SlutwallLickFast_1-loop", SubResource( 140 ) ]
-start_node = "SlutwallOralIdle_1-loop"
+transitions = [ "SlutwallOralIdle_1", "SlutwallHandjob_1", SubResource( 97 ), "SlutwallHandjob_1", "SlutwallOralIdle_1", SubResource( 98 ), "SlutwallOral_1", "SlutwallOralIdle_1", SubResource( 99 ), "SlutwallOralIdle_1", "SlutwallOral_1", SubResource( 100 ), "SlutwallOralIdle_1", "SlutwallLick_1", SubResource( 101 ), "SlutwallLick_1", "SlutwallOralIdle_1", SubResource( 102 ), "SlutwallOral_1", "SlutwallOralInside_1", SubResource( 121 ), "SlutwallOralInside_1", "SlutwallOral_1", SubResource( 122 ), "SlutwallOral_1", "SlutwallOralFast_1", SubResource( 123 ), "SlutwallOralFast_1", "SlutwallOral_1", SubResource( 124 ), "SlutwallOralInside_1", "SlutwallOralFast_1", SubResource( 125 ), "SlutwallOralFast_1", "SlutwallOralInside_1", SubResource( 126 ), "SlutwallOralInside_1", "SlutwallOralIdle_1", SubResource( 127 ), "SlutwallOralIdle_1", "SlutwallOralInside_1", SubResource( 128 ), "SlutwallOralIdle_1", "SlutwallOralFast_1", SubResource( 129 ), "SlutwallOralFast_1", "SlutwallOralIdle_1", SubResource( 130 ), "SlutwallLick_1", "SlutwallLickInside_1", SubResource( 131 ), "SlutwallLickInside_1", "SlutwallLick_1", SubResource( 132 ), "SlutwallLick_1", "SlutwallLickFast_1", SubResource( 133 ), "SlutwallLickFast_1", "SlutwallLick_1", SubResource( 134 ), "SlutwallLickFast_1", "SlutwallLickInside_1", SubResource( 135 ), "SlutwallLickInside_1", "SlutwallLickFast_1", SubResource( 136 ), "SlutwallLickInside_1", "SlutwallOralIdle_1", SubResource( 137 ), "SlutwallOralIdle_1", "SlutwallLickInside_1", SubResource( 138 ), "SlutwallLickFast_1", "SlutwallOralIdle_1", SubResource( 139 ), "SlutwallOralIdle_1", "SlutwallLickFast_1", SubResource( 140 ) ]
+start_node = "SlutwallOralIdle_1"
 graph_offset = Vector2( -54, -4 )
 
 [sub_resource type="AnimationNodeBlendTree" id=141]
@@ -150,35 +150,35 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=142]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=143]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=144]
-animation = "SlutwallHandjob_2-loop"
+animation = "SlutwallHandjob_2"
 
 [sub_resource type="AnimationNodeAnimation" id=145]
-animation = "SlutwallLickFast_2-loop"
+animation = "SlutwallLickFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=146]
-animation = "SlutwallLickInside_2-loop"
+animation = "SlutwallLickInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=147]
-animation = "SlutwallLick_2-loop"
+animation = "SlutwallLick_2"
 
 [sub_resource type="AnimationNodeAnimation" id=148]
-animation = "SlutwallOralFast_2-loop"
+animation = "SlutwallOralFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=149]
-animation = "SlutwallOralIdle_2-loop"
+animation = "SlutwallOralIdle_2"
 
 [sub_resource type="AnimationNodeAnimation" id=150]
-animation = "SlutwallOralInside_2-loop"
+animation = "SlutwallOralInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=151]
-animation = "SlutwallOral_2-loop"
+animation = "SlutwallOral_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=152]
 xfade_time = 0.5
@@ -275,8 +275,8 @@ states/SlutwallOralInside_2-loop/node = SubResource( 150 )
 states/SlutwallOralInside_2-loop/position = Vector2( 169, 287 )
 states/SlutwallOral_2-loop/node = SubResource( 151 )
 states/SlutwallOral_2-loop/position = Vector2( 377, 215 )
-transitions = [ "SlutwallOralIdle_2-loop", "SlutwallHandjob_2-loop", SubResource( 152 ), "SlutwallHandjob_2-loop", "SlutwallOralIdle_2-loop", SubResource( 153 ), "SlutwallOral_2-loop", "SlutwallOralIdle_2-loop", SubResource( 154 ), "SlutwallOralIdle_2-loop", "SlutwallOral_2-loop", SubResource( 155 ), "SlutwallOralIdle_2-loop", "SlutwallLick_2-loop", SubResource( 156 ), "SlutwallLick_2-loop", "SlutwallOralIdle_2-loop", SubResource( 157 ), "SlutwallOral_2-loop", "SlutwallOralInside_2-loop", SubResource( 158 ), "SlutwallOralInside_2-loop", "SlutwallOral_2-loop", SubResource( 159 ), "SlutwallOral_2-loop", "SlutwallOralFast_2-loop", SubResource( 160 ), "SlutwallOralFast_2-loop", "SlutwallOral_2-loop", SubResource( 161 ), "SlutwallOralInside_2-loop", "SlutwallOralFast_2-loop", SubResource( 162 ), "SlutwallOralFast_2-loop", "SlutwallOralInside_2-loop", SubResource( 163 ), "SlutwallOralInside_2-loop", "SlutwallOralIdle_2-loop", SubResource( 164 ), "SlutwallOralIdle_2-loop", "SlutwallOralInside_2-loop", SubResource( 165 ), "SlutwallOralIdle_2-loop", "SlutwallOralFast_2-loop", SubResource( 166 ), "SlutwallOralFast_2-loop", "SlutwallOralIdle_2-loop", SubResource( 167 ), "SlutwallLick_2-loop", "SlutwallLickInside_2-loop", SubResource( 168 ), "SlutwallLickInside_2-loop", "SlutwallLick_2-loop", SubResource( 169 ), "SlutwallLick_2-loop", "SlutwallLickFast_2-loop", SubResource( 170 ), "SlutwallLickFast_2-loop", "SlutwallLick_2-loop", SubResource( 171 ), "SlutwallLickFast_2-loop", "SlutwallLickInside_2-loop", SubResource( 172 ), "SlutwallLickInside_2-loop", "SlutwallLickFast_2-loop", SubResource( 173 ), "SlutwallLickInside_2-loop", "SlutwallOralIdle_2-loop", SubResource( 174 ), "SlutwallOralIdle_2-loop", "SlutwallLickInside_2-loop", SubResource( 175 ), "SlutwallLickFast_2-loop", "SlutwallOralIdle_2-loop", SubResource( 176 ), "SlutwallOralIdle_2-loop", "SlutwallLickFast_2-loop", SubResource( 177 ) ]
-start_node = "SlutwallOralIdle_2-loop"
+transitions = [ "SlutwallOralIdle_2", "SlutwallHandjob_2", SubResource( 152 ), "SlutwallHandjob_2", "SlutwallOralIdle_2", SubResource( 153 ), "SlutwallOral_2", "SlutwallOralIdle_2", SubResource( 154 ), "SlutwallOralIdle_2", "SlutwallOral_2", SubResource( 155 ), "SlutwallOralIdle_2", "SlutwallLick_2", SubResource( 156 ), "SlutwallLick_2", "SlutwallOralIdle_2", SubResource( 157 ), "SlutwallOral_2", "SlutwallOralInside_2", SubResource( 158 ), "SlutwallOralInside_2", "SlutwallOral_2", SubResource( 159 ), "SlutwallOral_2", "SlutwallOralFast_2", SubResource( 160 ), "SlutwallOralFast_2", "SlutwallOral_2", SubResource( 161 ), "SlutwallOralInside_2", "SlutwallOralFast_2", SubResource( 162 ), "SlutwallOralFast_2", "SlutwallOralInside_2", SubResource( 163 ), "SlutwallOralInside_2", "SlutwallOralIdle_2", SubResource( 164 ), "SlutwallOralIdle_2", "SlutwallOralInside_2", SubResource( 165 ), "SlutwallOralIdle_2", "SlutwallOralFast_2", SubResource( 166 ), "SlutwallOralFast_2", "SlutwallOralIdle_2", SubResource( 167 ), "SlutwallLick_2", "SlutwallLickInside_2", SubResource( 168 ), "SlutwallLickInside_2", "SlutwallLick_2", SubResource( 169 ), "SlutwallLick_2", "SlutwallLickFast_2", SubResource( 170 ), "SlutwallLickFast_2", "SlutwallLick_2", SubResource( 171 ), "SlutwallLickFast_2", "SlutwallLickInside_2", SubResource( 172 ), "SlutwallLickInside_2", "SlutwallLickFast_2", SubResource( 173 ), "SlutwallLickInside_2", "SlutwallOralIdle_2", SubResource( 174 ), "SlutwallOralIdle_2", "SlutwallLickInside_2", SubResource( 175 ), "SlutwallLickFast_2", "SlutwallOralIdle_2", SubResource( 176 ), "SlutwallOralIdle_2", "SlutwallLickFast_2", SubResource( 177 ) ]
+start_node = "SlutwallOralIdle_2"
 graph_offset = Vector2( -54, -4 )
 
 [sub_resource type="AnimationNodeBlendTree" id=179]
@@ -296,16 +296,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.312554, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.312554, 0, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, -0.312554, 0, -0.01 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, -0.312554, 0, -0.01 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 141 )
@@ -320,47 +320,47 @@ parameters/CuffsBlend/blend_amount = 0
 parameters/StateMachine/playback = SubResource( 23 )
 
 [node name="Sprite3D2" type="Sprite3D" parent="." index="5"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.272446, -0.197, -1.775 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.272446, -0.197, -1.775 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sprite3D3" type="Sprite3D" parent="." index="6"]
-transform = Transform( 0.397342, 0, 0, 0, 1, 0, 0, 0, 1, 0.926414, 2.53777, -0.133934 )
+transform = Transform3D( 0.397342, 0, 0, 0, 1, 0, 0, 0, 1, 0.926414, 2.53777, -0.133934 )
 modulate = Color( 0.270588, 0.270588, 0.270588, 1 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sprite3D7" type="Sprite3D" parent="." index="7"]
-transform = Transform( -1.73684e-08, 1, 0, -0.281434, -3.09605e-08, 0, 0, 0, 1, 1.71725, 1.23613, -2.12921 )
+transform = Transform3D( -1.73684e-08, 1, 0, -0.281434, -3.09605e-08, 0, 0, 0, 1, 1.71725, 1.23613, -2.12921 )
 modulate = Color( 0.270588, 0.270588, 0.270588, 1 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sprite3D4" type="Sprite3D" parent="." index="8"]
-transform = Transform( -1.73684e-08, 1, 0, -0.85454, -9.40076e-08, 0, 0, 0, 1, -0.204494, 4.36235, 0.848961 )
+transform = Transform3D( -1.73684e-08, 1, 0, -0.85454, -9.40076e-08, 0, 0, 0, 1, -0.204494, 4.36235, 0.848961 )
 modulate = Color( 0.270588, 0.270588, 0.270588, 1 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sprite3D5" type="Sprite3D" parent="." index="9"]
-transform = Transform( -0.0750685, -1.20982e-08, 0, 5.47215e-08, -1, 0, 0, 0, 1, -0.0886534, 0.405963, 0.886963 )
+transform = Transform3D( -0.0750685, -1.20982e-08, 0, 5.47215e-08, -1, 0, 0, 0, 1, -0.0886534, 0.405963, 0.886963 )
 modulate = Color( 0.270588, 0.270588, 0.270588, 1 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sprite3D6" type="Sprite3D" parent="." index="10"]
-transform = Transform( 1.73085, 1.00209, 0, -1.00209, 1.73085, 0, 0, 0, 2, -0.437767, 6.07307, 1.12592 )
+transform = Transform3D( 1.73085, 1.00209, 0, -1.00209, 1.73085, 0, 0, 0, 2, -0.437767, 6.07307, 1.12592 )
 texture = ExtResource( 5 )
 region_enabled = true
 region_rect = Rect2( 0, 0, 64, 64 )
 
 [node name="Sprite3D8" type="Sprite3D" parent="." index="11"]
-transform = Transform( -1.72764, 1.00761, 0, -1.00761, -1.72764, 0, 0, 0, 2, -0.31597, 1.77537, 1.12592 )
+transform = Transform3D( -1.72764, 1.00761, 0, -1.00761, -1.72764, 0, 0, 0, 2, -0.31597, 1.77537, 1.12592 )
 texture = ExtResource( 5 )
 region_enabled = true
 region_rect = Rect2( 0, 0, 64, 50 )

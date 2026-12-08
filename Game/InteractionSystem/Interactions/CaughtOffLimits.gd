@@ -258,10 +258,10 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{guard.name} has caught {inmate.name} off-limits and is dealing with {inmate.him}."
 	if(_role == "inmate"):
 		return "{inmate.name} was found by {guard.name}."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["foundIllegalItems"] = foundIllegalItems
 	data["throwOutLoc"] = throwOutLoc
@@ -269,7 +269,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	foundIllegalItems = SAVE.loadVar(_data, "foundIllegalItems", false)
 	throwOutLoc = SAVE.loadVar(_data, "throwOutLoc", "")

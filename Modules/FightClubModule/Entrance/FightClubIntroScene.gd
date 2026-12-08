@@ -26,7 +26,7 @@ func _run():
 		saynn("Inside the arena there are two inmates, battling it out. Both of them look like girls with one being a high security inmate and the second one being a lilac. Punches flying left and right while the inmates are glued to the view, cheering and booing when the attacks connect.")
 
 		if (getFlag("KaitModule.gotMetByKait")):
-			saynn("You actually recognize the lilac. That's Kait, the snow leopard who told you to come down here.")
+			saynn("You actually _recognize the lilac. That's Kait, the snow leopard who told you to come down here.")
 
 		saynn("You walk further and join the crowd, being curious about the state of the fight. Above you, standing on the balcony is the guy that you met near the entrance. He is holding some kind of bulky microphone that is made to look like a long cane and is also wearing a purple coat above his lilac clothes. He holds the mic near his mouth, his voice getting amplified by it.")
 

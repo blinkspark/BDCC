@@ -167,7 +167,7 @@ func updateCharacter():
 func clearCharacter():
 	if(GM.main.getCurrentScene() == self):
 		GM.ui.clearCharactersPanel()
-	if(currentCharactersVariants.empty()):
+	if(currentCharactersVariants.is_empty()):
 		return
 	currentCharactersVariants.clear()
 

@@ -1,8 +1,8 @@
-extends Spatial
+extends Node3D
 class_name PartStatePicker
 
-export(String) var state = ""
-export(String) var defaultValue = ""
+@export var state: String = ""
+@export var defaultValue: String = ""
 
 func _ready():
 	setValue(defaultValue)

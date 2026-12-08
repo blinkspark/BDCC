@@ -12,7 +12,7 @@ func alwaysSavedWhenStruggledOutOf():
 	return true
 
 func getLevelDamage():
-	return .getLevelDamage() * 0.5
+	return super.getLevelDamage() * 0.5
 
 func shouldDoStruggleMinigame(_pc):
 	if(HypnokinkUtil.isInTrance(_pc) && !_pc.hasPerk(Perk.HypnosisGoodAtVisors)):

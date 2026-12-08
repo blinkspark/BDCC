@@ -95,7 +95,7 @@ func checkUniqueTarget(_target:String):
 func getDoState() -> String:
 	if(state in ["pShower", "pStocksTease", "pCanteen", "pVendomat", "pMedical"]):
 		return "paraded"
-	return .getDoState()
+	return super.getDoState()
 
 func pMedical():
 	playAnimation(StageScene.Duo, "stand", {npc="eliza"})
@@ -163,13 +163,13 @@ func pShower():
 	paradedOutcome()
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	data["timesLeft"] = timesLeft
 	data["isFirst"] = isFirst
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	timesLeft = SAVE.loadVar(_data, "timesLeft", 3)
 	isFirst = SAVE.loadVar(_data, "isFirst", true)

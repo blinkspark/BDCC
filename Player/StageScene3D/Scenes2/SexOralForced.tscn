@@ -2,36 +2,36 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/SexOralForced.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=474]
-animation = "SexOralForcedFast_1-loop"
+animation = "SexOralForcedFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=475]
-animation = "SexOralForcedInside_1-loop"
+animation = "SexOralForcedInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=476]
-animation = "SexOralForcedLickFast_1-loop"
+animation = "SexOralForcedLickFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=526]
-animation = "SexOralForcedLickInside_1-loop"
+animation = "SexOralForcedLickInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=477]
-animation = "SexOralForcedLick_1-loop"
+animation = "SexOralForcedLick_1"
 
 [sub_resource type="AnimationNodeAnimation" id=478]
-animation = "SexOralForcedTease_1-loop"
+animation = "SexOralForcedTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=479]
-animation = "SexOralForced_1-loop"
+animation = "SexOralForced_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=480]
 xfade_time = 0.5
@@ -120,8 +120,8 @@ states/SexOralForcedTease_1-loop/node = SubResource( 478 )
 states/SexOralForcedTease_1-loop/position = Vector2( 467, 42 )
 states/SexOralForced_1-loop/node = SubResource( 479 )
 states/SexOralForced_1-loop/position = Vector2( 630, 313 )
-transitions = [ "SexOralForcedTease_1-loop", "SexOralForcedLick_1-loop", SubResource( 480 ), "SexOralForcedLick_1-loop", "SexOralForcedTease_1-loop", SubResource( 481 ), "SexOralForcedTease_1-loop", "SexOralForcedInside_1-loop", SubResource( 482 ), "SexOralForcedInside_1-loop", "SexOralForcedTease_1-loop", SubResource( 483 ), "SexOralForcedInside_1-loop", "SexOralForced_1-loop", SubResource( 484 ), "SexOralForced_1-loop", "SexOralForcedInside_1-loop", SubResource( 485 ), "SexOralForced_1-loop", "SexOralForcedFast_1-loop", SubResource( 486 ), "SexOralForcedFast_1-loop", "SexOralForced_1-loop", SubResource( 487 ), "SexOralForcedLick_1-loop", "SexOralForcedLickFast_1-loop", SubResource( 488 ), "SexOralForcedLickFast_1-loop", "SexOralForcedLick_1-loop", SubResource( 489 ), "SexOralForcedTease_1-loop", "SexOralForced_1-loop", SubResource( 490 ), "SexOralForced_1-loop", "SexOralForcedTease_1-loop", SubResource( 491 ), "SexOralForcedInside_1-loop", "SexOralForcedFast_1-loop", SubResource( 492 ), "SexOralForcedFast_1-loop", "SexOralForcedInside_1-loop", SubResource( 493 ), "SexOralForcedFast_1-loop", "SexOralForcedTease_1-loop", SubResource( 494 ), "SexOralForcedTease_1-loop", "SexOralForcedFast_1-loop", SubResource( 495 ), "SexOralForcedLick_1-loop", "SexOralForcedInside_1-loop", SubResource( 496 ), "SexOralForcedInside_1-loop", "SexOralForcedLick_1-loop", SubResource( 497 ), "SexOralForcedTease_1-loop", "SexOralForcedLickInside_1-loop", SubResource( 527 ), "SexOralForcedLickInside_1-loop", "SexOralForcedTease_1-loop", SubResource( 528 ), "SexOralForcedLickInside_1-loop", "SexOralForcedLick_1-loop", SubResource( 529 ), "SexOralForcedLick_1-loop", "SexOralForcedLickInside_1-loop", SubResource( 530 ), "SexOralForcedLickInside_1-loop", "SexOralForcedLickFast_1-loop", SubResource( 531 ), "SexOralForcedLickFast_1-loop", "SexOralForcedLickInside_1-loop", SubResource( 532 ) ]
-start_node = "SexOralForcedTease_1-loop"
+transitions = [ "SexOralForcedTease_1", "SexOralForcedLick_1", SubResource( 480 ), "SexOralForcedLick_1", "SexOralForcedTease_1", SubResource( 481 ), "SexOralForcedTease_1", "SexOralForcedInside_1", SubResource( 482 ), "SexOralForcedInside_1", "SexOralForcedTease_1", SubResource( 483 ), "SexOralForcedInside_1", "SexOralForced_1", SubResource( 484 ), "SexOralForced_1", "SexOralForcedInside_1", SubResource( 485 ), "SexOralForced_1", "SexOralForcedFast_1", SubResource( 486 ), "SexOralForcedFast_1", "SexOralForced_1", SubResource( 487 ), "SexOralForcedLick_1", "SexOralForcedLickFast_1", SubResource( 488 ), "SexOralForcedLickFast_1", "SexOralForcedLick_1", SubResource( 489 ), "SexOralForcedTease_1", "SexOralForced_1", SubResource( 490 ), "SexOralForced_1", "SexOralForcedTease_1", SubResource( 491 ), "SexOralForcedInside_1", "SexOralForcedFast_1", SubResource( 492 ), "SexOralForcedFast_1", "SexOralForcedInside_1", SubResource( 493 ), "SexOralForcedFast_1", "SexOralForcedTease_1", SubResource( 494 ), "SexOralForcedTease_1", "SexOralForcedFast_1", SubResource( 495 ), "SexOralForcedLick_1", "SexOralForcedInside_1", SubResource( 496 ), "SexOralForcedInside_1", "SexOralForcedLick_1", SubResource( 497 ), "SexOralForcedTease_1", "SexOralForcedLickInside_1", SubResource( 527 ), "SexOralForcedLickInside_1", "SexOralForcedTease_1", SubResource( 528 ), "SexOralForcedLickInside_1", "SexOralForcedLick_1", SubResource( 529 ), "SexOralForcedLick_1", "SexOralForcedLickInside_1", SubResource( 530 ), "SexOralForcedLickInside_1", "SexOralForcedLickFast_1", SubResource( 531 ), "SexOralForcedLickFast_1", "SexOralForcedLickInside_1", SubResource( 532 ) ]
+start_node = "SexOralForcedTease_1"
 graph_offset = Vector2( -197, -61 )
 
 [sub_resource type="AnimationNodeBlendTree" id=499]
@@ -138,25 +138,25 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=500]
-animation = "SexOralForcedFast_2-loop"
+animation = "SexOralForcedFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=501]
-animation = "SexOralForcedInside_2-loop"
+animation = "SexOralForcedInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=502]
-animation = "SexOralForcedLickFast_2-loop"
+animation = "SexOralForcedLickFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=533]
-animation = "SexOralForcedLickInside_2-loop"
+animation = "SexOralForcedLickInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=503]
-animation = "SexOralForcedLick_2-loop"
+animation = "SexOralForcedLick_2"
 
 [sub_resource type="AnimationNodeAnimation" id=504]
-animation = "SexOralForcedTease_2-loop"
+animation = "SexOralForcedTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=505]
-animation = "SexOralForced_2-loop"
+animation = "SexOralForced_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=506]
 xfade_time = 0.5
@@ -245,8 +245,8 @@ states/SexOralForcedTease_2-loop/node = SubResource( 504 )
 states/SexOralForcedTease_2-loop/position = Vector2( 481, 47 )
 states/SexOralForced_2-loop/node = SubResource( 505 )
 states/SexOralForced_2-loop/position = Vector2( 678, 327 )
-transitions = [ "SexOralForcedTease_2-loop", "SexOralForcedLick_2-loop", SubResource( 506 ), "SexOralForcedLick_2-loop", "SexOralForcedTease_2-loop", SubResource( 507 ), "SexOralForcedLick_2-loop", "SexOralForcedLickFast_2-loop", SubResource( 508 ), "SexOralForcedLickFast_2-loop", "SexOralForcedLick_2-loop", SubResource( 509 ), "SexOralForcedTease_2-loop", "SexOralForcedInside_2-loop", SubResource( 510 ), "SexOralForcedInside_2-loop", "SexOralForcedTease_2-loop", SubResource( 511 ), "SexOralForcedInside_2-loop", "SexOralForced_2-loop", SubResource( 512 ), "SexOralForced_2-loop", "SexOralForcedInside_2-loop", SubResource( 513 ), "SexOralForcedInside_2-loop", "SexOralForcedFast_2-loop", SubResource( 514 ), "SexOralForcedFast_2-loop", "SexOralForcedInside_2-loop", SubResource( 515 ), "SexOralForcedFast_2-loop", "SexOralForced_2-loop", SubResource( 516 ), "SexOralForced_2-loop", "SexOralForcedFast_2-loop", SubResource( 517 ), "SexOralForcedTease_2-loop", "SexOralForcedFast_2-loop", SubResource( 518 ), "SexOralForcedFast_2-loop", "SexOralForcedTease_2-loop", SubResource( 519 ), "SexOralForcedLick_2-loop", "SexOralForcedInside_2-loop", SubResource( 520 ), "SexOralForcedInside_2-loop", "SexOralForcedLick_2-loop", SubResource( 521 ), "SexOralForcedTease_2-loop", "SexOralForced_2-loop", SubResource( 522 ), "SexOralForced_2-loop", "SexOralForcedTease_2-loop", SubResource( 523 ), "SexOralForcedTease_2-loop", "SexOralForcedLickInside_2-loop", SubResource( 534 ), "SexOralForcedLickInside_2-loop", "SexOralForcedTease_2-loop", SubResource( 535 ), "SexOralForcedLickInside_2-loop", "SexOralForcedLick_2-loop", SubResource( 536 ), "SexOralForcedLick_2-loop", "SexOralForcedLickInside_2-loop", SubResource( 537 ), "SexOralForcedLickInside_2-loop", "SexOralForcedLickFast_2-loop", SubResource( 538 ), "SexOralForcedLickFast_2-loop", "SexOralForcedLickInside_2-loop", SubResource( 539 ) ]
-start_node = "SexOralForcedTease_2-loop"
+transitions = [ "SexOralForcedTease_2", "SexOralForcedLick_2", SubResource( 506 ), "SexOralForcedLick_2", "SexOralForcedTease_2", SubResource( 507 ), "SexOralForcedLick_2", "SexOralForcedLickFast_2", SubResource( 508 ), "SexOralForcedLickFast_2", "SexOralForcedLick_2", SubResource( 509 ), "SexOralForcedTease_2", "SexOralForcedInside_2", SubResource( 510 ), "SexOralForcedInside_2", "SexOralForcedTease_2", SubResource( 511 ), "SexOralForcedInside_2", "SexOralForced_2", SubResource( 512 ), "SexOralForced_2", "SexOralForcedInside_2", SubResource( 513 ), "SexOralForcedInside_2", "SexOralForcedFast_2", SubResource( 514 ), "SexOralForcedFast_2", "SexOralForcedInside_2", SubResource( 515 ), "SexOralForcedFast_2", "SexOralForced_2", SubResource( 516 ), "SexOralForced_2", "SexOralForcedFast_2", SubResource( 517 ), "SexOralForcedTease_2", "SexOralForcedFast_2", SubResource( 518 ), "SexOralForcedFast_2", "SexOralForcedTease_2", SubResource( 519 ), "SexOralForcedLick_2", "SexOralForcedInside_2", SubResource( 520 ), "SexOralForcedInside_2", "SexOralForcedLick_2", SubResource( 521 ), "SexOralForcedTease_2", "SexOralForced_2", SubResource( 522 ), "SexOralForced_2", "SexOralForcedTease_2", SubResource( 523 ), "SexOralForcedTease_2", "SexOralForcedLickInside_2", SubResource( 534 ), "SexOralForcedLickInside_2", "SexOralForcedTease_2", SubResource( 535 ), "SexOralForcedLickInside_2", "SexOralForcedLick_2", SubResource( 536 ), "SexOralForcedLick_2", "SexOralForcedLickInside_2", SubResource( 537 ), "SexOralForcedLickInside_2", "SexOralForcedLickFast_2", SubResource( 538 ), "SexOralForcedLickFast_2", "SexOralForcedLickInside_2", SubResource( 539 ) ]
+start_node = "SexOralForcedTease_2"
 graph_offset = Vector2( -182, -48 )
 
 [sub_resource type="AnimationNodeBlendTree" id=525]
@@ -266,16 +266,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.063, 0.052, 0.043 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.063, 0.052, 0.043 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 1.06268, 0.0519446, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 1.06268, 0.0519446, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 499 )

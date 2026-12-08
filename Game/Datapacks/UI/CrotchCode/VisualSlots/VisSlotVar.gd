@@ -1,5 +1,5 @@
 extends VBoxContainer
-onready var block_catcher_panel = $BlockCatcherPanel
+@onready var block_catcher_panel = $BlockCatcherPanel
 
 var slotVar
 var extraMode = 0
@@ -14,7 +14,7 @@ func setSlotVar(theSlotVar):
 	updateBlock()
 	#updateBlocksFully()
 	#slotCalls.connect("onBlockAdded", self, "onNewBlockAdded")
-	slotVar.connect("onBlockChanged", self, "onBlockChanged")
+	slotVar.connect("onBlockChanged", Callable(self, "onBlockChanged"))
 	block_catcher_panel.setRawMode(slotVar.getRawType(), extraMode)
 	block_catcher_panel.setRawValue(slotVar.getRawValue())
 	if(slotVar.getRawType() == CrotchVarType.BOOL):
@@ -31,7 +31,7 @@ func updateBlock():
 	if(slotVar.getBlock() == null):
 		block_catcher_panel.setContainedNode(null)
 		return
-	var newVisualBlock = preload("res://Game/Datapacks/UI/CrotchCode/CrotchBlockVisual.tscn").instance()
+	var newVisualBlock = preload("res://Game/Datapacks/UI/CrotchCode/CrotchBlockVisual.tscn").instantiate()
 	newVisualBlock.editor = editor
 	block_catcher_panel.setContainedNode(newVisualBlock)
 	newVisualBlock.setCodeBlock(slotVar.getBlock())
@@ -76,4 +76,4 @@ func setPlaceholder(thePlace):
 	block_catcher_panel.setPlaceholder(thePlace)
 
 func setMinSize(theMinSize:float):
-	rect_min_size.x = theMinSize
+	custom_minimum_size.x = theMinSize

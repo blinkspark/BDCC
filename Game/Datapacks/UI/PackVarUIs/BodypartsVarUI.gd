@@ -1,5 +1,5 @@
 extends "res://Game/Datapacks/UI/PackVarUIs/PackVarUIBase.gd"
-onready var parts_list = $ScrollContainer/PartsList
+@onready var parts_list = $ScrollContainer/PartsList
 
 var data = {
 	BodypartSlot.Head : {
@@ -11,14 +11,14 @@ var bodypartEditors = {}
 
 func _ready():
 	for bodypartSlot in BodypartSlot.getAll():
-		var singleUI = preload("res://Game/Datapacks/UI/PackVarUIs/BodypartSingleVarUI.tscn").instance()
+		var singleUI = preload("res://Game/Datapacks/UI/PackVarUIs/BodypartSingleVarUI.tscn").instantiate()
 		singleUI.id = bodypartSlot
 		parts_list.add_child(singleUI)
 		singleUI.setData({
 			"bodypartSlot": bodypartSlot,
 			"value": {id="", data={}},
 		})
-		singleUI.connect("onValueChange", self, "onBodypartChanged")
+		singleUI.connect("onValueChange", Callable(self, "onBodypartChanged"))
 		bodypartEditors[bodypartSlot] = singleUI
 
 func setData(_dataLine:Dictionary):

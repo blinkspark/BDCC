@@ -44,7 +44,7 @@ func saynn(text):
 
 func hasFlag(theVar:String, _codeblock = null):
 	if(GM.main == null):
-		return .hasFlag(theVar, _codeblock)
+		return super.hasFlag(theVar, _codeblock)
 	
 	if(!datapack.flags.has(theVar)):
 		return false
@@ -52,7 +52,7 @@ func hasFlag(theVar:String, _codeblock = null):
 
 func getFlag(theVar:String, defaultValue = null, _codeblock = null):
 	if(GM.main == null):
-		return .getFlag(theVar, defaultValue, _codeblock)
+		return super.getFlag(theVar, defaultValue, _codeblock)
 	
 	if(datapack.flags.has(theVar)):
 		return GM.main.getDatapackFlag(datapack.id, theVar, defaultValue)
@@ -61,7 +61,7 @@ func getFlag(theVar:String, defaultValue = null, _codeblock = null):
 
 func setFlag(theVar:String, newValue, _codeblock):
 	if(GM.main == null):
-		return .setFlag(theVar, newValue, _codeblock)
+		return super.setFlag(theVar, newValue, _codeblock)
 	
 	if(datapack.flags.has(theVar)):
 		var varType = datapack.flags[theVar]["type"]
@@ -80,7 +80,7 @@ func setFlag(theVar:String, newValue, _codeblock):
 	GM.main.setFlag(theVar, newValue)
 
 func throwError(_codeBlock, _errorText):
-	.throwError(_codeBlock, _errorText)
+	super.throwError(_codeBlock, _errorText)
 	
 	if(_codeBlock == null):
 		storedErrors.append("[CrotchScript Error] "+str(_errorText))
@@ -116,7 +116,7 @@ func run(_triggerID, _args):
 	execute(code)
 	
 	if(storedErrors.size() > 0):
-		saynn("[color=red](Trigger for scene: "+str(datapack.id)+":"+str(datapackScene.id)+") "+Util.join(storedErrors, "\n")+"[/color]")
+		saynn("[color=red](Trigger for scene: "+str(datapack.id)+":"+str(datapackScene.id)+") "+storedErrors, "\n".join(Util)+"[/color]")
 		storedErrors = []
 
 	#execute(code)
@@ -199,7 +199,7 @@ func processSayStatements(text:String):
 				result.append("[say="+str(splitData[0]).strip_edges()+"]"+str(splitData[1]).strip_edges()+"[/say]")
 		else:
 			result.append(line)
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 var simpleStringInterpolator:SimpleStringInterpolator = SimpleStringInterpolator.new()
 

@@ -6,11 +6,11 @@ func _init():
 	npcCharacterType = CharacterType.Inmate
 	
 	pickedSkin="SoftSpikySkin"
-	pickedSkinRColor=Color("ffc0705d")
-	pickedSkinGColor=Color("ffdf8b78")
-	pickedSkinBColor=Color("ffb55945")
+	pickedSkinRColor=Color("#c0705dff")
+	pickedSkinGColor=Color("#df8b78ff")
+	pickedSkinBColor=Color("#b55945ff")
 	npcSkinData={
-	"hair": {"r": Color("ffb05745"),"g": Color("ffb05745"),"b": Color("ff2288ab"),},
+	"hair": {"r": Color("#b05745ff"),"g": Color("#b05745ff"),"b": Color("#2288abff"),},
 	}
 	
 func _getName():
@@ -46,7 +46,7 @@ func createBodyparts():
 	giveBodypartUnlessSame(breasts)
 
 func onGivingBirth(_impregnatedEggCells: Array, _newkids: Array):
-	.onGivingBirth(_impregnatedEggCells, _newkids)
+	super.onGivingBirth(_impregnatedEggCells, _newkids)
 	
 	GM.main.increaseModuleFlag("RahiModule", "Rahi_GaveBirthTimes", 1)
 

@@ -143,7 +143,7 @@ func getDoState() -> String:
 	if(state in ["pShower", "pStocksTease", "pCanteen", "pVendomat", "pMedical",
 		"simpleTrickCorrect", "simpleTrickWrong", "gaveStick", "simonsSaysTricksDoFailed", "simonsSaysTricksDoGood", "stickTooFar", "fakeStickFound"]):
 		return "paraded"
-	return .getDoState()
+	return super.getDoState()
 
 func pMedical():
 	playAnimation(StageScene.Duo, "stand", {npc="eliza"})
@@ -385,7 +385,7 @@ func simonsSaysTricksDo_do(_id:String, _args:Array):
 	
 	if(pcPickedTrick == trickQueue.front()):
 		trickQueue.pop_front()
-		if(trickQueue.empty()):
+		if(trickQueue.is_empty()):
 			setState("simonsSaysTricksDoGood")
 		else:
 			setState("simonsSaysTricksDo")
@@ -534,7 +534,7 @@ func fakeStickFound():
 	paradedOutcome()
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	data["timesLeft"] = timesLeft
 	data["isFirst"] = isFirst
 	data["wantsTrick"] = wantsTrick
@@ -549,7 +549,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	timesLeft = SAVE.loadVar(_data, "timesLeft", 3)
 	isFirst = SAVE.loadVar(_data, "isFirst", true)

@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexLowDoggy
@@ -69,17 +69,17 @@ func playAnimation(animID, _args = {}):
 		startCumPenis(doll2)
 
 	if(animID == "tease"):
-		state_machine.travel("SexLowDoggyTease_1-loop")
-		state_machine2.travel("SexLowDoggyTease_2-loop")
+		state_machine.travel("SexLowDoggyTease_1")
+		state_machine2.travel("SexLowDoggyTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SexLowDoggyInside_1-loop")
-		state_machine2.travel("SexLowDoggyInside_2-loop")
+		state_machine.travel("SexLowDoggyInside_1")
+		state_machine2.travel("SexLowDoggyInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SexLowDoggy_1-loop")
-		state_machine2.travel("SexLowDoggy_2-loop")
+		state_machine.travel("SexLowDoggy_1")
+		state_machine2.travel("SexLowDoggy_2")
 	if(animID == "fast"):
-		state_machine.travel("SexLowDoggyFast_1-loop")
-		state_machine2.travel("SexLowDoggyFast_2-loop")
+		state_machine.travel("SexLowDoggyFast_1")
+		state_machine2.travel("SexLowDoggyFast_2")
 
 
 

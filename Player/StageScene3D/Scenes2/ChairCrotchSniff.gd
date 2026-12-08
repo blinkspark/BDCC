@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.ChairCrotchSniff
@@ -65,14 +65,14 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "prepare"):
-		state_machine.travel("CrotchSniffChairPrepare_1-loop")
-		state_machine2.travel("CrotchSniffChairPrepare_2-loop")
+		state_machine.travel("CrotchSniffChairPrepare_1")
+		state_machine2.travel("CrotchSniffChairPrepare_2")
 	if(animID == "sniff"):
-		state_machine.travel("CrotchSniffChair_1-loop")
-		state_machine2.travel("CrotchSniffChair_2-loop")
+		state_machine.travel("CrotchSniffChair_1")
+		state_machine2.travel("CrotchSniffChair_2")
 	if(animID == "grind"):
-		state_machine.travel("CrotchSniffChairFast_1-loop")
-		state_machine2.travel("CrotchSniffChairFast_2-loop")
+		state_machine.travel("CrotchSniffChairFast_1")
+		state_machine2.travel("CrotchSniffChairFast_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

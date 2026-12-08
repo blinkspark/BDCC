@@ -16,7 +16,7 @@ func shouldDoStruggleMinigame(_pc):
 	var _handsFree = !_pc.hasBlockedHands()
 	if(_handsFree):
 		return false
-	return .shouldDoStruggleMinigame(_pc)
+	return super.shouldDoStruggleMinigame(_pc)
 
 func doStruggle(_pc, _minigame:MinigameResult):
 	var _handsFree = !_pc.hasBlockedHands()

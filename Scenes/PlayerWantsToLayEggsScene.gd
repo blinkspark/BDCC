@@ -23,7 +23,7 @@ func _run():
 				stuffedHolesTexts.append("butt")
 			else:
 				stuffedHolesTexts.append(BodypartSlot.getVisibleNameNoCap(theHole))
-		if(stuffedHolesTexts.empty()):
+		if(stuffedHolesTexts.is_empty()):
 			stuffedHolesTexts = ["butt"]
 		
 		saynn("The eggs that are inside your "+Util.humanReadableList(stuffedHolesTexts)+" really want to come out now..")
@@ -53,11 +53,11 @@ func _run():
 	if(state == "layOne"):
 		playAnimation(StageScene.EggLaying, "eggs", {eggQueue=eggQueue, shouldAutoFlop=false, bodyState={naked=true}})
 		
-		var stuffedHoles := [lastBodypartToLayEgg] if !lastBodypartToLayEgg.empty() else []
+		var stuffedHoles := [lastBodypartToLayEgg] if !lastBodypartToLayEgg.is_empty() else []
 		var stuffedHolesTexts:Array = []
 		for theHole in stuffedHoles:
 			stuffedHolesTexts.append(BodypartSlot.getVisibleNameNoCap(theHole))
-		if(stuffedHolesTexts.empty()):
+		if(stuffedHolesTexts.is_empty()):
 			stuffedHolesTexts = ["tailhole"]
 		
 		#if(eggsToLay <= 0 ):
@@ -81,7 +81,7 @@ func _run():
 		var stuffedHolesTexts:Array = []
 		for theHole in stuffedHoles:
 			stuffedHolesTexts.append(BodypartSlot.getVisibleNameNoCap(theHole))
-		if(stuffedHolesTexts.empty()):
+		if(stuffedHolesTexts.is_empty()):
 			stuffedHolesTexts = ["tailhole"]
 		
 		if(eggsToLay <= 0 ):
@@ -186,7 +186,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["eggsToLay"] = eggsToLay
 	data["eggReport"] = eggReport
@@ -199,7 +199,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	eggsToLay = SAVE.loadVar(data, "eggsToLay", 0)
 	eggReport = SAVE.loadVar(data, "eggReport", "")

@@ -1,6 +1,6 @@
 extends Control
 
-onready var optionsContainer = $VBoxContainer/ScrollContainer/ScrollVBox/OptionsContainer
+@onready var optionsContainer = $VBoxContainer/ScrollContainer/ScrollVBox/OptionsContainer
 var optionsCategoryScene = preload("res://UI/Options/OptionsCategory.tscn")
 var optionCategoryUnknown = preload("res://UI/Options/OptionUnknownType.tscn")
 var optionCategoryCheckbox = preload("res://UI/Options/OptionCheckboxType.tscn")
@@ -9,7 +9,7 @@ var optionCategoryFloat = preload("res://UI/Options/OptionFloatType.tscn")
 var optionCategoryInt = preload("res://UI/Options/OptionIntType.tscn")
 var optionCategoryPriorityList = preload("res://UI/Options/OptionPriorityListType.tscn")
 var optionCategoryString = preload("res://UI/Options/OptionStringType.tscn")
-onready var category_name_label = $"%CategoryNameLabel"
+@onready var category_name_label = $"%CategoryNameLabel"
 
 
 signal onClosePressed
@@ -18,10 +18,10 @@ signal onClosePressed
 
 var currentTab = -1
 
-onready var gameplay_cat_button = $"%GameplayCatButton"
-onready var game_cat_button = $"%GameCatButton"
-onready var display_cat_button = $"%DisplayCatButton"
-onready var interface_cat_button = $"%InterfaceCatButton"
+@onready var gameplay_cat_button = $"%GameplayCatButton"
+@onready var game_cat_button = $"%GameCatButton"
+@onready var display_cat_button = $"%DisplayCatButton"
+@onready var interface_cat_button = $"%InterfaceCatButton"
 
 func _ready():
 	setTab(OPTIONS.TAB_GAMEPLAY)
@@ -35,7 +35,7 @@ func updateOptions():
 	var options = OPTIONS.getChangeableOptions()
 	
 	for category in options:
-		var optionsCategory = optionsCategoryScene.instance()
+		var optionsCategory = optionsCategoryScene.instantiate()
 		optionsContainer.add_child(optionsCategory)
 
 		optionsCategory.setCategoryName(category["name"])
@@ -58,19 +58,19 @@ func updateOptions():
 			
 			var optionUIObject: Node = null
 			if(optionType == "checkbox"):
-				optionUIObject = optionCategoryCheckbox.instance()
+				optionUIObject = optionCategoryCheckbox.instantiate()
 			elif(optionType == "list"):
-				optionUIObject = optionCategoryList.instance()
+				optionUIObject = optionCategoryList.instantiate()
 			elif(optionType == "float"):
-				optionUIObject = optionCategoryFloat.instance()
+				optionUIObject = optionCategoryFloat.instantiate()
 			elif(optionType == "int"):
-				optionUIObject = optionCategoryInt.instance()
+				optionUIObject = optionCategoryInt.instantiate()
 			elif(optionType == "prioritylist"):
-				optionUIObject = optionCategoryPriorityList.instance()
+				optionUIObject = optionCategoryPriorityList.instantiate()
 			elif(optionType == "string"):
-				optionUIObject = optionCategoryString.instance()
+				optionUIObject = optionCategoryString.instantiate()
 			else:
-				optionUIObject = optionCategoryUnknown.instance()
+				optionUIObject = optionCategoryUnknown.instantiate()
 			
 			if(optionUIObject == null):
 				continue
@@ -82,7 +82,7 @@ func updateOptions():
 			optionUIObject.setOptionName(optionName)
 			optionUIObject.setOptionValue(optionValue)
 			if(optionUIObject.has_signal("value_changed")):
-				var _ok = optionUIObject.connect("value_changed", self, "onOptionChanged")
+				var _ok = optionUIObject.connect("value_changed", Callable(self, "onOptionChanged"))
 			
 			if(optionType == "string"):
 				if("placeholder" in option):
@@ -96,8 +96,8 @@ func updateOptions():
 				optionUIObject.setValues(option["values"])
 			
 			if(optionDescription != null && optionUIObject.has_signal("mouse_entered")):
-				var _ok = optionUIObject.connect("mouse_entered", self, "onOptionMouseEntered", [optionUIObject])
-				var _ok2 = optionUIObject.connect("mouse_exited", self, "onOptionMouseExited", [optionUIObject])
+				var _ok = optionUIObject.connect("mouse_entered", Callable(self, "onOptionMouseEntered").bind(optionUIObject))
+				var _ok2 = optionUIObject.connect("mouse_exited", Callable(self, "onOptionMouseExited").bind(optionUIObject))
 				if(optionUIObject.has_method("setDescription")):
 					optionUIObject.setDescription(optionDescription)
 		if(!addedAny):

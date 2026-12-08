@@ -2,27 +2,27 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/SexLowDoggy.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=474]
-animation = "SexLowDoggyFast_1-loop"
+animation = "SexLowDoggyFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=475]
-animation = "SexLowDoggyInside_1-loop"
+animation = "SexLowDoggyInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=476]
-animation = "SexLowDoggyTease_1-loop"
+animation = "SexLowDoggyTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=477]
-animation = "SexLowDoggy_1-loop"
+animation = "SexLowDoggy_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=478]
 xfade_time = 0.5
@@ -69,8 +69,8 @@ states/SexLowDoggyTease_1-loop/node = SubResource( 476 )
 states/SexLowDoggyTease_1-loop/position = Vector2( 514, 59 )
 states/SexLowDoggy_1-loop/node = SubResource( 477 )
 states/SexLowDoggy_1-loop/position = Vector2( 736, 160 )
-transitions = [ "SexLowDoggyTease_1-loop", "SexLowDoggyInside_1-loop", SubResource( 478 ), "SexLowDoggyInside_1-loop", "SexLowDoggyTease_1-loop", SubResource( 479 ), "SexLowDoggyTease_1-loop", "SexLowDoggyFast_1-loop", SubResource( 480 ), "SexLowDoggyFast_1-loop", "SexLowDoggyTease_1-loop", SubResource( 481 ), "SexLowDoggyTease_1-loop", "SexLowDoggy_1-loop", SubResource( 482 ), "SexLowDoggy_1-loop", "SexLowDoggyTease_1-loop", SubResource( 483 ), "SexLowDoggyFast_1-loop", "SexLowDoggy_1-loop", SubResource( 484 ), "SexLowDoggy_1-loop", "SexLowDoggyFast_1-loop", SubResource( 485 ), "SexLowDoggyInside_1-loop", "SexLowDoggyFast_1-loop", SubResource( 486 ), "SexLowDoggyFast_1-loop", "SexLowDoggyInside_1-loop", SubResource( 487 ), "SexLowDoggy_1-loop", "SexLowDoggyInside_1-loop", SubResource( 488 ), "SexLowDoggyInside_1-loop", "SexLowDoggy_1-loop", SubResource( 489 ) ]
-start_node = "SexLowDoggyTease_1-loop"
+transitions = [ "SexLowDoggyTease_1", "SexLowDoggyInside_1", SubResource( 478 ), "SexLowDoggyInside_1", "SexLowDoggyTease_1", SubResource( 479 ), "SexLowDoggyTease_1", "SexLowDoggyFast_1", SubResource( 480 ), "SexLowDoggyFast_1", "SexLowDoggyTease_1", SubResource( 481 ), "SexLowDoggyTease_1", "SexLowDoggy_1", SubResource( 482 ), "SexLowDoggy_1", "SexLowDoggyTease_1", SubResource( 483 ), "SexLowDoggyFast_1", "SexLowDoggy_1", SubResource( 484 ), "SexLowDoggy_1", "SexLowDoggyFast_1", SubResource( 485 ), "SexLowDoggyInside_1", "SexLowDoggyFast_1", SubResource( 486 ), "SexLowDoggyFast_1", "SexLowDoggyInside_1", SubResource( 487 ), "SexLowDoggy_1", "SexLowDoggyInside_1", SubResource( 488 ), "SexLowDoggyInside_1", "SexLowDoggy_1", SubResource( 489 ) ]
+start_node = "SexLowDoggyTease_1"
 graph_offset = Vector2( -26, -5 )
 
 [sub_resource type="AnimationNodeBlendTree" id=491]
@@ -87,16 +87,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=492]
-animation = "SexLowDoggyFast_2-loop"
+animation = "SexLowDoggyFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=493]
-animation = "SexLowDoggyInside_2-loop"
+animation = "SexLowDoggyInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=494]
-animation = "SexLowDoggyTease_2-loop"
+animation = "SexLowDoggyTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=495]
-animation = "SexLowDoggy_2-loop"
+animation = "SexLowDoggy_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=496]
 xfade_time = 0.5
@@ -143,8 +143,8 @@ states/SexLowDoggyTease_2-loop/node = SubResource( 494 )
 states/SexLowDoggyTease_2-loop/position = Vector2( 503, 47 )
 states/SexLowDoggy_2-loop/node = SubResource( 495 )
 states/SexLowDoggy_2-loop/position = Vector2( 719, 155 )
-transitions = [ "SexLowDoggyTease_2-loop", "SexLowDoggyInside_2-loop", SubResource( 496 ), "SexLowDoggyInside_2-loop", "SexLowDoggyTease_2-loop", SubResource( 497 ), "SexLowDoggyTease_2-loop", "SexLowDoggy_2-loop", SubResource( 498 ), "SexLowDoggy_2-loop", "SexLowDoggyTease_2-loop", SubResource( 499 ), "SexLowDoggyTease_2-loop", "SexLowDoggyFast_2-loop", SubResource( 500 ), "SexLowDoggyFast_2-loop", "SexLowDoggyTease_2-loop", SubResource( 501 ), "SexLowDoggyInside_2-loop", "SexLowDoggy_2-loop", SubResource( 502 ), "SexLowDoggy_2-loop", "SexLowDoggyInside_2-loop", SubResource( 503 ), "SexLowDoggyInside_2-loop", "SexLowDoggyFast_2-loop", SubResource( 504 ), "SexLowDoggyFast_2-loop", "SexLowDoggyInside_2-loop", SubResource( 505 ), "SexLowDoggyFast_2-loop", "SexLowDoggy_2-loop", SubResource( 506 ), "SexLowDoggy_2-loop", "SexLowDoggyFast_2-loop", SubResource( 507 ) ]
-start_node = "SexLowDoggyTease_2-loop"
+transitions = [ "SexLowDoggyTease_2", "SexLowDoggyInside_2", SubResource( 496 ), "SexLowDoggyInside_2", "SexLowDoggyTease_2", SubResource( 497 ), "SexLowDoggyTease_2", "SexLowDoggy_2", SubResource( 498 ), "SexLowDoggy_2", "SexLowDoggyTease_2", SubResource( 499 ), "SexLowDoggyTease_2", "SexLowDoggyFast_2", SubResource( 500 ), "SexLowDoggyFast_2", "SexLowDoggyTease_2", SubResource( 501 ), "SexLowDoggyInside_2", "SexLowDoggy_2", SubResource( 502 ), "SexLowDoggy_2", "SexLowDoggyInside_2", SubResource( 503 ), "SexLowDoggyInside_2", "SexLowDoggyFast_2", SubResource( 504 ), "SexLowDoggyFast_2", "SexLowDoggyInside_2", SubResource( 505 ), "SexLowDoggyFast_2", "SexLowDoggy_2", SubResource( 506 ), "SexLowDoggy_2", "SexLowDoggyFast_2", SubResource( 507 ) ]
+start_node = "SexLowDoggyTease_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=509]
 graph_offset = Vector2( -322.532, 74.6842 )
@@ -163,16 +163,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.322196, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.322196, -0.041567, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.322196, -0.041567, 0.0447372 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.322196, -0.041567, 0.0447372 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 491 )

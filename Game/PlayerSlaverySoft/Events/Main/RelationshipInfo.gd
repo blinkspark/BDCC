@@ -11,7 +11,7 @@ func start():
 	saynn("Slavery Relationship info:")
 	var theNpcOwner := getNpcOwner()
 	if(theNpcOwner):
-		saynn(Util.join(theNpcOwner.getRelationshipFullInfo(), "\n"))
+		theNpcOwner.getRelationshipFullInfo(.join(saynn(Util), "\n"))
 	
 	addButton("Close", "You've seen enough", "endEvent")
 	if(theNpcOwner):

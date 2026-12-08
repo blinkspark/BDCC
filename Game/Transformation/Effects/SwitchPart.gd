@@ -126,12 +126,12 @@ func generateTransformText(_result:Dictionary):
 	#	addText("This shouldn't happen")
 
 func isEffectBadShouldRemove() -> bool:
-	if(!newPartID.empty() && !GlobalRegistry.bodyparts.has(newPartID)):
+	if(!newPartID.is_empty() && !GlobalRegistry.bodyparts.has(newPartID)):
 		return true
 	return false
 
 func saveData() -> Dictionary:
-	var data:Dictionary = .saveData()
+	var data:Dictionary = super.saveData()
 	
 	data["newPartID"] = newPartID
 	data["partArts"] = partArts
@@ -139,7 +139,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	newPartID = SAVE.loadVar(_data, "newPartID", "")
 	partArts = SAVE.loadVar(_data, "partArts", {})

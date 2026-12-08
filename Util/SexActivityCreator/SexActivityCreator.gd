@@ -1,31 +1,31 @@
 extends Control
 
 var dialogWhat = ""
-onready var addDialog = $WindowDialog
+@onready var addDialog = $Window
 
-onready var statesList = $VBoxContainer/HBoxContainer/StatesActionsList/StatesList
-onready var domActionsList = $VBoxContainer/HBoxContainer/StatesActionsList/DomActionsList
-onready var subActionsList = $VBoxContainer/HBoxContainer/StatesActionsList/SubActionsList
+@onready var statesList = $VBoxContainer/HBoxContainer/StatesActionsList/StatesList
+@onready var domActionsList = $VBoxContainer/HBoxContainer/StatesActionsList/DomActionsList
+@onready var subActionsList = $VBoxContainer/HBoxContainer/StatesActionsList/SubActionsList
 
-onready var perTurnActionsList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/StatePropertiesList/PerTurnActions
-onready var actionActionsList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/ActionPropertiesList/ActionActionsList
-onready var conditionsList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/ActionPropertiesList/ConditionsList
+@onready var perTurnActionsList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/StatePropertiesList/PerTurnActions
+@onready var actionActionsList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/ActionPropertiesList/ActionActionsList
+@onready var conditionsList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/ActionPropertiesList/ConditionsList
 
-onready var actionEditingDialog = $ActionEditingDialog
-onready var actionEditingArgsList = $ActionEditingDialog/VBoxContainer/ArgsListScroll/ArgsList
-onready var actionEditingLabel = $ActionEditingDialog/VBoxContainer/Label
+@onready var actionEditingDialog = $ActionEditingDialog
+@onready var actionEditingArgsList = $ActionEditingDialog/VBoxContainer/ArgsListScroll/ArgsList
+@onready var actionEditingLabel = $ActionEditingDialog/VBoxContainer/Label
 
-onready var exportedCodeDialog = $ExportedCodeDialog
-onready var exportedCodeTextEdit = $ExportedCodeDialog/VBoxContainer/TextEdit
+@onready var exportedCodeDialog = $ExportedCodeDialog
+@onready var exportedCodeTextEdit = $ExportedCodeDialog/VBoxContainer/TextEdit
 
-onready var stateDynamicPropertiesList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/StatePropertiesList/StateDynamicPropertiestList
-onready var dynamicPropertiesList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/ActionPropertiesList/DynamicPropertiestList
-onready var activityPropertiesList = $VBoxContainer/ActivitySettingsScreen/VBoxContainer/ActivityPropertiesList
-onready var startActionsList = $VBoxContainer/ActivitySettingsScreen/VBoxContainer/VBoxContainer/StartActionsList
-onready var startConditionsList = $VBoxContainer/ActivitySettingsScreen/VBoxContainer/VBoxContainer/StartConditionsList
+@onready var stateDynamicPropertiesList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/StatePropertiesList/StateDynamicPropertiestList
+@onready var dynamicPropertiesList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/ActionPropertiesList/DynamicPropertiestList
+@onready var activityPropertiesList = $VBoxContainer/ActivitySettingsScreen/VBoxContainer/ActivityPropertiesList
+@onready var startActionsList = $VBoxContainer/ActivitySettingsScreen/VBoxContainer/VBoxContainer/StartActionsList
+@onready var startConditionsList = $VBoxContainer/ActivitySettingsScreen/VBoxContainer/VBoxContainer/StartConditionsList
 
-onready var stateDefaultAnimPicker = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/StatePropertiesList/StateDefaultAnimPicker
-onready var animsWithConditionList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/StatePropertiesList/AnimsWithConditionList
+@onready var stateDefaultAnimPicker = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/StatePropertiesList/StateDefaultAnimPicker
+@onready var animsWithConditionList = $VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer/StatePropertiesList/AnimsWithConditionList
 
 signal onClosePressed
 
@@ -72,7 +72,7 @@ func _ready():
 		theScene.setOptions(theData)
 		if(theData.has("text")):
 			theScene.setText(theData["text"])
-		theScene.connect("onChange", self, "onActionPropertyChange")
+		theScene.connect("onChange", Callable(self, "onActionPropertyChange"))
 		dynamicPropertiesObjects[propertyID] = theScene
 		
 	var statePropertiesData = getStateProperties()
@@ -84,7 +84,7 @@ func _ready():
 		theScene.setOptions(theData)
 		if(theData.has("text")):
 			theScene.setText(theData["text"])
-		theScene.connect("onChange", self, "onStatePropertyChange")
+		theScene.connect("onChange", Callable(self, "onStatePropertyChange"))
 		stateDynamicPropertiesObjects[propertyID] = theScene
 
 	var activityPropertiesData = getSexActivityProperties()
@@ -97,7 +97,7 @@ func _ready():
 		if(theData.has("text")):
 			theScene.setText(theData["text"])
 		theScene.setData(sexActivityProperties[propertyID])
-		theScene.connect("onChange", self, "onActivityPropertyChange")
+		theScene.connect("onChange", Callable(self, "onActivityPropertyChange"))
 		activityPropertiesObjects[propertyID] = theScene
 	
 	hideAllScreens()
@@ -109,12 +109,12 @@ func _ready():
 
 func registerArgScene(path):
 	var theAction = load(path)
-	var theActionObject= theAction.instance()
+	var theActionObject= theAction.instantiate()
 	registeredArgScenes[theActionObject.id] = theAction
 	theActionObject.queue_free()
 
 func createArgScene(id):
-	return registeredArgScenes[id].instance()
+	return registeredArgScenes[id].instantiate()
 
 func registerAction(path):
 	var theAction = load(path)
@@ -169,15 +169,15 @@ func updateLeftPanel():
 
 func showAddDialog(theID, text):
 	dialogWhat = theID
-	$WindowDialog/VBoxContainer/Label.text = text
-	$WindowDialog/VBoxContainer/HBoxContainer/LineEdit.text = ""
+	$Window/VBoxContainer/Label.text = text
+	$Window/VBoxContainer/HBoxContainer/LineEdit.text = ""
 	addDialog.show_modal()
 
 func _on_WindowAddButton_pressed():
 	if(dialogWhat == ""):
 		return
 	
-	var theIdText = $WindowDialog/VBoxContainer/HBoxContainer/LineEdit.text
+	var theIdText = $Window/VBoxContainer/HBoxContainer/LineEdit.text
 	addDialog.hide()
 	
 
@@ -267,12 +267,12 @@ func updateRightPanel():
 		Util.delete_children(animsWithConditionList)
 		var index = 0
 		for animWithCondition in currentState["animsWithCondition"]:
-			var newConAnimScene = preload("res://Util/SexActivityCreator/AnimPickerWithCondition.tscn").instance()
+			var newConAnimScene = preload("res://Util/SexActivityCreator/AnimPickerWithCondition.tscn").instantiate()
 			animsWithConditionList.add_child(newConAnimScene)
 			newConAnimScene.setData(animWithCondition)
 			newConAnimScene.id = index
-			newConAnimScene.connect("onDeletePressed", self, "onDeletingAnimWithCondition")
-			newConAnimScene.connect("onUpPressed", self, "onUpAnimWithCondition")
+			newConAnimScene.connect("onDeletePressed", Callable(self, "onDeletingAnimWithCondition"))
+			newConAnimScene.connect("onUpPressed", Callable(self, "onUpAnimWithCondition"))
 			index += 1
 	
 	if(currentlyEditing == "domAction"):
@@ -490,13 +490,13 @@ func processTags(theTags):
 	var result = []
 	for tag in theTags:
 		result.append("SexActivityTag."+tag)
-	return Util.join(result, ", ")
+	return result, ", ".join(Util)
 
 func _on_GenerateCodeButton_pressed():
 	var result = []
 	
 	result.append("extends SexActivityBase")
-	if(!customVariables.empty()):
+	if(!customVariables.is_empty()):
 		result.append("")
 		for varID in customVariables:
 			result.append("var "+varID+" = "+customVariables[varID]["default"])
@@ -515,7 +515,7 @@ func _on_GenerateCodeButton_pressed():
 	for condition in sexActivityProperties["startConditions"]:
 		result.append("\tif(!("+condition.generateCode()+")):")
 		result.append("\t\treturn false")
-	result.append("\treturn .canStartActivity(_sexEngine, _domInfo, _subInfo)")
+	result.append("\treturn super.canStartActivity(_sexEngine, _domInfo, _subInfo)")
 	result.append("")
 	result.append("func getVisibleName():")
 	result.append("\treturn \""+sexActivityProperties["name"]+"\"")
@@ -571,7 +571,7 @@ func _on_GenerateCodeButton_pressed():
 	result.append("\t}")
 	result.append("")
 	result.append("func onSwitchFrom(_otherActivity, _args):")
-	result.append("\treturn .onSwitchFrom(_otherActivity, _args)")
+	result.append("\treturn super.onSwitchFrom(_otherActivity, _args)")
 	result.append("")
 	result.append("func processTurn():")
 	
@@ -612,7 +612,7 @@ func _on_GenerateCodeButton_pressed():
 		
 		
 	
-	if(states.empty()):
+	if(states.is_empty()):
 		result.append("\tpass")
 	
 	result.append("")
@@ -664,7 +664,7 @@ func _on_GenerateCodeButton_pressed():
 		result.append("")
 		
 		result.append(actionSide[3])
-		if(actionSide[2].empty()):
+		if(actionSide[2].is_empty()):
 			result.append("\tpass")
 		
 		for actionID in actionSide[2]:
@@ -707,11 +707,11 @@ func _on_GenerateCodeButton_pressed():
 	for line in customCodeText.split("\n"):
 		result.append(line)
 	
-	if(!customVariables.empty()):
+	if(!customVariables.is_empty()):
 		result.append("")
 		
 		result.append("func saveData():")
-		result.append("\tvar data = .saveData()")
+		result.append("\tvar data = super.saveData()")
 		result.append("")
 		for varID in customVariables:
 			result.append("\tdata[\""+varID+"\"] = "+varID)
@@ -725,7 +725,7 @@ func _on_GenerateCodeButton_pressed():
 		for varID in customVariables:
 			result.append("\t"+varID+" = SAVE.loadVar(_data, \""+varID+"\", "+customVariables[varID]["default"]+")")
 	
-	if(!states.empty()):
+	if(!states.is_empty()):
 		result.append("")
 		result.append("func getAnimation():")
 		
@@ -743,7 +743,7 @@ func _on_GenerateCodeButton_pressed():
 			
 	
 	exportedCodeDialog.show_modal()
-	exportedCodeTextEdit.text = Util.join(result, "\n")
+	exportedCodeTextEdit.text = result, "\n".join(Util)
 
 
 func _on_ActionActionsList_onAddButton(what):
@@ -905,13 +905,13 @@ func fixActionKeys(actionOrStateArray):
 	for actionOrStateID in actionOrStateArray:
 		var actionOrState = actionOrStateArray[actionOrStateID]
 		for key in actionOrState:
-			if(actionOrState[key] is Array && actionOrState[key].size() > 0 && actionOrState[key][0] is Reference):
+			if(actionOrState[key] is Array && actionOrState[key].size() > 0 && actionOrState[key][0] is RefCounted):
 				actionOrState[key] = serializeActions(actionOrState[key])
 	return actionOrStateArray
 
 func fixPropertiesKeys(actionOrState):
 	for key in actionOrState:
-		if(actionOrState[key] is Array && actionOrState[key].size() > 0 && actionOrState[key][0] is Reference):
+		if(actionOrState[key] is Array && actionOrState[key].size() > 0 && actionOrState[key][0] is RefCounted):
 			actionOrState[key] = serializeActions(actionOrState[key])
 	return actionOrState
 
@@ -927,7 +927,7 @@ func _on_SaveButton_pressed():
 		"customCodeText": customCodeText,
 	}
 	
-	var resultText = JSON.print(data)#, "\t"
+	var resultText = JSON.stringify(data)#, "\t"
 	exportedCodeTextEdit.text = resultText
 	exportedCodeDialog.show_modal()
 
@@ -955,7 +955,9 @@ func _on_LoadEverythingButton_pressed():
 	currentlyEditing = ""
 	
 	var dataStr = $LoadCodeDialog/VBoxContainer/TextEdit.text
-	var data = JSON.parse(dataStr).result
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(dataStr).result
+	var data = test_json_conv.get_data()
 	var customCodeText = loadOr(data, "customCodeText", "")
 	$VBoxContainer/CustomCodeTab/TextEdit.text = customCodeText
 	

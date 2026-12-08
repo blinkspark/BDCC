@@ -99,7 +99,7 @@ func getCustomInteractAnimInfo():
 	return [StageScene.Solo, "stand", {pc="pc"}]
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["workHoursLeft"] = workHoursLeft
 	data["earnedCreds"] = earnedCreds
@@ -109,7 +109,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	workHoursLeft = SAVE.loadVar(_data, "workHoursLeft", 12)
 	earnedCreds = SAVE.loadVar(_data, "earnedCreds", 0)

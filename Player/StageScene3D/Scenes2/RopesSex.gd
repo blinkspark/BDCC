@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.RopesSex
@@ -82,25 +82,25 @@ func playAnimation(animID, _args = {}):
 		startCumPenis(doll)
 
 	if(animID == "tease"):
-		state_machine.travel("RopesSexTease_1-loop")
-		state_machine2.travel("RopesSexTease_2-loop")
+		state_machine.travel("RopesSexTease_1")
+		state_machine2.travel("RopesSexTease_2")
 	if(animID == "inside"):
-		state_machine.travel("RopesSexInside_1-loop")
-		state_machine2.travel("RopesSexInside_2-loop")
+		state_machine.travel("RopesSexInside_1")
+		state_machine2.travel("RopesSexInside_2")
 	if(animID == "sex"):
-		state_machine.travel("RopesSex_1-loop")
-		state_machine2.travel("RopesSex_2-loop")
+		state_machine.travel("RopesSex_1")
+		state_machine2.travel("RopesSex_2")
 	if(animID == "fast"):
-		state_machine.travel("RopesSexFast_1-loop")
-		state_machine2.travel("RopesSexFast_2-loop")
+		state_machine.travel("RopesSexFast_1")
+		state_machine2.travel("RopesSexFast_2")
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 	if(animID == "lick"):
-		state_machine.travel("RopesSexLick_1-loop")
-		state_machine2.travel("RopesSexLick_2-loop")
+		state_machine.travel("RopesSexLick_1")
+		state_machine2.travel("RopesSexLick_2")
 	if(animID == "lickstroke"):
-		state_machine.travel("RopesSexLickStroke_1-loop")
-		state_machine2.travel("RopesSexLickStroke_2-loop")
+		state_machine.travel("RopesSexLickStroke_1")
+		state_machine2.travel("RopesSexLickStroke_2")
 
 
 func canTransitionTo(_actionID, _args = []):

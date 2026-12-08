@@ -1,7 +1,7 @@
 extends "res://Game/Datapacks/UI/PackVarUIs/PackVarUIBase.gd"
-onready var label = $Label
-onready var button = $Button
-onready var label_2 = $Label2
+@onready var label = $Label
+@onready var button = $Button
+@onready var label_2 = $Label2
 
 var advPickerScene = preload("res://Game/Datapacks/UI/CrotchCode/UI/AdvancedPickingWindow.tscn")
 
@@ -58,14 +58,14 @@ func setData(_dataLine:Dictionary):
 func _on_Button_pressed():
 	if(values.size() <= 0):
 		return
-	var newWindow = advPickerScene.instance()
+	var newWindow = advPickerScene.instantiate()
 	add_child(newWindow)
 	newWindow.setData({
 		value = selectedValue,
 		values = values,
 	})
-	newWindow.connect("onCancel", self, "onAdvPickerCancel")
-	newWindow.connect("onConfirm", self, "onAdvPickerConfirmPressed")
+	newWindow.connect("onCancel", Callable(self, "onAdvPickerCancel"))
+	newWindow.connect("onConfirm", Callable(self, "onAdvPickerConfirmPressed"))
 	newWindow.popup_centered()
 
 func onAdvPickerCancel(window):

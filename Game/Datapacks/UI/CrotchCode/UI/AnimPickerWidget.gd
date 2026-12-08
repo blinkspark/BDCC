@@ -1,8 +1,8 @@
 extends Control
 
-onready var anim_list = $VBoxContainer/HBoxContainer/AnimList
-onready var camera3d = $VBoxContainer/HBoxContainer/PanelContainer/Viewport/Camera
-onready var anim_settings_list = $VBoxContainer/HBoxContainer/SettingsWrapperContainer/ScrollContainer/AnimSettingsList
+@onready var anim_list = $VBoxContainer/HBoxContainer/AnimList
+@onready var camera3d = $VBoxContainer/HBoxContainer/PanelContainer/SubViewport/Camera3D
+@onready var anim_settings_list = $VBoxContainer/HBoxContainer/SettingsWrapperContainer/ScrollContainer/AnimSettingsList
 
 var animPickerSelectorScene = preload("res://Game/Datapacks/UI/CrotchCode/UI/AnimPickerSelectorVar.tscn")
 
@@ -29,7 +29,7 @@ var animStage:BaseStageScene3D
 signal onCancelPressed
 signal onAnimSelected(animID, animData)
 
-onready var stage_3d = $VBoxContainer/HBoxContainer/PanelContainer/Viewport/Stage3D
+@onready var stage_3d = $VBoxContainer/HBoxContainer/PanelContainer/SubViewport/Stage3D
 var draggingCamera: bool = false
 var previousPosition: Vector2 = Vector2(0, 0)
 var startMousePosition: Vector2 = Vector2(0, 0)
@@ -62,7 +62,7 @@ func updateAnimSettings():
 	if(animStage == null):
 		return
 	
-	var stateVar = animPickerSelectorScene.instance()
+	var stateVar = animPickerSelectorScene.instantiate()
 	anim_settings_list.add_child(stateVar)
 	stateVar.setData({
 		name = "State",
@@ -72,13 +72,13 @@ func updateAnimSettings():
 		vars = vars,
 		varName = animData["state"]["varName"],
 	})
-	stateVar.connect("onDataChanged", self, "onStateDataChanged")
+	stateVar.connect("onDataChanged", Callable(self, "onStateDataChanged"))
 	
 	if(animData.has("data")):
 		for entryID in animData["data"]:
 			var theEntry = animData["data"][entryID]
 			
-			var newVarEntry = animPickerSelectorScene.instance()
+			var newVarEntry = animPickerSelectorScene.instantiate()
 			anim_settings_list.add_child(newVarEntry)
 			newVarEntry.id = entryID
 			newVarEntry.setData({
@@ -89,7 +89,7 @@ func updateAnimSettings():
 				vars = vars,
 				varName = theEntry["varName"],
 			})
-			newVarEntry.connect("onDataChanged", self, "onAnimDataChanged")
+			newVarEntry.connect("onDataChanged", Callable(self, "onAnimDataChanged"))
 	#var varSettings = theScene.getVarOptions()
 
 #func _init():
@@ -294,14 +294,14 @@ func playAnim():
 	stage_3d.play(selectedAnim, animData["state"]["value"], finalAnimData)
 
 func a_gui_input(event: InputEvent):
-	if event is InputEventMouseButton && event.button_index == BUTTON_MIDDLE:
+	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_MIDDLE:
 		camera3d.size = 10
 		camera3d.transform.origin = Vector3(0.0,4.141,50.0)
 	
 	if event is InputEventMouseButton:
-		if(event.button_index == BUTTON_WHEEL_UP):
+		if(event.button_index == MOUSE_BUTTON_WHEEL_UP):
 			camera3d.size *= 0.9
-		if(event.button_index == BUTTON_WHEEL_DOWN):
+		if(event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
 			camera3d.size *= 1.1
 	
 	if event is InputEventMouseButton:

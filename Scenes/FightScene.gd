@@ -392,10 +392,10 @@ func _react(_action: String, _args):
 				enemyCharacter.addStamina(-10)
 				whatPlayerDid += GM.ui.processString("You try to force a restraint onto {receiver.name} but {receiver.he} avoided your attempt!")
 			
-				if(!theAttackToPlay.empty()):
+				if(!theAttackToPlay.is_empty()):
 					playAttackAnim({attackerAnimation=theAttackToPlay, dodged=true}, true)
 			else:
-				if(!theAttackToPlay.empty()):
+				if(!theAttackToPlay.is_empty()):
 					playAttackAnim({attackerAnimation=theAttackToPlay}, true)
 				GM.pc.addSkillExperience(Skill.BDSM, restraintData.getLevel() * 3)
 				whatPlayerDid += GM.ui.processString(item.getForcedOnMessage(false))
@@ -625,7 +625,7 @@ func _react(_action: String, _args):
 		
 		if(result.has("anim")):
 			var theAnim:String = result["anim"]
-			if(!theAnim.empty()):
+			if(!theAnim.is_empty()):
 				playAttackAnim({attackerAnimation=theAnim, missed=!didAnyDamage}, true)
 		
 		if("lostBattle" in result):
@@ -1042,7 +1042,7 @@ func supportsBattleTurns():
 	return true
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["enemyID"] = enemyID
 	data["whatPlayerDid"] = whatPlayerDid
@@ -1065,7 +1065,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	enemyID = SAVE.loadVar(data, "enemyID", "")
 	whatPlayerDid = SAVE.loadVar(data, "whatPlayerDid", "")

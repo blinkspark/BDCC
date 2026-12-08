@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 var isPat = false
 
@@ -74,26 +74,26 @@ func playAnimation(animID, _args = {}):
 			doll.setTemporaryState("mouth", "open")
 
 	if(animID == "tease"):
-		state_machine.travel("SelfSuckTease_1-loop")
-		state_machine2.travel("SelfSuckTease_2-loop")
+		state_machine.travel("SelfSuckTease_1")
+		state_machine2.travel("SelfSuckTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SelfSuckInside_1-loop")
-		state_machine2.travel("SelfSuckInside_2-loop")
+		state_machine.travel("SelfSuckInside_1")
+		state_machine2.travel("SelfSuckInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SelfSuck_1-loop")
-		state_machine2.travel("SelfSuck_2-loop")
+		state_machine.travel("SelfSuck_1")
+		state_machine2.travel("SelfSuck_2")
 	if(animID == "fast"):
-		state_machine.travel("SelfSuckFast_1-loop")
-		state_machine2.travel("SelfSuckFast_2-loop")
+		state_machine.travel("SelfSuckFast_1")
+		state_machine2.travel("SelfSuckFast_2")
 	if(animID == "fuckinside"):
-		state_machine.travel("SelfSuckFuckInside_1-loop")
-		state_machine2.travel("SelfSuckFuckInside_2-loop")
+		state_machine.travel("SelfSuckFuckInside_1")
+		state_machine2.travel("SelfSuckFuckInside_2")
 	if(animID == "fuck"):
-		state_machine.travel("SelfSuckFuck_1-loop")
-		state_machine2.travel("SelfSuckFuck_2-loop")
+		state_machine.travel("SelfSuckFuck_1")
+		state_machine2.travel("SelfSuckFuck_2")
 	if(animID == "fuckfast"):
-		state_machine.travel("SelfSuckFuckFast_1-loop")
-		state_machine2.travel("SelfSuckFuckFast_2-loop")
+		state_machine.travel("SelfSuckFuckFast_1")
+		state_machine2.travel("SelfSuckFuckFast_2")
 
 
 
@@ -116,7 +116,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["hideNPC"] = {
 		type = "bool",

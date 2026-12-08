@@ -42,13 +42,13 @@ static func generateRealisticHairColors():
 		["#000000", "#000000", "#000000"],  # Black
 		["#2C1E0A", "#6B4E1D", "#8D6938"],  # Brown
 		["#40210C", "#8B5B33", "#B1784A"],  # Dark Brown
-		["#8B4513", "#CC9B6D", "#E0B98C"],  # Light Brown
+		["#8B4513", "#CC9B6D", "#E0B98C"],  # Light3D Brown
 		["#6D4E37", "#AE8762", "#D4BDA0"],  # Auburn
 		["#61380B", "#B58229", "#DAA661"],  # Chestnut
 		["#8A0808", "#CD3333", "#FF6E6E"],  # Red
 		["#5A4D41", "#8B7E66", "#B5A98F"],  # Dirty Blonde
 		["#F5DEB3", "#FFE7BA", "#FFF0C6"],  # Blonde
-		["#FFF8DC", "#FCE9C4", "#FFF2D9"],  # Light Blonde
+		["#FFF8DC", "#FCE9C4", "#FFF2D9"],  # Light3D Blonde
 		["#D6D6D6", "#EAEAEA", "#FFFFFF"],  # Gray
 	]
 	
@@ -74,7 +74,7 @@ static func generateGenericFurryColors():
 	elif(pickedStrategy == "WhiteBlackColor"):
 		var primaryColor = Color(RNG.randf_range(0.8, 1.0), RNG.randf_range(0.8, 1.0), RNG.randf_range(0.8, 1.0))
 		var secondaryColor = Color(RNG.randf_range(0.1, 0.25), RNG.randf_range(0.1, 0.25), RNG.randf_range(0.1, 0.25))
-		var tertiaryColor = generateRandomPleasingFurColor().linear_interpolate(Color.from_hsv(RNG.randf_range(0.0, 1.0), RNG.randf_range(0.6, 1.0), RNG.randf_range(0.9, 1.0)), RNG.randf_range(0.0, 1.0))
+		var tertiaryColor = generateRandomPleasingFurColor().lerp(Color.from_hsv(RNG.randf_range(0.0, 1.0), RNG.randf_range(0.6, 1.0), RNG.randf_range(0.9, 1.0)), RNG.randf_range(0.0, 1.0))
 		primaryColor.s /= 4.0
 		secondaryColor.s /= 4.0
 		if(RNG.chance(50)):
@@ -101,7 +101,7 @@ static func generateGenericFurryColors():
 		if(RNG.chance(30)):
 			secondaryColor = Color.from_hsv(RNG.randf_range(0.0, 1.0), RNG.randf_range(0.6, 1.0), RNG.randf_range(0.9, 1.0))
 		primaryColor.h = secondaryColor.h
-		var tertiaryColor = primaryColor.linear_interpolate(secondaryColor, RNG.randf_rangeX2(0.2, 0.5))
+		var tertiaryColor = primaryColor.lerp(secondaryColor, RNG.randf_rangeX2(0.2, 0.5))
 		
 		return [primaryColor, secondaryColor, tertiaryColor]
 	elif(pickedStrategy == "BrownColorColor"):
@@ -129,14 +129,14 @@ static func generateGenericFurryColors():
 		#tertiaryColor = mutateColorSlightly(tertiaryColor)
 		
 		return [primaryColor, secondaryColor, tertiaryColor]
-	return [Color.white, Color.lightgray, Color.darkgray]
+	return [Color.WHITE, Color.LIGHT_GRAY, Color.DARK_GRAY]
 
 static func generateGenericHumanSkinColors():
 	var tones = [
 		["#FDF1DE", "#E5C9A8", "#FFEDBF"],  # Very pale
 		["#FCE8D3", "#D9BFA8", "#FFDFB2"],  # Pale
-		["#FBD6B0", "#CFA686", "#FFCE9D"],  # Light
-		["#F8C39D", "#B99573", "#FFC19E"],  # Medium-Light
+		["#FBD6B0", "#CFA686", "#FFCE9D"],  # Light3D
+		["#F8C39D", "#B99573", "#FFC19E"],  # Medium-Light3D
 		["#E3A684", "#9B7259", "#EBAE93"],  # Medium
 		["#C87D52", "#7E5439", "#FF9C7C"],  # Medium-Dark
 		["#A2532E", "#612E19", "#FF8062"],  # Dark

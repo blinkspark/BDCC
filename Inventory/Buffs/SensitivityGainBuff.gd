@@ -47,11 +47,11 @@ func apply(_buffHolder):
 
 func getBuffColor():
 	if(amount < 0):
-		return Color.red
-	return Color.greenyellow
+		return Color.RED
+	return Color.GREEN_YELLOW
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["sensType"] = sensType
 	data["amount"] = amount
@@ -59,7 +59,7 @@ func saveData():
 	return data
 	
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	sensType = SAVE.loadVar(_data, "sensType", BuffAttribute.SensitivityGainAll)
 	amount = SAVE.loadVar(_data, "amount", 0)
 

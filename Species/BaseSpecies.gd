@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name Species
 
 const Any = "any"
@@ -143,7 +143,7 @@ func getAllDefaultBodypartIDsForNPCGender(_npcGender:String) -> Array:
 	
 	for bodypartSlot in BodypartSlot.getAll():
 		var bodypartIDOrNull = getDefaultForSlotForNpcGender(bodypartSlot, _npcGender)
-		if((bodypartIDOrNull is String) && !bodypartIDOrNull.empty()):
+		if((bodypartIDOrNull is String) && !bodypartIDOrNull.is_empty()):
 			result.append(bodypartIDOrNull)
 	
 	return result

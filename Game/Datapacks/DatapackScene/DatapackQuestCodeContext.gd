@@ -27,7 +27,7 @@ func saynn(text):
 
 func hasFlag(theVar:String, _codeblock = null):
 	if(GM.main == null):
-		return .hasFlag(theVar, _codeblock)
+		return super.hasFlag(theVar, _codeblock)
 	
 	if(!datapack.flags.has(theVar)):
 		return false
@@ -35,7 +35,7 @@ func hasFlag(theVar:String, _codeblock = null):
 
 func getFlag(theVar:String, defaultValue = null, _codeblock = null):
 	if(GM.main == null):
-		return .getFlag(theVar, defaultValue, _codeblock)
+		return super.getFlag(theVar, defaultValue, _codeblock)
 	
 	if(datapack.flags.has(theVar)):
 		return GM.main.getDatapackFlag(datapack.id, theVar, defaultValue)
@@ -44,7 +44,7 @@ func getFlag(theVar:String, defaultValue = null, _codeblock = null):
 
 func setFlag(theVar:String, newValue, _codeblock):
 	if(GM.main == null):
-		return .setFlag(theVar, newValue, _codeblock)
+		return super.setFlag(theVar, newValue, _codeblock)
 	
 	if(datapack.flags.has(theVar)):
 		var varType = datapack.flags[theVar]["type"]
@@ -63,7 +63,7 @@ func setFlag(theVar:String, newValue, _codeblock):
 	GM.main.setFlag(theVar, newValue)
 
 func throwError(_codeBlock, _errorText):
-	.throwError(_codeBlock, _errorText)
+	super.throwError(_codeBlock, _errorText)
 	
 	if(_codeBlock == null):
 		storedErrors.append("[CrotchScript Error] "+str(_errorText))

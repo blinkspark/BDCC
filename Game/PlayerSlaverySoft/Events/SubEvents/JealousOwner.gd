@@ -10,10 +10,10 @@ func _init():
 
 func trySubEventStart(_event, _tag:String, _args:Array, _context:Dictionary) -> bool:
 	var allFrens:Array= _event.getFreeOwnerIDsNearby(true, _context)
-	if(allFrens.empty()):
+	if(allFrens.is_empty()):
 		if(RNG.chance(_event.getNearbyCheckAllChance())):
 			allFrens = _event.getFreeOwnerIDs(true, _context)
-			if(allFrens.empty()):
+			if(allFrens.is_empty()):
 				return false
 		else:
 			return false
@@ -107,7 +107,7 @@ func afterSex():
 	addContinue("endEvent")
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	
 	data["sexSatisfaction"] = sexSatisfaction
 	data["instantSurrender"] = instantSurrender
@@ -115,7 +115,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	sexSatisfaction = SAVE.loadVar(_data, "sexSatisfaction", 1.0)
 	instantSurrender = SAVE.loadVar(_data, "instantSurrender", false)

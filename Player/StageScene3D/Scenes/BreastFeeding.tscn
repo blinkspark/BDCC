@@ -2,27 +2,27 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/BreastFeeding.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=85]
-animation = "BreastFeedingAltTease_1-loop"
+animation = "BreastFeedingAltTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=68]
-animation = "BreastFeedingTease_1-loop"
+animation = "BreastFeedingTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=69]
-animation = "BreastFeedingBig_1-loop"
+animation = "BreastFeedingBig_1"
 
 [sub_resource type="AnimationNodeAnimation" id=70]
-animation = "BreastFeeding_1-loop"
+animation = "BreastFeeding_1"
 
 [sub_resource type="AnimationNodeBlend2" id=71]
 
@@ -37,10 +37,10 @@ nodes/BreastSize/position = Vector2( 60, 100 )
 node_connections = [ "output", 0, "BreastSize", "BreastSize", 0, "Animation", "BreastSize", 1, "Animation 2" ]
 
 [sub_resource type="AnimationNodeAnimation" id=86]
-animation = "BreastFeedingAltBig_1-loop"
+animation = "BreastFeedingAltBig_1"
 
 [sub_resource type="AnimationNodeAnimation" id=87]
-animation = "BreastFeedingAlt_1-loop"
+animation = "BreastFeedingAlt_1"
 
 [sub_resource type="AnimationNodeBlend2" id=88]
 
@@ -79,8 +79,8 @@ states/Feeding/node = SubResource( 72 )
 states/Feeding/position = Vector2( 520, 196 )
 states/FeedingAlt/node = SubResource( 89 )
 states/FeedingAlt/position = Vector2( 822, 202 )
-transitions = [ "BreastFeedingTease_1-loop", "Feeding", SubResource( 73 ), "Feeding", "BreastFeedingTease_1-loop", SubResource( 74 ), "BreastFeedingTease_1-loop", "BreastFeedingAltTease_1-loop", SubResource( 90 ), "BreastFeedingAltTease_1-loop", "BreastFeedingTease_1-loop", SubResource( 91 ), "BreastFeedingAltTease_1-loop", "FeedingAlt", SubResource( 92 ), "FeedingAlt", "BreastFeedingAltTease_1-loop", SubResource( 93 ) ]
-start_node = "BreastFeedingTease_1-loop"
+transitions = [ "BreastFeedingTease_1", "Feeding", SubResource( 73 ), "Feeding", "BreastFeedingTease_1", SubResource( 74 ), "BreastFeedingTease_1", "BreastFeedingAltTease_1", SubResource( 90 ), "BreastFeedingAltTease_1", "BreastFeedingTease_1", SubResource( 91 ), "BreastFeedingAltTease_1", "FeedingAlt", SubResource( 92 ), "FeedingAlt", "BreastFeedingAltTease_1", SubResource( 93 ) ]
+start_node = "BreastFeedingTease_1"
 graph_offset = Vector2( 160, 33 )
 
 [sub_resource type="AnimationNodeBlendTree" id=66]
@@ -97,16 +97,16 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=94]
-animation = "BreastFeedingAltTease_2-loop"
+animation = "BreastFeedingAltTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=76]
-animation = "BreastFeedingTease_2-loop"
+animation = "BreastFeedingTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=77]
-animation = "BreastFeedingBig_2-loop"
+animation = "BreastFeedingBig_2"
 
 [sub_resource type="AnimationNodeAnimation" id=78]
-animation = "BreastFeeding_2-loop"
+animation = "BreastFeeding_2"
 
 [sub_resource type="AnimationNodeBlend2" id=79]
 
@@ -121,10 +121,10 @@ nodes/BreastSize/position = Vector2( 80, 120 )
 node_connections = [ "output", 0, "BreastSize", "BreastSize", 0, "Animation", "BreastSize", 1, "Animation 2" ]
 
 [sub_resource type="AnimationNodeAnimation" id=95]
-animation = "BreastFeedingAltBig_2-loop"
+animation = "BreastFeedingAltBig_2"
 
 [sub_resource type="AnimationNodeAnimation" id=96]
-animation = "BreastFeedingAlt_2-loop"
+animation = "BreastFeedingAlt_2"
 
 [sub_resource type="AnimationNodeBlend2" id=97]
 
@@ -163,8 +163,8 @@ states/Feeding/node = SubResource( 80 )
 states/Feeding/position = Vector2( 515, 163 )
 states/FeedingAlt/node = SubResource( 98 )
 states/FeedingAlt/position = Vector2( 841, 163 )
-transitions = [ "BreastFeedingTease_2-loop", "Feeding", SubResource( 81 ), "Feeding", "BreastFeedingTease_2-loop", SubResource( 82 ), "BreastFeedingTease_2-loop", "BreastFeedingAltTease_2-loop", SubResource( 99 ), "BreastFeedingAltTease_2-loop", "BreastFeedingTease_2-loop", SubResource( 100 ), "BreastFeedingAltTease_2-loop", "FeedingAlt", SubResource( 101 ), "FeedingAlt", "BreastFeedingAltTease_2-loop", SubResource( 102 ) ]
-start_node = "BreastFeedingTease_2-loop"
+transitions = [ "BreastFeedingTease_2", "Feeding", SubResource( 81 ), "Feeding", "BreastFeedingTease_2", SubResource( 82 ), "BreastFeedingTease_2", "BreastFeedingAltTease_2", SubResource( 99 ), "BreastFeedingAltTease_2", "BreastFeedingTease_2", SubResource( 100 ), "BreastFeedingAltTease_2", "FeedingAlt", SubResource( 101 ), "FeedingAlt", "BreastFeedingAltTease_2", SubResource( 102 ) ]
+start_node = "BreastFeedingTease_2"
 graph_offset = Vector2( 203, -75 )
 
 [sub_resource type="AnimationNodeBlendTree" id=84]
@@ -184,16 +184,16 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 66 )

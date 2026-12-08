@@ -5,12 +5,12 @@ func _init():
 	npcCharacterType = CharacterType.Generic
 	
 	pickedSkin="FerriSkin"
-	pickedSkinRColor=Color("ff404040")
-	pickedSkinGColor=Color("ff545454")
-	pickedSkinBColor=Color("ff545454")
+	pickedSkinRColor=Color("#404040ff")
+	pickedSkinGColor=Color("#545454ff")
+	pickedSkinBColor=Color("#545454ff")
 	npcSkinData={
-	"hair": {"r": Color("ff252525"),"g": Color("ff252525"),"b": Color("ff001384"),},
-	"ears": {"g": Color("ffe3776f"),},
+	"hair": {"r": Color("#252525ff"),"g": Color("#252525ff"),"b": Color("#001384ff"),},
+	"ears": {"g": Color("#e3776fff"),},
 	}
 	
 	npcLevel = 50

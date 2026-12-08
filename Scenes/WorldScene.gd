@@ -82,7 +82,7 @@ func _run():
 	GM.ES.triggerRun(Trigger.EnteringRoom, [GM.pc.location])
 	
 	if(GM.main.DrugDenRun != null):
-		saynn(Util.join(GM.main.DrugDenRun.getRunInfo(), "\n"))
+		GM.main.DrugDenRun.getRunInfo(.join(saynn(Util), "\n"))
 
 func _react(_action: String, _args):
 	# RoomAction support
@@ -273,7 +273,7 @@ func runInteraction():
 	
 	if(GM.main.isDebuggingIS):
 		sayn("[b]Debug info[/b]:")
-		saynn(Util.join(pawn.getDebugInfo(), "\n"))
+		pawn.getDebugInfo(.join(saynn(Util), "\n"))
 	
 	if(interaction.getCurrentPawn() == pawn):
 		for action in textAndActions[1]:
@@ -289,7 +289,7 @@ func runInteraction():
 			if(theRelativeActionsInfo.size() > 1):
 				var curPawn := interaction.getCurrentPawn()
 				if(curPawn):
-					saynn(curPawn.getChar().getName()+"'s actions:\n"+Util.join(theRelativeActionsInfo, "\n"))
+					saynn(curPawn.getChar().getName()+"'s actions:\n"+theRelativeActionsInfo, "\n".join(Util))
 			
 		addButton("Continue", "See what happens next", "progress_interaction")
 	
@@ -370,7 +370,7 @@ func resolveCustomCharacterName(_charID):
 	
 	if(interaction.involvedPawns.has(_charID)):
 		return interaction.involvedPawns[_charID]
-	return .resolveCustomCharacterName(_charID)
+	return super.resolveCustomCharacterName(_charID)
 
 func supportsShowingPawns() -> bool:
 	return true

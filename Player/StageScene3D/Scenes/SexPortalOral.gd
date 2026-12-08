@@ -1,11 +1,11 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var doll3 = $Doll3D3
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var doll3 = $Doll3D3
 
 func _init():
 	id = StageScene.SexPortalOral
@@ -108,34 +108,34 @@ func playAnimation(animID, _args = {}):
 	doll3.clampPenisScale(0.95, 1.2)
 	doll3.visible = false
 	if(animID == "tease"):
-		state_machine.travel("PortalSexTease_1-loop")
-		state_machine2.travel("PortalSexInside_2-loop")
+		state_machine.travel("PortalSexTease_1")
+		state_machine2.travel("PortalSexInside_2")
 		state_machine3.travel("Nothing")
 	if(animID == "lick"):
 		state_machine.travel("Lick")
-		state_machine2.travel("PortalSexSquirm_2-loop")
+		state_machine2.travel("PortalSexSquirm_2")
 		state_machine3.travel("Nothing 2")
 	if(animID == "lickfast"):
 		state_machine.travel("LickFast")
-		state_machine2.travel("PortalSexSquirmFast_2-loop")
+		state_machine2.travel("PortalSexSquirmFast_2")
 		state_machine3.travel("Nothing 3")
 	if(animID == "hold"):
 		doll3.visible = doll3Vis
-		state_machine.travel("PortalSexOralHold_1-loop")
+		state_machine.travel("PortalSexOralHold_1")
 		state_machine2.travel("PortalSexInside_2-loop 2")
-		state_machine3.travel("PortalSexSuckHold_3-loop")
+		state_machine3.travel("PortalSexSuckHold_3")
 	if(animID == "suck"):
 		doll3.visible = doll3Vis
-		state_machine.travel("PortalSexSuck_1-loop")
+		state_machine.travel("PortalSexSuck_1")
 		state_machine2.travel("PortalSexSquirm_2-loop 2")
-		state_machine3.travel("PortalSexSuck_3-loop")
+		state_machine3.travel("PortalSexSuck_3")
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 	if(animID == "suckfast"):
 		doll3.visible = doll3Vis
-		state_machine.travel("PortalSexSuckFast_1-loop")
+		state_machine.travel("PortalSexSuckFast_1")
 		state_machine2.travel("PortalSexSquirmFast_2-loop 2")
-		state_machine3.travel("PortalSexSuckFast_3-loop")
+		state_machine3.travel("PortalSexSuckFast_3")
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 
@@ -158,7 +158,7 @@ func getVarNpcs():
 	return ["pc", "npc", "npc2"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["onlyLeft"] = {
 		type = "bool",

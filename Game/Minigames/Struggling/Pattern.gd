@@ -1,7 +1,7 @@
 extends Node2D
 
-export(bool) var supportsVerticalFlip = true
-export(bool) var supportsHorizontalFlip = true
+@export var supportsVerticalFlip: bool = true
+@export var supportsHorizontalFlip: bool = true
 
 func canFlipV():
 	return supportsVerticalFlip

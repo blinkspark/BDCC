@@ -45,17 +45,17 @@ func getActions():
 	]
 
 func resetState():
-	.resetState()
+	super.resetState()
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["clothesDamaged"] = clothesDamaged
 
 	return data
 	
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	clothesDamaged = SAVE.loadVar(_data, "clothesDamaged", false)
 
@@ -92,7 +92,7 @@ func receiveDamage():
 		clothesDamaged = true
 		return [true, "Pieces of the fabric got ripped off!"]
 
-	return .receiveDamage()
+	return super.receiveDamage()
 
 func canRepair():
 	return isDamaged()

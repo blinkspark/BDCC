@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name NpcEnslavementQuest
 
 var npc:WeakRef
@@ -57,7 +57,7 @@ func generateTasks():
 	
 	tasks = NpcBreakTaskBase.generateTasksFor(theChar, slaveType, false, tasksAmount, difficultyMin, difficultyMax)
 	for task in tasks:
-		var _ok = task.connect("onTaskCompleted", self, "onBreakTaskCompleted")
+		var _ok = task.connect("onTaskCompleted", Callable(self, "onBreakTaskCompleted"))
 
 func onBreakTaskCompleted(_theTask):
 	if(!canEnslaveReminded && isEverythingCompleted()):
@@ -76,7 +76,7 @@ func getQuestProgressText():
 		else:
 			result.append("[color=red]"+str(taskString)+"[/color]")
 	
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func getQuestStartText():
 	var result = []
@@ -89,7 +89,7 @@ func getQuestStartText():
 		if(hintString != null && hintString != ""):
 			result.append(" - "+hintString)
 	
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func isEverythingCompleted():
 	if(forceCompleted):
@@ -161,5 +161,5 @@ func loadData(data):
 		if(taskObj == null):
 			continue
 		taskObj.loadData(SAVE.loadVar(taskData, "data", {}))
-		var _ok = taskObj.connect("onTaskCompleted", self, "onBreakTaskCompleted")
+		var _ok = taskObj.connect("onTaskCompleted", Callable(self, "onBreakTaskCompleted"))
 		tasks.append(taskObj)

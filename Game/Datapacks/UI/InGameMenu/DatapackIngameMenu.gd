@@ -1,10 +1,10 @@
 extends Control
 
-onready var entry_list = $VBoxContainer/ScrollContainer/EntryList
+@onready var entry_list = $VBoxContainer/ScrollContainer/EntryList
 
 var entryScene = preload("res://Game/Datapacks/UI/InGameMenu/DatapackInGameEntry.tscn")
-onready var keep_flags_window_dialog = $VBoxContainer/Label/KeepFlagsWindowDialog
-onready var update_window_dialog = $VBoxContainer/Label/UpdateWindowDialog
+@onready var keep_flags_window_dialog = $VBoxContainer/Label/KeepFlagsWindowDialog
+@onready var update_window_dialog = $VBoxContainer/Label/UpdateWindowDialog
 
 signal onClosePressed
 
@@ -14,16 +14,16 @@ func updateList():
 	for datapackID in GlobalRegistry.getDatapacks():
 		var datapack:Datapack = GlobalRegistry.getDatapack(datapackID)
 		
-		var newEntry = entryScene.instance()
+		var newEntry = entryScene.instantiate()
 		entry_list.add_child(newEntry)
 		
 		newEntry.setNameLabel(datapack.getFancyName())
 		newEntry.setContainsLabel(datapack.getContainsString())
 		newEntry.id = datapackID
 		
-		newEntry.connect("onLoadPressed", self, "onDatapackLoadPressed")
-		newEntry.connect("onUnloadPressed", self, "onDatapackUnloadPressed")
-		newEntry.connect("onUpdatePressed", self, "onDatapackUpdatePressed")
+		newEntry.connect("onLoadPressed", Callable(self, "onDatapackLoadPressed"))
+		newEntry.connect("onUnloadPressed", Callable(self, "onDatapackUnloadPressed"))
+		newEntry.connect("onUpdatePressed", Callable(self, "onDatapackUpdatePressed"))
 		
 		if(!datapack.needsTogglingOn()):
 			newEntry.setNothingToLoad()
@@ -31,7 +31,7 @@ func updateList():
 		else:
 			if(GM.main.isDatapackLoaded(datapackID)):
 				newEntry.setIsLoaded(true)
-				newEntry.setCanUpdate(!datapack.characters.empty())
+				newEntry.setCanUpdate(!datapack.characters.is_empty())
 			else:
 				newEntry.setIsLoaded(false)
 				newEntry.setCanUpdate(false)
@@ -44,7 +44,7 @@ var datapackIDToUse = null
 func onDatapackUnloadPressed(datapackID):
 	var datapack:Datapack = GlobalRegistry.getDatapack(datapackID)
 	if(datapack != null):
-		if(!datapack.flags.empty()):
+		if(!datapack.flags.is_empty()):
 			datapackIDToUse = datapackID
 			keep_flags_window_dialog.popup_centered()
 			return

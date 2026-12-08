@@ -318,7 +318,7 @@ func resolveCustomCharacterName(_charID):
 	return null
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["savedActionText"] = savedActionText
 	data["isInPublic"] = isInPublic
@@ -327,7 +327,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	savedActionText = SAVE.loadVar(data, "savedActionText", "")
 	isInPublic = SAVE.loadVar(data, "isInPublic", false)

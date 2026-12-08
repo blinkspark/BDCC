@@ -1,10 +1,10 @@
-tool
-extends Spatial
+@tool
+extends Node3D
 
-export(NodePath) var control_skeleton:NodePath setget set_control_skeleton
-export(NodePath) var edit_animation_player:NodePath setget set_edit_animation_player
-export(bool) var enabled:bool = true
-var skeleton:Skeleton = null
+@export var control_skeleton: NodePath: set = set_control_skeleton
+@export var edit_animation_player: NodePath: set = set_edit_animation_player
+@export var enabled: bool = true
+var skeleton:Skeleton3D = null
 var animation_player:AnimationPlayer = null
 var first_call:bool = true
 var bone_handle_nodes:Array = []
@@ -19,11 +19,11 @@ func set_control_skeleton( path:NodePath ):
 		return
 
 	var node:Node = self.get_node( control_skeleton )
-	if node is Skeleton:
+	if node is Skeleton3D:
 		self.skeleton = node
 	else:
 		self.skeleton = null
-		push_error( str(path) + " does not Skeleton!" )
+		push_error( str(path) + " does not Skeleton3D!" )
 
 	self._generate_bone_handles( )
 
@@ -51,7 +51,7 @@ func _generate_bone_handles( ):
 	var bone_handle: = preload( "BoneHandle.tscn" )
 	for bone_id in range( self.skeleton.get_bone_count( ) ):
 		var bone_name:String = self.skeleton.get_bone_name( bone_id )
-		var bone_handle_node:BoneHandle = bone_handle.instance( )
+		var bone_handle_node:BoneHandle = bone_handle.instantiate( )
 
 		bone_handle_node.bone_editor = self
 		bone_handle_node.name = bone_name
@@ -65,7 +65,7 @@ func _generate_bone_handles( ):
 		else:
 			self.bone_handle_nodes[parent_bone_id].add_child( bone_handle_node )
 
-		if Engine.editor_hint == true:
+		if Engine.is_editor_hint() == true:
 			var tree:SceneTree = self.get_tree( )
 			if tree != null:
 				if tree.edited_scene_root != null:
@@ -135,7 +135,7 @@ func _add_bone_tracks( animation:Animation ):
 	for handle_bone in self.bone_handle_nodes:
 		var path:NodePath = NodePath( "%s:%s" % [ (animation_player.get_node( self.animation_player.root_node ).get_path_to( self.skeleton )), handle_bone.name ] )
 		if founded_bone_tracks.find( path ) == -1:
-			var new_track_idx:int = animation.add_track( Animation.TYPE_TRANSFORM )
+			var new_track_idx:int = animation.add_track( Animation.TYPE_TRANSFORM3D )
 			animation.track_set_path( new_track_idx, path )
 			print( "added new track for ", path )
 
@@ -162,7 +162,7 @@ func _save_poses_to_animation( animation:Animation ):
 			track_idx,
 			time,
 			target_bone.pose.origin,
-			target_bone.pose.basis.get_rotation_quat( ),
+			target_bone.pose.basis.get_rotation_quaternion( ),
 			target_bone.pose.basis.get_scale( )
 		)
 		print( "* added new key for ", target_bone.name )
@@ -172,21 +172,21 @@ func copy_stuff():
 		return
 		
 	var result = {}
-	var ini = Transform.IDENTITY
+	var ini = Transform3D.IDENTITY
 	
 	for boneID in range(skeleton.get_bone_count()):
 		var boneName = skeleton.get_bone_name(boneID)
 		
-		var pose:Transform = skeleton.get_bone_pose(boneID)
+		var pose:Transform3D = skeleton.get_bone_pose(boneID)
 		if(pose != ini):
 			var stuff = {}
 			if(pose.origin != ini.origin):
 				stuff["p"] = [Util.roundF(pose.origin.x, 2), Util.roundF(pose.origin.y, 2), Util.roundF(pose.origin.z, 2)]
-			if(pose.basis.get_rotation_quat() != ini.basis.get_rotation_quat()):
+			if(pose.basis.get_rotation_quaternion() != ini.basis.get_rotation_quaternion()):
 				var euler = pose.basis.get_euler()
 				stuff["a"] = [Util.roundF(euler.x, 2), Util.roundF(euler.y, 2), Util.roundF(euler.z, 2)]
 			#print(pose)
 			result[boneName] = stuff
 	
-	OS.clipboard = to_json(result)
+	OS.clipboard = JSON.new().stringify(result)
 	#return result

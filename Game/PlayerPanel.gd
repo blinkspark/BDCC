@@ -1,20 +1,20 @@
 extends VBoxContainer
 
-onready var grid = $FlexGridContainer
-onready var nameLabel = $NameLabel
-onready var creditsLabel = $CreditsLabel
+@onready var grid = $FlexGridContainer
+@onready var nameLabel = $NameLabel
+@onready var creditsLabel = $CreditsLabel
 #onready var camera = $ViewportContainer/Viewport/Camera2D
-onready var camera3d = $ViewportWrapper/Viewport/Camera
-onready var stage3d = $ViewportWrapper/Viewport/Stage3D
-onready var viewport = $ViewportWrapper/Viewport
+@onready var camera3d = $ViewportWrapper/SubViewport/Camera3D
+@onready var stage3d = $ViewportWrapper/SubViewport/Stage3D
+@onready var viewport = $ViewportWrapper/SubViewport
 #onready var viewport = $ViewportContainer/Viewport
-onready var staminaBar = $StaminaBar
-onready var painBar = $PainBar
-onready var lustBar = $HBoxContainer/LustBar
-onready var levelBar = $LevelBar
+@onready var staminaBar = $StaminaBar
+@onready var painBar = $PainBar
+@onready var lustBar = $HBoxContainer/LustBar
+@onready var levelBar = $LevelBar
 
-onready var consciousnessBar = $ConsciousnessBar
-onready var arousalBar = $HBoxContainer/ArousalBar
+@onready var consciousnessBar = $ConsciousnessBar
+@onready var arousalBar = $HBoxContainer/ArousalBar
 
 var previousPosition: Vector2 = Vector2(0, 0)
 var startMousePosition: Vector2 = Vector2(0, 0)
@@ -74,14 +74,14 @@ func updateUI():
 		consciousnessBar.setProgressBarValue(1.0)
 
 func _gui_input(event: InputEvent):
-	if event is InputEventMouseButton && event.button_index == BUTTON_MIDDLE:
+	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_MIDDLE:
 		camera3d.size = 10
 		camera3d.transform.origin = Vector3(0.0,4.141,50.0)
 	
 	if event is InputEventMouseButton:
-		if(event.button_index == BUTTON_WHEEL_UP):
+		if(event.button_index == MOUSE_BUTTON_WHEEL_UP):
 			camera3d.size *= 0.9
-		if(event.button_index == BUTTON_WHEEL_DOWN):
+		if(event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
 			camera3d.size *= 1.1
 	
 	if event is InputEventMouseButton:

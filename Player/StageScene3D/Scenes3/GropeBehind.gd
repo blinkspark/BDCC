@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.GropeBehind
@@ -63,35 +63,35 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "idle"):
-		state_machine.travel("GropeBehindIdle_1-loop")
-		state_machine2.travel("GropeBehindIdle_2-loop")
+		state_machine.travel("GropeBehindIdle_1")
+		state_machine2.travel("GropeBehindIdle_2")
 	if(animID == "grope"):
-		state_machine.travel("GropeBehind_1-loop")
-		state_machine2.travel("GropeBehind_2-loop")
+		state_machine.travel("GropeBehind_1")
+		state_machine2.travel("GropeBehind_2")
 	if(animID == "gropefast"):
-		state_machine.travel("GropeBehindFast_1-loop")
-		state_machine2.travel("GropeBehindFast_2-loop")
+		state_machine.travel("GropeBehindFast_1")
+		state_machine2.travel("GropeBehindFast_2")
 	if(animID == "stroke"):
-		state_machine.travel("GropeBehindStroke_1-loop")
-		state_machine2.travel("GropeBehindStroke_2-loop")
+		state_machine.travel("GropeBehindStroke_1")
+		state_machine2.travel("GropeBehindStroke_2")
 	if(animID == "strokefast"):
-		state_machine.travel("GropeBehindStrokeFast_1-loop")
-		state_machine2.travel("GropeBehindStrokeFast_2-loop")
+		state_machine.travel("GropeBehindStrokeFast_1")
+		state_machine2.travel("GropeBehindStrokeFast_2")
 	if(animID == "rub"):
-		state_machine.travel("GropeBehindRub_1-loop")
-		state_machine2.travel("GropeBehindRub_2-loop")
+		state_machine.travel("GropeBehindRub_1")
+		state_machine2.travel("GropeBehindRub_2")
 	if(animID == "rubfast"):
-		state_machine.travel("GropeBehindRubFast_1-loop")
-		state_machine2.travel("GropeBehindRubFast_2-loop")
+		state_machine.travel("GropeBehindRubFast_1")
+		state_machine2.travel("GropeBehindRubFast_2")
 	if(animID == "orgasm"):
-		state_machine.travel("GropeBehindOrgasm_1-loop")
-		state_machine2.travel("GropeBehindOrgasm_2-loop")
+		state_machine.travel("GropeBehindOrgasm_1")
+		state_machine2.travel("GropeBehindOrgasm_2")
 	if(animID == "butt"):
-		state_machine.travel("GropeBehindButt_1-loop")
-		state_machine2.travel("GropeBehindButt_2-loop")
+		state_machine.travel("GropeBehindButt_1")
+		state_machine2.travel("GropeBehindButt_2")
 	if(animID == "neck"):
-		state_machine.travel("GropeBehindIdleNeck_1-loop")
-		state_machine2.travel("GropeBehindIdleNeck_2-loop")
+		state_machine.travel("GropeBehindIdleNeck_1")
+		state_machine2.travel("GropeBehindIdleNeck_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

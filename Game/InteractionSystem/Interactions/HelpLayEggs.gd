@@ -39,18 +39,18 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{target.name} is trying to lay eggs.."
 	if(_role == "main"):
 		return "{main.name} is doing something with {target.name}."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func getActivityIconForRole(_role:String):
 	return RoomStuff.PawnActivity.Chat
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["timesWaited"] = timesWaited
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	timesWaited = SAVE.loadVar(_data, "timesWaited", 0)

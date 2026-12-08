@@ -183,7 +183,7 @@ func startActivity(_args):
 			])
 		
 		if(getSub().isPlayer() && itemID == "TFPill"):
-			text += " [color=#"+Color.cyan.to_html()+"]This pill might do something to your body[/color]"
+			text += " [color=#"+Color.CYAN.to_html()+"]This pill might do something to your body[/color]"
 
 		if(_isCanApply):
 			addText(text)
@@ -251,10 +251,10 @@ func startActivity(_args):
 				" {sub.YouHe} can only guess what drug that is.",
 			])
 		elif(getSub().isPlayer() && itemID == "TFPill"):
-			text += " [color=#"+Color.cyan.to_html()+"]This pill might do something to your body[/color]"
+			text += " [color=#"+Color.CYAN.to_html()+"]This pill might do something to your body[/color]"
 
 			generatePillVariants(itemID)
-			if(!pillVariants.empty()):
+			if(!pillVariants.is_empty()):
 				var tfNames:Array = []
 				for tfID in pillVariants:
 					var tf:TFBase = GlobalRegistry.getTransformationRef(tfID)
@@ -495,7 +495,7 @@ func generatePillVariants(theItemID:String):
 				pillVariants.append(newTFID)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["usedItemID"] = usedItemID
 	data["usedUniqueItemID"] = usedUniqueItemID
@@ -505,7 +505,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	usedItemID = SAVE.loadVar(data, "usedItemID", "")
 	usedUniqueItemID = SAVE.loadVar(data, "usedUniqueItemID", "")

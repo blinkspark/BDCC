@@ -14,7 +14,7 @@ func setLustInterestValue(_value):
 	$ReallyLikesButton.disabled = (_value == Interest.ReallyLikes)
 	$LovesButton.disabled = (_value == Interest.Loves)
 	selectedInterest = _value
-	$Label.add_color_override("font_color", Color(Interest.getColorString(selectedInterest)))
+	$Label.add_theme_color_override("font_color", Color(Interest.getColorString(selectedInterest)))
 
 func setData(_dataLine:Dictionary):
 	if(_dataLine.has("interestTopic")):

@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name SexActivityBase
 
 var id:String = "error"
@@ -590,7 +590,7 @@ func addOutputRaw(_rawEntry:Array):
 	getSexEngine().addOutputRaw(_rawEntry)
 
 func talkText(_indx1:int, _text:String):
-	if(_text.empty()):
+	if(_text.is_empty()):
 		return
 	var theInfo := getDomOrSubInfo(_indx1)
 	if(theInfo.isUnconscious()):
@@ -601,7 +601,7 @@ func talkText(_indx1:int, _text:String):
 
 func react(_reactionID:int, _chances:Array = [100.0, 100.0], _actors:Array = [DOM_0, SUB_0], _args:Array = []):
 	var allHandlers:Array = GlobalRegistry.getSexReactionHandlersFor(_reactionID)
-	if(allHandlers.empty()):
+	if(allHandlers.is_empty()):
 		return
 	var handlersWeights:Array = []
 	for handler in allHandlers:
@@ -615,22 +615,22 @@ func reactSub(_reactionID:int, _chances:Array = [100.0, 100.0], _actors:Array = 
 	react(_reactionID, _chances, _actors, _args)
 	
 func addText(_text:String):
-	if(_text.empty()):
+	if(_text.is_empty()):
 		return
 	addOutputRaw([SexEngine.OUTPUT_TEXT, processText(_text)])
 
 func addTextPick(_texts:Array):
-	if(_texts.empty()):
+	if(_texts.is_empty()):
 		return
 	addText(RNG.pick(_texts))
 
 func addTextRaw(_text:String):
-	if(_text.empty()):
+	if(_text.is_empty()):
 		return
 	addOutputRaw([SexEngine.OUTPUT_TEXT, (_text)])
 
 func addTextRawPick(_texts:Array):
-	if(_texts.empty()):
+	if(_texts.is_empty()):
 		return
 	addTextRaw(RNG.pick(_texts))
 
@@ -987,7 +987,7 @@ func replaceRandomGoalSmart(_domIndx:int, _subIndx:int, _goalID:String) -> bool:
 		#domGoalsList.append(goalEntry[0])
 		_i += 1
 	
-	if(domGoalsGoalToIndx.empty()):
+	if(domGoalsGoalToIndx.is_empty()):
 		var theGoalData = theGoal.generateData(getSexEngine(), theDomInfo, theSubInfo)
 		theDomInfo.goals.append([_goalID, theSubInfo.getCharID(), theGoalData])
 		print("NO GOALS FOUND TO REPLACE. JUST ADDED A NEW GOAL.")
@@ -2053,7 +2053,7 @@ func doDeepthroatTurnDom():
 			getSub().cummedInBodypartByAdvanced(BodypartSlot.Head, getDomID(0))
 			text += " {dom.Your} strapon gets squeezed by {sub.your} "+RNG.pick(["throat"])+" enough for it to suddenly [b]release its contents inside {sub.yourHis} mouth[/b]!"
 			if(extraMessages.size() > 0):
-				text += " "+Util.join(extraMessages, " ")
+				text += " "+extraMessages, " ".join(Util)
 	
 	addText(text)
 
@@ -3546,7 +3546,7 @@ func doStuffEggInto(_roleMain:int, _roleTarget:int, _bodypart:String, _showMessa
 					if(!theResult.get("success", false)):
 						return {success = false}
 					
-					if(_showMessage && !theResult.get("text", "").empty()):
+					if(_showMessage && !theResult.get("text", "").is_empty()):
 						addTextRaw(theResult["text"])
 					
 					return theResult
@@ -3566,7 +3566,7 @@ func doStuffEggInto(_roleMain:int, _roleTarget:int, _bodypart:String, _showMessa
 			if(!theResult.get("success", false)):
 				return {success = false}
 			
-			if(_showMessage && !theResult.get("text", "").empty()):
+			if(_showMessage && !theResult.get("text", "").is_empty()):
 				addTextRaw(theResult["text"])
 	return {success = false}
 

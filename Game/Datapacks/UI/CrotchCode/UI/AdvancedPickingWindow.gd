@@ -1,4 +1,4 @@
-extends WindowDialog
+extends Window
 
 var values = []
 var selectedValue
@@ -6,8 +6,8 @@ var id
 
 var visibleValues = []
 
-onready var filter_edit = $MarginContainer/VBoxContainer/FilterEdit
-onready var item_list = $MarginContainer/VBoxContainer/ItemList
+@onready var filter_edit = $MarginContainer/VBoxContainer/FilterEdit
+@onready var item_list = $MarginContainer/VBoxContainer/ItemList
 
 signal onConfirm(window, value)
 signal onCancel(window)

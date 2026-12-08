@@ -467,14 +467,14 @@ func addButtonsForActionsOfType(actionsType):
 		if(theAction == null):
 			continue
 		actionsSorted.append(theAction)
-	actionsSorted.sort_custom(self, "sortSlaveActions")
+	actionsSorted.sort_custom(Callable(self, "sortSlaveActions"))
 	
 	for theAction in actionsSorted:
 		#var theAction:SlaveActionBase = GlobalRegistry.getSlaveAction(actionID)
 		if(!theAction.isActionVisibleFinal(npcID)):
 			continue
 		
-		if(theAction.extraSlaves.empty()):
+		if(theAction.extraSlaves.is_empty()):
 			var canDoInfo = theAction.checkCanDoFinal(npcID)
 			if(canDoInfo[0]):
 				addButton(theAction.getVisibleName(), theAction.getFinalVisibleDesc(), "do_action", [theAction.id])
@@ -550,7 +550,7 @@ func _react(_action: String, _args):
 		var theAction:SlaveActionBase = GlobalRegistry.getSlaveAction(_args[0])
 		#var npcSlavery:NpcSlave = npc.getNpcSlavery()
 		# Multi-slave action
-		if(!theAction.extraSlaves.empty()):
+		if(!theAction.extraSlaves.is_empty()):
 			runScene("SlaveStartActionScene", [theAction.id, npcID], "slaveStartAction")
 			setState("")
 			return
@@ -589,7 +589,7 @@ func _react(_action: String, _args):
 		processTime(30*60)
 		var npcSlavery:NpcSlave = npc.getNpcSlavery()
 		var result = npcSlavery.doTrain()
-		resultText = Util.join(result["texts"], "\n\n")
+		resultText = result["texts"], "\n\n".join(Util)
 		
 		setState("do_train")
 		return
@@ -761,7 +761,7 @@ func _react_scene_end(_tag, _result):
 			
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["npcID"] = npcID
 	data["resultText"] = resultText
@@ -776,7 +776,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	npcID = SAVE.loadVar(data, "npcID", "")
 	npc = GlobalRegistry.getCharacter(npcID)

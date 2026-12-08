@@ -12,11 +12,11 @@ func _init():
 	}
 	
 	pickedSkin="TaviSkin"
-	pickedSkinRColor=Color("ff57197c")
-	pickedSkinGColor=Color("fffedaff")
-	pickedSkinBColor=Color("ff00ff1c")
+	pickedSkinRColor=Color("#57197cff")
+	pickedSkinGColor=Color("#fedaffff")
+	pickedSkinBColor=Color("#00ff1cff")
 	npcSkinData={
-	"hair": {"r": Color("ff7f1b9b"),"g": Color("ff00ff0f"),"b": Color("ff631c89"),},
+	"hair": {"r": Color("#7f1b9bff"),"g": Color("#00ff0fff"),"b": Color("#631c89ff"),},
 	}
 	
 	

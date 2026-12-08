@@ -2,36 +2,36 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/Choking.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=24]
-animation = "ChokingHard_1-loop"
+animation = "ChokingHard_1"
 
 [sub_resource type="AnimationNodeAnimation" id=25]
-animation = "ChokingSexFast_1-loop"
+animation = "ChokingSexFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=26]
-animation = "ChokingSexInside_1-loop"
+animation = "ChokingSexInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=27]
-animation = "ChokingSexTease_1-loop"
+animation = "ChokingSexTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=28]
-animation = "ChokingSex_1-loop"
+animation = "ChokingSex_1"
 
 [sub_resource type="AnimationNodeAnimation" id=29]
-animation = "ChokingTease_1-loop"
+animation = "ChokingTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=30]
-animation = "Choking_1-loop"
+animation = "Choking_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=31]
 xfade_time = 0.5
@@ -84,8 +84,8 @@ states/ChokingTease_1-loop/node = SubResource( 29 )
 states/ChokingTease_1-loop/position = Vector2( 497, 101 )
 states/Choking_1-loop/node = SubResource( 30 )
 states/Choking_1-loop/position = Vector2( 497, 201 )
-transitions = [ "ChokingTease_1-loop", "Choking_1-loop", SubResource( 31 ), "Choking_1-loop", "ChokingTease_1-loop", SubResource( 32 ), "Choking_1-loop", "ChokingHard_1-loop", SubResource( 33 ), "ChokingHard_1-loop", "Choking_1-loop", SubResource( 34 ), "ChokingTease_1-loop", "ChokingSexTease_1-loop", SubResource( 35 ), "ChokingSexTease_1-loop", "ChokingTease_1-loop", SubResource( 36 ), "ChokingSexTease_1-loop", "ChokingSexInside_1-loop", SubResource( 37 ), "ChokingSexInside_1-loop", "ChokingSexTease_1-loop", SubResource( 38 ), "ChokingSexInside_1-loop", "ChokingSex_1-loop", SubResource( 39 ), "ChokingSex_1-loop", "ChokingSexInside_1-loop", SubResource( 40 ), "ChokingSex_1-loop", "ChokingSexFast_1-loop", SubResource( 41 ), "ChokingSexFast_1-loop", "ChokingSex_1-loop", SubResource( 42 ) ]
-start_node = "ChokingTease_1-loop"
+transitions = [ "ChokingTease_1", "Choking_1", SubResource( 31 ), "Choking_1", "ChokingTease_1", SubResource( 32 ), "Choking_1", "ChokingHard_1", SubResource( 33 ), "ChokingHard_1", "Choking_1", SubResource( 34 ), "ChokingTease_1", "ChokingSexTease_1", SubResource( 35 ), "ChokingSexTease_1", "ChokingTease_1", SubResource( 36 ), "ChokingSexTease_1", "ChokingSexInside_1", SubResource( 37 ), "ChokingSexInside_1", "ChokingSexTease_1", SubResource( 38 ), "ChokingSexInside_1", "ChokingSex_1", SubResource( 39 ), "ChokingSex_1", "ChokingSexInside_1", SubResource( 40 ), "ChokingSex_1", "ChokingSexFast_1", SubResource( 41 ), "ChokingSexFast_1", "ChokingSex_1", SubResource( 42 ) ]
+start_node = "ChokingTease_1"
 graph_offset = Vector2( -14, 50 )
 
 [sub_resource type="AnimationNodeBlendTree" id=44]
@@ -102,25 +102,25 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=47]
-animation = "ChokingHard_2-loop"
+animation = "ChokingHard_2"
 
 [sub_resource type="AnimationNodeAnimation" id=48]
-animation = "ChokingSexFast_2-loop"
+animation = "ChokingSexFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=49]
-animation = "ChokingSexInside_2-loop"
+animation = "ChokingSexInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=50]
-animation = "ChokingSexTease_2-loop"
+animation = "ChokingSexTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=51]
-animation = "ChokingSex_2-loop"
+animation = "ChokingSex_2"
 
 [sub_resource type="AnimationNodeAnimation" id=52]
-animation = "ChokingTease_2-loop"
+animation = "ChokingTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=53]
-animation = "Choking_2-loop"
+animation = "Choking_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=54]
 xfade_time = 0.5
@@ -173,8 +173,8 @@ states/ChokingTease_2-loop/node = SubResource( 52 )
 states/ChokingTease_2-loop/position = Vector2( 438, 102 )
 states/Choking_2-loop/node = SubResource( 53 )
 states/Choking_2-loop/position = Vector2( 438, 190 )
-transitions = [ "ChokingTease_2-loop", "Choking_2-loop", SubResource( 54 ), "Choking_2-loop", "ChokingTease_2-loop", SubResource( 55 ), "Choking_2-loop", "ChokingHard_2-loop", SubResource( 56 ), "ChokingHard_2-loop", "Choking_2-loop", SubResource( 57 ), "ChokingTease_2-loop", "ChokingSexTease_2-loop", SubResource( 58 ), "ChokingSexTease_2-loop", "ChokingTease_2-loop", SubResource( 59 ), "ChokingSexTease_2-loop", "ChokingSexInside_2-loop", SubResource( 60 ), "ChokingSexInside_2-loop", "ChokingSexTease_2-loop", SubResource( 61 ), "ChokingSexInside_2-loop", "ChokingSex_2-loop", SubResource( 62 ), "ChokingSex_2-loop", "ChokingSexInside_2-loop", SubResource( 63 ), "ChokingSex_2-loop", "ChokingSexFast_2-loop", SubResource( 64 ), "ChokingSexFast_2-loop", "ChokingSex_2-loop", SubResource( 65 ) ]
-start_node = "ChokingTease_2-loop"
+transitions = [ "ChokingTease_2", "Choking_2", SubResource( 54 ), "Choking_2", "ChokingTease_2", SubResource( 55 ), "Choking_2", "ChokingHard_2", SubResource( 56 ), "ChokingHard_2", "Choking_2", SubResource( 57 ), "ChokingTease_2", "ChokingSexTease_2", SubResource( 58 ), "ChokingSexTease_2", "ChokingTease_2", SubResource( 59 ), "ChokingSexTease_2", "ChokingSexInside_2", SubResource( 60 ), "ChokingSexInside_2", "ChokingSexTease_2", SubResource( 61 ), "ChokingSexInside_2", "ChokingSex_2", SubResource( 62 ), "ChokingSex_2", "ChokingSexInside_2", SubResource( 63 ), "ChokingSex_2", "ChokingSexFast_2", SubResource( 64 ), "ChokingSexFast_2", "ChokingSex_2", SubResource( 65 ) ]
+start_node = "ChokingTease_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=46]
 graph_offset = Vector2( -351.532, -34.3158 )
@@ -193,16 +193,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 44 )

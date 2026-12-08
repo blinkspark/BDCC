@@ -1,7 +1,7 @@
 extends PanelContainer
 
-export(Gradient) var colorGradient
-export var propertyName = "Property"
+@export var colorGradient: Gradient
+@export var propertyName = "Property"
 var currentValue = null
 var currentBarValue = 0.0
 
@@ -26,7 +26,7 @@ func setProgressBarValue(value):
 func updateBarValue(value):
 	$ProgressBar.value = value
 	#$ProgressBar.get("custom_styles/fg").set_bg_color(colorEmpty.linear_interpolate(colorFull, value))
-	$ProgressBar.get("custom_styles/fg").set_bg_color(colorGradient.interpolate(value))
+	$ProgressBar.get("theme_override_styles/fg").set_bg_color(colorGradient.sample(value))
 	currentBarValue = value
 
 func setProgressBarValueInt(value, maxvalue):

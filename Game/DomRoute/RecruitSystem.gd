@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name RecruitSystem
 
 var recruits:Dictionary = {}
@@ -33,7 +33,7 @@ func setCurrent(_id:String, _replayMode:bool = false, _missionMode:bool = true) 
 	return true
 
 func hasCurrent() -> bool:
-	if(currentID.empty() || !recruits.has(currentID)):
+	if(currentID.is_empty() || !recruits.has(currentID)):
 		return false
 	return true
 

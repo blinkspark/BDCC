@@ -1,53 +1,53 @@
 [gd_scene load_steps=79 format=2]
 
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Player/Props/sybian.png" type="Texture" id=2]
+[ext_resource path="res://Player/Props/sybian.png" type="Texture2D" id=2]
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=3]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=4]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes/SybianOral.gd" type="Script" id=5]
 [ext_resource path="res://Player/Player3D/Chains/ChainMaterial.tres" type="Material" id=6]
 [ext_resource path="res://Player/Player3D/Parts/MyBoneAttachment.gd" type="Script" id=7]
 [ext_resource path="res://Player/Player3D/Chains/CurveRenderer.gd" type="Script" id=8]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=444]
-animation = "SybianBJFast_1-loop"
+animation = "SybianBJFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=445]
-animation = "SybianBJ_1-loop"
+animation = "SybianBJ_1"
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "SybianHump-loop"
+animation = "SybianHump"
 
 [sub_resource type="AnimationNodeAnimation" id=447]
-animation = "SybianHumpFast-loop"
+animation = "SybianHumpFast"
 
 [sub_resource type="AnimationNodeAnimation" id=448]
-animation = "SybianIdle-loop"
+animation = "SybianIdle"
 
 [sub_resource type="AnimationNodeAnimation" id=449]
-animation = "SybianIntense-loop"
+animation = "SybianIntense"
 
 [sub_resource type="AnimationNodeAnimation" id=450]
-animation = "SybianIntense-loop"
+animation = "SybianIntense"
 
 [sub_resource type="AnimationNodeAnimation" id=451]
-animation = "SybianIntense-loop"
+animation = "SybianIntense"
 
 [sub_resource type="AnimationNodeAnimation" id=452]
-animation = "SybianLickFast_1-loop"
+animation = "SybianLickFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=453]
-animation = "SybianLick_1-loop"
+animation = "SybianLick_1"
 
 [sub_resource type="AnimationNodeAnimation" id=454]
-animation = "SybianRide-loop"
+animation = "SybianRide"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=455]
 xfade_time = 0.5
@@ -132,8 +132,8 @@ states/SybianLick_1-loop/node = SubResource( 453 )
 states/SybianLick_1-loop/position = Vector2( 87, 351 )
 states/SybianRide-loop/node = SubResource( 454 )
 states/SybianRide-loop/position = Vector2( 663, 82 )
-transitions = [ "SybianIdle-loop", "SybianIntense-loop 2", SubResource( 455 ), "SybianIntense-loop 2", "SybianIdle-loop", SubResource( 456 ), "SybianIdle-loop", "SybianIntense-loop 3", SubResource( 457 ), "SybianIntense-loop 3", "SybianIdle-loop", SubResource( 458 ), "SybianIdle-loop", "SybianIntense-loop", SubResource( 459 ), "SybianIntense-loop", "SybianIdle-loop", SubResource( 460 ), "SybianIdle-loop", "SybianRide-loop", SubResource( 461 ), "SybianRide-loop", "SybianIdle-loop", SubResource( 462 ), "SybianIdle-loop", "SybianHump-loop", SubResource( 463 ), "SybianHump-loop", "SybianIdle-loop", SubResource( 464 ), "SybianHump-loop", "SybianHumpFast-loop", SubResource( 465 ), "SybianHumpFast-loop", "SybianHump-loop", SubResource( 466 ), "SybianBJ_1-loop", "SybianBJFast_1-loop", SubResource( 471 ), "SybianBJFast_1-loop", "SybianBJ_1-loop", SubResource( 472 ), "SybianLick_1-loop", "SybianLickFast_1-loop", SubResource( 473 ), "SybianLickFast_1-loop", "SybianLick_1-loop", SubResource( 474 ), "SybianIdle-loop", "SybianBJ_1-loop", SubResource( 479 ), "SybianBJ_1-loop", "SybianIdle-loop", SubResource( 480 ), "SybianIdle-loop", "SybianLick_1-loop", SubResource( 481 ), "SybianLick_1-loop", "SybianIdle-loop", SubResource( 482 ) ]
-start_node = "SybianIdle-loop"
+transitions = [ "SybianIdle", "SybianIntense-loop 2", SubResource( 455 ), "SybianIntense-loop 2", "SybianIdle", SubResource( 456 ), "SybianIdle", "SybianIntense-loop 3", SubResource( 457 ), "SybianIntense-loop 3", "SybianIdle", SubResource( 458 ), "SybianIdle", "SybianIntense", SubResource( 459 ), "SybianIntense", "SybianIdle", SubResource( 460 ), "SybianIdle", "SybianRide", SubResource( 461 ), "SybianRide", "SybianIdle", SubResource( 462 ), "SybianIdle", "SybianHump", SubResource( 463 ), "SybianHump", "SybianIdle", SubResource( 464 ), "SybianHump", "SybianHumpFast", SubResource( 465 ), "SybianHumpFast", "SybianHump", SubResource( 466 ), "SybianBJ_1", "SybianBJFast_1", SubResource( 471 ), "SybianBJFast_1", "SybianBJ_1", SubResource( 472 ), "SybianLick_1", "SybianLickFast_1", SubResource( 473 ), "SybianLickFast_1", "SybianLick_1", SubResource( 474 ), "SybianIdle", "SybianBJ_1", SubResource( 479 ), "SybianBJ_1", "SybianIdle", SubResource( 480 ), "SybianIdle", "SybianLick_1", SubResource( 481 ), "SybianLick_1", "SybianIdle", SubResource( 482 ) ]
+start_node = "SybianIdle"
 graph_offset = Vector2( -283.722, 43.7934 )
 
 [sub_resource type="AnimationNodeBlendTree" id=476]
@@ -150,37 +150,37 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=477]
 
 [sub_resource type="AnimationNodeAnimation" id=483]
-animation = "SybianBJFast_2-loop"
+animation = "SybianBJFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=484]
-animation = "SybianBJHold_2-loop"
+animation = "SybianBJHold_2"
 
 [sub_resource type="AnimationNodeAnimation" id=485]
-animation = "SybianBJStroke_2-loop"
+animation = "SybianBJStroke_2"
 
 [sub_resource type="AnimationNodeAnimation" id=486]
-animation = "SybianBJTease_2-loop"
+animation = "SybianBJTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=487]
-animation = "SybianBJTease_2-loop"
+animation = "SybianBJTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=488]
-animation = "SybianBJTease_2-loop"
+animation = "SybianBJTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=489]
-animation = "SybianBJTease_2-loop"
+animation = "SybianBJTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=490]
-animation = "SybianBJTease_2-loop"
+animation = "SybianBJTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=491]
-animation = "SybianBJ_2-loop"
+animation = "SybianBJ_2"
 
 [sub_resource type="AnimationNodeAnimation" id=492]
-animation = "SybianLickFast_2-loop"
+animation = "SybianLickFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=493]
-animation = "SybianLick_2-loop"
+animation = "SybianLick_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=494]
 xfade_time = 0.5
@@ -265,8 +265,8 @@ states/SybianLickFast_2-loop/node = SubResource( 492 )
 states/SybianLickFast_2-loop/position = Vector2( -96, 329 )
 states/SybianLick_2-loop/node = SubResource( 493 )
 states/SybianLick_2-loop/position = Vector2( 155, 329 )
-transitions = [ "SybianBJTease_2-loop", "SybianBJTease_2-loop 2", SubResource( 494 ), "SybianBJTease_2-loop 2", "SybianBJTease_2-loop", SubResource( 495 ), "SybianBJTease_2-loop", "SybianBJTease_2-loop 3", SubResource( 496 ), "SybianBJTease_2-loop 3", "SybianBJTease_2-loop", SubResource( 497 ), "SybianBJTease_2-loop", "SybianBJTease_2-loop 4", SubResource( 498 ), "SybianBJTease_2-loop 4", "SybianBJTease_2-loop", SubResource( 499 ), "SybianBJTease_2-loop 4", "SybianBJTease_2-loop 5", SubResource( 500 ), "SybianBJTease_2-loop 5", "SybianBJTease_2-loop 4", SubResource( 501 ), "SybianBJTease_2-loop", "SybianBJ_2-loop", SubResource( 502 ), "SybianBJ_2-loop", "SybianBJTease_2-loop", SubResource( 503 ), "SybianBJTease_2-loop", "SybianLick_2-loop", SubResource( 504 ), "SybianLick_2-loop", "SybianBJTease_2-loop", SubResource( 505 ), "SybianBJ_2-loop", "SybianBJFast_2-loop", SubResource( 506 ), "SybianBJFast_2-loop", "SybianBJ_2-loop", SubResource( 507 ), "SybianLickFast_2-loop", "SybianLick_2-loop", SubResource( 508 ), "SybianLick_2-loop", "SybianLickFast_2-loop", SubResource( 509 ), "SybianBJHold_2-loop", "SybianBJTease_2-loop", SubResource( 510 ), "SybianBJTease_2-loop", "SybianBJHold_2-loop", SubResource( 511 ), "SybianBJStroke_2-loop", "SybianBJTease_2-loop", SubResource( 512 ), "SybianBJTease_2-loop", "SybianBJStroke_2-loop", SubResource( 513 ) ]
-start_node = "SybianBJTease_2-loop"
+transitions = [ "SybianBJTease_2", "SybianBJTease_2-loop 2", SubResource( 494 ), "SybianBJTease_2-loop 2", "SybianBJTease_2", SubResource( 495 ), "SybianBJTease_2", "SybianBJTease_2-loop 3", SubResource( 496 ), "SybianBJTease_2-loop 3", "SybianBJTease_2", SubResource( 497 ), "SybianBJTease_2", "SybianBJTease_2-loop 4", SubResource( 498 ), "SybianBJTease_2-loop 4", "SybianBJTease_2", SubResource( 499 ), "SybianBJTease_2-loop 4", "SybianBJTease_2-loop 5", SubResource( 500 ), "SybianBJTease_2-loop 5", "SybianBJTease_2-loop 4", SubResource( 501 ), "SybianBJTease_2", "SybianBJ_2", SubResource( 502 ), "SybianBJ_2", "SybianBJTease_2", SubResource( 503 ), "SybianBJTease_2", "SybianLick_2", SubResource( 504 ), "SybianLick_2", "SybianBJTease_2", SubResource( 505 ), "SybianBJ_2", "SybianBJFast_2", SubResource( 506 ), "SybianBJFast_2", "SybianBJ_2", SubResource( 507 ), "SybianLickFast_2", "SybianLick_2", SubResource( 508 ), "SybianLick_2", "SybianLickFast_2", SubResource( 509 ), "SybianBJHold_2", "SybianBJTease_2", SubResource( 510 ), "SybianBJTease_2", "SybianBJHold_2", SubResource( 511 ), "SybianBJStroke_2", "SybianBJTease_2", SubResource( 512 ), "SybianBJTease_2", "SybianBJStroke_2", SubResource( 513 ) ]
+start_node = "SybianBJTease_2"
 graph_offset = Vector2( -120, 23.5869 )
 
 [sub_resource type="AnimationNodeBlendTree" id=515]
@@ -283,33 +283,33 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=516]
 
 [node name="SybianOral" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47078, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.47078, 0, 0 )
 script = ExtResource( 5 )
 
 [node name="Doll3D" parent="." index="0" instance=ExtResource( 3 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.161258, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.161258, 0, 0 )
 
-[node name="Neck" type="Position3D" parent="Doll3D" index="6"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.373118, 6.56541, 0.074 )
+[node name="Neck" type="Marker3D" parent="Doll3D" index="6"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.373118, 6.56541, 0.074 )
 script = ExtResource( 7 )
-skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton")
+skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "Neck"
 
 [node name="Doll3D2" parent="." index="1" instance=ExtResource( 3 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.161258, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.161258, 0, 0 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="2"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.324482, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.324482, -1.77462 )
 texture = ExtResource( 4 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sybian" type="Sprite3D" parent="." index="3"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17906, 1.23267, -0.0600427 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17906, 1.23267, -0.0600427 )
 texture = ExtResource( 2 )
 
-[node name="ChainRenderer" type="ImmediateGeometry" parent="Sybian" index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33843, 0.241961, 0.149743 )
+[node name="ChainRenderer" type="ImmediateMesh" parent="Sybian" index="0"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33843, 0.241961, 0.149743 )
 material_override = ExtResource( 6 )
 script = ExtResource( 8 )
 anchorPath = NodePath("../../Doll3D/Neck")

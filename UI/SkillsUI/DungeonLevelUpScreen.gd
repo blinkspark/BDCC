@@ -7,10 +7,10 @@ var perkToButton:Dictionary = {}
 
 var perkList:Array = []
 
-onready var stat_list = $"%StatList"
-onready var perk_list = $"%PerkList"
-onready var level_label = $"%LevelLabel"
-onready var perks_panel = $"%PerksPanel"
+@onready var stat_list = $"%StatList"
+@onready var perk_list = $"%PerkList"
+@onready var level_label = $"%LevelLabel"
+@onready var perks_panel = $"%PerksPanel"
 
 
 var perkButtonScene = preload("res://UI/SkillsUI/PerkButton.tscn")
@@ -32,7 +32,7 @@ func setData(theLevel:int, thePerkList:Array = [], lastSelectedStat:String = "")
 	stat_list.add_child(nothingButton)
 	nothingButton.text = "SKIP"
 	statToButton["SKIP"] = nothingButton
-	nothingButton.connect("pressed", self, "onStatButtonPressed", [""])
+	nothingButton.connect("pressed", Callable(self, "onStatButtonPressed").bind(""))
 
 	for statID in GlobalRegistry.getStats():
 		var theStat:StatBase = GlobalRegistry.getStat(statID)
@@ -40,28 +40,28 @@ func setData(theLevel:int, thePerkList:Array = [], lastSelectedStat:String = "")
 		var statButton:Button = Button.new()
 		stat_list.add_child(statButton)
 		statButton.text = theStat.getVisibleName()
-		statButton.hint_tooltip = theStat.getVisibleDescription()
+		statButton.tooltip_text = theStat.getVisibleDescription()
 		statToButton[statID] = statButton
-		statButton.connect("pressed", self, "onStatButtonPressed", [statID])
+		statButton.connect("pressed", Callable(self, "onStatButtonPressed").bind(statID))
 	
 	updateSelectedStatButton()
 	
-	perks_panel.visible = !perkList.empty()
+	perks_panel.visible = !perkList.is_empty()
 	Util.delete_children(perk_list)
 	
-	if(!perkList.empty()):
-		var skipPerkButton = perkButtonScene.instance()
+	if(!perkList.is_empty()):
+		var skipPerkButton = perkButtonScene.instantiate()
 		perk_list.add_child(skipPerkButton)
 		skipPerkButton.setSkippedPerk()
 		perkToButton["SKIP"] = skipPerkButton
-		skipPerkButton.connect("perkClicked", self, "onPerkButtonPressed")
+		skipPerkButton.connect("perkClicked", Callable(self, "onPerkButtonPressed"))
 		
 		for perkID in perkList:
-			var perkButton = perkButtonScene.instance()
+			var perkButton = perkButtonScene.instantiate()
 			perk_list.add_child(perkButton)
 			perkButton.setPerk(GlobalRegistry.getPerk(perkID), false)
 			perkToButton[perkID] = perkButton
-			perkButton.connect("perkClicked", self, "onPerkButtonPressed")
+			perkButton.connect("perkClicked", Callable(self, "onPerkButtonPressed"))
 	
 		updateSelectedPerkButton()
 
@@ -71,7 +71,7 @@ func updateSelectedPerkButton():
 	for perkID in perkToButton:
 		var theButton = perkToButton[perkID]
 		var isSelected:bool = (selectedPerkButtonID == perkID)
-		theButton.modulate = Color(0.5, 0.5, 0.5) if !isSelected else Color.green
+		theButton.modulate = Color(0.5, 0.5, 0.5) if !isSelected else Color.GREEN
 
 func onPerkButtonPressed(perkID:String):
 	selectedPerk = perkID

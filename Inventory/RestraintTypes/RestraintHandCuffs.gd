@@ -58,12 +58,12 @@ func doStruggle(_pc, _minigame:MinigameResult):
 func getTightLockRequiredItemID() -> String:
 	if(tightlockShiv):
 		return "Shiv"
-	return .getTightLockRequiredItemID()
+	return super.getTightLockRequiredItemID()
 
 func getTightLockUnlockMessage() -> String:
 	if(tightlockShiv):
 		return "The lock is impossible to remove so you just use a shiv to cut through the restraint, slowly freeing your wrists."
-	return .getTightLockUnlockMessage()
+	return super.getTightLockUnlockMessage()
 
 func getForceOnCombatAnim() -> String:
 	return "RestraintHands"

@@ -1,6 +1,6 @@
 extends Control
 
-onready var optionsList = $HBoxContainer/VBoxContainer/ScrollContainer/Options
+@onready var optionsList = $HBoxContainer/VBoxContainer/ScrollContainer/Options
 var npcLikeLineUI = preload("res://UI/LikesGenerator/NpcLikesLineUI.tscn")
 var linesUi = []
 var linesByTopicID = {}
@@ -19,10 +19,10 @@ func resetLines():
 		var topic: TopicBase = topicA
 		var handlesIDs = topic.handles_ids
 		for id in handlesIDs:
-			var uiLine = npcLikeLineUI.instance()
+			var uiLine = npcLikeLineUI.instantiate()
 			
 			uiLine.setInterestData(id, topic.getVisibleName(id))
-			uiLine.connect("onCurrentValueChange", self, "_on_NpcLikesLineUI_onCurrentValueChange")
+			uiLine.connect("onCurrentValueChange", Callable(self, "_on_NpcLikesLineUI_onCurrentValueChange"))
 			
 			optionsList.add_child(uiLine)
 			linesUi.append(uiLine)

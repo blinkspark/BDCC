@@ -2,39 +2,39 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/SexOral.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=42]
-animation = "Sex_OralFast_1-loop"
+animation = "Sex_OralFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=59]
-animation = "Sex_OralGrind_1-loop"
+animation = "Sex_OralGrind_1"
 
 [sub_resource type="AnimationNodeAnimation" id=70]
-animation = "Sex_OralInside_1-loop"
+animation = "Sex_OralInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=71]
-animation = "Sex_OralPussyInside_1-loop"
+animation = "Sex_OralPussyInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=60]
-animation = "Sex_OralPussy_1-loop"
+animation = "Sex_OralPussy_1"
 
 [sub_resource type="AnimationNodeAnimation" id=61]
-animation = "Sex_OralStart_1-loop"
+animation = "Sex_OralStart_1"
 
 [sub_resource type="AnimationNodeAnimation" id=43]
-animation = "Sex_OralTease_1-loop"
+animation = "Sex_OralTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=30]
-animation = "Sex_Oral_1-loop"
+animation = "Sex_Oral_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=44]
 xfade_time = 0.5
@@ -131,8 +131,8 @@ states/Sex_OralTease_1-loop/node = SubResource( 43 )
 states/Sex_OralTease_1-loop/position = Vector2( 177, 6 )
 states/Sex_Oral_1-loop/node = SubResource( 30 )
 states/Sex_Oral_1-loop/position = Vector2( 96, 128 )
-transitions = [ "Sex_OralTease_1-loop", "Sex_Oral_1-loop", SubResource( 44 ), "Sex_Oral_1-loop", "Sex_OralTease_1-loop", SubResource( 45 ), "Sex_Oral_1-loop", "Sex_OralFast_1-loop", SubResource( 46 ), "Sex_OralFast_1-loop", "Sex_Oral_1-loop", SubResource( 47 ), "Sex_OralStart_1-loop", "Sex_OralTease_1-loop", SubResource( 62 ), "Sex_OralTease_1-loop", "Sex_OralStart_1-loop", SubResource( 63 ), "Sex_OralStart_1-loop", "Sex_OralPussy_1-loop", SubResource( 64 ), "Sex_OralPussy_1-loop", "Sex_OralStart_1-loop", SubResource( 65 ), "Sex_OralStart_1-loop", "Sex_OralGrind_1-loop", SubResource( 66 ), "Sex_OralGrind_1-loop", "Sex_OralStart_1-loop", SubResource( 67 ), "Sex_OralPussy_1-loop", "Sex_OralGrind_1-loop", SubResource( 68 ), "Sex_OralGrind_1-loop", "Sex_OralPussy_1-loop", SubResource( 69 ), "Sex_OralPussy_1-loop", "Sex_OralPussyInside_1-loop", SubResource( 72 ), "Sex_OralPussyInside_1-loop", "Sex_OralPussy_1-loop", SubResource( 73 ), "Sex_OralGrind_1-loop", "Sex_OralPussyInside_1-loop", SubResource( 74 ), "Sex_OralPussyInside_1-loop", "Sex_OralGrind_1-loop", SubResource( 75 ), "Sex_OralPussyInside_1-loop", "Sex_OralStart_1-loop", SubResource( 76 ), "Sex_OralStart_1-loop", "Sex_OralPussyInside_1-loop", SubResource( 77 ), "Sex_OralTease_1-loop", "Sex_OralInside_1-loop", SubResource( 78 ), "Sex_OralInside_1-loop", "Sex_OralTease_1-loop", SubResource( 79 ), "Sex_Oral_1-loop", "Sex_OralInside_1-loop", SubResource( 80 ), "Sex_OralInside_1-loop", "Sex_Oral_1-loop", SubResource( 81 ), "Sex_OralFast_1-loop", "Sex_OralInside_1-loop", SubResource( 82 ), "Sex_OralInside_1-loop", "Sex_OralFast_1-loop", SubResource( 83 ), "Sex_OralFast_1-loop", "Sex_OralTease_1-loop", SubResource( 84 ), "Sex_OralTease_1-loop", "Sex_OralFast_1-loop", SubResource( 85 ) ]
-start_node = "Sex_OralStart_1-loop"
+transitions = [ "Sex_OralTease_1", "Sex_Oral_1", SubResource( 44 ), "Sex_Oral_1", "Sex_OralTease_1", SubResource( 45 ), "Sex_Oral_1", "Sex_OralFast_1", SubResource( 46 ), "Sex_OralFast_1", "Sex_Oral_1", SubResource( 47 ), "Sex_OralStart_1", "Sex_OralTease_1", SubResource( 62 ), "Sex_OralTease_1", "Sex_OralStart_1", SubResource( 63 ), "Sex_OralStart_1", "Sex_OralPussy_1", SubResource( 64 ), "Sex_OralPussy_1", "Sex_OralStart_1", SubResource( 65 ), "Sex_OralStart_1", "Sex_OralGrind_1", SubResource( 66 ), "Sex_OralGrind_1", "Sex_OralStart_1", SubResource( 67 ), "Sex_OralPussy_1", "Sex_OralGrind_1", SubResource( 68 ), "Sex_OralGrind_1", "Sex_OralPussy_1", SubResource( 69 ), "Sex_OralPussy_1", "Sex_OralPussyInside_1", SubResource( 72 ), "Sex_OralPussyInside_1", "Sex_OralPussy_1", SubResource( 73 ), "Sex_OralGrind_1", "Sex_OralPussyInside_1", SubResource( 74 ), "Sex_OralPussyInside_1", "Sex_OralGrind_1", SubResource( 75 ), "Sex_OralPussyInside_1", "Sex_OralStart_1", SubResource( 76 ), "Sex_OralStart_1", "Sex_OralPussyInside_1", SubResource( 77 ), "Sex_OralTease_1", "Sex_OralInside_1", SubResource( 78 ), "Sex_OralInside_1", "Sex_OralTease_1", SubResource( 79 ), "Sex_Oral_1", "Sex_OralInside_1", SubResource( 80 ), "Sex_OralInside_1", "Sex_Oral_1", SubResource( 81 ), "Sex_OralFast_1", "Sex_OralInside_1", SubResource( 82 ), "Sex_OralInside_1", "Sex_OralFast_1", SubResource( 83 ), "Sex_OralFast_1", "Sex_OralTease_1", SubResource( 84 ), "Sex_OralTease_1", "Sex_OralFast_1", SubResource( 85 ) ]
+start_node = "Sex_OralStart_1"
 graph_offset = Vector2( -16, -157 )
 
 [sub_resource type="AnimationNodeBlendTree" id=86]
@@ -149,35 +149,35 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=87]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=88]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=89]
-animation = "Sex_OralFast_2-loop"
+animation = "Sex_OralFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=90]
-animation = "Sex_OralGrind_2-loop"
+animation = "Sex_OralGrind_2"
 
 [sub_resource type="AnimationNodeAnimation" id=91]
-animation = "Sex_OralInside_2-loop"
+animation = "Sex_OralInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=92]
-animation = "Sex_OralPussyInside_2-loop"
+animation = "Sex_OralPussyInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=93]
-animation = "Sex_OralPussy_2-loop"
+animation = "Sex_OralPussy_2"
 
 [sub_resource type="AnimationNodeAnimation" id=94]
-animation = "Sex_OralStart_2-loop"
+animation = "Sex_OralStart_2"
 
 [sub_resource type="AnimationNodeAnimation" id=95]
-animation = "Sex_OralTease_2-loop"
+animation = "Sex_OralTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=96]
-animation = "Sex_Oral_2-loop"
+animation = "Sex_Oral_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=97]
 xfade_time = 0.5
@@ -274,8 +274,8 @@ states/Sex_OralTease_2-loop/node = SubResource( 95 )
 states/Sex_OralTease_2-loop/position = Vector2( 177, 6 )
 states/Sex_Oral_2-loop/node = SubResource( 96 )
 states/Sex_Oral_2-loop/position = Vector2( 96, 128 )
-transitions = [ "Sex_OralTease_2-loop", "Sex_Oral_2-loop", SubResource( 97 ), "Sex_Oral_2-loop", "Sex_OralTease_2-loop", SubResource( 98 ), "Sex_Oral_2-loop", "Sex_OralFast_2-loop", SubResource( 99 ), "Sex_OralFast_2-loop", "Sex_Oral_2-loop", SubResource( 100 ), "Sex_OralStart_2-loop", "Sex_OralTease_2-loop", SubResource( 101 ), "Sex_OralTease_2-loop", "Sex_OralStart_2-loop", SubResource( 102 ), "Sex_OralStart_2-loop", "Sex_OralPussy_2-loop", SubResource( 103 ), "Sex_OralPussy_2-loop", "Sex_OralStart_2-loop", SubResource( 104 ), "Sex_OralStart_2-loop", "Sex_OralGrind_2-loop", SubResource( 105 ), "Sex_OralGrind_2-loop", "Sex_OralStart_2-loop", SubResource( 106 ), "Sex_OralPussy_2-loop", "Sex_OralGrind_2-loop", SubResource( 107 ), "Sex_OralGrind_2-loop", "Sex_OralPussy_2-loop", SubResource( 108 ), "Sex_OralPussy_2-loop", "Sex_OralPussyInside_2-loop", SubResource( 109 ), "Sex_OralPussyInside_2-loop", "Sex_OralPussy_2-loop", SubResource( 110 ), "Sex_OralGrind_2-loop", "Sex_OralPussyInside_2-loop", SubResource( 111 ), "Sex_OralPussyInside_2-loop", "Sex_OralGrind_2-loop", SubResource( 112 ), "Sex_OralPussyInside_2-loop", "Sex_OralStart_2-loop", SubResource( 113 ), "Sex_OralStart_2-loop", "Sex_OralPussyInside_2-loop", SubResource( 114 ), "Sex_OralTease_2-loop", "Sex_OralInside_2-loop", SubResource( 115 ), "Sex_OralInside_2-loop", "Sex_OralTease_2-loop", SubResource( 116 ), "Sex_Oral_2-loop", "Sex_OralInside_2-loop", SubResource( 117 ), "Sex_OralInside_2-loop", "Sex_Oral_2-loop", SubResource( 118 ), "Sex_OralFast_2-loop", "Sex_OralInside_2-loop", SubResource( 119 ), "Sex_OralInside_2-loop", "Sex_OralFast_2-loop", SubResource( 120 ), "Sex_OralFast_2-loop", "Sex_OralTease_2-loop", SubResource( 121 ), "Sex_OralTease_2-loop", "Sex_OralFast_2-loop", SubResource( 122 ) ]
-start_node = "Sex_OralStart_2-loop"
+transitions = [ "Sex_OralTease_2", "Sex_Oral_2", SubResource( 97 ), "Sex_Oral_2", "Sex_OralTease_2", SubResource( 98 ), "Sex_Oral_2", "Sex_OralFast_2", SubResource( 99 ), "Sex_OralFast_2", "Sex_Oral_2", SubResource( 100 ), "Sex_OralStart_2", "Sex_OralTease_2", SubResource( 101 ), "Sex_OralTease_2", "Sex_OralStart_2", SubResource( 102 ), "Sex_OralStart_2", "Sex_OralPussy_2", SubResource( 103 ), "Sex_OralPussy_2", "Sex_OralStart_2", SubResource( 104 ), "Sex_OralStart_2", "Sex_OralGrind_2", SubResource( 105 ), "Sex_OralGrind_2", "Sex_OralStart_2", SubResource( 106 ), "Sex_OralPussy_2", "Sex_OralGrind_2", SubResource( 107 ), "Sex_OralGrind_2", "Sex_OralPussy_2", SubResource( 108 ), "Sex_OralPussy_2", "Sex_OralPussyInside_2", SubResource( 109 ), "Sex_OralPussyInside_2", "Sex_OralPussy_2", SubResource( 110 ), "Sex_OralGrind_2", "Sex_OralPussyInside_2", SubResource( 111 ), "Sex_OralPussyInside_2", "Sex_OralGrind_2", SubResource( 112 ), "Sex_OralPussyInside_2", "Sex_OralStart_2", SubResource( 113 ), "Sex_OralStart_2", "Sex_OralPussyInside_2", SubResource( 114 ), "Sex_OralTease_2", "Sex_OralInside_2", SubResource( 115 ), "Sex_OralInside_2", "Sex_OralTease_2", SubResource( 116 ), "Sex_Oral_2", "Sex_OralInside_2", SubResource( 117 ), "Sex_OralInside_2", "Sex_Oral_2", SubResource( 118 ), "Sex_OralFast_2", "Sex_OralInside_2", SubResource( 119 ), "Sex_OralInside_2", "Sex_OralFast_2", SubResource( 120 ), "Sex_OralFast_2", "Sex_OralTease_2", SubResource( 121 ), "Sex_OralTease_2", "Sex_OralFast_2", SubResource( 122 ) ]
+start_node = "Sex_OralStart_2"
 graph_offset = Vector2( -55, -151 )
 
 [sub_resource type="AnimationNodeBlendTree" id=124]
@@ -295,7 +295,7 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
@@ -303,7 +303,7 @@ region_rect = Rect2( 1, 1, 1022, 62 )
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 86 )

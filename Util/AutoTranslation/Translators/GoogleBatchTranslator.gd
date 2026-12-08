@@ -22,11 +22,11 @@ func _init():
 func _ready():
 	req = HTTPRequest.new()
 	add_child(req)
-	var _ok = req.connect("request_completed", self, "_http_request_completed")
+	var _ok = req.connect("request_completed", Callable(self, "_http_request_completed"))
 
 	initdatareq = HTTPRequest.new()
 	add_child(initdatareq)
-	var _ok2 = initdatareq.connect("request_completed", self, "_http_request_completed_init_data")
+	var _ok2 = initdatareq.connect("request_completed", Callable(self, "_http_request_completed_init_data"))
 	
 	var _ok3 = initdatareq.request("https://translate.google.com")
 
@@ -68,9 +68,9 @@ func translate(_targetLanguage, _inputText):
 	#print(extraParams)
 	
 	var payload = [[
-		['MkEWBc', to_json([[_inputText, "en", _targetLanguage, true], [null]]), null, "generic"],
+		['MkEWBc', JSON.new().stringify([[_inputText, "en", _targetLanguage, true], [null]]), null, "generic"],
 	]]
-	var payloadString = "f.req="+to_json(payload).http_escape()+"&"
+	var payloadString = "f.req="+JSON.new().stringify(payload).uri_encode()+"&"
 	#print(payloadString)
 	var reqerror = newreq.request('https://translate.google.com/_/TranslateWebserverUi/data/batchexecute?'+extraParams, headers2, true, HTTPClient.METHOD_POST, payloadString)
 	
@@ -83,7 +83,7 @@ func translate(_targetLanguage, _inputText):
 		newreq.queue_free()
 		return theResult
 	
-	var theData = yield(newreq, "request_completed")
+	var theData = await newreq.request_completed
 	
 	if(theData == null || !(theData is Array) || theData.size() != 4):
 		theResult["error"] = true
@@ -115,21 +115,25 @@ func translate(_targetLanguage, _inputText):
 		if(chunk.length() == 0 || chunk[0] != "[" || chunk[3] == "e"):
 			continue
 		
-		var jsonChunk = parse_json(chunk)
-		for translation in jsonChunk:
-			if (translation[0] != 'wrb.fr'):
+		var test_json_conv = JSON.new()
+		test_json_conv.parse(chunk)
+		var jsonChunk = test_json_conv.get_data()
+		for position in jsonChunk:
+			if (position[0] != 'wrb.fr'):
 				continue
 			#var theid = translation[translation.size() - 1]
 			#print(theid)
 			
-			if(translation[2] == null):
+			if(position[2] == null):
 				theResult["success"] = true
 				theResult["resultText"] = ""
 				return theResult
-			translation = parse_json(translation[2])
+			var test_json_conv = JSON.new()
+			test_json_conv.parse(position[2])
+			position = test_json_conv.get_data()
 			#print(translation)
 			
-			var somestuff = translation[1][0][0][5]
+			var somestuff = position[1][0][0][5]
 			var someresult = []
 			for asdf in somestuff:
 				if(asdf[0] != null && asdf[0] != ""):
@@ -150,11 +154,13 @@ func translate(_targetLanguage, _inputText):
 	var body = theData[3]
 	#print(body.get_string_from_utf8())
 	var theResultText:String = body.get_string_from_utf8()
-	if(theResultText.empty()):
+	if(theResultText.is_empty()):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Empty response"
 		return theResult
-	var jsonResult = JSON.parse(theResultText)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(theResultText)
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"

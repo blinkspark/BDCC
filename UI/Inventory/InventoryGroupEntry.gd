@@ -2,12 +2,12 @@ extends Control
 
 signal onInteractButtonPressed(item)
 #signal onItemSelected(item)
-onready var itemNameLabel = $VBoxContainer/HBoxContainer/Control/Info/HBoxContainer/Label
-onready var itemCollapsedLabel = $VBoxContainer/HBoxContainer/Control/Info/HBoxContainer/Label2
+@onready var itemNameLabel = $VBoxContainer/HBoxContainer/Control/Info/HBoxContainer/Label
+@onready var itemCollapsedLabel = $VBoxContainer/HBoxContainer/Control/Info/HBoxContainer/Label2
 var inventoryEntry = preload("res://UI/Inventory/InventoryEntry.tscn")
-onready var entryList = $VBoxContainer/MarginContainer/VBoxContainer
-onready var entryMargin = $VBoxContainer/MarginContainer
-onready var itemTextureRect = $VBoxContainer/HBoxContainer/Control/Info/TextureRect
+@onready var entryList = $VBoxContainer/MarginContainer/VBoxContainer
+@onready var entryMargin = $VBoxContainer/MarginContainer
+@onready var itemTextureRect = $VBoxContainer/HBoxContainer/Control/Info/TextureRect
 
 var item: ItemBase
 var isSelected = false
@@ -24,8 +24,8 @@ var isEquipTake = false
 
 func _ready():
 	var minSizeInv = OPTIONS.getInventoryIconSize()
-	$VBoxContainer/HBoxContainer/Control/Info/TextureRect.rect_min_size.x = minSizeInv
-	$VBoxContainer/HBoxContainer/Control/Info/TextureRect.rect_min_size.y = minSizeInv
+	$VBoxContainer/HBoxContainer/Control/Info/TextureRect.custom_minimum_size.x = minSizeInv
+	$VBoxContainer/HBoxContainer/Control/Info/TextureRect.custom_minimum_size.y = minSizeInv
 	setSelected(false)
 	Util.delete_children(entryList)
 	entryMargin.visible = false

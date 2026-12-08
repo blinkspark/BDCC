@@ -6,7 +6,7 @@ func _init():
 func shouldShow(_lustState: LustCombatState, _args):
 	var itemState: SimpleRemoveState = _args["itemState"]
 	var theSlot:String = itemState.checkedInvSlot
-	if(!theSlot.empty() && _lustState.isInventorySlotBlocked(theSlot)):
+	if(!theSlot.is_empty() && _lustState.isInventorySlotBlocked(theSlot)):
 		return false
 		
 	if(itemState.isRemoved()):
@@ -21,7 +21,7 @@ func canDo(_lustState: LustCombatState, _args):
 #		return [false, "You can't do that with bound arms"]
 #	if(pc.hasBlockedHands()):
 #		return [false, "You can't do that with blocked hands"]
-	return .canDo(_lustState, _args)
+	return super.canDo(_lustState, _args)
 
 func getVisibleName(_lustState: LustCombatState, _args):
 	var itemState: SimpleRemoveState = _args["itemState"]

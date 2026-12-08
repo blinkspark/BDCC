@@ -26,7 +26,7 @@ func _run():
 		playAnimation(StageScene.BDSMMachineFuck, "tease", {bodyState={naked=true, hard=true}})
 		aimCameraAndSetLocName("med_researchlab")
 		
-		saynn("You and the doctor enter the lab, a sterile looking space with no shortage of expensive equipment. Eliza brings you into the middle of the room where some kind of hi-tech table is placed. It has a computer attached to it and a bunch of extra hardware that you don’t even recognize.")
+		saynn("You and the doctor enter the lab, a sterile looking space with no shortage of expensive equipment. Eliza brings you into the middle of the room where some kind of hi-tech table is placed. It has a computer attached to it and a bunch of extra hardware that you don’t even _recognize.")
 
 		# (if has clothes)
 		if(!GM.pc.isFullyNaked()):

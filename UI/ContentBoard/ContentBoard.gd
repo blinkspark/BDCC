@@ -1,18 +1,18 @@
 extends Node2D
 
-onready var camera_2d = $"%Camera2D"
+@onready var camera_2d = $"%Camera2D"
 var draggingCamera:bool = false
 var previousPosition: Vector2 = Vector2(0, 0)
 var startMousePosition: Vector2 = Vector2(0, 0)
-onready var right_panel_canvas = $"%RightPanelCanvas"
-onready var content_board_info_panel = $"%ContentBoardInfoPanel"
+@onready var right_panel_canvas = $"%RightPanelCanvas"
+@onready var content_board_info_panel = $"%ContentBoardInfoPanel"
 var ContentBoardCardFontDesc := preload("res://UI/ContentBoard/Util/ContentBoardCardFontDesc.tres")
 var ContentBoardCardFontName := preload("res://UI/ContentBoard/Util/ContentBoardCardFontName.tres")
 
 signal onClosePressed(_board)
 
 func _enter_tree():
-	get_node("/root").get_texture().flags = Texture.FLAG_FILTER
+	get_node("/root").get_texture().flags = Texture2D.FLAG_FILTER
 
 func _ready():
 	if(OPTIONS.isVerticalOrientation()):
@@ -29,14 +29,14 @@ func _input(event):
 	if(right_panel_canvas.visible):
 		return
 	
-	if event is InputEventMouseButton && event.button_index == BUTTON_MIDDLE:
+	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_MIDDLE:
 		camera_2d.zoom = Vector2.ONE
 		camera_2d.position = Vector2.ZERO
 	
 	if event is InputEventMouseButton:
-		if(event.button_index == BUTTON_WHEEL_UP):
+		if(event.button_index == MOUSE_BUTTON_WHEEL_UP):
 			camera_2d.zoom *= 0.9
-		if(event.button_index == BUTTON_WHEEL_DOWN):
+		if(event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
 			camera_2d.zoom *= 1.1
 		camera_2d.zoom.x = clamp(camera_2d.zoom.x, 0.1, 10.0)
 		camera_2d.zoom.y = clamp(camera_2d.zoom.y, 0.1, 10.0)

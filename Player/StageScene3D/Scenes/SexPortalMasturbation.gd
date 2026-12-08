@@ -1,11 +1,11 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var doll3 = $Doll3D3
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var doll3 = $Doll3D3
 
 func _init():
 	id = StageScene.SexPortalMasturbation
@@ -107,21 +107,21 @@ func playAnimation(animID, _args = {}):
 	doll3.clampPenisScale(0.95, 1.2)
 	#doll3.visible = false
 	if(animID == "tease"):
-		state_machine.travel("PortalSexMasturbationTease_1-loop")
-		state_machine2.travel("PortalSexTease_2-loop")
-		state_machine3.travel("PortalSexMasturbationTease_3-loop")
+		state_machine.travel("PortalSexMasturbationTease_1")
+		state_machine2.travel("PortalSexTease_2")
+		state_machine3.travel("PortalSexMasturbationTease_3")
 	if(animID == "inside"):
-		state_machine.travel("PortalSexMasturbationInside_1-loop")
-		state_machine2.travel("PortalSexInside_2-loop")
-		state_machine3.travel("PortalSexMasturbationInside_3-loop")
+		state_machine.travel("PortalSexMasturbationInside_1")
+		state_machine2.travel("PortalSexInside_2")
+		state_machine3.travel("PortalSexMasturbationInside_3")
 	if(animID == "sex"):
-		state_machine.travel("PortalSexMasturbation_1-loop")
-		state_machine2.travel("PortalSexSquirm_2-loop")
-		state_machine3.travel("PortalSexMasturbation_3-loop")
+		state_machine.travel("PortalSexMasturbation_1")
+		state_machine2.travel("PortalSexSquirm_2")
+		state_machine3.travel("PortalSexMasturbation_3")
 	if(animID == "fast"):
-		state_machine.travel("PortalSexMasturbationFast_1-loop")
-		state_machine2.travel("PortalSexSquirmFast_2-loop")
-		state_machine3.travel("PortalSexMasturbationFast_3-loop")
+		state_machine.travel("PortalSexMasturbationFast_1")
+		state_machine2.travel("PortalSexSquirmFast_2")
+		state_machine3.travel("PortalSexMasturbationFast_3")
 
 
 func canTransitionTo(_actionID, _args = []):
@@ -143,7 +143,7 @@ func getVarNpcs():
 	return ["pc", "npc", "npc2"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["onlyLeft"] = {
 		type = "bool",

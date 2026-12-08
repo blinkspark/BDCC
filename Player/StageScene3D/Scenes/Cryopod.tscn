@@ -5,10 +5,10 @@
 [ext_resource path="res://Player/Player3D/Chains/HoseMaterial.tres" type="Material" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/Cryopod.gd" type="Script" id=4]
 [ext_resource path="res://Player/Player3D/Chains/CurveRenderer.gd" type="Script" id=5]
-[ext_resource path="res://Player/Props/Cryopod.png" type="Texture" id=6]
-[ext_resource path="res://Player/Props/bubble.png" type="Texture" id=7]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=8]
-[ext_resource path="res://Player/Props/CryopodTop.png" type="Texture" id=9]
+[ext_resource path="res://Player/Props/Cryopod.png" type="Texture2D" id=6]
+[ext_resource path="res://Player/Props/bubble.png" type="Texture2D" id=7]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=8]
+[ext_resource path="res://Player/Props/CryopodTop.png" type="Texture2D" id=9]
 
 [sub_resource type="Animation" id=1]
 resource_name = "Idle"
@@ -21,29 +21,29 @@ tracks/0/loop_wrap = true
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/keys = {
-"times": PoolRealArray( 0 ),
-"transitions": PoolRealArray( 1 ),
+"times": PackedFloat32Array( 0 ),
+"transitions": PackedFloat32Array( 1 ),
 "update": 2,
-"values": [ "CryopodIdle-loop" ]
+"values": [ "CryopodIdle" ]
 }
 
 [sub_resource type="QuadMesh" id=2]
 size = Vector2( 5.12, 12.81 )
 
-[sub_resource type="SpatialMaterial" id=3]
+[sub_resource type="StandardMaterial3D" id=3]
 flags_transparent = true
 flags_unshaded = true
 params_cull_mode = 2
 albedo_texture = ExtResource( 6 )
 
-[sub_resource type="SpatialMaterial" id=4]
+[sub_resource type="StandardMaterial3D" id=4]
 flags_transparent = true
 flags_unshaded = true
 params_cull_mode = 2
 albedo_color = Color( 0.54902, 0.917647, 1, 0.176471 )
 albedo_texture = ExtResource( 9 )
 
-[sub_resource type="SpatialMaterial" id=5]
+[sub_resource type="StandardMaterial3D" id=5]
 flags_transparent = true
 flags_unshaded = true
 albedo_texture = ExtResource( 7 )
@@ -55,10 +55,10 @@ material = SubResource( 5 )
 script = ExtResource( 4 )
 
 [node name="Doll3D" parent="." index="0" instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.71444, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.71444, 0 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="1"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.324482, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.324482, -1.77462 )
 texture = ExtResource( 8 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
@@ -67,18 +67,18 @@ region_rect = Rect2( 1, 1, 1022, 62 )
 autoplay = "Idle"
 anims/Idle = SubResource( 1 )
 
-[node name="MeshInstance" type="MeshInstance" parent="." index="3"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.05561, -1.657 )
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="3"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.05561, -1.657 )
 mesh = SubResource( 2 )
 material/0 = SubResource( 3 )
 
-[node name="MeshInstance2" type="MeshInstance" parent="." index="4"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.05561, 2.16063 )
+[node name="MeshInstance2" type="MeshInstance3D" parent="." index="4"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.05561, 2.16063 )
 mesh = SubResource( 2 )
 material/0 = SubResource( 4 )
 
-[node name="CPUParticles" type="CPUParticles" parent="." index="5"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12165, -2.93472 )
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." index="5"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12165, -2.93472 )
 lifetime = 13.2
 lifetime_randomness = 0.2
 mesh = SubResource( 6 )
@@ -88,8 +88,8 @@ gravity = Vector3( 0, 0.1, 0 )
 scale_amount = 0.2
 scale_amount_random = 0.1
 
-[node name="Hose" type="ImmediateGeometry" parent="." index="6"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.84344, 10.4736, -2.0057 )
+[node name="Hose" type="ImmediateMesh" parent="." index="6"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.84344, 10.4736, -2.0057 )
 material_override = ExtResource( 3 )
 script = ExtResource( 5 )
 anchorPath = NodePath("../Doll3D/BoneAttachments/HeadBoneAttachment")

@@ -56,7 +56,7 @@ func canSell():
 	return false
 
 func canCombine():
-	if(egg.data.empty()):
+	if(egg.data.is_empty()):
 		return true
 	
 	return false
@@ -82,14 +82,14 @@ func createEggCellForOviposition() -> EggCell:
 	return theEggCell
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["egg"] = egg.saveData()
 	
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	egg = EggLaid.new()
 	egg.loadData(SAVE.loadVar(data, "egg", {}))
@@ -102,4 +102,4 @@ func getInventoryImage():
 func getInventoryImageColor():
 	if(egg):
 		return egg.getEggItemColor()
-	return Color.white
+	return Color.WHITE

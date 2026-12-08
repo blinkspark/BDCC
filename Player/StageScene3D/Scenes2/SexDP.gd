@@ -1,11 +1,11 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var doll3 = $Doll3D3
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var doll3 = $Doll3D3
 
 func _init():
 	id = StageScene.SexDP
@@ -79,21 +79,21 @@ func playAnimation(animID, _args = {}):
 		startCumPenis(doll)
 
 	if(animID == "tease"):
-		state_machine.travel("SexDPTease_1-loop")
-		state_machine2.travel("SexDPTease_2-loop")
-		state_machine3.travel("SexDPTease_3-loop")
+		state_machine.travel("SexDPTease_1")
+		state_machine2.travel("SexDPTease_2")
+		state_machine3.travel("SexDPTease_3")
 	if(animID == "inside"):
-		state_machine.travel("SexDPInside_1-loop")
-		state_machine2.travel("SexDPInside_2-loop")
-		state_machine3.travel("SexDPInside_3-loop")
+		state_machine.travel("SexDPInside_1")
+		state_machine2.travel("SexDPInside_2")
+		state_machine3.travel("SexDPInside_3")
 	if(animID == "sex"):
-		state_machine.travel("SexDP_1-loop")
-		state_machine2.travel("SexDP_2-loop")
-		state_machine3.travel("SexDP_3-loop")
+		state_machine.travel("SexDP_1")
+		state_machine2.travel("SexDP_2")
+		state_machine3.travel("SexDP_3")
 	if(animID == "fast"):
-		state_machine.travel("SexDPFast_1-loop")
-		state_machine2.travel("SexDPFast_2-loop")
-		state_machine3.travel("SexDPFast_3-loop")
+		state_machine.travel("SexDPFast_1")
+		state_machine2.travel("SexDPFast_2")
+		state_machine3.travel("SexDPFast_3")
 
 
 

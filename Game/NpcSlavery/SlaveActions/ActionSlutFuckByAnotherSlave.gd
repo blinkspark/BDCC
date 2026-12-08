@@ -39,4 +39,4 @@ func fitsAsExtraSlaveAdvanced(_role, _charID):
 		if(theChar.hasBoundArms() || theChar.hasBlockedHands() || theChar.isGagged() || theChar.hasBoundLegs()):
 			return [false, "Dominant has restraints on that prevent being able to do this"]
 	
-	return .fitsAsExtraSlaveAdvanced(_role, _charID)
+	return super.fitsAsExtraSlaveAdvanced(_role, _charID)

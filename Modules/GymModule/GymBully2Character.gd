@@ -9,14 +9,14 @@ func _init():
 	npcCharacterType = CharacterType.Inmate
 	
 	pickedSkin="SoftSpikySkin"
-	pickedSkinRColor=Color("ffde9c71")
-	pickedSkinGColor=Color("ffdcdcdc")
-	pickedSkinBColor=Color("ff7f573c")
+	pickedSkinRColor=Color("#de9c71ff")
+	pickedSkinGColor=Color("#dcdcdcff")
+	pickedSkinBColor=Color("#7f573cff")
 	npcSkinData={
 	"head": {"skin": "StripesSkin",},
-	"hair": {"r": Color("ff2c1e14"),"g": Color("ff1c1c1c"),"b": Color("ff000000"),},
+	"hair": {"r": Color("#2c1e14ff"),"g": Color("#1c1c1cff"),"b": Color("#000000ff"),},
 	"arms": {"skin": "WoonaSkin",},
-	"penis": {"g": Color("ffff0000"),"b": Color("ff8b0000"),},
+	"penis": {"g": Color("#ff0000ff"),"b": Color("#8b0000ff"),},
 	"legs": {"skin": "MonsterGirl",},
 	}
 	

@@ -1,8 +1,8 @@
 extends Control
 
-onready var world = $VBoxContainer/HBoxContainer/PanelContainer/Viewport/World
-onready var floor_list = $VBoxContainer/HBoxContainer/FloorList
-onready var cell_list = $VBoxContainer/HBoxContainer/CellList
+@onready var world = $VBoxContainer/HBoxContainer/PanelContainer/SubViewport/World
+@onready var floor_list = $VBoxContainer/HBoxContainer/FloorList
+@onready var cell_list = $VBoxContainer/HBoxContainer/CellList
 
 var cells = []
 var selectedCell = ""
@@ -12,7 +12,7 @@ signal onCellSelected(newCell)
 signal onCancelPressed
 
 func _init():
-	if(GlobalRegistry.mapFloors.empty()):
+	if(GlobalRegistry.mapFloors.is_empty()):
 		GlobalRegistry.registerMapFloorFolder("res://Game/World/Floors/")
 
 func _ready():

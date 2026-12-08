@@ -259,7 +259,7 @@ func _run():
 
 		saynn("She shrugs.")
 
-		saynn("[say=socket]I don't recognize them.. I will mark them for punishment though, no one is allowed to vandalize the station's property![/say]")
+		saynn("[say=socket]I don't _recognize them.. I will mark them for punishment though, no one is allowed to vandalize the station's property![/say]")
 
 		saynn("She sure likes the station..")
 

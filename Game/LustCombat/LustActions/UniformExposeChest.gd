@@ -20,7 +20,7 @@ func canDo(_lustState: LustCombatState, _args):
 		return [false, "You can't do that with bound arms"]
 	if(pc.hasBlockedHands()):
 		return [false, "You can't do that with blocked hands"]
-	return .canDo(_lustState, _args)
+	return super.canDo(_lustState, _args)
 
 func getVisibleName(_lustState: LustCombatState, _args):
 	return "Expose tits"

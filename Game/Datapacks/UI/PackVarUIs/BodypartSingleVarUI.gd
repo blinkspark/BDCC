@@ -1,7 +1,7 @@
 extends "res://Game/Datapacks/UI/PackVarUIs/PackVarUIBase.gd"
 #onready var option_button = $HBoxContainer/OptionButton
-onready var settings_list = $SettingsList
-onready var auto_selector_var_ui = $HBoxContainer/AutoSelectorVarUI
+@onready var settings_list = $SettingsList
+@onready var auto_selector_var_ui = $HBoxContainer/AutoSelectorVarUI
 
 
 var bodypartSlot = BodypartSlot.Head
@@ -108,7 +108,7 @@ func updateSettings():
 		else:
 			availSkins = [""] + GlobalRegistry.getPartSkins(selectedPartID).keys()
 		
-		var skinScene = skinUIScene.instance()
+		var skinScene = skinUIScene.instantiate()
 		settings_list.add_child(skinScene)
 		skinScene.id = "skin"
 		skinScene.setData({
@@ -116,7 +116,7 @@ func updateSettings():
 			value = {skin=(data["pickedSkin"] if data.has("pickedSkin") else null),r=(data["pickedR"] if data.has("pickedR") else null),g=(data["pickedG"] if data.has("pickedG") else null),b=(data["pickedB"] if data.has("pickedB") else null)},
 			skins = availSkins,
 		})
-		skinScene.connect("onValueChange", self, "onBodypartSkinChanged")
+		skinScene.connect("onValueChange", Callable(self, "onBodypartSkinChanged"))
 	
 	var pickableAttributes = partRef.getPickableAttributes()
 	
@@ -129,17 +129,17 @@ func updateSettings():
 			theValue = data["data"][attribID]
 		
 		if(attribData.has("floatinput") && attribData["floatinput"]):
-			var newNumberVar = numberVarUIScene.instance()
+			var newNumberVar = numberVarUIScene.instantiate()
 			settings_list.add_child(newNumberVar)
 			newNumberVar.id = attribID
 			newNumberVar.setData({
 				"value": theValue,
 				"name": attribData["textButton"],
 			})
-			newNumberVar.connect("onValueChange", self, "onBodypartSettingChange")
+			newNumberVar.connect("onValueChange", Callable(self, "onBodypartSettingChange"))
 			continue
 	
-		var newSelectorVar = selectorVarUIScene.instance()
+		var newSelectorVar = selectorVarUIScene.instantiate()
 		settings_list.add_child(newSelectorVar)
 		newSelectorVar.id = attribID
 		newSelectorVar.setData({
@@ -149,7 +149,7 @@ func updateSettings():
 			"noexpand": true,
 			"isAltText": true,
 		})
-		newSelectorVar.connect("onValueChange", self, "onBodypartSettingChange")
+		newSelectorVar.connect("onValueChange", Callable(self, "onBodypartSettingChange"))
 
 func onBodypartSettingChange(settingID, value):
 	data["data"][settingID] = value

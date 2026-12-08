@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.ChairOral
@@ -66,38 +66,38 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("ChairOralTease_1-loop")
-		state_machine2.travel("ChairOralTease_2-loop")
+		state_machine.travel("ChairOralTease_1")
+		state_machine2.travel("ChairOralTease_2")
 	if(animID == "suck"):
-		state_machine.travel("ChairOralSuck_1-loop")
-		state_machine2.travel("ChairOralSuck_2-loop")
+		state_machine.travel("ChairOralSuck_1")
+		state_machine2.travel("ChairOralSuck_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "suckfast"):
-		state_machine.travel("ChairOralSuckFast_1-loop")
-		state_machine2.travel("ChairOralSuckFast_2-loop")
+		state_machine.travel("ChairOralSuckFast_1")
+		state_machine2.travel("ChairOralSuckFast_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "suckinside"):
-		state_machine.travel("ChairOralSuckInside_1-loop")
-		state_machine2.travel("ChairOralSuckInside_2-loop")
+		state_machine.travel("ChairOralSuckInside_1")
+		state_machine2.travel("ChairOralSuckInside_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "stroke"):
-		state_machine.travel("ChairOralStroke_1-loop")
-		state_machine2.travel("ChairOralStroke_2-loop")
+		state_machine.travel("ChairOralStroke_1")
+		state_machine2.travel("ChairOralStroke_2")
 	if(animID == "rub"):
-		state_machine.travel("ChairOralRub_1-loop")
-		state_machine2.travel("ChairOralRub_2-loop")
+		state_machine.travel("ChairOralRub_1")
+		state_machine2.travel("ChairOralRub_2")
 	if(animID == "lick"):
-		state_machine.travel("ChairOralLick_1-loop")
-		state_machine2.travel("ChairOralLick_2-loop")
+		state_machine.travel("ChairOralLick_1")
+		state_machine2.travel("ChairOralLick_2")
 	if(animID == "lickfast"):
-		state_machine.travel("ChairOralLickFast_1-loop")
-		state_machine2.travel("ChairOralLickFast_2-loop")
+		state_machine.travel("ChairOralLickFast_1")
+		state_machine2.travel("ChairOralLickFast_2")
 
 
 func canTransitionTo(_actionID, _args = []):

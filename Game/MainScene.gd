@@ -3,8 +3,8 @@ class_name MainScene
 
 var gameUI:GameUI
 #onready var agameUI = $GameUI
-onready var charactersNode = $Characters
-onready var dynamicCharactersNode = $DynamicCharacters
+@onready var charactersNode = $Characters
+@onready var dynamicCharactersNode = $DynamicCharacters
 var sceneStack: Array = []
 var messages: Array = []
 var logMessages: Array = []
@@ -88,13 +88,13 @@ func getOverriddenPC():
 	return overridenPC
 
 func connectSignalsToPC(who):
-	var _s = who.connect("levelChanged", self, "_on_Player_levelChanged")
-	_s = who.connect("orificeBecomeMoreLoose", self, "_on_Player_orificeBecomeMoreLoose")
-	_s = who.connect("exchangedCumDuringRubbing", self, "_on_Player_exchangedCumDuringRubbing")
-	_s = who.connect("skillLevelChanged", self, "_on_Player_skillLevelChanged")
-	_s = who.connect("stat_changed", gameUI, "_on_Player_stat_changed")
-	_s = who.connect("holePainfullyStretched", self, "_on_Player_holePinafullyStretched")
-	_s = who.connect("gotWoundedBy", self, "_on_Player_gotWoundedBy")
+	var _s = who.connect("levelChanged", Callable(self, "_on_Player_levelChanged"))
+	_s = who.connect("orificeBecomeMoreLoose", Callable(self, "_on_Player_orificeBecomeMoreLoose"))
+	_s = who.connect("exchangedCumDuringRubbing", Callable(self, "_on_Player_exchangedCumDuringRubbing"))
+	_s = who.connect("skillLevelChanged", Callable(self, "_on_Player_skillLevelChanged"))
+	_s = who.connect("stat_changed", Callable(gameUI, "_on_Player_stat_changed"))
+	_s = who.connect("holePainfullyStretched", Callable(self, "_on_Player_holePinafullyStretched"))
+	_s = who.connect("gotWoundedBy", Callable(self, "_on_Player_gotWoundedBy"))
 
 func _exit_tree():
 	rollbacker.onDestroy()
@@ -219,16 +219,16 @@ func getDynamicCharactersPools():
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if(OPTIONS.getUILayoutFinal() == OPTIONS.LAYOUT_TOUCH_VERTICAL):
-		gameUI = load("res://Game/UI/GameUITouchVertical.tscn").instance()
+		gameUI = load("res://Game/UI/GameUITouchVertical.tscn").instantiate()
 	elif(OPTIONS.getUILayoutFinal() == OPTIONS.LAYOUT_TOUCH_HORIZONTAL):
-		gameUI = load("res://Game/UI/GameUITouchHorizontal.tscn").instance()
+		gameUI = load("res://Game/UI/GameUITouchHorizontal.tscn").instantiate()
 	else:
-		gameUI = load("res://Game/UI/GameUI.tscn").instance()
+		gameUI = load("res://Game/UI/GameUI.tscn").instantiate()
 	#gameUI = load("res://Game/UI/GameUITouchVertical.tscn").instance()
 	add_child(gameUI)
-	gameUI.connect("onDevComButton", self, "_on_GameUI_onDevComButton")
-	gameUI.connect("on_option_button", self, "_on_GameUI_on_option_button")
-	gameUI.connect("on_rollback_button", self, "_on_GameUI_on_rollback_button")
+	gameUI.connect("onDevComButton", Callable(self, "_on_GameUI_onDevComButton"))
+	gameUI.connect("on_option_button", Callable(self, "_on_GameUI_on_option_button"))
+	gameUI.connect("on_rollback_button", Callable(self, "_on_GameUI_on_rollback_button"))
 	
 	GM.main = self
 	createStaticCharacters()
@@ -401,7 +401,7 @@ func runCurrentScene():
 		
 		if(messages.size() > 0):
 			GM.ui.trimLineEndings()
-			GM.ui.say("\n\n[center][i]"+Util.join(messages, "\n")+"[/i][/center]\n")
+			GM.ui.say("\n\n[center][i]"+messages, "\n".join(Util)+"[/i][/center]\n")
 		GM.ui.translateText()
 	updateStuff()
 	allowExecuteOnce = false
@@ -1826,7 +1826,7 @@ func doDebugAction(id, args = {}):
 		while(tryAmount > 0):
 			var itemID = RNG.pick(GlobalRegistry.getItemIDsByTag(ItemTag.BDSMRestraint))
 			var anItem:ItemBase = GlobalRegistry.createItem(itemID)
-			if(anItem.hasTag(ItemTag.ImaginaryRestraint) || anItem.getClothingSlotSafe().empty() || anItem.getClothingSlotSafe() in [InventorySlot.Static1, InventorySlot.Static2, InventorySlot.Static3] || anItem.hasTag(ItemTag.AllowsEnslaving) || anItem.hasTag(ItemTag.PortalPanties) || (anItem.restraintData != null && (anItem.restraintData is RestraintUnremovable))):
+			if(anItem.hasTag(ItemTag.ImaginaryRestraint) || anItem.getClothingSlotSafe().is_empty() || anItem.getClothingSlotSafe() in [InventorySlot.Static1, InventorySlot.Static2, InventorySlot.Static3] || anItem.hasTag(ItemTag.AllowsEnslaving) || anItem.hasTag(ItemTag.PortalPanties) || (anItem.restraintData != null && (anItem.restraintData is RestraintUnremovable))):
 				tryAmount -= 1
 				continue
 			if(GM.pc.getInventory().hasSlotEquipped(anItem.getClothingSlotSafe())):
@@ -1880,7 +1880,7 @@ func doDebugAction(id, args = {}):
 		runScene("CharacterCreatorScene", [true])
 	
 	elif(id == "runScene"):
-		var scargs = str2var(args["sceneArgs"])
+		var scargs = str_to_var(args["sceneArgs"])
 		if typeof(scargs)!=TYPE_ARRAY: # invalid args
 			scargs = []
 		runScene(args["sceneID"],scargs,-1,args["sceneTag"])

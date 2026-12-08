@@ -25,7 +25,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	#if(_domInfo.getChar().isOralBlocked()):
 	#	return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func getTags(_indx:int) -> Array:
 	if(_indx == DOM_0):
@@ -55,7 +55,7 @@ func addSoftSlaveryTentaclesTalk(_text:String):
 	if(theTentaclesChar && theTentaclesChar.has_method("tentaclesProcessTalk")):
 		_text = theTentaclesChar.tentaclesProcessTalk(_text)
 	
-	if(_text.empty()):
+	if(_text.is_empty()):
 		return
 	addTextRaw("\n\n[say="+getDomID()+"]"+_text+"[/say]\n\n")
 
@@ -137,13 +137,13 @@ func getAnimation():
 	return [StageScene.TentaclesCuddle, "cuddle", {pc=SUB_0}]
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["waitTimer"] = waitTimer
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	waitTimer = SAVE.loadVar(data, "waitTimer", 0)

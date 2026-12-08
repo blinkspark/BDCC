@@ -1,11 +1,11 @@
-extends WindowDialog
+extends Window
 
 signal onConfirm(window, checks)
 signal onCancel(window)
-onready var check_list = $VBoxContainer/HBoxContainer/VBoxContainer/CheckList
-onready var scroll_container = $VBoxContainer/HBoxContainer/VBoxContainer2/ScrollContainer
-onready var type_selector = $VBoxContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer/TypeSelector
-onready var pack_variables = $VBoxContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer/PackVariables
+@onready var check_list = $VBoxContainer/HBoxContainer/VBoxContainer/CheckList
+@onready var scroll_container = $VBoxContainer/HBoxContainer/VBoxContainer2/ScrollContainer
+@onready var type_selector = $VBoxContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer/TypeSelector
+@onready var pack_variables = $VBoxContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer/PackVariables
 
 var checks = []
 var selectedIndex = -1

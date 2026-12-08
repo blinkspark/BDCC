@@ -1,22 +1,22 @@
-tool
-extends Sprite
+@tool
+extends Sprite2D
 class_name GameRoom
 
-export(String) var roomName = ""
-export(String) var roomID = ""
-export(String, MULTILINE) var roomDescription = ""
-export(String, MULTILINE) var blindRoomDescription = ""
+@export var roomName: String = ""
+@export var roomID: String = ""
+@export var roomDescription = "" # (String, MULTILINE)
+@export var blindRoomDescription = "" # (String, MULTILINE)
 
-export(bool) var canWest = true
-export(bool) var canNorth = true
-export(bool) var canEast = true
-export(bool) var canSouth = true
+@export var canWest: bool = true
+@export var canNorth: bool = true
+@export var canEast: bool = true
+@export var canSouth: bool = true
 
-export(RoomStuff.RoomSprite) var roomSprite = RoomStuff.RoomSprite.NONE setget setRoomSprite
-export(RoomStuff.RoomColor) var roomColor = RoomStuff.RoomColor.White setget onRoomChangeColor
-export(RoomStuff.RoomColor) var gridColor = RoomStuff.RoomColor.White setget onGridChangeColor
+@export var roomSprite = RoomStuff.RoomSprite.NONE: set = setRoomSprite
+@export var roomColor = RoomStuff.RoomColor.White: set = onRoomChangeColor
+@export var gridColor = RoomStuff.RoomColor.White: set = onGridChangeColor
 const RoomColorToColor = {
-	RoomStuff.RoomColor.White : Color.white,
+	RoomStuff.RoomColor.White : Color.WHITE,
 	RoomStuff.RoomColor.Green : Color(0.7, 1.0, 0.7),
 	RoomStuff.RoomColor.Red : Color(1.0, 0.6, 0.6),
 	RoomStuff.RoomColor.Blue : Color(0.7, 0.7, 1.0),
@@ -42,34 +42,34 @@ const sprites = {
 	RoomStuff.RoomSprite.BOSS: preload("res://Images/World/boss.png"),
 }
 
-onready var roomSpriteObject = $Sprite
-onready var gridSprite = $Grid
-onready var missionSprite = $Mission
+@onready var roomSpriteObject = $Sprite2D
+@onready var gridSprite = $Grid
+@onready var missionSprite = $Mission
 
 signal onEnter(room)
 signal onPreEnter(room)
 signal onReact(room, key)
 
 # Room tags
-export(bool) var loctag_Greenhouses = false
-export(bool) var loctag_MentalWard = false
-export(bool) var loctag_GuardsEncounter = false
-export(bool) var loctag_EngineersEncounter = false
-export(bool) var loctag_Offlimits = false
-export(bool) var loctag_OldGuardsEncounter = false
-export(bool) var loctag_NoWallsNear = false
+@export var loctag_Greenhouses: bool = false
+@export var loctag_MentalWard: bool = false
+@export var loctag_GuardsEncounter: bool = false
+@export var loctag_EngineersEncounter: bool = false
+@export var loctag_Offlimits: bool = false
+@export var loctag_OldGuardsEncounter: bool = false
+@export var loctag_NoWallsNear: bool = false
 
-export(int, FLAGS, "Inmates", "Guards") var population = 0
+@export var population = 0 # (int, FLAGS, "Inmates", "Guards")
 
-export(bool) var lootable = false
-export(String) var lootTableId = ""
-export(String) var lootAroundMessage = ""
-export(PoolStringArray) var lootItemIds = PoolStringArray()
-export(int) var lootCredits = 0
-export(int) var lootEveryXDays = 0
+@export var lootable: bool = false
+@export var lootTableId: String = ""
+@export var lootAroundMessage: String = ""
+@export var lootItemIds: PackedStringArray = PackedStringArray()
+@export var lootCredits: int = 0
+@export var lootEveryXDays: int = 0
 
 var astarID
-export(PoolStringArray) var astarConnectedTo = PoolStringArray()
+@export var astarConnectedTo: PackedStringArray = PackedStringArray()
 var astarConnections:Array = []
 
 var floorID := ""
@@ -85,7 +85,7 @@ func getPopulation():
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	if(Engine.editor_hint):
+	if(Engine.is_editor_hint()):
 		return
 	
 	if(!roomID):
@@ -113,16 +113,16 @@ func updateRoomVisuals():
 
 func updateRoomSprite():
 	if(roomSprite == RoomStuff.RoomSprite.NONE):
-		$Sprite.texture = null
+		$Sprite2D.texture = null
 		return
 	if(!sprites.has(roomSprite)):
 		Log.printerr("ROOM SPRITE NOT FOUND: "+str(roomSprite))
 		return
-	$Sprite.texture = sprites[roomSprite]
+	$Sprite2D.texture = sprites[roomSprite]
 
 func updateRoomMainColor():
 	if(highlighted):
-		self_modulate = Color.purple
+		self_modulate = Color.PURPLE
 	elif(RoomColorToColor.has(roomColor)):
 		self_modulate = RoomColorToColor[roomColor]
 

@@ -20,7 +20,7 @@ func _run():
 
 		saynn("The buff dude stretches his shoulder and rubs his flat snout before snorting at you.")
 
-		saynn("[say=bulldog]I don’t recognize your face. Fuck off.[/say]")
+		saynn("[say=bulldog]I don’t _recognize your face. Fuck off.[/say]")
 
 		saynn("Huh, that was a strange reaction. You decide to stop bugging the mean guy for now and just look around. The only unique properties about this piece of land is how out of the way it is and also a lonely maintenance hatch on one of the walls which doesn’t seem to be powered.")
 

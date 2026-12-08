@@ -16,4 +16,4 @@ script = ExtResource( 1 )
 shape = SubResource( 1 )
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PoolVector2Array( -40, 0, -80, -64, 80, -64, 40, 0, 0, 16 )
+polygon = PackedVector2Array( -40, 0, -80, -64, 80, -64, 40, 0, 0, 16 )

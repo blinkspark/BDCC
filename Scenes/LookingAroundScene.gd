@@ -92,14 +92,14 @@ func resolveCustomCharacterName(_charID):
 	
 	var pawn:CharacterPawn = GM.main.IS.getPawn(pawnID)
 	if(pawn == null):
-		return .resolveCustomCharacterName(_charID)
+		return super.resolveCustomCharacterName(_charID)
 	var interaction:PawnInteractionBase = pawn.getInteraction()
 	if(interaction == null):
-		return .resolveCustomCharacterName(_charID)
+		return super.resolveCustomCharacterName(_charID)
 
 	if(interaction.involvedPawns.has(_charID)):
 		return interaction.involvedPawns[_charID]
-	return .resolveCustomCharacterName(_charID)
+	return super.resolveCustomCharacterName(_charID)
 
 func isSpyingOnInteractionsWith(_charID:String):
 	if(_charID == pawnID):
@@ -107,14 +107,14 @@ func isSpyingOnInteractionsWith(_charID:String):
 	return false
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["pawnID"] = pawnID
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	pawnID = SAVE.loadVar(data, "pawnID", "")
 

@@ -5,13 +5,13 @@ func _init():
 	npcCharacterType = CharacterType.Inmate
 	
 	pickedSkin="ArticSkin"
-	pickedSkinRColor=Color("ffffffff")
-	pickedSkinGColor=Color("ff15eff2")
-	pickedSkinBColor=Color("ff009b93")
+	pickedSkinRColor=Color("#ffffffff")
+	pickedSkinGColor=Color("#15eff2ff")
+	pickedSkinBColor=Color("#009b93ff")
 	npcSkinData={
-	"hair": {"r": Color("ffffffff"),"g": Color("ff15eff2"),"b": Color("ff009b93"),},
-	"ears": {"b": Color("ff646464"),},
-	"penis": {"r": Color("fff6f6f6"),"g": Color("ff15eff2"),"b": Color("ff009b93"),},
+	"hair": {"r": Color("#ffffffff"),"g": Color("#15eff2ff"),"b": Color("#009b93ff"),},
+	"ears": {"b": Color("#646464ff"),},
+	"penis": {"r": Color("#f6f6f6ff"),"g": Color("#15eff2ff"),"b": Color("#009b93ff"),},
 	}
 	
 	npcHasMenstrualCycle = true
@@ -99,7 +99,7 @@ func canDoSelfCare():
 	return false
 
 func onGivingBirth(_impregnatedEggCells: Array, _newkids: Array):
-	.onGivingBirth(_impregnatedEggCells, _newkids)
+	super.onGivingBirth(_impregnatedEggCells, _newkids)
 	
 	GM.main.increaseFlag("ArticaModule.gaveBirthTimes")
 	GM.main.setFlag("ArticaModule.canReactGaveBirth", true)

@@ -25,7 +25,7 @@ func getProgress():
 				break
 			_i += 1
 		
-		result.append("Here are all the hints that you know about Artica's dreamcatcher:\n"+Util.join(learnedClues, "\n"))
+		result.append("Here are all the hints that you know about Artica's dreamcatcher:\n"+learnedClues, "\n".join(Util))
 
 	if(getFlag("ArticaModule.LQArticaGotDreamCatcher")):
 		result.append("Artica has her dreamcatcher back! She is forever grateful..")

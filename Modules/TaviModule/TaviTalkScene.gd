@@ -279,7 +279,7 @@ func _run():
 
 		saynn("[say=tavi]Kneel before me, little pet.[/say]")
 
-		saynn("You do as she says, slowly lowering yourself onto your knees. She leans down and caresses your cheek, sliding a paw across one. Then she pulls you closer and gives you a sudden quick kiss on the lips. Light blush shows up on your face.")
+		saynn("You do as she says, slowly lowering yourself onto your knees. She leans down and caresses your cheek, sliding a paw across one. Then she pulls you closer and gives you a sudden quick kiss on the lips. Light3D blush shows up on your face.")
 
 		saynn("[say=tavi]You wanna be a good pet, right?[/say]")
 

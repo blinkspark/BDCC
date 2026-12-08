@@ -1,36 +1,36 @@
 extends Control
 
-onready var versionLabel = $"%VersionLabel"
-onready var MainVBox = $"%MainVBox"
-onready var LoadGameTab = $"%LoadGameScreen"
-onready var optionsGameTab = $"%OptionsScreen"
-onready var creditsGameTab = $"%CreditsScreen"
-onready var resumeButton = $"%ResumeButton"
-onready var http_request = $"%HTTPRequest"
-onready var gutHubReleaseLabel = $"%GithubReleaseLabel"
-onready var gitHubReleaseButton = $"%GithubReleasesButton"
-onready var devToolsScreen = $"%DevToolsScreen"
-onready var devSubScreen = $"%DevScreen"
-onready var loadedModsLabel = $"%LoadedModsLabel"
-onready var modsMenu = $"%ModsMenu"
-onready var autoTranslatorMenu = $"%AutoTranslatorMenu"
-onready var donations_label = $"%DonationsLabel"
-onready var auto_translator_button = $"%AutoTranslatorButton"
+@onready var versionLabel = $"%VersionLabel"
+@onready var MainVBox = $"%MainVBox"
+@onready var LoadGameTab = $"%LoadGameScreen"
+@onready var optionsGameTab = $"%OptionsScreen"
+@onready var creditsGameTab = $"%CreditsScreen"
+@onready var resumeButton = $"%ResumeButton"
+@onready var http_request = $"%HTTPRequest"
+@onready var gutHubReleaseLabel = $"%GithubReleaseLabel"
+@onready var gitHubReleaseButton = $"%GithubReleasesButton"
+@onready var devToolsScreen = $"%DevToolsScreen"
+@onready var devSubScreen = $"%DevScreen"
+@onready var loadedModsLabel = $"%LoadedModsLabel"
+@onready var modsMenu = $"%ModsMenu"
+@onready var autoTranslatorMenu = $"%AutoTranslatorMenu"
+@onready var donations_label = $"%DonationsLabel"
+@onready var auto_translator_button = $"%AutoTranslatorButton"
 
-onready var center_area_v_box = $"%CenterAreaVBox"
-onready var vertical_bottom_spacer = $"%VerticalBottomSpacer"
+@onready var center_area_v_box = $"%CenterAreaVBox"
+@onready var vertical_bottom_spacer = $"%VerticalBottomSpacer"
 
-onready var troubleshooting_screen = $"%TroubleshootingScreen"
+@onready var troubleshooting_screen = $"%TroubleshootingScreen"
 
-onready var vertical_github_release_box = $"%VerticalGithubReleaseBox"
-onready var vertical_github_release_label = $"%VerticalGithubReleaseLabel"
+@onready var vertical_github_release_box = $"%VerticalGithubReleaseBox"
+@onready var vertical_github_release_label = $"%VerticalGithubReleaseLabel"
 var verticalModsStr:String = ""
 
-export(Resource) var GlobalTheme
+@export var GlobalTheme: Resource
 
 var moduleButtons:Array = []
 const BetterButtonScene := preload("res://Game/UI/Buttons/BetterButton.tscn")
-onready var grid_container = $"%GridContainer"
+@onready var grid_container = $"%GridContainer"
 var customScreen:Control
 
 func setCustomScreen(_control:Control):
@@ -38,7 +38,7 @@ func setCustomScreen(_control:Control):
 		customScreen.queue_free()
 	customScreen = _control
 	add_child(customScreen)
-	customScreen.connect("tree_exiting", self, "clearCustonScreen")
+	customScreen.connect("tree_exiting", Callable(self, "clearCustonScreen"))
 	main_h_box.visible = false
 
 func clearCustonScreen():
@@ -56,8 +56,8 @@ func updateVerticalGithubReleaseVisibility():
 		vertical_github_release_box.visible = false
 
 func setGithubLabelStr(_simpleText:String, _extraText:String):
-	gutHubReleaseLabel.text = _simpleText + (_extraText if !_extraText.empty() else "")
-	vertical_github_release_label.text = _simpleText + ("\n"+verticalModsStr if !verticalModsStr.empty() else "")
+	gutHubReleaseLabel.text = _simpleText + (_extraText if !_extraText.is_empty() else "")
+	vertical_github_release_label.text = _simpleText + ("\n"+verticalModsStr if !verticalModsStr.is_empty() else "")
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -65,8 +65,8 @@ func _ready():
 	updateSidePanelsVisibility()
 	versionLabel.text = "Version: "+GlobalRegistry.getGameVersionString()
 
-	donations_label.bbcode_text = GlobalRegistry.getDonationDataString()
-	var _ok = GlobalRegistry.connect("donationDataUpdated", self, "updateDonationData")
+	donations_label.text = GlobalRegistry.getDonationDataString()
+	var _ok = GlobalRegistry.connect("donationDataUpdated", Callable(self, "updateDonationData"))
 
 	checkCanResume()
 	if(OPTIONS.shouldFetchGithubRelease()):
@@ -82,13 +82,13 @@ func _ready():
 		var text = "Loaded mods:"
 		for mod in loadedMods:
 			text += "\n"+str(mod)
-		loadedModsLabel.bbcode_text = text
+		loadedModsLabel.text = text
 		verticalModsStr = str(loadedMods.size())+" mod"+("s" if loadedMods.size() != 1 else "")
 	
 	if(OS.get_name() == "HTML5"):
 		auto_translator_button.disabled = true
 	
-	OPTIONS.connect("onScreenOrientationChange", self, "updateSidePanelsVisibility")
+	OPTIONS.connect("onScreenOrientationChange", Callable(self, "updateSidePanelsVisibility"))
 	
 	updateModuleButtons()
 
@@ -116,7 +116,7 @@ func findFreeShortcutKey() -> String: # Yeah, sorry
 			continue
 			
 		var theKey:String = theButton.myShortcutKey.capitalize()
-		if(theKey.empty()):
+		if(theKey.is_empty()):
 			continue
 		var theIndx:int = BetterButtonsLabelOrder.find(theKey)
 		if(theIndx < 0):
@@ -141,7 +141,7 @@ func updateModuleButtons():
 		
 		#[id, name, desc]
 		for theButtonEntry in theButtons:
-			var theButton := BetterButtonScene.instance()
+			var theButton := BetterButtonScene.instantiate()
 			theButton.text = theButtonEntry[1]
 			theButton.myTooltipDesc = theButtonEntry[2]
 			theButton.myShortcutKey = findFreeShortcutKey()
@@ -149,7 +149,7 @@ func updateModuleButtons():
 			moduleButtons.append(theButton)
 			grid_container.add_child(theButton)
 			
-			theButton.connect("pressedActually", self, "onModuleButtonPressed", [theModuleID, theButtonEntry[0]])
+			theButton.connect("pressedActually", Callable(self, "onModuleButtonPressed").bind(theModuleID, theButtonEntry[0))
 
 func onModuleButtonPressed(_moduleID:String, _buttonID:String):
 	var theModule:Module = GlobalRegistry.getModule(_moduleID)
@@ -158,10 +158,10 @@ func onModuleButtonPressed(_moduleID:String, _buttonID:String):
 	theModule.onMenuButton(_buttonID, self)
 
 func updateDonationData():
-	donations_label.bbcode_text = GlobalRegistry.getDonationDataString()
+	donations_label.text = GlobalRegistry.getDonationDataString()
 
 func _on_NewGameButton_pressed():
-	var _ok = get_tree().change_scene("res://Game/MainScene.tscn")
+	var _ok = get_tree().change_scene_to_file("res://Game/MainScene.tscn")
 
 func hideAllMenus():
 	GlobalTooltip.resetTooltips()
@@ -222,7 +222,9 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		setGithubLabelStr("Latest github release: Error", "")
 		return
 	
-	var jsonResult = JSON.parse(body.get_string_from_utf8())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(body.get_string_from_utf8())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr("[MainMenu] Couldn't parse json data from github.")
 		setGithubLabelStr("Latest github release: Error", "")
@@ -276,8 +278,8 @@ func _on_DevToolsButton_pressed():
 	devToolsScreen.visible = true
 	updateSidePanelsVisibility()
 
-onready var panel_2 = $"%Panel2"
-onready var panel = $"%Panel"
+@onready var panel_2 = $"%Panel2"
+@onready var panel = $"%Panel"
 
 func updateSidePanelsVisibility():
 	var isVert:bool = OPTIONS.isVerticalOrientation()
@@ -297,14 +299,14 @@ func _on_DevSceneConverter_pressed():
 	Util.delete_children(devSubScreen)
 	
 	var scene = load("res://Util/SceneConverter.tscn")
-	devSubScreen.add_child(scene.instance())
+	devSubScreen.add_child(scene.instantiate())
 
 
 func _on_DevLikesGenerator_pressed():
 	Util.delete_children(devSubScreen)
 	
 	var scene = load("res://UI/LikesGenerator/NpcLikesGenerator.tscn")
-	devSubScreen.add_child(scene.instance())
+	devSubScreen.add_child(scene.instantiate())
 
 
 func _on_DiscordButton_pressed():
@@ -322,7 +324,7 @@ func _on_DevCharCreator_pressed():
 	Util.delete_children(devSubScreen)
 	
 	var scene = load("res://UI/QuickCharacterCreator/QuickCharacterCreator.tscn")
-	devSubScreen.add_child(scene.instance())
+	devSubScreen.add_child(scene.instantiate())
 
 
 func _on_ModsButton_pressed():
@@ -335,14 +337,14 @@ func _on_DevModCreator_pressed():
 	Util.delete_children(devSubScreen)
 	
 	var scene = load("res://UI/ModMaker/ModMaker.tscn")
-	devSubScreen.add_child(scene.instance())
+	devSubScreen.add_child(scene.instantiate())
 
 
 func _on_DevSceneConverter2_pressed():
 	Util.delete_children(devSubScreen)
 	
 	var scene = load("res://Util/SceneConverter2.tscn")
-	devSubScreen.add_child(scene.instance())
+	devSubScreen.add_child(scene.instantiate())
 
 
 func _on_AutoTranslatorMenu_onClosePressed():
@@ -359,16 +361,16 @@ func _on_SexActivityCreator_pressed():
 	Util.delete_children(devSubScreen)
 	
 	var scene = load("res://Util/SexActivityCreator/SexActivityCreator.tscn")
-	devSubScreen.add_child(scene.instance())
+	devSubScreen.add_child(scene.instantiate())
 
-onready var main_h_box = $"%MainHBox"
+@onready var main_h_box = $"%MainHBox"
 
 var datapackMenu
 func _on_DatapackButton_pressed():
 	#hideAllMenus()
 	main_h_box.visible = false
-	datapackMenu = load("res://Game/Datapacks/UI/DatapackMenu.tscn").instance()
-	datapackMenu.connect("onClosePressed", self, "onDatapackMenuClosedPressed")
+	datapackMenu = load("res://Game/Datapacks/UI/DatapackMenu.tscn").instantiate()
+	datapackMenu.connect("onClosePressed", Callable(self, "onDatapackMenuClosedPressed"))
 	add_child(datapackMenu)
 
 func onDatapackMenuClosedPressed():
@@ -380,8 +382,8 @@ func onDatapackMenuClosedPressed():
 
 func _on_InteractionCreator_pressed():
 	main_h_box.visible = false
-	datapackMenu = load("res://Util/InteractionCreator/InteractionCreator.tscn").instance()
-	datapackMenu.connect("onClosePressed", self, "onDatapackMenuClosedPressed")
+	datapackMenu = load("res://Util/InteractionCreator/InteractionCreator.tscn").instantiate()
+	datapackMenu.connect("onClosePressed", Callable(self, "onDatapackMenuClosedPressed"))
 	add_child(datapackMenu)
 
 func _on_QuitButton_pressed():
@@ -398,8 +400,8 @@ func _on_TroubleshootingScreen_onClose():
 
 func _on_SexToysButton_pressedActually():
 	main_h_box.visible = false
-	var theMenu = load("res://Util/SexToySupport/UI/SexToyManagerUI.tscn").instance()
-	theMenu.connect("onClosePressed", self, "onMenuClosePressed", [theMenu])
+	var theMenu = load("res://Util/SexToySupport/UI/SexToyManagerUI.tscn").instantiate()
+	theMenu.connect("onClosePressed", Callable(self, "onMenuClosePressed").bind(theMenu))
 	add_child(theMenu)
 
 func onMenuClosePressed(_menu):
@@ -411,4 +413,4 @@ func _on_DevFetishGenerator_pressedActually():
 	Util.delete_children(devSubScreen)
 	
 	var scene = load("res://UI/NpcFetishGenerator/NpcFetishGenerator.tscn")
-	devSubScreen.add_child(scene.instance())
+	devSubScreen.add_child(scene.instantiate())

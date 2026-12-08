@@ -5,13 +5,13 @@ func _init():
 	npcHasMenstrualCycle = false
 	
 	pickedSkin="LoyalSkin"
-	pickedSkinRColor=Color("ff4d2728")
-	pickedSkinGColor=Color("ff26140e")
-	pickedSkinBColor=Color("ff803122")
+	pickedSkinRColor=Color("#4d2728ff")
+	pickedSkinGColor=Color("#26140eff")
+	pickedSkinBColor=Color("#803122ff")
 	npcSkinData={
-	"hair": {"r": Color("ff7c5643"),"g": Color("ff895231"),"b": Color("ff3f5e9e"),},
-	"ears": {"skin": "wolfearspierced2","g": Color("ff2d4eb4"),"b": Color("ff868cc0"),},
-	"penis": {"skin": "Weiny","g": Color("ff3272fa"),"b": Color("ff37197b"),},
+	"hair": {"r": Color("#7c5643ff"),"g": Color("#895231ff"),"b": Color("#3f5e9eff"),},
+	"ears": {"skin": "wolfearspierced2","g": Color("#2d4eb4ff"),"b": Color("#868cc0ff"),},
+	"penis": {"skin": "Weiny","g": Color("#3272faff"),"b": Color("#37197bff"),},
 	}
 	
 	

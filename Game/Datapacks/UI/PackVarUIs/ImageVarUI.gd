@@ -14,20 +14,20 @@ func setIsUploading(newEdit):
 	
 	if(isUploading):
 		if(!signalConnected):
-			var _ok = get_tree().connect("files_dropped", self, "_on_files_dropped")
+			var _ok = get_tree().connect("files_dropped", Callable(self, "_on_files_dropped"))
 			signalConnected = true
 		
 		$Control/DragDropWindowDialog.show_modal()
 	else:
 		if(signalConnected):
-			get_tree().disconnect("files_dropped", self, "_on_files_dropped")
+			get_tree().disconnect("files_dropped", Callable(self, "_on_files_dropped"))
 			signalConnected = false
 		
 		$Control/DragDropWindowDialog.hide()
 
 func _on_files_dropped(files, _screen):
 	setIsUploading(false)
-	if(files.empty()):
+	if(files.is_empty()):
 		return
 	
 	var theFilePath:String = files[0]
@@ -39,7 +39,7 @@ func _on_files_dropped(files, _screen):
 		return
 	
 	var newTexture = ImageTexture.new()
-	newTexture.create_from_image(image, 4)
+	newTexture.create_from_image(image) #,4
 	$TextureRect.texture = newTexture
 	theImage = image
 	triggerChange(theImage)
@@ -56,7 +56,7 @@ func setData(_dataLine:Dictionary):
 				$TextureRect.texture = _dataLine["texture"]
 			else:
 				var newTexture = ImageTexture.new()
-				newTexture.create_from_image(theImage, 4)
+				newTexture.create_from_image(theImage) #,4
 				$TextureRect.texture = newTexture
 		else:
 			$TextureRect.texture = null

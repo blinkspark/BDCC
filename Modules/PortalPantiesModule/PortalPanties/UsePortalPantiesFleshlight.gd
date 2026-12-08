@@ -1458,7 +1458,7 @@ func getNpcsWithPortalPanties():
 	return GM.main.calculateNpcsWithPortalPanties()
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["uniqueItemID"] = uniqueItemID
 	data["portalCharID"] = portalCharID
@@ -1470,7 +1470,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	uniqueItemID = SAVE.loadVar(data, "uniqueItemID", "")
 	portalCharID = SAVE.loadVar(data, "portalCharID", "pc")

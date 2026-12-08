@@ -23,7 +23,7 @@ var theGame:MainScene
 var testingScene = false
 var pickedSavePath = null
 
-onready var savesContainer = $SavesMenu/ScrollContainer/SavesContainer
+@onready var savesContainer = $SavesMenu/ScrollContainer/SavesContainer
 var saveGameElemenetScene = preload("res://UI/MainMenu/SaveGameElement.tscn")
 
 func reset():
@@ -60,11 +60,11 @@ func addToRunNoTabs(thetext):
 		
 	runs[currentRun].append(thetext)
 
-onready var inputTextEdit = $VBoxContainer/TextEdit
-onready var outputTextEdit = $VBoxContainer/TextEdit2
+@onready var inputTextEdit = $VBoxContainer/TextEdit
+@onready var outputTextEdit = $VBoxContainer/TextEdit2
 
 func _ready():
-	$VBoxContainer/TextEdit2.add_color_region('#', '', Color.cadetblue)
+	$VBoxContainer/TextEdit2.add_color_region('#', '', Color.CADET_BLUE)
 
 func _on_Button_pressed():
 	reset()
@@ -140,7 +140,7 @@ func _on_Button_pressed():
 			var splitted = varStuff.split(" ")
 			var variableName = splitted[0]
 			splitted.remove(0)
-			var vairableValue = Util.join(splitted, " ")
+			var vairableValue = splitted, " ".join(Util)
 			
 			trackedVariables[variableName] = {
 				value = vairableValue,
@@ -153,7 +153,7 @@ func _on_Button_pressed():
 			var splitted = varStuff.split(" ")
 			var variableName = splitted[0]
 			splitted.remove(0)
-			var vairableValue = Util.join(splitted, " ")
+			var vairableValue = splitted, " ".join(Util)
 			
 			npcAssocs[variableName] = vairableValue
 			_i += 1
@@ -166,7 +166,7 @@ func _on_Button_pressed():
 			
 			var charID = splittedContent[0].strip_edges()
 			splittedContent.remove(0)
-			var whatSaid = Util.join(splittedContent, ":").strip_edges()
+			var whatSaid = splittedContent, ":".join(Util).strip_edges()
 			
 			whatSaid = whatSaid.replace("{{rahiMaster}}", '"+str(getFlag("RahiModule.rahiPCName", GM.pc.getName()))+"')
 			whatSaid = whatSaid.replace("{{", '"+str(')
@@ -227,7 +227,7 @@ func _on_Button_pressed():
 				var thename = splittedStuff[0].strip_edges()
 				splittedStuff.remove(0)
 				splittedStuff.remove(splittedStuff.size()-1)
-				var thedesc = Util.join(splittedStuff, ",").strip_edges()
+				var thedesc = splittedStuff, ",".join(Util).strip_edges()
 				addToRun('addButton("'+thename+'", "'+thedesc+'", "'+theid+'")')
 				_i += 1
 				continue
@@ -238,7 +238,7 @@ func _on_Button_pressed():
 				var thename = splittedStuff[0].strip_edges()
 				splittedStuff.remove(0)
 				splittedStuff.remove(splittedStuff.size()-1)
-				var thedesc = Util.join(splittedStuff, ",").strip_edges()
+				var thedesc = splittedStuff, ",".join(Util).strip_edges()
 				_i += 1
 				
 				var nextLineB = lines[_i]
@@ -288,7 +288,7 @@ func _on_Button_pressed():
 	result.append("extends "+sceneParent)
 	result.append("")
 	
-	if(!trackedVariables.empty()):
+	if(!trackedVariables.is_empty()):
 		for variableName in trackedVariables:
 			var varData = trackedVariables[variableName]
 			result.append("var "+str(variableName)+" = "+str(varData["value"]))
@@ -310,7 +310,7 @@ func _on_Button_pressed():
 			result.append('\t'+theLine)
 		result.append("")
 	
-	if(!npcAssocs.empty()):
+	if(!npcAssocs.is_empty()):
 		result.append("func resolveCustomCharacterName(_charID):")
 		for charID in npcAssocs:
 			var resultedCharID = npcAssocs[charID]
@@ -320,7 +320,7 @@ func _on_Button_pressed():
 		result.append("")
 	
 	result.append("func _run():")
-	if(!runLines.empty()):
+	if(!runLines.is_empty()):
 		for line in runLines:
 			result.append("\t"+line)
 		result.append("")
@@ -329,14 +329,14 @@ func _on_Button_pressed():
 			result.append('\tif(state == "'+runID+'"):')
 			
 			#var toAdd = []
-			result.append(Util.join(runs[runID], "\n"))
+			result.runs[runID], "\n".join(append(Util))
 	
-	if(!functions.empty()):
+	if(!functions.is_empty()):
 		result.append_array(functions)
 	result.append("")
 	
 	result.append("func _react(_action: String, _args):")
-	if(!reactLines.empty()):
+	if(!reactLines.is_empty()):
 		for line in reactLines:
 			result.append("\t"+line)
 		result.append("")
@@ -356,7 +356,7 @@ func _on_Button_pressed():
 	result.append("\tsetState(_action)")
 	result.append("")
 	
-	if(!sceneReacts.empty()):
+	if(!sceneReacts.is_empty()):
 		result.append("func _react_scene_end(_tag, _result):")
 		for sceneTag in sceneReacts:
 			result.append('\tif(_tag == "'+str(sceneTag)+'"):')
@@ -366,9 +366,9 @@ func _on_Button_pressed():
 			result.append("")
 		#result.append("")
 	
-	if(!trackedVariables.empty()):
+	if(!trackedVariables.is_empty()):
 		result.append("func saveData():")
-		result.append("\tvar data = .saveData()")
+		result.append("\tvar data = super.saveData()")
 		result.append("")
 		
 		for variableName in trackedVariables:
@@ -389,13 +389,13 @@ func _on_Button_pressed():
 	
 	if(devCommentary != null && devCommentary.size() > 0):
 		result.append("func getDevCommentary():")
-		result.append("\treturn \""+Util.join(devCommentary, "\\n")+"\"")
+		result.append("\treturn \""+devCommentary, "\\n".join(Util)+"\"")
 		result.append("")
 		result.append("func hasDevCommentary():")
 		result.append("\treturn true")
 		result.append("")
 	
-	outputTextEdit.text = Util.join(result, "\n")
+	outputTextEdit.text = result, "\n".join(Util)
 
 
 func _on_TestButton_pressed():
@@ -420,7 +420,7 @@ func _on_TestButton_pressed():
 	$GameSpotControl.visible = true
 	$VBoxContainer.visible = false
 	testingScene = true
-	theGame = preload("res://Game/MainScene.tscn").instance()
+	theGame = preload("res://Game/MainScene.tscn").instantiate()
 	$GameSpotControl.add_child(theGame)
 	theGame.setIsTestingScene(true)
 	if(pickedSavePath != null):
@@ -452,10 +452,10 @@ func updateSaves():
 	var savesPaths = SAVE.getSavesSortedByDate()
 	
 	for savePath in savesPaths:
-		var saveGameElementObject = saveGameElemenetScene.instance()
+		var saveGameElementObject = saveGameElemenetScene.instantiate()
 		savesContainer.add_child(saveGameElementObject)
 		saveGameElementObject.setSaveFile(savePath)
-		saveGameElementObject.connect("onLoadButtonPressed", self, "onSaveLoadButtonClicked")
+		saveGameElementObject.connect("onLoadButtonPressed", Callable(self, "onSaveLoadButtonClicked"))
 		saveGameElementObject.setDeleteMode(false)
 		saveGameElementObject.setPickMode()
 

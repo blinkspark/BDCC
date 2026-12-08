@@ -248,7 +248,7 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 	theTexts.append_array(processedWords)
 
 	return {
-		text = Util.join(theTexts, "\n\n"),
+		text = theTexts, "\n\n".join(Util),
 	}
 
 

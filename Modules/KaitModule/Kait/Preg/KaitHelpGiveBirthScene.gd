@@ -281,7 +281,7 @@ func _run():
 				saynn("[say=nurse]You can't enter, sorry..[/say]")
 
 			else:
-				saynn("[say=nurse]Inmate? I recognize you from the last two times.[/say]")
+				saynn("[say=nurse]Inmate? I _recognize you from the last two times.[/say]")
 
 				saynn("[say=kait]Yeah, just can't get enough of it, keep coming back. Do you have a cock by any chance?[/say]")
 
@@ -610,7 +610,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["fromPC"] = fromPC
 	data["howManyBirths"] = howManyBirths
@@ -620,7 +620,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	fromPC = SAVE.loadVar(data, "fromPC", false)
 	howManyBirths = SAVE.loadVar(data, "howManyBirths", 0)

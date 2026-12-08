@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name MyProjectSettings
 
 # Reason for this class is that default ProjectSettings.save_custom() saves literally every setting while we only need these 2
@@ -21,7 +21,7 @@ func setForceSoftwareSkinning(newForce:bool):
 func _init():
 	driverName = ProjectSettings.get_setting("rendering/quality/driver/driver_name")
 	forceSoftwareSkinning = ProjectSettings.get_setting("rendering/quality/skinning/force_software_skinning")
-	depthPrepass = ProjectSettings.get_setting("rendering/quality/depth_prepass/enable")
+	depthPrepass = ProjectSettings.get_setting("rendering/driver/depth_prepass/enable")
 	
 func save():
 	var text = "config_version=4\n"
@@ -42,6 +42,6 @@ func save():
 	file.close()
 
 func resetToDefault():
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if(dir.file_exists(settingsPath)):
 		dir.remove(settingsPath)

@@ -10,10 +10,10 @@ func _init():
 	eventWeight = 0.1
 
 func trySubEventStart(_event, _tag:String, _args:Array, _context:Dictionary) -> bool:
-	if(_args.empty()):
+	if(_args.is_empty()):
 		return false
 	var thePawns:Array = _args[0]
-	if(thePawns.empty()):
+	if(thePawns.is_empty()):
 		return false
 	involveCharID(C_EXTRA1, RNG.pick(thePawns).getCharID())
 	walkiesEvent = RNG.pick([
@@ -193,14 +193,14 @@ func afterLostSex():
 	addContinue("endEvent")
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	data["walkiesEvent"] = walkiesEvent
 	data["npcWantsSex"] = npcWantsSex
 	data["ownerProtectedPC"] = ownerProtectedPC
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	walkiesEvent = SAVE.loadVar(_data, "walkiesEvent", "pet")
 	npcWantsSex = SAVE.loadVar(_data, "npcWantsSex", false)

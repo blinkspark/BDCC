@@ -33,7 +33,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(_domInfo.getChar().hasBoundArms() || _domInfo.getChar().hasBlockedHands()):
 		return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func getActivityBaseScore(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: SexSubInfo):
 	return _domInfo.personalityScore({PersonalityStat.Subby: -0.05}) + _subInfo.getResistScoreSmooth()*0.05
@@ -121,13 +121,13 @@ func getLeashes() -> Dictionary:
 	}
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["leashTimer"] = leashTimer
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	leashTimer = SAVE.loadVar(data, "leashTimer", 0)

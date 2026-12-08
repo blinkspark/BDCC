@@ -973,7 +973,7 @@ func playRandomSexAnim():
 		else:
 			playAnimation(StageScene.UrinalPeeing, RNG.pick(["peefemale"]), {pc="pc", npc=domID, bodyState={naked=true, hard=true}, npcBodyState={naked=true, hard=true}})
 		randomSexIsPlaying = true
-		yield(get_tree().create_timer(3.0 + RNG.randf_range(0.0, 4.0)), "timeout")
+		await get_tree().create_timer(3.0 + RNG.randf_range(0.0, 4.0)).timeout
 		if(!(state in ["after_first_two"])):
 			randomSexIsPlaying = false
 			return
@@ -1224,7 +1224,7 @@ func _react_scene_end(_tag, _result):
 			addExperienceToPlayer(5)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["anger"] = anger
 	data["corruption"] = corruption
@@ -1242,7 +1242,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	anger = SAVE.loadVar(data, "anger", 0.0)
 	corruption = SAVE.loadVar(data, "corruption", 0.0)

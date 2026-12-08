@@ -27,7 +27,7 @@ func _run():
 		saynn("Pick which character's penis should this advanced strapon use.")
 		
 		var curID:String = item.penisID
-		if(curID.empty()):
+		if(curID.is_empty()):
 			saynn("Current target: None (Will use a hologram strapon)")
 		else:
 			var theChar:BaseCharacter = getCharacter(curID)
@@ -37,7 +37,7 @@ func _run():
 				saynn("Current target: !ERROR!")
 		
 		addButton("Close", "Enough messing around", "endthescene")
-		if(!curID.empty()):
+		if(!curID.is_empty()):
 			addButton("Clear", "Use the hologram strapon", "select", [""])
 		var _haveAny:bool = false
 		for theChar in allCharsWithPanties:
@@ -66,14 +66,14 @@ func charCanUsePenis(character):
 	return character.canUsePenisThroughPortal()
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["uniqueItemID"] = uniqueItemID
 	
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	uniqueItemID = SAVE.loadVar(data, "uniqueItemID", "")
 	item = GM.pc.getInventory().getItemByUniqueID(uniqueItemID)

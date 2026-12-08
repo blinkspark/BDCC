@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name Datapack
 
 var id:String = "error"
@@ -231,18 +231,18 @@ func getEditVarsOnlyValues():
 
 func getContainsString() -> String:
 	var resultDat = []
-	if(!characters.empty()):
+	if(!characters.is_empty()):
 		resultDat.append(str(characters.size())+" character"+("s" if characters.size() != 1 else ""))
-	if(!skins.empty()):
+	if(!skins.is_empty()):
 		resultDat.append(str(skins.size())+" skin"+("s" if skins.size() != 1 else ""))
-	if(!scenes.empty()):
+	if(!scenes.is_empty()):
 		resultDat.append(str(scenes.size())+" scene"+("s" if scenes.size() != 1 else ""))
-	if(!quests.empty()):
+	if(!quests.is_empty()):
 		resultDat.append(str(quests.size())+" quest"+("s" if quests.size() != 1 else ""))
 	if(resultDat.size() <= 0):
 		return "Contains: Nothing"
 	else:
-		return "Contains: "+(Util.join(resultDat, ", "))
+		return "Contains: "+resultDat, ", ".join((Util))
 
 func getRequiredModsString() -> String:
 	return getRequiredModsStringStatic(requiredMods, requiredDatapacks, reqDatapackToName)
@@ -270,11 +270,11 @@ static func getRequiredModsStringStatic(_requiredMods, _requiredDatapacks, _reqD
 			resultDatapacks.append("[color=#4FFF4F]"+str(datapackName)+"[/color]")
 	var res = []
 	if(resultMods.size() > 0):
-		res.append("Required mods: "+Util.join(resultMods, ", "))
+		res.append("Required mods: "+resultMods, ", ".join(Util))
 	if(resultDatapacks.size() > 0):
-		res.append("Required datapacks: "+Util.join(resultDatapacks, ", "))
+		res.append("Required datapacks: "+resultDatapacks, ", ".join(Util))
 	
-	return Util.join(res, "\n")
+	return res, "\n".join(Util)
 
 func saveToResource() -> DatapackResource:
 	var newDatapackResource:DatapackResource = DatapackResource.new()
@@ -320,7 +320,7 @@ func getDatapackFileName() -> String:
 	return id+".res"
 
 func needsTogglingOn():
-	return !characters.empty() || !scenes.empty() || !quests.empty()
+	return !characters.is_empty() || !scenes.is_empty() || !quests.is_empty()
 
 func getFinalCharacterID(charID):
 	return id + ":" + charID

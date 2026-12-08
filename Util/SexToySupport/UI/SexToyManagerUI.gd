@@ -1,21 +1,21 @@
 extends Control
 
-onready var toy_settings = $"%Toy Settings"
-onready var gameplay_triggers = $"%Gameplay Triggers"
-onready var backends_item_list = $"%BackendsItemList"
-onready var toy_item_list = $"%ToyItemList"
-onready var backend_panel = $"%BackendPanel"
-onready var toy_panel = $"%ToyPanel"
-onready var backend_desc = $"%BackendDesc"
-onready var enable_back_end_check_box = $"%EnableBackEndCheckBox"
-onready var test_toy_button = $"%TestToyButton"
-onready var test_toy_slider = $"%TestToySlider"
-onready var backend_pack_variables = $"%BackendPackVariables"
-onready var enable_manager_checkbox = $"%EnableManagerCheckbox"
-onready var backend_actions_list = $"%BackendActionsList"
-onready var back_end_info_label = $"%BackEndInfoLabel"
-onready var toy_pack_variables = $"%ToyPackVariables"
-onready var toy_missing_label = $"%ToyMissingLabel"
+@onready var toy_settings = $"%Toy Settings"
+@onready var gameplay_triggers = $"%Gameplay Triggers"
+@onready var backends_item_list = $"%BackendsItemList"
+@onready var toy_item_list = $"%ToyItemList"
+@onready var backend_panel = $"%BackendPanel"
+@onready var toy_panel = $"%ToyPanel"
+@onready var backend_desc = $"%BackendDesc"
+@onready var enable_back_end_check_box = $"%EnableBackEndCheckBox"
+@onready var test_toy_button = $"%TestToyButton"
+@onready var test_toy_slider = $"%TestToySlider"
+@onready var backend_pack_variables = $"%BackendPackVariables"
+@onready var enable_manager_checkbox = $"%EnableManagerCheckbox"
+@onready var backend_actions_list = $"%BackendActionsList"
+@onready var back_end_info_label = $"%BackEndInfoLabel"
+@onready var toy_pack_variables = $"%ToyPackVariables"
+@onready var toy_missing_label = $"%ToyMissingLabel"
 
 var selectedSomething
 var isBackendSelected:bool = false
@@ -33,7 +33,7 @@ func _ready():
 	updateBackendList()
 	updateToyList()
 	updateToyOrBackendPanel()
-	SexToyManager.connect("onToyListChange", self, "onSexToyListChange")
+	SexToyManager.connect("onToyListChange", Callable(self, "onSexToyListChange"))
 
 func updateToyList():
 	toy_item_list.clear()
@@ -60,7 +60,7 @@ func updateToyOrBackendPanel():
 	if(isBackendSelected && selectedSomething):
 		var theBackend:SexToyBackend = selectedSomething
 		enable_back_end_check_box.set_pressed_no_signal(theBackend.enabled)
-		backend_desc.bbcode_text = theBackend.getDesc()
+		backend_desc.text = theBackend.getDesc()
 		
 		backend_pack_variables.setVariables(selectedSomething.getSettings())
 		updateBackendActionsList()
@@ -132,7 +132,7 @@ func _process(_delta:float):
 			selectedSomething.vibrate(test_toy_slider.value)
 	
 	if(selectedSomething && (selectedSomething is SexToyBackend)):
-		back_end_info_label.text = Util.join(selectedSomething.getInfo(), "\n")
+		back_end_info_label.text = selectedSomething.getInfo(.join(Util), "\n")
 	
 func _on_BackendPackVariables_onVariableChange(id, value):
 	if(selectedSomething && (selectedSomething is SexToyBackend)):
@@ -153,7 +153,7 @@ func updateBackendActionsList():
 			var newButton:Button = Button.new()
 			newButton.text = theActionEntry[1]
 			backend_actions_list.add_child(newButton)
-			newButton.connect("pressed", self, "onBackendAction", [theActionEntry[0]])
+			newButton.connect("pressed", Callable(self, "onBackendAction").bind(theActionEntry[0))
 
 func onBackendAction(_action:String):
 	if(selectedSomething && (selectedSomething is SexToyBackend)):

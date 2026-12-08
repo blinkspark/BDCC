@@ -1,18 +1,18 @@
-tool
-extends Spatial
+@tool
+extends Node3D
 
 class_name BoneHandle
 
 var bone_editor
-var skeleton:Skeleton = null
+var skeleton:Skeleton3D = null
 var bone_id:int = -1
 var bone_name:String = ""
-var original_rest:Transform
-var original_parent_rest:Transform
+var original_rest:Transform3D
+var original_parent_rest:Transform3D
 var original_global_rest_origin:Vector3
 var enabled:bool = true
 
-var pose:Transform
+var pose:Transform3D
 
 func _ready( ):
 	if self.skeleton == null or self.bone_id == -1:
@@ -25,16 +25,16 @@ func _ready( ):
 		#global_transform = skeleton.get_bone_global_pose( bone_id )
 
 	self.transform.basis = Basis( )
-	self.transform.origin = self.original_parent_rest.basis.xform( self.original_rest.origin )
+	self.transform.origin = self.original_parent_rest.basis * (self.original_rest.origin)
 	self.original_global_rest_origin = self.transform.origin
 	
 	
 
 func init_pose( ):
 	self.transform.basis = Basis( )
-	self.transform.origin = self.original_parent_rest.basis.xform( self.original_rest.origin )
+	self.transform.origin = self.original_parent_rest.basis * (self.original_rest.origin)
 	
-	update_gizmo()
+	update_gizmos()
 	#if self.skeleton == null or self.bone_id == -1:
 	#	return
 	
@@ -42,7 +42,7 @@ func init_pose( ):
 
 func set_pose( basis:Basis, origin:Vector3 ):
 	self.transform.basis = basis
-	self.transform.origin = self.original_global_rest_origin + self.original_parent_rest.basis.xform( origin )
+	self.transform.origin = self.original_global_rest_origin + self.original_parent_rest.basis * (origin)
 	# printt( self.bone_name, basis, origin )
 
 func _process( delta:float ):
@@ -55,8 +55,8 @@ func _process( delta:float ):
 		#if(true):
 		#	return
 		
-		var t:Transform = Transform( )
+		var t:Transform3D = Transform3D( )
 		t.basis = self.transform.basis
-		t.origin = self.original_parent_rest.basis.xform_inv( self.transform.origin - self.original_global_rest_origin )
+		t.origin = (self.transform.origin - self.original_global_rest_origin) * self.original_parent_rest.basis
 		self.skeleton.set_bone_pose( self.bone_id, t )
 		self.pose = t

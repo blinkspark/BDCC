@@ -7,16 +7,16 @@ var savedLines:Array = []
 
 func start(_mark:String):
 	stack.append(_mark)
-	timeStack.append(OS.get_ticks_usec())
+	timeStack.append(Time.get_ticks_usec())
 
 func finish(_mark:String, _ignoreThreshold:float = -1.0):
-	var end := OS.get_ticks_usec()
+	var end := Time.get_ticks_usec()
 	assert(stack.back() == _mark)
 	stack.pop_back()
 	var theStart:int = timeStack.pop_back()
 	
 	var workTimeMS:float = (end-theStart)/1000.0
-	if(workTimeMS < _ignoreThreshold && !stack.empty()):
+	if(workTimeMS < _ignoreThreshold && !stack.is_empty()):
 		return
 	var workTimeSec:float = workTimeMS/1000.0
 	var marks:String = "-".repeat(stack.size())
@@ -24,7 +24,7 @@ func finish(_mark:String, _ignoreThreshold:float = -1.0):
 	if(workTimeMS > 100.0):
 		theText = "[color=red]"+theText+"[/color]"
 	savedLines.append(theText)
-	if(stack.empty()):
+	if(stack.is_empty()):
 		Log.print(" ==== PROFILER ====")
 		for _i in range(savedLines.size()):
 			var _irev:int = savedLines.size() - _i - 1

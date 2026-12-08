@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name Orifice
 
 var fluids: Fluids = Fluids.new()
@@ -249,7 +249,7 @@ func getTooltipInfo():
 	if(!isEmpty()):
 		result.append("Contents:")
 		result.append_array(getContentsHumanReadableArray())
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func generateDataFor(_dynamicCharacter):
 	if(bodypart == null || bodypart.get_ref().character == null):

@@ -67,7 +67,7 @@ func canTransformFurther() -> bool:
 		return getChar().getPenisSize() > target
 	if(!getChar().hasPenis() || getChar().getPenisSize() <= 9):
 		return false
-	return .canTransformFurther()
+	return super.canTransformFurther()
 	
 func getMaxStage() -> int:
 	return 5
@@ -108,7 +108,7 @@ func onSexEvent(_event : SexEvent):
 			accelerateTimer(1.0)
 
 func saveData() -> Dictionary:
-	var data:Dictionary = .saveData()
+	var data:Dictionary = super.saveData()
 	
 	data["ht"] = hasTarget
 	data["tt"] = target
@@ -116,7 +116,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	hasTarget = SAVE.loadVar(_data, "ht", false)
 	target = SAVE.loadVar(_data, "tt", 18.0)

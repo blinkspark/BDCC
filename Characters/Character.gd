@@ -55,9 +55,9 @@ func _ready():
 	if(npcHasMenstrualCycle):
 		menstrualCycle = MenstrualCycle.new()
 		menstrualCycle.setCharacter(self)
-		var _ok = menstrualCycle.connect("readyToGiveBirthOnce", self, "onCharacterReadyToGiveBirth")
-		var _ok2 = menstrualCycle.connect("heavyIntoPregnancy", self, "onCharacterHeavyIntoPregnancy")
-		var _ok3 = menstrualCycle.connect("visiblyPregnant", self, "onCharacterVisiblyPregnant")
+		var _ok = menstrualCycle.connect("readyToGiveBirthOnce", Callable(self, "onCharacterReadyToGiveBirth"))
+		var _ok2 = menstrualCycle.connect("heavyIntoPregnancy", Callable(self, "onCharacterHeavyIntoPregnancy"))
+		var _ok3 = menstrualCycle.connect("visiblyPregnant", Callable(self, "onCharacterVisiblyPregnant"))
 		menstrualCycle.start()
 
 func _init():
@@ -73,7 +73,7 @@ func getName():
 	return _getName()
 
 func beforeFightStarted():
-	.beforeFightStarted()
+	super.beforeFightStarted()
 	lust = RNG.randi_range(0, getAmbientLust())
 	pain = RNG.randi_range(0, getAmbientPain())
 	stamina = getMaxStamina()
@@ -81,7 +81,7 @@ func beforeFightStarted():
 	GM.GES.callGameExtenders(ExtendGame.npcBeforeFightStarted, [self])
 
 func afterFightEnded():
-	.afterFightEnded()
+	super.afterFightEnded()
 	#pain = 0
 	#lust = 0
 	#stamina = getMaxStamina()
@@ -106,7 +106,7 @@ func saveData():
 			"data": bodyparts[slot].saveDataNPC(),
 		}
 	
-	if(!statusEffects.empty()):
+	if(!statusEffects.is_empty()):
 		data["statusEffects"] = saveStatusEffectsData()
 	data["inventory"] = inventory.saveData()
 	data["lustInterests"] = lustInterests.saveData()
@@ -114,9 +114,9 @@ func saveData():
 		data["menstrualCycle"] = menstrualCycle.saveData()
 	data["bodyFluids"] = bodyFluids.saveData()
 
-	if(!timedBuffs.empty()):
+	if(!timedBuffs.is_empty()):
 		data["timedBuffs"] = saveBuffsData(timedBuffs)
-	if(!timedBuffsTurns.empty()):
+	if(!timedBuffsTurns.is_empty()):
 		data["timedBuffsTurns"] = saveBuffsData(timedBuffsTurns)
 	
 	
@@ -180,7 +180,7 @@ func loadData(data):
 	updateNonBattleEffects()
 
 func getArmor(_damageType):
-	var calculatedArmor = .getArmor(_damageType)
+	var calculatedArmor = super.getArmor(_damageType)
 	
 	if(npcArmor.has(_damageType)):
 		calculatedArmor += npcArmor[_damageType]
@@ -190,17 +190,17 @@ func getArmor(_damageType):
 func getBaseMaxStamina() -> int:
 	if(npcBaseStamina != null):
 		return npcBaseStamina
-	return .getBaseMaxStamina()
+	return super.getBaseMaxStamina()
 
 func getBasePainThreshold() -> int:
 	if(npcBasePain != null):
 		return npcBasePain
-	return .getBasePainThreshold()
+	return super.getBasePainThreshold()
 	
 func getBaseLustThreshold() -> int:
 	if(npcBaseLust != null):
 		return npcBaseLust
-	return .getBaseLustThreshold()
+	return super.getBaseLustThreshold()
 	
 func createBodyparts():
 	pass
@@ -243,7 +243,7 @@ func equipDefaultEquipmentEntrySafely(equipEntry):
 		return false
 	
 	var itemSlot:String = itemRef.getClothingSlotSafe()
-	if(itemSlot.empty()):
+	if(itemSlot.is_empty()):
 		return false
 	
 	if(getInventory().hasSlotEquipped(itemSlot)):
@@ -487,7 +487,7 @@ func getLustInterests() -> LustInterests:
 	if(parentCharID != null):
 		return GlobalRegistry.getCharacter(parentCharID).getLustInterests()
 	
-	return .getLustInterests()
+	return super.getLustInterests()
 	
 func getParentCharacterID():
 	return null
@@ -496,7 +496,7 @@ func getRestraintResistance():
 	if(npcBaseRestraintDodgeChanceMult != null):
 		return npcBaseRestraintDodgeChanceMult
 	else:
-		return .getRestraintResistance()
+		return super.getRestraintResistance()
 
 func getRestraintStrugglePower():
 	return npcRestraintStrugglePower
@@ -607,6 +607,6 @@ func getCharacterType():
 	return npcCharacterType
 
 func processBattleTurn():
-	.processBattleTurn()
+	super.processBattleTurn()
 
 	GM.GES.callGameExtenders(ExtendGame.npcProcessBattleTurn, [self])

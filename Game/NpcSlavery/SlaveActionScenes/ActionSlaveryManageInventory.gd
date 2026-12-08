@@ -44,7 +44,7 @@ func _run():
 		for item in items:
 			itemNames.append(item.getStackName())
 		say("{npc.name}'s stored items:\n")
-		say(Util.join(itemNames, ", "))
+		itemNames, ", ".join(say(Util))
 		
 		addButton("Give", "Give your slave something", "hideitemmenu")
 		addButton("Take/Equip", "Take something from your slave or make them equip/unequip something", "takeitemmenu")
@@ -57,22 +57,22 @@ func _run():
 		#	credsItem.setAmount(GM.pc.getCredits())
 		#	theItems.append(credsItem)
 		
-		var inventory = inventoryScreenScene.instance()
+		var inventory = inventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setItems(theItems, "give")
-		var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
-		var _ok3 = inventory.connect("onInteractWithGroup", self, "onInventoryItemGroupInteracted")
+		var _ok = inventory.connect("onItemSelected", Callable(self, "onInventoryItemSelected"))
+		var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
+		var _ok3 = inventory.connect("onInteractWithGroup", Callable(self, "onInventoryItemGroupInteracted"))
 		addButton("Back", "Go back", "")
 	
 	if(state == "takeitemmenu"):
-		var inventory = inventoryScreenScene.instance()
+		var inventory = inventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setItems(npc.getInventory().getItemsAndEquippedItemsTogetherGrouped(), "equiptake")
 		#inventory.setItems(npc.getInventory().getAllItems(), "take")
-		var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
-		var _ok3 = inventory.connect("onInteractWithGroup", self, "onInventoryItemGroupInteracted")
+		var _ok = inventory.connect("onItemSelected", Callable(self, "onInventoryItemSelected"))
+		var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
+		var _ok3 = inventory.connect("onInteractWithGroup", Callable(self, "onInventoryItemGroupInteracted"))
 		addButton("Back", "Go back", "")
 	
 	if(state == "item_toggle_message"):
@@ -185,7 +185,7 @@ func onInventoryItemSelected(item: ItemBase):
 				addButton("Take", "Take this item", "taketheitem", [item])
 
 func tryToggleWornItem(item:ItemBase):
-	if(item.getClothingSlotSafe().empty()):
+	if(item.getClothingSlotSafe().is_empty()):
 		return [false, "This is not a clothing item"]
 	
 	if(item.isWornByWearer()):
@@ -240,7 +240,7 @@ func onInventoryItemInteracted(item: ItemBase):
 		#	theItems.append(credsItem)
 		inv.setItems(theItems, "give")
 	if(state == "takeitemmenu"):
-		if(!item.getClothingSlotSafe().empty()):
+		if(!item.getClothingSlotSafe().is_empty()):
 			var theResult = tryToggleWornItem(item)
 			itemPutonMessage = theResult[1]
 			if(!theResult[0]):
@@ -266,7 +266,7 @@ func onInventoryItemInteracted(item: ItemBase):
 		inv.setItems(npc.getInventory().getItemsAndEquippedItemsTogetherGrouped(), "equiptake")
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["npcID"] = npcID
 	data["itemPutonMessage"] = itemPutonMessage
@@ -274,7 +274,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	npcID = SAVE.loadVar(data, "npcID", "")
 	itemPutonMessage = SAVE.loadVar(data, "itemPutonMessage", "")

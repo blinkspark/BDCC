@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name PawnInteractionBase
 
 var id:String = "error"
@@ -49,12 +49,12 @@ func getOutputTextFinal() -> String:
 	if(has_method(methodName)):
 		var theText = call(methodName)
 		if(textBuffer.size() > 0):
-			return Util.join(textBuffer, "\n\n")
+			return textBuffer, "\n\n".join(Util)
 		return str(theText)
 	
 	var theText = getOutputText()
 	if(textBuffer.size() > 0):
-		return Util.join(textBuffer, "\n\n")
+		return textBuffer, "\n\n".join(Util)
 	return str(theText)
 
 func saynn(theText:String):
@@ -1240,7 +1240,7 @@ func sayLine(role:String, lineID:String, args:Dictionary, actualArgs:Dictionary 
 	var processedArgs = {}
 	for argID in args: # Assumes all the args are characters
 		processedArgs[argID] = getRoleID(args[argID])
-	if(!actualArgs.empty()):
+	if(!actualArgs.is_empty()):
 		for argID in actualArgs:
 			processedArgs[argID] = actualArgs[argID]
 	
@@ -1415,7 +1415,7 @@ func showKnownLikesDislikesFor(role:String):
 				likesTexts.append(npcName+" [color="+Interest.getColorString(whatPlayerKnows[topicID])+"]" + Interest.getVisibleName(whatPlayerKnows[topicID])+"[/color] seeing "+str(topic.getVisibleName(topicID)))
 		else:
 			likesTexts.append("- Nothing yet")
-	var finalText = (Util.join(likesTexts, "\n"))
+	var finalText = likesTexts, "\n".join((Util))
 	saynn(finalText)
 	
 func getAffectionString(role1:String, role2:String) -> String:
@@ -1932,7 +1932,7 @@ func getActionsRelativeChanceInfo() -> Array:
 		totalScore += theFinalScore
 		actionAndScore.append([actionEntry["name"], theFinalScore])
 	
-	if(actionAndScore.empty()):
+	if(actionAndScore.is_empty()):
 		return []
 	
 	for theEntryPair in actionAndScore:

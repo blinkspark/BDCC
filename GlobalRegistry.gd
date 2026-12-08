@@ -374,7 +374,7 @@ func getModsFolder() -> String:
 		var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 		var finalDir = externalDir.plus_file("BDCCMods")
 		modsFolder = finalDir
-		var _ok = Directory.new().make_dir(modsFolder)
+		var _ok = DirAccess.new().make_dir(modsFolder)
 	return modsFolder
 	
 func getDatapacksFolder() -> String:
@@ -385,7 +385,7 @@ func getDatapacksFolder() -> String:
 		var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 		var finalDir = externalDir.plus_file("BDCCMods/Datapacks")
 		modsFolder = finalDir
-		var _ok = Directory.new().make_dir(modsFolder)
+		var _ok = DirAccess.new().make_dir(modsFolder)
 	return modsFolder
 	
 func getRawModList() -> Array:
@@ -393,9 +393,9 @@ func getRawModList() -> Array:
 	
 	var modsFolder = getModsFolder()
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(modsFolder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -439,7 +439,7 @@ func loadModOrder(theModOrder:Array):
 		var _ok = ProjectSettings.load_resource_pack(modEntry["path"])
 		if(_ok):
 			loadedMods.append(modEntry["name"])
-	if(!loadedMods.empty()):
+	if(!loadedMods.is_empty()):
 		Log.print("Loaded mods ("+str(loadedMods.size())+"): "+str(loadedMods))
 
 const CACHE_SCENE = "scene"
@@ -547,7 +547,7 @@ func saveRegistryCacheToFile(forceSave:bool = false):
 
 	var save_game = File.new()
 	save_game.open(cacheFilePath, File.WRITE)
-	save_game.store_line(var2str(data))
+	save_game.store_line(var_to_str(data))
 	save_game.close()
 
 func loadRegistryCacheFromFile():
@@ -564,7 +564,7 @@ func loadRegistryCacheFromFile():
 		return
 	
 	save_game.open(cacheFilePath, File.READ)
-	var data = str2var(save_game.get_as_text())
+	var data = str_to_var(save_game.get_as_text())
 	if(data is Dictionary):
 		loadRegistryCache(data)
 	save_game.close()
@@ -584,7 +584,7 @@ func createLoadLockFile():
 
 func deleteLoadLockFile():
 	if(doesLoadLockFileExist()):
-		var d:Directory = Directory.new()
+		var d:DirAccess = DirAccess.new()
 		d.remove(loadLockPath)
 
 
@@ -606,13 +606,15 @@ func startLoadingDonationData():
 		var content = file.get_as_text()
 		file.close()
 		
-		var jsonResult = JSON.parse(content)
+		var test_json_conv = JSON.new()
+		test_json_conv.parse(content)
+		var jsonResult = test_json_conv.get_data()
 		if(jsonResult.error == OK):
 			cachedLocalDonationData = jsonResult.result
 	
 	donationDataRequest = HTTPRequest.new()
 	add_child(donationDataRequest)
-	var _ok = donationDataRequest.connect("request_completed", self, "onDonationDataRequest")
+	var _ok = donationDataRequest.connect("request_completed", Callable(self, "onDonationDataRequest"))
 	var _ok2 = donationDataRequest.request("https://raw.githubusercontent.com/Alexofp/BDCC/main/DonationInfo.json")
 
 func validateDonationData(donationData):
@@ -636,7 +638,9 @@ func onDonationDataRequest(result, _response_code, _headers, body):
 		Log.printerr("[onDonationDataRequest] Couldn't get data from github")
 		return
 	
-	var jsonResult = JSON.parse(body.get_string_from_utf8())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(body.get_string_from_utf8())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr("[onDonationDataRequest] Couldn't parse json data from github.")
 		return
@@ -676,7 +680,7 @@ func getDonationDataString(_tightGrouping:bool = false):
 			var theNames:Array = []
 			for entry in theData["entries"][tierName]:
 				theNames.append(entry["nickname"])
-			newText += Util.join(theNames, ", ")+"\n"
+			newText += theNames, ", ".join(Util)+"\n"
 		newText += "\n"
 	newText += "Thank you [color=red]<3[/color][/center]"
 	return newText
@@ -685,25 +689,25 @@ const totalStages = 19.0
 
 func registerEverything():
 	createLoadLockFile()
-	var start = OS.get_ticks_usec()
+	var start = Time.get_ticks_usec()
 	loadRegistryCacheFromFile()
 	
 	startLoadingDonationData()
 	
 	emit_signal("loadingUpdate", 0.0/totalStages, "Modules pre-init")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	preinitModulesHooks("res://Modules/")
-	yield(preinitModulesFolder("res://Modules/"), "completed") # 1.0 & 2.0
+	await preinitModulesFolder("res://Modules/").completed # 1.0 & 2.0
 	
 	ModularDialogue.registerEverything()
 	
 	emit_signal("loadingUpdate", 3.0/totalStages, "Bodyparts")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	if(true):
-		var start2 = OS.get_ticks_usec()
+		var start2 = Time.get_ticks_usec()
 		registerBodypartFolder("res://Player/Bodyparts/Legs/")
 		registerBodypartFolder("res://Player/Bodyparts/Breasts/")
 		registerBodypartFolder("res://Player/Bodyparts/Hair/")
@@ -716,13 +720,13 @@ func registerEverything():
 		registerBodypartFolder("res://Player/Bodyparts/Penis/")
 		registerBodypartFolder("res://Player/Bodyparts/Anus/")
 		registerBodypartFolder("res://Player/Bodyparts/Vagina/")
-		var end2 = OS.get_ticks_usec()
+		var end2 = Time.get_ticks_usec()
 		var worker_time2 = (end2-start2)/1000000.0
 		Log.print("BODYPARTS initialized in: %s seconds" % [worker_time2])
 	
 	emit_signal("loadingUpdate", 4.0/totalStages, "Inventory")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	registerItemFolder("res://Inventory/Items/")
 	registerItemFolder("res://Inventory/Items/Underwear/")
@@ -739,8 +743,8 @@ func registerEverything():
 	registerLootListFolder("res://Inventory/LootLists/")
 	
 	emit_signal("loadingUpdate", 5.0/totalStages, "Skills")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	registerRepStatFolder("res://Game/Reputation/RepStats/")
 	
@@ -754,8 +758,8 @@ func registerEverything():
 	registerPerkFolder("res://Skills/Perk/")
 	
 	emit_signal("loadingUpdate", 6.0/totalStages, "Events")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	registerEventFolder("res://Events/Event/")
 	registerEventFolder("res://Game/NpcSlavery/SlaveActivitiesEvents/")
@@ -763,11 +767,11 @@ func registerEverything():
 	registerDrugDenEventFolder("res://Game/DrugDen/Events/")
 	
 	emit_signal("loadingUpdate", 7.0/totalStages, "Scenes")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	if(true):
-		var start2 = OS.get_ticks_usec()
+		var start2 = Time.get_ticks_usec()
 		registerSceneFolder("res://Scenes/")
 		registerSceneFolder("res://Scenes/Intro/")
 		registerSceneFolder("res://Scenes/Item/")
@@ -778,22 +782,22 @@ func registerEverything():
 		registerSceneFolderDeep("res://Game/DomRoute/RecruitScenes/")
 		registerSceneFolderDeep("res://Game/DomRoute/MissionScenes/")
 		
-		var end2 = OS.get_ticks_usec()
+		var end2 = Time.get_ticks_usec()
 		var worker_time2 = (end2-start2)/1000000.0
 		Log.print("SCENES initialized in: %s seconds" % [worker_time2])
 	
 	registerFluidsFolder("res://Player/Fluids/Fluids/")
 	
 	emit_signal("loadingUpdate", 8.0/totalStages, "Characters")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	registerCharacterFolder("res://Characters/")
 	registerCharacterFolder("res://Characters/Generic/")
 	
 	emit_signal("loadingUpdate", 9.0/totalStages, "Attacks")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	registerAttackFolder("res://Attacks/", true)
 	
@@ -806,8 +810,8 @@ func registerEverything():
 	registerAuctionActionFolder("res://Game/SlaveAuction/Actions/")
 	
 	emit_signal("loadingUpdate", 10.0/totalStages, "Sex")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	registerSexActivitiesFolder("res://Game/SexEngine/SexActivity/")
 	registerSexActivitiesFolder("res://Game/SexEngine/SexActivity/Tentacles/")
@@ -849,23 +853,23 @@ func registerEverything():
 	registerContentBoardEntryFolder("res://UI/ContentBoard/Entries/")
 	
 	emit_signal("loadingUpdate", 11.0/totalStages, "Sex scenes")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	if(true):
-		var start2 = OS.get_ticks_usec()
+		var start2 = Time.get_ticks_usec()
 		registerStageSceneFolder("res://Player/StageScene3D/Scenes3/")
 		registerStageSceneFolder("res://Player/StageScene3D/Scenes2/")
 		registerStageSceneFolder("res://Player/StageScene3D/Scenes/")
-		var end2 = OS.get_ticks_usec()
+		var end2 = Time.get_ticks_usec()
 		var worker_time2 = (end2-start2)/1000000.0
 		Log.print("STAGE SCENES initialized in: %s seconds" % [worker_time2])
 		
 	registerMapFloorFolder("res://Game/World/Floors/")
 	
 	emit_signal("loadingUpdate", 12.0/totalStages, "Image packs")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	registerImagePackFolder("res://Images/ImagePacks/")
 	OPTIONS.checkImagePackOrder(imagePacks)
@@ -875,8 +879,8 @@ func registerEverything():
 	registerComputerFolder("res://Game/Computer/")
 	
 	emit_signal("loadingUpdate", 13.0/totalStages, "Skins")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
 	registerSkinsFolder("res://Player/Player3D/Skins/")
 	registerSkinsFolder("res://Player/Player3D/SkinsByAuthor/AverageAce/", "AverageAce")
@@ -884,18 +888,18 @@ func registerEverything():
 	registerPartSkinsFolder("res://Player/Player3D/SkinsPartsByAuthor/AverageAce/", "AverageAce")
 	
 	emit_signal("loadingUpdate", 14.0/totalStages, "Modules")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	
-	yield(registerModules(), "completed") # 15.0 & 16.0
+	await registerModules().completed # 15.0 & 16.0
 	
 	# Caching the bodypart/inventory slots for quicker access
-	if(bodypartSlots.empty()):
+	if(bodypartSlots.is_empty()):
 		cachedBodypartSlotsList = BodypartSlot.DEFAULT_SLOTS
 	else:
 		cachedBodypartSlotsList = BodypartSlot.DEFAULT_SLOTS.duplicate()
 		cachedBodypartSlotsList.append_array(bodypartSlots.keys())
-	if(inventorySlots.empty()):
+	if(inventorySlots.is_empty()):
 		cachedInventorySlotsList = InventorySlot.DEFAULT_SLOTS
 	else:
 		cachedInventorySlotsList = InventorySlot.DEFAULT_SLOTS.duplicate()
@@ -915,19 +919,19 @@ func registerEverything():
 	GM.GES.registerAll()
 	
 	emit_signal("loadingUpdate", 17.0/totalStages, "Datapacks")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	loadDatapacksFromFolder(getDatapacksFolder())
 	loadDatapacksFromFolder("res://StaticDatapacks")
 	
 	emit_signal("loadingUpdate", 18.0/totalStages, "Modules late initialization")
-	yield(get_tree(), "idle_frame")
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
+	await get_tree().idle_frame
 	postInitModules()
 	
 	saveRegistryCacheToFile()
 	
-	var end = OS.get_ticks_usec()
+	var end = Time.get_ticks_usec()
 	var worker_time = (end-start)/1000000.0
 	Log.print("GlobalRegistry fully initialized in: %s seconds" % [worker_time])
 	isInitialized = true
@@ -1034,9 +1038,9 @@ func createScene(id: String):
 	return scene
 
 func registerSceneFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1059,7 +1063,7 @@ func registerSceneFolderDeep(folder: String):
 func registerBodypart(path: String, _authorOverride:String = ""):
 	var bodypart = load(path)
 	var bodypartObject = bodypart.new()
-	if(!_authorOverride.empty()):
+	if(!_authorOverride.is_empty()):
 		bodypartObject.author = _authorOverride
 	bodyparts[bodypartObject.id] = bodypartObject
 	bodypartStorageNode.add_child(bodypartObject)
@@ -1098,9 +1102,9 @@ func getBodypartsIdsBySlotForTF(_slot:String) -> Array:
 	return result
 
 func registerBodypartFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1127,9 +1131,9 @@ func registerCharacter(path: String):
 	characterObject.queue_free()
 
 func registerCharacterFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1216,9 +1220,9 @@ func registerAttack(path: String):
 		playerAttacksIDS.append(attackObject.id)
 	
 func registerAttackFolder(folder: String, recursive = false):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1261,7 +1265,7 @@ func registerCrotchBlock(path:String) -> void:
 	
 	var fname : String = path.get_file()
 	
-	crotchBlocks[fname.substr(0, fname.find_last("."))] = resource
+	crotchBlocks[fname.substr(0, fname.rfind("."))] = resource
 
 func registerStatusEffect(path: String):
 	var effect = load(path)
@@ -1277,9 +1281,9 @@ func registerStatusEffect(path: String):
 	#effectObject.queue_free()
 
 func registerStatusEffectFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1324,9 +1328,9 @@ static func sortRegisteredStatusEffectsByPriority_sortFunc(a, b):
 	return false
 
 func sortRegisteredStatusEffectsByPriority():
-	statusEffectsCheckedForPC.sort_custom(self, "sortRegisteredStatusEffectsByPriority_sortFunc")
-	statusEffectsCheckedForNPC.sort_custom(self, "sortRegisteredStatusEffectsByPriority_sortFunc")
-	statusEffectsCheckedOnFightStart.sort_custom(self, "sortRegisteredStatusEffectsByPriority_sortFunc")
+	statusEffectsCheckedForPC.sort_custom(Callable(self, "sortRegisteredStatusEffectsByPriority_sortFunc"))
+	statusEffectsCheckedForNPC.sort_custom(Callable(self, "sortRegisteredStatusEffectsByPriority_sortFunc"))
+	statusEffectsCheckedOnFightStart.sort_custom(Callable(self, "sortRegisteredStatusEffectsByPriority_sortFunc"))
 
 func sortPlayerAttacks_sortFunc(a, b):
 	if getAttack(a).attackPriority > getAttack(b).attackPriority:
@@ -1334,7 +1338,7 @@ func sortPlayerAttacks_sortFunc(a, b):
 	return false
 
 func sortPlayerAttacks():
-	playerAttacksIDS.sort_custom(self, "sortPlayerAttacks_sortFunc")
+	playerAttacksIDS.sort_custom(Callable(self, "sortPlayerAttacks_sortFunc"))
 
 func registerSpecies(path: String):
 	var species = load(path)
@@ -1342,9 +1346,9 @@ func registerSpecies(path: String):
 	allSpecies[speciesObject.id] = speciesObject
 
 func registerSpeciesFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1387,9 +1391,9 @@ func registerItem(path: String):
 		itemsByTag[tag].append(itemObject.id)
 
 func registerItemFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1494,9 +1498,9 @@ func registerBuff(path: String):
 	buffs[itemObject.id] = item
 
 func registerBuffFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1527,9 +1531,9 @@ func registerEvent(path: String):
 	events[itemObject.id] = itemObject
 
 func registerEventFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1562,8 +1566,8 @@ func registerModules():
 		var moduleObject = modules[moduleID]
 		var progressValue = progressBase + (progressStep * loadedModuleCount / moduleCount)
 		emit_signal("loadingUpdate", progressValue, moduleObject.getRegisterName())
-		yield(get_tree(), "idle_frame")
-		yield(get_tree(), "idle_frame")
+		await get_tree().idle_frame
+		await get_tree().idle_frame
 		
 		moduleObject.register()
 		print("Module "+moduleObject.id+" by "+moduleObject.author+" was registered")
@@ -1596,9 +1600,9 @@ func registerQuest(path: String):
 	quests[itemObject.id] = itemObject
 
 func registerQuestFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1643,9 +1647,9 @@ func registerSkill(path: String):
 	skills[itemObject.id] = item
 
 func registerSkillFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1682,9 +1686,9 @@ func registerPerk(path: String):
 	perksBySkillGroups[skillGroup].append(itemObject.id)
 
 func registerPerkFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1730,9 +1734,9 @@ func registerLustTopic(path: String):
 	lustTopicsObjects.append(itemObject)
 
 func registerLustTopicFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1763,7 +1767,7 @@ func registerStageScene(path: String):
 		stageScenes[getCachedID(CACHE_STAGESCENE, path)] = null
 		return
 	var item:PackedScene = load(path)
-	var itemObject = item.instance()
+	var itemObject = item.instantiate()
 	stageScenes[itemObject.id] = item
 	addCacheEntry(CACHE_STAGESCENE, itemObject.id, path)
 	var possibleStates = itemObject.getSupportedStates()
@@ -1774,9 +1778,9 @@ func registerStageScene(path: String):
 	#stageScenes[path.get_file()] = item
 
 func registerStageSceneFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1799,7 +1803,7 @@ func createStageScene(id: String):
 	if(stageScenes[id] == null && hasCachedID(CACHE_STAGESCENE, id)):
 		var item:PackedScene = load(getCachedPath(CACHE_STAGESCENE, id))
 		if(item):
-			var itemObject = item.instance()
+			var itemObject = item.instantiate()
 			stageScenes[itemObject.id] = item
 			var possibleStates = itemObject.getSupportedStates()
 			if(possibleStates != null && possibleStates.size() > 0):
@@ -1809,7 +1813,7 @@ func createStageScene(id: String):
 			Log.printerr("ERROR: stage scene with the id "+id+" wasn't found (cache error)")
 			return null
 	
-	return stageScenes[id].instance()
+	return stageScenes[id].instantiate()
 
 func getStageScenesCachedStates():
 	return stageScenesCachedStates
@@ -1819,9 +1823,9 @@ func getStageScenesClasses():
 
 func instanceCached(scenePath):
 	if(sceneCache.has(scenePath)):
-		return sceneCache[scenePath].instance()
+		return sceneCache[scenePath].instantiate()
 	sceneCache[scenePath] = load(scenePath)
-	return sceneCache[scenePath].instance()
+	return sceneCache[scenePath].instantiate()
 
 
 func registerLustAction(path: String):
@@ -1834,9 +1838,9 @@ func registerLustAction(path: String):
 		orgasmLustActions.append(itemObject.id)
 
 func registerLustActionFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1883,9 +1887,9 @@ func registerLootList(path: String):
 		lootListsAll.append(itemObject)
 	
 func registerLootListFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1914,11 +1918,11 @@ func getLootListsByCharacter(charID: String):
 	return lootListsByCharacter[charID]
 
 func preinitModulesHooks(folder: String):
-	var start = OS.get_ticks_usec()
+	var start = Time.get_ticks_usec()
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1934,19 +1938,19 @@ func preinitModulesHooks(folder: String):
 	else:
 		Log.printerr("An error occurred when trying to access the path "+folder)
 
-	var end = OS.get_ticks_usec()
+	var end = Time.get_ticks_usec()
 	var worker_time = (end-start)/1000000.0
 	Log.print("MODULES pre-initialion hooks run in: %s seconds" % [worker_time])
 
 func preinitModulesFolder(folder: String):
 	var progressBase = 1.0/totalStages
 	var progressStep = 2.0/totalStages
-	var start = OS.get_ticks_usec()
+	var start = Time.get_ticks_usec()
 	
 	var moduleFiles: Array = []
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -1962,14 +1966,14 @@ func preinitModulesFolder(folder: String):
 		for moduleFile in moduleFiles:
 			var progressValue = progressBase + (progressStep * loadedModuleCount / moduleCount)
 			emit_signal("loadingUpdate", progressValue, "Loading " + moduleFile[0])
-			yield(get_tree(), "idle_frame")
-			yield(get_tree(), "idle_frame")
+			await get_tree().idle_frame
+			await get_tree().idle_frame
 			preinitModule(moduleFile[1])
 			loadedModuleCount += 1
 	else:
 		Log.printerr("An error occurred when trying to access the path "+folder)
 
-	var end = OS.get_ticks_usec()
+	var end = Time.get_ticks_usec()
 	var worker_time = (end-start)/1000000.0
 	Log.print("MODULES pre-initialized in: %s seconds" % [worker_time])
 
@@ -2004,7 +2008,7 @@ func sortFightClubFighterFunc(a, b):
 
 func sortFightClubFighters():
 	for rank in fightClubFightersByRank:
-		fightClubFightersByRank[rank].sort_custom(self, "sortFightClubFighterFunc")
+		fightClubFightersByRank[rank].sort_custom(Callable(self, "sortFightClubFighterFunc"))
 
 
 func registerMapFloor(id: String, path: String):
@@ -2013,9 +2017,9 @@ func registerMapFloor(id: String, path: String):
 	mapFloors[id] = path
 
 func registerMapFloorFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -2040,9 +2044,9 @@ func registerImagePack(path: String):
 	imagePacks[imagepackObject.id] = imagepackObject
 
 func registerImagePackFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -2077,9 +2081,9 @@ func registerWorldEdit(path: String):
 		regularWorldEdits.append(worldEditObject)
 
 func registerWorldEditFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -2118,9 +2122,9 @@ func registerSexActivity(path: String):
 	sexActivitiesReferences[sexActivityObject.id] = sexActivityObject
 
 func registerSexActivitiesFolder(folder: String):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -2163,9 +2167,9 @@ func registerFetish(path: String):
 func getScriptsInFolder(folder: String):
 	var result = []
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -2184,9 +2188,9 @@ func getScriptsInFolder(folder: String):
 func getScriptsInSubFolders(folder: String):
 	var result = []
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -2207,9 +2211,9 @@ func getScriptsInSubFolders(folder: String):
 func getScriptsInFoldersRecursive(folder: String, ignoreBaseDir = false):
 	var result = []
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -2232,9 +2236,9 @@ func getDatapacksInFolder(folder: String):
 		return []
 	var result:Array = []
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -2529,7 +2533,7 @@ static func sortSpeechModifiersByPriority_sortFunc(a, b):
 	return false
 
 func sortSpeechModifiersByPriority():
-	speechModifiers.sort_custom(self, "sortSpeechModifiersByPriority_sortFunc")
+	speechModifiers.sort_custom(Callable(self, "sortSpeechModifiersByPriority_sortFunc"))
 
 
 
@@ -3220,7 +3224,7 @@ func getCombatAnim(_id:String):
 		return null
 
 func calculateCombatAnimLens():
-	var theAnimsScene:Spatial = load("res://Player/Player3D/DollSkeletonCombat.glb").instance()
+	var theAnimsScene:Node3D = load("res://Player/Player3D/DollSkeletonCombat.glb").instantiate()
 	add_child(theAnimsScene)
 	var theAnimPlayer:AnimationPlayer = theAnimsScene.get_child(0)
 	

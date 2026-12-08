@@ -1,20 +1,20 @@
-extends ImmediateGeometry
+extends ImmediateMesh
 class_name CurveRenderer
 
-export (NodePath) var anchorPath
-export (Vector3) var anchorOffset := Vector3(0,0,0)
-export (NodePath) var originPath 	#if unset, origin defaults to self
-export (Vector3) var originOffset := Vector3(0,0,0)
+@export var anchorPath: NodePath
+@export var anchorOffset := Vector3(0,0,0)
+@export var originPath: NodePath 	#if unset, origin defaults to self
+@export var originOffset := Vector3(0,0,0)
 
-export (float, 0.001, 10) var width := 1.0
-export (float, 0.1, 1) var flex := 0.5
-export (float, 0.1, 10) var sag_static := 1.0
-export (float, 0.1, 20) var expected_length := 5.0
-export (float, 0.1, 20) var max_sagging_length := 2.5
-export (float, 0.0, 1) var sag_from_length := 0.5
+@export var width := 1.0 # (float, 0.001, 10)
+@export var flex := 0.5 # (float, 0.1, 1)
+@export var sag_static := 1.0 # (float, 0.1, 10)
+@export var expected_length := 5.0 # (float, 0.1, 20)
+@export var max_sagging_length := 2.5 # (float, 0.1, 20)
+@export var sag_from_length := 0.5 # (float, 0.0, 1)
 
-var anchor: Spatial
-var origin: Spatial
+var anchor: Node3D
+var origin: Node3D
 var curve := Curve3D.new()
 
 # Called when the node enters the scene tree for the first time.
@@ -72,8 +72,8 @@ func _process(_delta):
 		var prev_point = points[i - 1]
 		var point = points[i]
 		var diff = (point - prev_point)
-		var tangent = diff.normalized()
-		var curve_normal = camera_normal.cross(tangent).normalized()
+		var orthogonal = diff.normalized()
+		var curve_normal = camera_normal.cross(orthogonal).normalized()
 		
 		var prev_pointTop = prev_point + (curve_normal * (width * 0.5))
 		var prev_pointBot = prev_point - (curve_normal * (width * 0.5))

@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name DatapackScene
 
 var id:String = "error"
@@ -137,12 +137,12 @@ func loadVar(_data, thekey, defaultValue = null):
 	return defaultValue
 
 func loadImageVar(_data, thekey):
-	var imageData = loadVar(_data, thekey, PoolByteArray())
+	var imageData = loadVar(_data, thekey, PackedByteArray())
 	if(imageData != null):
 		if(imageData is Image):
 			return imageData
-		elif(imageData is PoolByteArray):
-			if(imageData.empty()):
+		elif(imageData is PackedByteArray):
+			if(imageData.is_empty()):
 				return null
 			else:
 				var newIm = Image.new()

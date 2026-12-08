@@ -8,10 +8,10 @@ func _init():
 	eventWeight = 0.1
 
 func trySubEventStart(_event, _tag:String, _args:Array, _context:Dictionary) -> bool:
-	if(_args.empty()):
+	if(_args.is_empty()):
 		return false
 	var thePawns:Array = _args[0]
-	if(thePawns.empty()):
+	if(thePawns.is_empty()):
 		return false
 	involveCharID(C_EXTRA1, RNG.pick(thePawns).getCharID())
 	return true
@@ -102,11 +102,11 @@ func afterLostSex():
 	addContinue("endEvent")
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	data["isThreesome"] = isThreesome
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	isThreesome = SAVE.loadVar(_data, "isThreesome", false)

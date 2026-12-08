@@ -74,7 +74,7 @@ func getCustomAttribute(id):
 	if(id == BuffAttribute.OverstimulationThresholdAll):
 		return 100.0
 	
-	return .getCustomAttribute(id)
+	return super.getCustomAttribute(id)
 
 func tentaclesProcessTalk(_text:String) -> String:
 	var currentSlavery = GM.main.PS

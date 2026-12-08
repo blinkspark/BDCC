@@ -471,13 +471,13 @@ func _react_scene_end(_tag, _result):
 			addExperienceToPlayer(5)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["isVag"] = isVag
 
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	isVag = SAVE.loadVar(data, "isVag", false)

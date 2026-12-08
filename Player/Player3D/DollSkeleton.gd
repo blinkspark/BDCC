@@ -1,5 +1,5 @@
-extends Spatial
+extends Node3D
 class_name DollSkeleton
 
 func getSkeleton():
-	return $Doll3D/Skeleton
+	return $Doll3D/Skeleton3D

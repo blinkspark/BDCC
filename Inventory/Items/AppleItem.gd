@@ -49,7 +49,7 @@ func canCombine():
 func tryCombine(_otherItem):
 	if(isLegal != _otherItem.isLegal):
 		return false
-	return .tryCombine(_otherItem)
+	return super.tryCombine(_otherItem)
 
 func getTags():
 	if(isLegal):
@@ -60,14 +60,14 @@ func getItemCategory():
 	return ItemCategory.Medical
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["isLegal"] = isLegal
 	
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	isLegal = SAVE.loadVar(data, "isLegal", false)
 

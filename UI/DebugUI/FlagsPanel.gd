@@ -2,14 +2,14 @@ extends Control
 
 var flagPanelEntryScene = preload("res://UI/DebugUI/FlagPanelEntry.tscn")
 var flagPanelDividerScene = preload("res://UI/DebugUI/FlagPanelDivider.tscn")
-onready var flagEditWindow = $FlagEditWindow
-onready var filterEdit = $ScrollContainer/VBoxContainer/HBoxContainer/LineEdit
+@onready var flagEditWindow = $FlagEditWindow
+@onready var filterEdit = $ScrollContainer/VBoxContainer/HBoxContainer/LineEdit
 var flagMissionCompletedScene = preload("res://UI/DebugUI/FlagMissionCompletedEntry.tscn")
 var flagMissionDecisionScene = preload("res://UI/DebugUI/FlagMissionDecisionEntry.tscn")
 
-export var addGameFlags := true
-export var addDatapackFlags := false
-export var addMissionFlags := false
+@export var addGameFlags := true
+@export var addDatapackFlags := false
+@export var addMissionFlags := false
 
 func updateFlags():
 	var filterText = filterEdit.text.to_lower()
@@ -29,21 +29,21 @@ func updateFlags():
 			var flagType = flagData["type"]
 			var flagValue = GM.main.getFlag(flagID)
 			
-			var newflagpanelentry = flagPanelEntryScene.instance()
+			var newflagpanelentry = flagPanelEntryScene.instantiate()
 			$ScrollContainer/VBoxContainer/VBoxContainer.add_child(newflagpanelentry)
 			newflagpanelentry.setNameAndValue(flagID+" ("+str(FlagType.getVisibleName(flagType))+")", flagValue)
 			newflagpanelentry.flagKind = FlagType.Kind.GameFlag
 			newflagpanelentry.flagID = flagID
 			newflagpanelentry.flagValue = flagValue
 			newflagpanelentry.flagType = flagType
-			var _ok = newflagpanelentry.connect("changeFlagButton", self, "onFlagChangeButton")
+			var _ok = newflagpanelentry.connect("changeFlagButton", Callable(self, "onFlagChangeButton"))
 
 		var modules = GlobalRegistry.getModules()
 		for moduleID in modules:
 			var module:Module = modules[moduleID]
 			
 			var modflags = module.getFlagsCache() 
-			if(modflags.empty()):
+			if(modflags.is_empty()):
 				continue
 			addDivider(str(moduleID)+" MODULE FLAGS")
 			
@@ -56,7 +56,7 @@ func updateFlags():
 				var flagType = flagData["type"]
 				var flagValue = GM.main.getModuleFlag(moduleID, flagID)
 				
-				var newflagpanelentry = flagPanelEntryScene.instance()
+				var newflagpanelentry = flagPanelEntryScene.instantiate()
 				$ScrollContainer/VBoxContainer/VBoxContainer.add_child(newflagpanelentry)
 				newflagpanelentry.setNameAndValue(flagID+" ("+str(FlagType.getVisibleName(flagType))+")", flagValue)
 				newflagpanelentry.flagKind = FlagType.Kind.GameFlag
@@ -64,13 +64,13 @@ func updateFlags():
 				newflagpanelentry.flagValue = flagValue
 				newflagpanelentry.moduleID = moduleID
 				newflagpanelentry.flagType = flagType
-				var _ok = newflagpanelentry.connect("changeFlagButton", self, "onFlagChangeButton")
+				var _ok = newflagpanelentry.connect("changeFlagButton", Callable(self, "onFlagChangeButton"))
 	
 	if(addDatapackFlags):
 		var loadedDatapacks = GM.main.loadedDatapacks
 		for datapackID in loadedDatapacks:
 			var datapack = GlobalRegistry.getDatapack(datapackID)
-			if(datapack == null || datapack.flags.empty()):
+			if(datapack == null || datapack.flags.is_empty()):
 				continue
 			addDivider(str(datapackID)+" DATAPACK FLAGS")
 	
@@ -82,7 +82,7 @@ func updateFlags():
 				var flagType = flagData["type"]
 				var flagValue = GM.main.getDatapackFlag(datapackID, flagID)
 				
-				var newflagpanelentry = flagPanelEntryScene.instance()
+				var newflagpanelentry = flagPanelEntryScene.instantiate()
 				$ScrollContainer/VBoxContainer/VBoxContainer.add_child(newflagpanelentry)
 				newflagpanelentry.setNameAndValue(flagID+" ("+str(DatapackSceneVarType.getName(flagType))+")", flagValue)
 				newflagpanelentry.flagKind = FlagType.Kind.DatapackFlag
@@ -90,17 +90,17 @@ func updateFlags():
 				newflagpanelentry.flagValue = flagValue
 				newflagpanelentry.moduleID = datapackID
 				newflagpanelentry.flagType = DatapackSceneVarType.toFlagType(flagType)
-				var _ok = newflagpanelentry.connect("changeFlagButton", self, "onFlagChangeButton")
+				var _ok = newflagpanelentry.connect("changeFlagButton", Callable(self, "onFlagChangeButton"))
 	
 	if(addMissionFlags):
 		for theMissionID in GlobalRegistry.getMissions():
 			var theMission:MissionBase = GlobalRegistry.getMission(theMissionID)
 			addDivider(str(theMissionID)+" - "+str(theMission.getName()))
 			
-			var newCheckbox = flagMissionCompletedScene.instance()
+			var newCheckbox = flagMissionCompletedScene.instantiate()
 			$ScrollContainer/VBoxContainer/VBoxContainer.add_child(newCheckbox)
 			newCheckbox.setMission(theMissionID, GM.main.MS.isCompleted(theMissionID))
-			newCheckbox.connect("onCheckboxChanged", self, "onFlagMissionCompletedChanged")
+			newCheckbox.connect("onCheckboxChanged", Callable(self, "onFlagMissionCompletedChanged"))
 			
 #	decisions = {
 #		"helped": {
@@ -126,7 +126,7 @@ func updateFlags():
 				var flagValue = GM.main.MS.getSpecificFlag(theMissionID, flagID, null)
 				
 				if(!theDecisions.has(flagID)):
-					var newflagpanelentry = flagPanelEntryScene.instance()
+					var newflagpanelentry = flagPanelEntryScene.instantiate()
 					$ScrollContainer/VBoxContainer/VBoxContainer.add_child(newflagpanelentry)
 					newflagpanelentry.setNameAndValue(flagID+" ("+str(FlagType.getVisibleName(flagType))+")", flagValue)
 					newflagpanelentry.flagKind = FlagType.Kind.MissionFlag
@@ -134,12 +134,12 @@ func updateFlags():
 					newflagpanelentry.flagValue = flagValue
 					newflagpanelentry.moduleID = theMissionID
 					newflagpanelentry.flagType = flagType
-					var _ok = newflagpanelentry.connect("changeFlagButton", self, "onFlagChangeButton")
+					var _ok = newflagpanelentry.connect("changeFlagButton", Callable(self, "onFlagChangeButton"))
 				else:
-					var newMissionDecisionEntry = flagMissionDecisionScene.instance()
+					var newMissionDecisionEntry = flagMissionDecisionScene.instantiate()
 					$ScrollContainer/VBoxContainer/VBoxContainer.add_child(newMissionDecisionEntry)
 					newMissionDecisionEntry.setDecision(theMissionID, flagID, theDecisions[flagID], flagValue)
-					var _ok = newMissionDecisionEntry.connect("onDecisionSelect", self, "onDecisionChange")
+					var _ok = newMissionDecisionEntry.connect("onDecisionSelect", Callable(self, "onDecisionChange"))
 
 func onDecisionChange(_missionID:String, _decisionID:String, _value):
 	GM.main.MS.setDecisionSpecific(_missionID, _decisionID, _value)
@@ -153,7 +153,7 @@ func onFlagMissionCompletedChanged(_missionID:String, _completed:bool):
 		Log.print("Marking mission "+str(_missionID)+" as not completed")
 	
 func addDivider(text):
-	var flagPanelDividerObject = flagPanelDividerScene.instance()
+	var flagPanelDividerObject = flagPanelDividerScene.instantiate()
 	$ScrollContainer/VBoxContainer/VBoxContainer.add_child(flagPanelDividerObject)
 	flagPanelDividerObject.setText(text)
 

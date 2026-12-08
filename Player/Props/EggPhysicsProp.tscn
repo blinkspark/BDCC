@@ -8,27 +8,27 @@
 friction = 0.93
 bounce = 0.3
 
-[sub_resource type="SphereShape" id=5]
+[sub_resource type="SphereShape3D" id=5]
 radius = 0.27
 
-[sub_resource type="SphereShape" id=6]
+[sub_resource type="SphereShape3D" id=6]
 radius = 0.2
 
-[node name="EggPhysicsProp" type="RigidBody"]
+[node name="EggPhysicsProp" type="RigidBody3D"]
 physics_material_override = SubResource( 4 )
 axis_lock_linear_z = true
 script = ExtResource( 2 )
 
-[node name="CollisionShape" type="CollisionShape" parent="."]
-transform = Transform( 1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0 )
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D( 1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0 )
 shape = SubResource( 5 )
 
-[node name="CollisionShape2" type="CollisionShape" parent="."]
-transform = Transform( 1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.201518, 0 )
+[node name="CollisionShape2" type="CollisionShape3D" parent="."]
+transform = Transform3D( 1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.201518, 0 )
 shape = SubResource( 6 )
 
 [node name="TentacleEgg" parent="." instance=ExtResource( 1 )]
-transform = Transform( 0.266, 0, 0, 0, 0.266, 0, 0, 0, 0.266, 0, 0, 0 )
+transform = Transform3D( 0.266, 0, 0, 0, 0.266, 0, 0, 0, 0.266, 0, 0, 0 )
 
 [node name="TentacleEgg" parent="TentacleEgg" index="0"]
 material/0 = ExtResource( 4 )

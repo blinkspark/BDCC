@@ -56,13 +56,13 @@ func _init():
 	}
 	
 	pickedSkin="FerriSkin"
-	pickedSkinRColor=Color("ff739bc3")
-	pickedSkinGColor=Color("ffddcec9")
-	pickedSkinBColor=Color("ff000b6a")
+	pickedSkinRColor=Color("#739bc3ff")
+	pickedSkinGColor=Color("#ddcec9ff")
+	pickedSkinBColor=Color("#000b6aff")
 	npcSkinData={
-	"hair": {"r": Color("ffddcec9"),"g": Color("ff002cd0"),"b": Color("ffc1c2cc"),},
-	"ears": {"g": Color("ff44feff"),"b": Color("ff0539b5"),},
-	"horns": {"r": Color("ff041080"),"g": Color("ff041080"),"b": Color("ff041080"),},
+	"hair": {"r": Color("#ddcec9ff"),"g": Color("#002cd0ff"),"b": Color("#c1c2ccff"),},
+	"ears": {"g": Color("#44feffff"),"b": Color("#0539b5ff"),},
+	"horns": {"r": Color("#041080ff"),"g": Color("#041080ff"),"b": Color("#041080ff"),},
 	}
 	
 func interestVerbalReaction(interest):

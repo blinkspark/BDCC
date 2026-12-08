@@ -4,8 +4,8 @@ var id:String
 var loc
 var floorid
 
-onready var move_tween = $MoveTween
-onready var icon = $Icon
+@onready var move_tween = $MoveTween
+@onready var icon = $Icon
 
 func moveToPos(thePos:Vector2, _customOffset:bool = false, _theOffset:Vector2 = Vector2(0.0, 0.0)):
 	
@@ -14,7 +14,7 @@ func moveToPos(thePos:Vector2, _customOffset:bool = false, _theOffset:Vector2 = 
 			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
 	move_tween.start()
 
-func setTexture(theTexture:Texture):
+func setTexture(theTexture:Texture2D):
 	icon.texture = theTexture
 
 func setColor(theColor:Color):

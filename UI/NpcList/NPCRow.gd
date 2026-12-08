@@ -1,17 +1,17 @@
 extends PanelContainer
 
-onready var _npcNameLabel = $HBoxContainer/VBoxContainer/Name
-onready var relationship_name = $HBoxContainer/VBoxContainer/RelationshipName
-onready var _npcGenderLabel = $HBoxContainer/Gender
-onready var _npcPersonalityLabel = $HBoxContainer/Personality
-onready var _amountOfChildrenLabel = $HBoxContainer/Children
-onready var meetButton = $HBoxContainer/CenterContainer2/Meet
-onready var forgetButton = $HBoxContainer/CenterContainer/Forget
-onready var relationship = $HBoxContainer/Relationship
-onready var showNpcButton = $ShowNPC
+@onready var _npcNameLabel = $HBoxContainer/VBoxContainer/Name
+@onready var relationship_name = $HBoxContainer/VBoxContainer/RelationshipName
+@onready var _npcGenderLabel = $HBoxContainer/Gender
+@onready var _npcPersonalityLabel = $HBoxContainer/Personality
+@onready var _amountOfChildrenLabel = $HBoxContainer/Children
+@onready var meetButton = $HBoxContainer/CenterContainer2/Meet
+@onready var forgetButton = $HBoxContainer/CenterContainer/Forget
+@onready var relationship = $HBoxContainer/Relationship
+@onready var showNpcButton = $ShowNPC
 signal onForgetButtonPressed(npcID, name, node)
 signal onMeetButtonPressed(npcID, occupation)
-var _npcID setget setNpcID, getNpcID
+var _npcID : get = getNpcID, set = setNpcID
 var _npcOccupation: String
 var _npcSubbyStatRaw: float
 var _amountOfChildrenRaw: int
@@ -41,7 +41,7 @@ func setRelationShipData(newAff:float, newLust:float):
 func setSpecialRelationship(_name:String, _color:Color):
 	relationship_name.visible = true
 	relationship_name.text = "("+_name+")"
-	relationship_name["custom_colors/font_color"] = _color
+	relationship_name["theme_override_colors/font_color"] = _color
 
 func setNpcID(ID: String):
 	if(ID == ""):

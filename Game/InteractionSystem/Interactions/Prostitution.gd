@@ -35,7 +35,7 @@ func init_do(_id:String, _args:Dictionary, _context:Dictionary):
 		for charID in clientCooldowns:
 			ignoreList.append(charID)
 		var pawnIDs:Array = findProstitutionTargetsNearby(ignoreList)
-		if(!pawnIDs.empty()):
+		if(!pawnIDs.is_empty()):
 			var pawnID = RNG.pick(pawnIDs)
 			clientApproached = false
 			setClientToCharID(pawnID)
@@ -545,7 +545,7 @@ func setClientToCharID(charID:String) -> void:
 
 func processTime(_howMuch:int):
 	jobTime += _howMuch
-	if(clientCooldowns.empty() || _howMuch <= 0):
+	if(clientCooldowns.is_empty() || _howMuch <= 0):
 		return
 	var newClientCooldowns:Dictionary = {}
 	for charID in clientCooldowns:
@@ -558,17 +558,17 @@ func getActivityIconForRole(_role:String):
 	if(getPawnCount() == 1):
 		return RoomStuff.PawnActivity.Prostitution
 	else:
-		return .getActivityIconForRole(_role)
+		return super.getActivityIconForRole(_role)
 
 func getPreviewLineForRole(_role:String) -> String:
 	if(_role == "main"):
 		return "{main.name} is whoring {main.himself} out.."
 	if(_role == "client"):
 		return "{client.name} is being {main.name}'s client."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["jobTime"] = jobTime
 	data["minTime"] = minTime
@@ -583,7 +583,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	jobTime = SAVE.loadVar(_data, "jobTime", 0)
 	minTime = SAVE.loadVar(_data, "minTime", 0)

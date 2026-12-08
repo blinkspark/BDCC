@@ -66,7 +66,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(!hasSubIDsThatSatisfyConditions(_sexEngine, [COND_HasReachableAnus], 1, [_subInfo.getCharID()])):
 		return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func getTags(_indx:int) -> Array:
 	if(_indx == DOM_0):
@@ -405,7 +405,7 @@ func getOrgasmHandlePriority(_indx:int) -> int:
 	return 10
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["sub0Hole"] = sub0Hole
 	data["sub1Hole"] = sub1Hole
@@ -415,7 +415,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	sub0Hole = SAVE.loadVar(data, "sub0Hole", S_ANUS)
 	sub1Hole = SAVE.loadVar(data, "sub1Hole", S_ANUS)

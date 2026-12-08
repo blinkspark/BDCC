@@ -4,12 +4,12 @@ func _init():
 	id = "maleguard_canine"
 	
 	pickedSkin="ArconSkin"
-	pickedSkinRColor=Color("ff8f6052")
-	pickedSkinGColor=Color("ff432d26")
-	pickedSkinBColor=Color("ffd5bbb4")
+	pickedSkinRColor=Color("#8f6052ff")
+	pickedSkinGColor=Color("#432d26ff")
+	pickedSkinBColor=Color("#d5bbb4ff")
 	npcSkinData={
-	"hair": {"r": Color("ff9b3716"),"g": Color("ff22456f"),"b": Color("ff3056be"),},
-	"penis": {"g": Color("ffff0000"),"b": Color("ff8b0000"),},
+	"hair": {"r": Color("#9b3716ff"),"g": Color("#22456fff"),"b": Color("#3056beff"),},
+	"penis": {"g": Color("#ff0000ff"),"b": Color("#8b0000ff"),},
 	}
 	
 	npcArmor = {

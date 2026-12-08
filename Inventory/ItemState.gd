@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name ItemState
 
 var item: WeakRef
@@ -87,7 +87,7 @@ func getExtraDescription():
 	if(damageDescription != null && damageDescription != ""):
 		text.append("[i]"+damageDescription+"[/i]")
 	
-	return Util.join(text, "\n")
+	return text, "\n".join(Util)
 
 func getHidesParts(_character):
 	return null

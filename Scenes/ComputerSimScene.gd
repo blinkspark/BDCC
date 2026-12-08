@@ -38,7 +38,7 @@ func _run():
 		if(inputMode == "keyboard"):
 			say(">")
 			var textBox:LineEdit = addTextbox("textcommand")
-			var _ok = textBox.connect("text_entered", self, "onTextBoxEnterPressed")
+			var _ok = textBox.connect("text_submitted", Callable(self, "onTextBoxEnterPressed"))
 			addButtonAt(0, "SEND", "Send the command", "sendkeyboard")
 			addButtonAt(14, "COMMANDS", "Switch to the commands", "buttons")
 		
@@ -108,7 +108,7 @@ func getCurrentCommandString():
 		else:
 			result.append(currentCommand[_i][0])
 	
-	return Util.join(result, " ")
+	return result, " ".join(Util)
 
 func onTextBoxEnterPressed(_new_text:String):
 	GM.main.pickOption("sendkeyboard", [])
@@ -184,7 +184,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["computerID"] = computerID
 	data["computerData"] = computer.saveData()
@@ -194,7 +194,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	computerID = SAVE.loadVar(data, "computerID", "error")
 	computer = GlobalRegistry.createComputer(computerID)

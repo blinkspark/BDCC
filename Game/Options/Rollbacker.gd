@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name Rollbacker
 
 var rollbackStates:Array = []
@@ -47,7 +47,7 @@ func pushRollbackState():
 		if(saveThread.is_active()):
 			saveThread.wait_to_finish()
 		saveThread = Thread.new()
-		saveThread.start(self, "pushRollbackState_THREAD")
+		saveThread.start(Callable(self, "pushRollbackState_THREAD"))
 	else:
 		pushRollbackState_THREAD()
 	hasPointlessRollback = true
@@ -82,7 +82,7 @@ func rollback():
 		rollbackStates.pop_back()
 	needsExtraRollback = true
 	
-	if(rollbackStates.empty()):
+	if(rollbackStates.is_empty()):
 		Log.error("Something went wrong, rollbacker doesn't have a state to rollback to.")
 		return
 	

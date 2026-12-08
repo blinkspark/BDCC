@@ -32,12 +32,12 @@ func doAction(_id:String, _args:Dictionary):
 		completeGoal()
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["sa"] = stepsAmount
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	stepsAmount = SAVE.loadVar(_data, "sa", 1)

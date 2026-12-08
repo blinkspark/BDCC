@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Sex69
@@ -74,44 +74,44 @@ func playAnimation(animID, _args = {}):
 			doll2.setTemporaryState("mouth", "open")
 	
 	if(animID == "tease"):
-		state_machine.travel("Sex69Tease_1-loop")
-		state_machine2.travel("Sex69Tease_2-loop")
+		state_machine.travel("Sex69Tease_1")
+		state_machine2.travel("Sex69Tease_2")
 	if(animID == "FM"):
-		state_machine.travel("Sex69_1-loop")
-		state_machine2.travel("Sex69_2-loop")
+		state_machine.travel("Sex69_1")
+		state_machine2.travel("Sex69_2")
 	if(animID == "MF"):
-		state_machine.travel("Sex69MF_1-loop")
-		state_machine2.travel("Sex69MF_2-loop")
+		state_machine.travel("Sex69MF_1")
+		state_machine2.travel("Sex69MF_2")
 	if(animID == "FF"):
-		state_machine.travel("Sex69FF_1-loop")
-		state_machine2.travel("Sex69FF_2-loop")
+		state_machine.travel("Sex69FF_1")
+		state_machine2.travel("Sex69FF_2")
 	if(animID == "MM"):
-		state_machine.travel("Sex69MM_1-loop")
-		state_machine2.travel("Sex69MM_2-loop")
+		state_machine.travel("Sex69MM_1")
+		state_machine2.travel("Sex69MM_2")
 	if(animID == "FMfast"):
-		state_machine.travel("Sex69Fast_1-loop")
-		state_machine2.travel("Sex69Fast_2-loop")
+		state_machine.travel("Sex69Fast_1")
+		state_machine2.travel("Sex69Fast_2")
 	if(animID == "MFfast"):
-		state_machine.travel("Sex69MFFast_1-loop")
-		state_machine2.travel("Sex69MFFast_2-loop")
+		state_machine.travel("Sex69MFFast_1")
+		state_machine2.travel("Sex69MFFast_2")
 	if(animID == "FFfast"):
-		state_machine.travel("Sex69FFFast_1-loop")
-		state_machine2.travel("Sex69FFFast_2-loop")
+		state_machine.travel("Sex69FFFast_1")
+		state_machine2.travel("Sex69FFFast_2")
 	if(animID == "MMfast"):
-		state_machine.travel("Sex69MMFast_1-loop")
-		state_machine2.travel("Sex69MMFast_2-loop")
+		state_machine.travel("Sex69MMFast_1")
+		state_machine2.travel("Sex69MMFast_2")
 	if(animID == "FMinside"):
-		state_machine.travel("Sex69Inside_1-loop")
-		state_machine2.travel("Sex69Inside_2-loop")
+		state_machine.travel("Sex69Inside_1")
+		state_machine2.travel("Sex69Inside_2")
 	if(animID == "MFinside"):
-		state_machine.travel("Sex69MFInside_1-loop")
-		state_machine2.travel("Sex69MFInside_2-loop")
+		state_machine.travel("Sex69MFInside_1")
+		state_machine2.travel("Sex69MFInside_2")
 	if(animID == "FFinside"):
-		state_machine.travel("Sex69FFInside_1-loop")
-		state_machine2.travel("Sex69FFInside_2-loop")
+		state_machine.travel("Sex69FFInside_1")
+		state_machine2.travel("Sex69FFInside_2")
 	if(animID == "MMinside"):
-		state_machine.travel("Sex69MMInside_1-loop")
-		state_machine2.travel("Sex69MMInside_2-loop")
+		state_machine.travel("Sex69MMInside_1")
+		state_machine2.travel("Sex69MMInside_2")
 
 
 

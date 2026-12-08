@@ -9,14 +9,14 @@ func updateStats():
 	for statID in GlobalRegistry.getStats():
 		var theStat:StatBase = GlobalRegistry.getStat(statID)
 		
-		var newStatUI = singleStatUI.instance()
+		var newStatUI = singleStatUI.instantiate()
 		$VBoxContainer.add_child(newStatUI)
 		newStatUI.id = statID
 		newStatUI.setData({
 			name = theStat.getVisibleName(),
 			value = (statData[statID] if statData.has(statID) else 0),
 		})
-		newStatUI.connect("onValueChange", self, "onStatChanged")
+		newStatUI.connect("onValueChange", Callable(self, "onStatChanged"))
 
 func onStatChanged(id, value):
 	statData[id] = value

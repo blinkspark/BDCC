@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name CombatAnimPack
 
 # Easier to just define them here rather than add one file per animation

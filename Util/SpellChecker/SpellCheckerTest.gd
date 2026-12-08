@@ -1,10 +1,10 @@
 extends Control
 
 var SPELLCHECK_URL = 'https://orthographe.reverso.net/api/v1/Spelling'
-onready var http_request = $HTTPRequest
-onready var mistake_item_list = $VBoxContainer/HBoxContainer/VBoxContainer/MistakeItemList
-onready var rich_text_label = $VBoxContainer/HBoxContainer/VBoxContainer/RichTextLabel
-onready var text_edit = $VBoxContainer/HBoxContainer/TextEdit
+@onready var http_request = $HTTPRequest
+@onready var mistake_item_list = $VBoxContainer/HBoxContainer/VBoxContainer/MistakeItemList
+@onready var rich_text_label = $VBoxContainer/HBoxContainer/VBoxContainer/RichTextLabel
+@onready var text_edit = $VBoxContainer/HBoxContainer/TextEdit
 
 var spellErrors = []
 var selectedErrorIndex:int = -1
@@ -32,7 +32,7 @@ func startSpellCheck(theText:String):
 		text = theText,
 	}
 	
-	http_request.request(SPELLCHECK_URL, ["Content-Type: application/json"], true, HTTPClient.METHOD_POST, JSON.print(data))
+	http_request.request(SPELLCHECK_URL, ["Content-Type: application/json"], true, HTTPClient.METHOD_POST, JSON.stringify(data))
 	
 
 func _ready():
@@ -74,7 +74,9 @@ func updateSelectedSpellError():
 	
 func _on_HTTPRequest_request_completed(_result, _response_code, _headers, _body):
 	spellErrors = []
-	var jsonResult = (JSON.parse(_body.get_string_from_utf8()))
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(_body.get_string_from_utf8()))
+	var jsonResult = (test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr(jsonResult)
 		updateSpellErrorsList()
@@ -167,7 +169,7 @@ func _on_ApplyButton_pressed():
 	doFixError()
 
 func _on_FixAllButton_pressed():
-	while(!spellErrors.empty()):
+	while(!spellErrors.is_empty()):
 		selectedErrorIndex = 0
 		doFixError()
 

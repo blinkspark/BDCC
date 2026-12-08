@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name NpcOwnerBase
 
 var id:String = "error"
@@ -191,7 +191,7 @@ func getBigDescription() -> String:
 		theTexts.append_array(getQuestProgressArray())
 	
 
-	return Util.join(theTexts, "\n")
+	return theTexts, "\n".join(Util)
 
 func addMessage(_text:String):
 	GM.main.addMessage(_text)
@@ -307,7 +307,7 @@ func generateTasks(howManyTasks:int = 2, difficultyMin:float = 1.0, difficultyMa
 		
 		theTask.generateFor(theChar, _isSlaveLevelup, RNG.randf_rangeX2(difficultyMin, difficultyMax))
 		tasks.append(theTask)
-		var _ok = theTask.connect("onTaskCompleted", self, "onSlutTaskCompleted")
+		var _ok = theTask.connect("onTaskCompleted", Callable(self, "onSlutTaskCompleted"))
 		howManyTasks -= 1
 
 func generateOwnerTasks(howManyTasks:int = 2, difficultyMin:float = 1.0, difficultyMax:float = 2.0, taskPool:String = NpcTaskPool.Normal):
@@ -340,7 +340,7 @@ func generateOwnerTasks(howManyTasks:int = 2, difficultyMin:float = 1.0, difficu
 		
 		theTask.generateFor(theChar, _isSlaveLevelup, RNG.randf_rangeX2(difficultyMin, difficultyMax))
 		ownerTasks.append(theTask)
-		var _ok = theTask.connect("onTaskCompleted", self, "onOwnerTaskCompleted")
+		var _ok = theTask.connect("onTaskCompleted", Callable(self, "onOwnerTaskCompleted"))
 		howManyTasks -= 1
 
 func isEverythingCompleted() -> bool:
@@ -421,7 +421,7 @@ func getQuestProgressArray() -> Array:
 	return result
 		
 func getQuestProgressText() -> String:
-	return Util.join(getQuestProgressArray(), "\n")
+	return getQuestProgressArray(.join(Util), "\n")
 
 func getOwnerQuestProgressArray() -> Array:
 	var theChar = getOwner()
@@ -439,13 +439,13 @@ func getOwnerQuestProgressArray() -> Array:
 	return result
 		
 func getOwnerQuestProgressText() -> String:
-	return Util.join(getOwnerQuestProgressArray(), "\n")
+	return getOwnerQuestProgressArray(.join(Util), "\n")
 
 func hasGivenPCTasks() -> bool:
-	return !tasks.empty()
+	return !tasks.is_empty()
 
 func hasGivenPCOwnerTasks() -> bool:
-	return !ownerTasks.empty()
+	return !ownerTasks.is_empty()
 
 func hasGivenPCAnyTasks() -> bool:
 	return hasGivenPCTasks() || hasGivenPCOwnerTasks()
@@ -478,7 +478,7 @@ func getOwnerInfo() -> Array:
 	return result
 
 func getOwnerInfoString() -> String:
-	return Util.join(getOwnerInfo(), "\n")
+	return getOwnerInfo(.join(Util), "\n")
 
 func didInteractWithToday() -> bool:
 	return interactedToday
@@ -702,7 +702,7 @@ func loadData(_data:Dictionary):
 		if(taskObj == null):
 			continue
 		taskObj.loadData(SAVE.loadVar(taskData, "data", {}))
-		var _ok = taskObj.connect("onTaskCompleted", self, "onSlutTaskCompleted")
+		var _ok = taskObj.connect("onTaskCompleted", Callable(self, "onSlutTaskCompleted"))
 		tasks.append(taskObj)
 	
 	ownerTasks.clear()
@@ -713,5 +713,5 @@ func loadData(_data:Dictionary):
 		if(taskObj == null):
 			continue
 		taskObj.loadData(SAVE.loadVar(taskData, "data", {}))
-		var _ok = taskObj.connect("onTaskCompleted", self, "onOwnerTaskCompleted")
+		var _ok = taskObj.connect("onTaskCompleted", Callable(self, "onOwnerTaskCompleted"))
 		ownerTasks.append(taskObj)

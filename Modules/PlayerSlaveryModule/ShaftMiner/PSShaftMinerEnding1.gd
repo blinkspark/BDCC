@@ -76,7 +76,7 @@ func _run():
 
 		saynn("He gives you all a final nod.. before spitting onto the ground and turning around.")
 
-		saynn("[say=psricky]Light up everyone who tries to follow us, boys. Time to leave.[/say]")
+		saynn("[say=psricky]Light3D up everyone who tries to follow us, boys. Time to leave.[/say]")
 
 		saynn("Panic erupts. A handful of braver.. or more desperate.. slaves rush after the goons, pickaxes in hand.")
 

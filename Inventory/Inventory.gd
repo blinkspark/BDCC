@@ -9,7 +9,7 @@ signal equipped_items_changed
 func _ready():
 	name = "Inventory"
 
-func addItem(item: Reference):
+func addItem(item: RefCounted):
 	if(item.currentInventory != null):
 		assert(false)
 	
@@ -34,7 +34,7 @@ func forceEquipItemID(itemID:String):
 	var newItem = GlobalRegistry.createItem(itemID)
 	if(newItem == null):
 		return false
-	if(newItem.getClothingSlotSafe().empty()):
+	if(newItem.getClothingSlotSafe().is_empty()):
 		return false
 	return forceEquipStoreOtherUnlessRestraint(newItem)
 
@@ -609,7 +609,7 @@ func forceRestraintsWithTag(tag, amount:int = 1) -> Array:
 		var potentialItem = GlobalRegistry.getItemRef(itemID)
 		
 		var slot:String = potentialItem.getClothingSlotSafe()
-		if(slot.empty() || !canEquipSlot(slot)):
+		if(slot.is_empty() || !canEquipSlot(slot)):
 			continue
 		
 		if(hasSlotEquipped(slot)):
@@ -634,7 +634,7 @@ func forceRestraintsList(_itemIDs:Array, maxAmount:int=-1) -> Array:
 		var potentialItem = GlobalRegistry.getItemRef(itemID)
 		
 		var slot:String = potentialItem.getClothingSlotSafe()
-		if(slot.empty() || !canEquipSlot(slot)):
+		if(slot.is_empty() || !canEquipSlot(slot)):
 			continue
 		
 		if(hasSlotEquipped(slot)):
@@ -673,7 +673,7 @@ func getRestraintsThatCanBeForcedDuringSex(tag):
 		var potentialItem = GlobalRegistry.getItemRef(itemID)
 		
 		var slot:String = potentialItem.getClothingSlotSafe()
-		if(slot.empty() || !canEquipSlot(slot)):
+		if(slot.is_empty() || !canEquipSlot(slot)):
 			continue
 
 		if(hasSlotEquipped(slot)):
@@ -683,7 +683,7 @@ func getRestraintsThatCanBeForcedDuringSex(tag):
 		
 		var bodypartSlot:String = potentialItem.getRequiredBodypartSafe()
 		var coversItem = getFirstItemThatCoversBodypart(bodypartSlot)
-		if(!bodypartSlot.empty() && coversItem != null):
+		if(!bodypartSlot.is_empty() && coversItem != null):
 			if(coversItem.isRestraint() || coversItem.isImportant()):
 				continue
 		

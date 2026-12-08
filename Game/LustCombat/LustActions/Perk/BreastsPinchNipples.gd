@@ -29,7 +29,7 @@ func canDo(_lustState: LustCombatState, _args):
 	if(!pc.canBeMilked()):
 		return [false, "You need to be lactating to do this"]
 	
-	return .canDo(_lustState, _args)
+	return super.canDo(_lustState, _args)
 
 func getVisibleName(_lustState: LustCombatState, _args):
 	return "Pinch nipples"

@@ -4,8 +4,8 @@ func _init():
 	visibleName = "flared penis"
 	id = "equinepenis"
 	lengthCM = 22
-	pickedGColor = Color.red
-	pickedBColor = Color.darkred
+	pickedGColor = Color.RED
+	pickedBColor = Color.DARK_RED
 
 func getCompatibleSpecies():
 	return [Species.Any]

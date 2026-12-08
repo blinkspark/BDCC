@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name StatusEffectBase
 
 var id = "badstatuseffect"
@@ -20,10 +20,10 @@ const IconColorPurple = Color("#A001A0")
 const IconColorBrightPurple = Color("#FF02FF")
 const IconColorDarkPurple = Color("#A001A0")
 const IconColorBlue = Color(0.207843, 0.227451, 0.556863)
-const IconColorWhite = Color.white
-const IconColorGray = Color.gray
-const IconColorYellow = Color.yellow
-const IconColorCyan = Color.cyan
+const IconColorWhite = Color.WHITE
+const IconColorGray = Color.GRAY
+const IconColorYellow = Color.YELLOW
+const IconColorCyan = Color.CYAN
 
 func _init():
 	pass
@@ -148,6 +148,6 @@ func contextGetEnemyID(_context:Dictionary) -> String:
 
 func contextGetEnemy(_context:Dictionary):
 	var theEnemyID:String = contextGetEnemyID(_context)
-	if(theEnemyID.empty()):
+	if(theEnemyID.is_empty()):
 		return null
 	return GlobalRegistry.getCharacter(theEnemyID)

@@ -64,7 +64,7 @@ static func getDescription(triggerType):
 		return "Will execute code when you enter any room on the specified floor"
 	
 	if(triggerType == TalkingToDynamicNPC):
-		return "Will execute code when you run into this dynamic npc during any encounter (that encounter will be cancelled) OR if you Meet them through the encounters menu. ONLY supports REACT execute type"
+		return "Will execute code when you run into this dynamic npc during any encounter (that encounter will be canceled) OR if you Meet them through the encounters menu. ONLY supports REACT execute type"
 	if(triggerType == MeetDynamicNPC):
 		return "Will execute code when you Meet them through the encounters menu (Has higher priority than TalkingToDynamicNPC too). ONLY supports REACT execute type"
 	if(triggerType == TalkingToNPC):

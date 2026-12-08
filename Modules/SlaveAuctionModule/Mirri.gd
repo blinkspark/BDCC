@@ -4,13 +4,13 @@ func _init():
 	id = "mirri"
 	
 	pickedSkin="FurGirl"
-	pickedSkinRColor=Color("ffb67d70")
-	pickedSkinGColor=Color("ffbb5466")
-	pickedSkinBColor=Color("ff1f1f1f")
+	pickedSkinRColor=Color("#b67d70ff")
+	pickedSkinGColor=Color("#bb5466ff")
+	pickedSkinBColor=Color("#1f1f1fff")
 	npcSkinData={
-	"hair": {"r": Color("ff900c0a"),"g": Color("ff830200"),"b": Color("ff2c2a2a"),},
-	"ears": {"r": Color("ff891917"),"g": Color("ffcca2a2"),"b": Color("fff3e9e9"),},
-	"tail": {"r": Color("ff891917"),"g": Color("ff790402"),"b": Color("ff891917"),},
+	"hair": {"r": Color("#900c0aff"),"g": Color("#830200ff"),"b": Color("#2c2a2aff"),},
+	"ears": {"r": Color("#891917ff"),"g": Color("#cca2a2ff"),"b": Color("#f3e9e9ff"),},
+	"tail": {"r": Color("#891917ff"),"g": Color("#790402ff"),"b": Color("#891917ff"),},
 	}
 	
 	npcLevel = 25

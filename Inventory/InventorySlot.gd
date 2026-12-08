@@ -49,7 +49,7 @@ const DEFAULT_SLOTS_NO_UNDRESS_SEXENGINE:Dictionary = {
 }
 
 static func getAll() -> Array:
-	if(GlobalRegistry.cachedInventorySlotsList.empty()):
+	if(GlobalRegistry.cachedInventorySlotsList.is_empty()):
 		Log.printerr("InventorySlot.getAll() got called before the cached list got populated with values!")
 		return DEFAULT_SLOTS # Fallback
 
@@ -66,14 +66,14 @@ static func getVisibleName(slot: String):
 	return s.getVisibleName() if s else "Error"
 
 static func getUndressChains() -> Dictionary:
-	if(GlobalRegistry.inventorySlots.empty()):
+	if(GlobalRegistry.inventorySlots.is_empty()):
 		return DEFAULT_UNDRESS_CHAINS
 	var theChains:Dictionary = DEFAULT_UNDRESS_CHAINS.duplicate()
 	
 	for theSlotID in GlobalRegistry.inventorySlots:
 		var theSlot = GlobalRegistry.inventorySlots[theSlotID]
 		var theChain:Array = theSlot.getUndressChain()
-		if(theChain.empty()):
+		if(theChain.is_empty()):
 			continue
 		theChains[theSlotID] = theChain
 	

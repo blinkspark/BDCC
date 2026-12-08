@@ -27,7 +27,7 @@ func start():
 		var theChance:float = 100.0 if pickedSexLimits.size() == 1 else NpcOwnerSexLimits.getAgreeChance(theLimitID, theOwner)
 		var theLimitEntry:Dictionary = NpcOwnerSexLimits.LIMITS[theLimitID]
 		theList.append(theLimitEntry["name"]+": "+theLimitEntry["desc"]+" (Agree chance: "+str(Util.roundF(theChance, 1))+"%)")
-	saynn(Util.join(theList, "\n"))
+	theList, "\n".join(saynn(Util))
 	
 	addButton("CONFIRM", "Confirm your list of limits", "confirm")
 	
@@ -58,7 +58,7 @@ func start_do(_id:String, _args:Array):
 		else:
 			pickedSexLimits.append(theLimitID)
 	if(_id == "confirm"):
-		if(pickedSexLimits.empty()):
+		if(pickedSexLimits.is_empty()):
 			endEvent()
 			return
 		
@@ -85,12 +85,12 @@ func ownerAgreeLimits():
 			theList.append("[color=#00CC00]"+theLimitEntry["name"]+": "+theLimitEntry["desc"]+"[/color] (Agrees)")
 		else:
 			theList.append("[color=red]"+theLimitEntry["name"]+": "+theLimitEntry["desc"]+"[/color] (Nope)")
-	saynn(Util.join(theList, "\n"))
+	theList, "\n".join(saynn(Util))
 	
 	addContinue("endEvent")
 	
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	
 	data["pickedSexLimits"] = pickedSexLimits
 	data["didIntro"] = didIntro
@@ -98,7 +98,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	pickedSexLimits = SAVE.loadVar(_data, "pickedSexLimits", [])
 	didIntro = SAVE.loadVar(_data, "didIntro", false)

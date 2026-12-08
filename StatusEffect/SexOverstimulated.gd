@@ -37,7 +37,7 @@ func getEffectDesc():
 		if(zone.isVisiblyOverstimulated()):
 			texts.append(zone.getNameIs()+" overstimulated ("+str(Util.roundF(zone.getOverstimulation()*100.0, 1))+"%)")
 	
-	return Util.join(texts, "\n")+"\n\nOverstimulated zones will lose sensitivity when stimulated further!"
+	return texts, "\n".join(Util)+"\n\nOverstimulated zones will lose sensitivity when stimulated further!"
 
 func getEffectImage():
 	return "res://Images/StatusEffects/light-thorny-triskelion.png"

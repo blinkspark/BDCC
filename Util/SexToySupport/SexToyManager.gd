@@ -60,7 +60,7 @@ func loadBackendByFolderName(_folder:String):
 	var theScene:PackedScene = load(_theScenePath)
 	if(!theScene):
 		return
-	addBackend(theScene.instance())
+	addBackend(theScene.instantiate())
 
 func _process(_delta:float):
 	if(!enabled):
@@ -193,15 +193,17 @@ func sendTrigger(_triggerID:int, _args:Array = []):
 	gameplay.sendTrigger(_triggerID, _args)
 
 func saveToFile():
-	Util.writeFile(TOY_SETTINGS_FILE, JSON.print(saveData(), "\t", true))
+	Util.writeFile(TOY_SETTINGS_FILE, JSON.stringify(saveData(), "\t", true))
 
 func loadFromFile():
 	var theStr := Util.readFile(TOY_SETTINGS_FILE)
-	if(theStr.empty()):
+	if(theStr.is_empty()):
 		gameplay.loadData(DEFAULT_GAMEPLAY_CONFIG) # Give the player a default gameplay config on the first load
 		return
 		
-	var jsonResult := JSON.parse(theStr)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(theStr)
+	var jsonResult := test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr("SexToyManager: Error while loading the options file, the file is not a valid json")
 		return

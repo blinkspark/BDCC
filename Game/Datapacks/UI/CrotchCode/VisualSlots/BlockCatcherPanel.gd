@@ -11,17 +11,17 @@ var extraMode = 0
 
 var bigTextEditWindowScene = preload("res://Game/Datapacks/UI/CrotchCode/VisualSlots/CrotchBigTextEditWindow.tscn")
 var currentBigWindow
-onready var map_button = $MarginContainer/MapButton
-onready var advanced_picker_button = $MarginContainer/AdvancedPickerButton
-onready var flag_picker_button = $MarginContainer/FlagPickerButton
+@onready var map_button = $MarginContainer/MapButton
+@onready var advanced_picker_button = $MarginContainer/AdvancedPickerButton
+@onready var flag_picker_button = $MarginContainer/FlagPickerButton
 
 var dropIndex = -1
 
-func can_drop_data(_position, _data):
+func _can_drop_data(_position, _data):
 	#setIsHighlighted(true)
 	return true
 
-func drop_data(_position, _data):
+func _drop_data(_position, _data):
 	emit_signal("onBlockDraggedOnto", _data, dropIndex)
 
 func setIsHighlighted(isHigh):
@@ -61,8 +61,8 @@ func setSideLabelsType(theType):
 
 func setPlaceholder(thePlace):
 	$MarginContainer/LineEdit.placeholder_text = thePlace
-	$MarginContainer/SpinBox.hint_tooltip = thePlace
-	$MarginContainer/OptionButton.hint_tooltip = thePlace
+	$MarginContainer/SpinBox.tooltip_text = thePlace
+	$MarginContainer/OptionButton.tooltip_text = thePlace
 
 func setRawMode(theMode, newExtra=0):
 	rawMode = theMode
@@ -199,12 +199,12 @@ func _on_OpenFullButton_pressed():
 		currentBigWindow.queue_free()
 		currentBigWindow = null
 	
-	currentBigWindow = bigTextEditWindowScene.instance()
+	currentBigWindow = bigTextEditWindowScene.instantiate()
 	add_child(currentBigWindow)
 	
 	currentBigWindow.setText($MarginContainer/BigTextEdit/TextEdit.text)
-	currentBigWindow.connect("onCancel", self, "deleteBigWindow")
-	currentBigWindow.connect("onSave", self, "replaceTextWithBigText")
+	currentBigWindow.connect("onCancel", Callable(self, "deleteBigWindow"))
+	currentBigWindow.connect("onSave", Callable(self, "replaceTextWithBigText"))
 	currentBigWindow.popup_centered()
 
 func replaceTextWithBigText(_window, text):
@@ -223,11 +223,11 @@ func deleteBigWindow(_window):
 
 var mapLockerPickerWindowScene = preload("res://Game/Datapacks/UI/CrotchCode/UI/MapLocPickerWindow.tscn")
 func _on_MapButton_pressed():
-	var newWindow = mapLockerPickerWindowScene.instance()
+	var newWindow = mapLockerPickerWindowScene.instantiate()
 	add_child(newWindow)
 	newWindow.setSelectedCell(str(rawValue))
-	newWindow.connect("onCancelPressed", self, "onMapButtonClosed")
-	newWindow.connect("onCellSelected", self, "onMapButtonCellSelected")
+	newWindow.connect("onCancelPressed", Callable(self, "onMapButtonClosed"))
+	newWindow.connect("onCellSelected", Callable(self, "onMapButtonCellSelected"))
 	
 	newWindow.popup_centered()
 
@@ -242,14 +242,14 @@ func onMapButtonCellSelected(window, cell):
 
 var advPickerScene = preload("res://Game/Datapacks/UI/CrotchCode/UI/AdvancedPickingWindow.tscn")
 func _on_AdvancedPickerButton_pressed():
-	var newWindow = advPickerScene.instance()
+	var newWindow = advPickerScene.instantiate()
 	add_child(newWindow)
 	newWindow.setData({
 		value = rawValue,
 		values = rawPossibleValues,
 	})
-	newWindow.connect("onCancel", self, "onMapButtonClosed")
-	newWindow.connect("onConfirm", self, "onAdvPickerConfirmPressed")
+	newWindow.connect("onCancel", Callable(self, "onMapButtonClosed"))
+	newWindow.connect("onConfirm", Callable(self, "onAdvPickerConfirmPressed"))
 	newWindow.popup_centered()
 
 func onAdvPickerConfirmPressed(window, value):
@@ -264,11 +264,11 @@ func onAdvPickerConfirmPressed(window, value):
 
 var flagPickerScene = preload("res://Game/Datapacks/UI/CrotchCode/UI/FlagPickerWindow.tscn")
 func _on_FlagPickerButton_pressed():
-	var newWindow = flagPickerScene.instance()
+	var newWindow = flagPickerScene.instantiate()
 	add_child(newWindow)
 	newWindow.setFlag(str(rawValue))
-	newWindow.connect("onCancelPressed", self, "onMapButtonClosed")
-	newWindow.connect("onFlagSelected", self, "onFlagSelected")
+	newWindow.connect("onCancelPressed", Callable(self, "onMapButtonClosed"))
+	newWindow.connect("onFlagSelected", Callable(self, "onFlagSelected"))
 	
 	newWindow.popup_centered()
 

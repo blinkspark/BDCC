@@ -2,30 +2,30 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/SexOverTable.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=474]
-animation = "SexOverTableFast_1-loop"
+animation = "SexOverTableFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=475]
-animation = "SexOverTableInside_1-loop"
+animation = "SexOverTableInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=476]
-animation = "SexOverTableLick_1-loop"
+animation = "SexOverTableLick_1"
 
 [sub_resource type="AnimationNodeAnimation" id=477]
-animation = "SexOverTableTease_1-loop"
+animation = "SexOverTableTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=478]
-animation = "SexOverTable_1-loop"
+animation = "SexOverTable_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=479]
 xfade_time = 0.5
@@ -62,8 +62,8 @@ states/SexOverTableTease_1-loop/node = SubResource( 477 )
 states/SexOverTableTease_1-loop/position = Vector2( 487, 66 )
 states/SexOverTable_1-loop/node = SubResource( 478 )
 states/SexOverTable_1-loop/position = Vector2( 388, 287 )
-transitions = [ "SexOverTableTease_1-loop", "SexOverTableInside_1-loop", SubResource( 479 ), "SexOverTableInside_1-loop", "SexOverTableTease_1-loop", SubResource( 480 ), "SexOverTableTease_1-loop", "SexOverTableLick_1-loop", SubResource( 481 ), "SexOverTableLick_1-loop", "SexOverTableTease_1-loop", SubResource( 482 ), "SexOverTableInside_1-loop", "SexOverTable_1-loop", SubResource( 483 ), "SexOverTable_1-loop", "SexOverTableInside_1-loop", SubResource( 484 ), "SexOverTable_1-loop", "SexOverTableFast_1-loop", SubResource( 485 ), "SexOverTableFast_1-loop", "SexOverTable_1-loop", SubResource( 486 ) ]
-start_node = "SexOverTableTease_1-loop"
+transitions = [ "SexOverTableTease_1", "SexOverTableInside_1", SubResource( 479 ), "SexOverTableInside_1", "SexOverTableTease_1", SubResource( 480 ), "SexOverTableTease_1", "SexOverTableLick_1", SubResource( 481 ), "SexOverTableLick_1", "SexOverTableTease_1", SubResource( 482 ), "SexOverTableInside_1", "SexOverTable_1", SubResource( 483 ), "SexOverTable_1", "SexOverTableInside_1", SubResource( 484 ), "SexOverTable_1", "SexOverTableFast_1", SubResource( 485 ), "SexOverTableFast_1", "SexOverTable_1", SubResource( 486 ) ]
+start_node = "SexOverTableTease_1"
 graph_offset = Vector2( 35, -6 )
 
 [sub_resource type="AnimationNodeBlendTree" id=488]
@@ -80,19 +80,19 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=491]
-animation = "SexOverTableFast_2-loop"
+animation = "SexOverTableFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=492]
-animation = "SexOverTableInside_2-loop"
+animation = "SexOverTableInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=493]
-animation = "SexOverTableLick_2-loop"
+animation = "SexOverTableLick_2"
 
 [sub_resource type="AnimationNodeAnimation" id=494]
-animation = "SexOverTableTease_2-loop"
+animation = "SexOverTableTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=495]
-animation = "SexOverTable_2-loop"
+animation = "SexOverTable_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=496]
 xfade_time = 0.5
@@ -129,8 +129,8 @@ states/SexOverTableTease_2-loop/node = SubResource( 494 )
 states/SexOverTableTease_2-loop/position = Vector2( 440, 64 )
 states/SexOverTable_2-loop/node = SubResource( 495 )
 states/SexOverTable_2-loop/position = Vector2( 293, 263 )
-transitions = [ "SexOverTableTease_2-loop", "SexOverTableInside_2-loop", SubResource( 496 ), "SexOverTableInside_2-loop", "SexOverTableTease_2-loop", SubResource( 497 ), "SexOverTableInside_2-loop", "SexOverTable_2-loop", SubResource( 498 ), "SexOverTable_2-loop", "SexOverTableInside_2-loop", SubResource( 499 ), "SexOverTable_2-loop", "SexOverTableFast_2-loop", SubResource( 500 ), "SexOverTableFast_2-loop", "SexOverTable_2-loop", SubResource( 501 ), "SexOverTableTease_2-loop", "SexOverTableLick_2-loop", SubResource( 502 ), "SexOverTableLick_2-loop", "SexOverTableTease_2-loop", SubResource( 503 ) ]
-start_node = "SexOverTableTease_2-loop"
+transitions = [ "SexOverTableTease_2", "SexOverTableInside_2", SubResource( 496 ), "SexOverTableInside_2", "SexOverTableTease_2", SubResource( 497 ), "SexOverTableInside_2", "SexOverTable_2", SubResource( 498 ), "SexOverTable_2", "SexOverTableInside_2", SubResource( 499 ), "SexOverTable_2", "SexOverTableFast_2", SubResource( 500 ), "SexOverTableFast_2", "SexOverTable_2", SubResource( 501 ), "SexOverTableTease_2", "SexOverTableLick_2", SubResource( 502 ), "SexOverTableLick_2", "SexOverTableTease_2", SubResource( 503 ) ]
+start_node = "SexOverTableTease_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=490]
 graph_offset = Vector2( -322.532, 74.6842 )
@@ -149,16 +149,16 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.69572, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.69572, -0.041567, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.696, -0.042, 0.01 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.696, -0.042, 0.01 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 488 )
@@ -173,14 +173,14 @@ parameters/CuffsBlend/blend_amount = 0
 parameters/StateMachine/playback = SubResource( 473 )
 
 [node name="Sprite3D2" type="Sprite3D" parent="." index="5"]
-transform = Transform( 0.322, 0, 0, 0, 1, 0, 0, 0, 1, -1.73492, 3.06913, 1.76575 )
+transform = Transform3D( 0.322, 0, 0, 0, 1, 0, 0, 0, 1, -1.73492, 3.06913, 1.76575 )
 modulate = Color( 0.34902, 0.34902, 0.34902, 1 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sprite3D3" type="Sprite3D" parent="." index="6"]
-transform = Transform( 0.049, 0, 0, 0, 8.518, 0, 0, 0, 1, -1.73492, 0.452077, -3.26151 )
+transform = Transform3D( 0.049, 0, 0, 0, 8.518, 0, 0, 0, 1, -1.73492, 0.452077, -3.26151 )
 modulate = Color( 0.34902, 0.34902, 0.34902, 1 )
 texture = ExtResource( 3 )
 region_enabled = true

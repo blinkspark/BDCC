@@ -11,7 +11,7 @@ dest_files=[ "res://.import/TentacleEgg.glb-2c971dff7c996aa03b95546cba1de723.scn
 
 [params]
 
-nodes/root_type="Spatial"
+nodes/root_type="Node3D"
 nodes/root_name="Scene Root"
 nodes/root_scale=1.0
 nodes/custom_script=""

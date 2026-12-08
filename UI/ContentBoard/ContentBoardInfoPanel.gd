@@ -2,15 +2,15 @@ extends PanelContainer
 
 var currentID:String = ""
 
-onready var name_label = $"%NameLabel"
-onready var desc_label = $"%DescLabel"
-onready var cond_label = $"%CondLabel"
-onready var progress_label = $"%ProgressLabel"
-onready var status_label = $"%StatusLabel"
-onready var conditions_container = $"%ConditionsContainer"
-onready var how_to_progress_container = $"%HowToProgressContainer"
-onready var kinks_label = $"%KinksLabel"
-onready var kinks_panel = $"%KinksPanel"
+@onready var name_label = $"%NameLabel"
+@onready var desc_label = $"%DescLabel"
+@onready var cond_label = $"%CondLabel"
+@onready var progress_label = $"%ProgressLabel"
+@onready var status_label = $"%StatusLabel"
+@onready var conditions_container = $"%ConditionsContainer"
+@onready var how_to_progress_container = $"%HowToProgressContainer"
+@onready var kinks_label = $"%KinksLabel"
+@onready var kinks_panel = $"%KinksPanel"
 
 signal onClose
 
@@ -32,16 +32,16 @@ func setEntry(_id:String):
 			return
 	
 	name_label.text = theBoardEntry.getName()
-	desc_label.bbcode_text = theBoardEntry.getDesc(true)
+	desc_label.text = theBoardEntry.getDesc(true)
 	
 	if(theBoardEntry.isCompleted()):
 		var theCompleteText:String = theBoardEntry.getCompletedDesc()
-		if(!theCompleteText.empty()):
-			desc_label.bbcode_text += "\n\n"+theCompleteText
+		if(!theCompleteText.is_empty()):
+			desc_label.text += "\n\n"+theCompleteText
 	
 	var theStatus:int = theBoardEntry.getStatus()
 	status_label.text = ContentBoardStatus.getText(theStatus)
-	status_label["custom_colors/font_color"] = ContentBoardStatus.getColor(theStatus)
+	status_label["theme_override_colors/font_color"] = ContentBoardStatus.getColor(theStatus)
 	
 	var theReqTexts:Array = []
 	var theReqs:Array = theBoardEntry.getStartConditions()
@@ -51,18 +51,18 @@ func setEntry(_id:String):
 		
 		theReqTexts.append("- [color=#"+ContentBoardCondition.getColor(theReqStatus).to_html(false)+"]"+theText+"[/color]")
 		
-	cond_label.bbcode_text = Util.join(theReqTexts, "\n")
+	cond_label.text = theReqTexts, "\n".join(Util)
 		
 	var _didStart:bool = theBoardEntry.isStarted()
 	#how_to_progress_container.visible = _didStart
 	if(_didStart):
-		progress_label.bbcode_text = theBoardEntry.getProgressText()
+		progress_label.text = theBoardEntry.getProgressText()
 	else:
-		progress_label.bbcode_text = "-- Find a way to start this content first! --"
+		progress_label.text = "-- Find a way to start this content first! --"
 	
 	var theKinks:Array = theBoardEntry.getKinks()
-	kinks_panel.visible = !theKinks.empty()
-	kinks_label.bbcode_text = Util.join(theKinks, "\n")
+	kinks_panel.visible = !theKinks.is_empty()
+	kinks_label.text = theKinks, "\n".join(Util)
 
 
 func _on_DescLabel_meta_clicked(meta):

@@ -119,8 +119,8 @@ func reactToCommandCage(_command: String, _args:Array, _commandStringRaw:String)
 			return \
 				"Status: locked\n"+\
 				"Days locked: "+str(GM.main.getDays() + 47)+"\n"+\
-				"Electromagnet lock strength: "+str(stepify(rand_range(3200, 3600),0.1))+" N\n"+\
-				"Battery charge: "+str(stepify(rand_range(1400, 1500),0.1))+" mAh\n"+\
+				"Electromagnet lock strength: "+str(snapped(randf_range(3200, 3600),0.1))+" N\n"+\
+				"Battery charge: "+str(snapped(randf_range(1400, 1500),0.1))+" mAh\n"+\
 				"Bioreactor: Operating\n"+\
 				"Last memory access at: "+lastMem+" by '[color=#EE88FF]"+lastCmdStored+"[/color]'\n"+\
 				"Memory dump (first page): \n[b][font=res://Fonts/smallconsolefont.tres]"+\
@@ -202,9 +202,9 @@ func reactToCommandCage(_command: String, _args:Array, _commandStringRaw:String)
 	return "Error, unknown command. Use 'help' to list all available commands"
 	
 func reactToCommandPlug(_command: String, _args:Array, _commandStringRaw:String):
-	if(_command == "get_speed"):
+	if(_command == "get_velocity"):
 		return "Invoking...\nReturn value: "+str(plugSpeed)
-	elif(_command == "set_speed"):
+	elif(_command == "set_velocity"):
 		var value = 0
 		if(_args.size() >= 1):
 			value = int(_args[0])
@@ -224,17 +224,17 @@ func reactToCommandPlug(_command: String, _args:Array, _commandStringRaw:String)
 				return "This command outputs all other commands and can also provide help for certain command by typing 'help <COMMAND>'."
 			elif(tolearn == "disconnect"):
 				return "This command disconnects you from the remote host."
-			elif(tolearn == "get_speed"):
+			elif(tolearn == "get_velocity"):
 				return "Returns current speed setting of the vibration motor."
-			elif(tolearn == "set_speed"):
-				return "Sets the current speed setting of the vibration motor. \nSyntax 'set_speed <value [0 - 100]>'"
+			elif(tolearn == "set_velocity"):
+				return "Sets the current speed setting of the vibration motor. \nSyntax 'set_velocity <value [0 - 100]>'"
 			else:
 				return "Couldn't find command '"+str(tolearn)+"'. To see all the available commands type 'help'."
 			
 		elif(_args.size() == 0):
 			learnCommand("help")
-			learnCommand("get_speed")
-			learnCommand("set_speed")
+			learnCommand("get_velocity")
+			learnCommand("set_velocity")
 			learnCommand("disconnect")
 			return "Available commands are: \ndisconnect\nget_speed\nset_speed\nhelp\nTo learn more about a command type 'help <COMMAND>'"
 		else:
@@ -252,8 +252,8 @@ var tutorialData = [
 	["help connect", "Now try to figure out how to use the connect command.", "Select 'help', then select 'connect' and press Send"],
 	["connect 4", "The viplug_m_default device will serve as an example device for this tutorial. Connect to it.", "Select 'connect', then switch to the numpad and select '4' before pressing Send"],
 	["help", "You connected to a device. Figure out what it can do.", "Select 'help' and press Send"],
-	["help get_speed", "Figure out what get_speed does.", "Select 'help', then select 'get_speed' and press Send"],
-	["get_speed", "Run the get_speed command.", "Select 'get_speed' and press Send"],
+	["help get_velocity", "Figure out what get_velocity does.", "Select 'help', then select 'get_velocity' and press Send"],
+	["get_velocity", "Run the get_velocity command.", "Select 'get_velocity' and press Send"],
 	["disconnect", "Nothing more to do here. When you're done experimenting, disconnect from this device.", "Select 'disconnect' and press Send"],
 	["*", "You've finished the tutorial. Good luck! Remember you can use the 'probe' command to find the right device.", "Use the 'probe' command again to find the right device."],
 ]
@@ -287,7 +287,7 @@ func progressTutorial():
 			shouldSpoilHint = true
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["connectedTo"] = connectedTo
 	data["plugSpeed"] = plugSpeed
@@ -298,7 +298,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	connectedTo = SAVE.loadVar(data, "connectedTo", "")
 	plugSpeed = SAVE.loadVar(data, "plugSpeed", 0)

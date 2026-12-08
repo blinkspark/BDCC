@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name SexVoice
 
 static func domReactToSubBodypart(_bodypart, _sexEngine, _domInfo, _subInfo) -> String:

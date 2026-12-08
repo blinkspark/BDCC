@@ -41,7 +41,7 @@ func saynn(text):
 
 func hasFlag(theVar:String, _codeblock = null):
 	if(GM.main == null):
-		return .hasFlag(theVar, _codeblock)
+		return super.hasFlag(theVar, _codeblock)
 	
 	if(!datapack.flags.has(theVar)):
 		return false
@@ -49,7 +49,7 @@ func hasFlag(theVar:String, _codeblock = null):
 
 func getFlag(theVar:String, defaultValue = null, _codeblock = null):
 	if(GM.main == null):
-		return .getFlag(theVar, defaultValue, _codeblock)
+		return super.getFlag(theVar, defaultValue, _codeblock)
 	
 	if(datapack.flags.has(theVar)):
 		return GM.main.getDatapackFlag(datapack.id, theVar, defaultValue)
@@ -58,7 +58,7 @@ func getFlag(theVar:String, defaultValue = null, _codeblock = null):
 
 func setFlag(theVar:String, newValue, _codeblock):
 	if(GM.main == null):
-		return .setFlag(theVar, newValue, _codeblock)
+		return super.setFlag(theVar, newValue, _codeblock)
 	
 	if(datapack.flags.has(theVar)):
 		var varType = datapack.flags[theVar]["type"]
@@ -77,7 +77,7 @@ func setFlag(theVar:String, newValue, _codeblock):
 	GM.main.setFlag(theVar, newValue)
 
 func throwError(_codeBlock, _errorText):
-	.throwError(_codeBlock, _errorText)
+	super.throwError(_codeBlock, _errorText)
 	
 	if(_codeBlock == null):
 		storedErrors.append("[CrotchScript Error] "+str(_errorText))
@@ -101,7 +101,7 @@ func run():
 		scene.addButton("End scene", "Force-end this scene", "endthescene")
 		
 	if(storedErrors.size() > 0):
-		saynn("[color=red]"+Util.join(storedErrors, "\n")+"[/color]")
+		saynn("[color=red]"+storedErrors, "\n".join(Util)+"[/color]")
 		storedErrors = []
 	runMode = false
 	
@@ -151,7 +151,7 @@ func getVar(theVar:String, defaultValue = null):
 	if(!vars.has(theVar)):
 		if(datapackScene.vars.has(theVar)):
 			return datapackScene.vars[theVar]["default"]
-	return .getVar(theVar, defaultValue)
+	return super.getVar(theVar, defaultValue)
 
 func hasVar(theVar:String):
 	return vars.has(theVar) || datapackScene.vars.has(theVar)
@@ -233,7 +233,7 @@ func processSayStatements(text:String):
 				result.append("[say="+str(splitData[0]).strip_edges()+"]"+str(splitData[1]).strip_edges()+"[/say]")
 		else:
 			result.append(line)
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 var simpleStringInterpolator:SimpleStringInterpolator = SimpleStringInterpolator.new()
 

@@ -7,7 +7,7 @@ var fallbackFluids:Fluids
 
 func _init():
 	id = "StraponAdvanced"
-	clothesColor = Color.white
+	clothesColor = Color.WHITE
 	fallbackFluids = Fluids.new()
 	fallbackFluids.setCapacity(0.0)
 
@@ -109,7 +109,7 @@ func canDye():
 	return false
 
 func getPenisBodypart():
-	if(penisID.empty()):
+	if(penisID.is_empty()):
 		fluids = fallbackFluids
 		return null
 	var theChar:BaseCharacter = GlobalRegistry.getCharacter(penisID)
@@ -165,12 +165,12 @@ func getTags():
 		]
 
 func saveData():
-	var theData:Dictionary = .saveData()
+	var theData:Dictionary = super.saveData()
 	theData["penisID"] = penisID
 	return theData
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	penisID = SAVE.loadVar(_data, "penisID", "")
 	penisID = ""

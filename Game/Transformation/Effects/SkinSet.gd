@@ -2,7 +2,7 @@ extends TFEffect
 
 var pickedSkin:String = ""
 var pickedColors:Array = []
-var interpolate:float = 1.0
+var sample:float = 1.0
 
 func _init():
 	id = "SkinSet"
@@ -12,16 +12,16 @@ func initArgs(_args:Array):
 	if(_args.size() > 1):
 		pickedColors = _args[1]
 	if(_args.size() > 2):
-		interpolate = _args[2]
+		sample = _args[2]
 
 func applyEffect(_data:Dictionary) -> Dictionary:
 	
 	if(pickedSkin != ""):
 		_data["pickedSkin"] = pickedSkin
-	if(!pickedColors.empty()):
-		_data["pickedSkinRColor"] = TFUtil.colorInterpolateStr(_data["pickedSkinRColor"], pickedColors[0], interpolate)
-		_data["pickedSkinGColor"] = TFUtil.colorInterpolateStr(_data["pickedSkinGColor"], pickedColors[1], interpolate)
-		_data["pickedSkinBColor"] = TFUtil.colorInterpolateStr(_data["pickedSkinBColor"], pickedColors[2], interpolate)
+	if(!pickedColors.is_empty()):
+		_data["pickedSkinRColor"] = TFUtil.colorInterpolateStr(_data["pickedSkinRColor"], pickedColors[0], sample)
+		_data["pickedSkinGColor"] = TFUtil.colorInterpolateStr(_data["pickedSkinGColor"], pickedColors[1], sample)
+		_data["pickedSkinBColor"] = TFUtil.colorInterpolateStr(_data["pickedSkinBColor"], pickedColors[2], sample)
 		var partsSkins:Dictionary = _data["partsSkins"] if _data.has("partsSkins") else {}
 		
 		var newPartsSkins:Dictionary = {}
@@ -38,9 +38,9 @@ func applyEffect(_data:Dictionary) -> Dictionary:
 	}
 	
 func saveData() -> Dictionary:
-	var data:Dictionary = .saveData()
+	var data:Dictionary = super.saveData()
 	
-	data["inter"] = interpolate
+	data["inter"] = sample
 	data["pickedSkin"] = pickedSkin
 	var pickedColorsStrs:Array = []
 	for color in pickedColors:
@@ -50,9 +50,9 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
-	interpolate = SAVE.loadVar(_data, "inter", 0.0)
+	sample = SAVE.loadVar(_data, "inter", 0.0)
 	pickedSkin = SAVE.loadVar(_data, "pickedSkin", "")
 	var pickedColorsStrs = SAVE.loadVar(_data, "pickedColors", [])
 	pickedColors = []

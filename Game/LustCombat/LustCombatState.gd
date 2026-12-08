@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name LustCombatState
 
 var character: WeakRef
@@ -83,14 +83,14 @@ static func myactionsorter(a, b):
 func getActionsSorted():
 	var actions:Array = getActions()
 	
-	actions.sort_custom(self, "myactionsorter")
+	actions.sort_custom(Callable(self, "myactionsorter"))
 	
 	return actions
 
 func getOrgasmActionsSorted():
 	var actions:Array = getOrgasmActions()
 	
-	actions.sort_custom(self, "myactionsorter")
+	actions.sort_custom(Callable(self, "myactionsorter"))
 	
 	return actions
 

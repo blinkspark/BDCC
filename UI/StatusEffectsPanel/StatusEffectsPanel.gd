@@ -6,15 +6,15 @@ var uiblockScene = preload("res://UI/StatusEffectsPanel/EffectUIBlock.tscn")
 var battleEffects = []
 var statusEffects = []
 
-export(bool) var showTooltipBelow = false
-onready var flexContainer = $FlexGridContainer
+@export var showTooltipBelow: bool = false
+@onready var flexContainer = $FlexGridContainer
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	clearStatusEffects()
 
 func addEffect(col, text, desc, texture = null, isWide = false):
-	var block = uiblockScene.instance()
+	var block = uiblockScene.instantiate()
 	block.setColor(col)
 	block.tooltipShouldBeWide = isWide
 #	if(type == EffectType.Green):
@@ -26,8 +26,8 @@ func addEffect(col, text, desc, texture = null, isWide = false):
 	if(texture):
 		block.setTexture(texture)
 	block.setNameAndDesc(text, desc)
-	block.connect("mouse_entered", self, "onBlockMouseEntered", [block])
-	block.connect("mouse_exited", self, "onBlockMouseExited", [block])
+	block.connect("mouse_entered", Callable(self, "onBlockMouseEntered").bind(block))
+	block.connect("mouse_exited", Callable(self, "onBlockMouseExited").bind(block))
 	
 	
 	flexContainer.add_child(block)

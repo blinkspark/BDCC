@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 var isPat = false
 
@@ -78,32 +78,32 @@ func playAnimation(animID, _args = {}):
 
 	isPat = false
 	if(animID == "grope"):
-		state_machine.travel("GropeFront_1-loop")
-		state_machine2.travel("GropeFront_2-loop")
+		state_machine.travel("GropeFront_1")
+		state_machine2.travel("GropeFront_2")
 	if(animID == "gropefast"):
-		state_machine.travel("GropeFrontFast_1-loop")
-		state_machine2.travel("GropeFrontFast_2-loop")
+		state_machine.travel("GropeFrontFast_1")
+		state_machine2.travel("GropeFrontFast_2")
 	if(animID == "stroke"):
 		state_machine.travel("GropeFront_1-loop 2")
-		state_machine2.travel("GropeFrontStroke_2-loop")
+		state_machine2.travel("GropeFrontStroke_2")
 	if(animID == "strokefast"):
 		state_machine.travel("GropeFrontFast_1-loop 2")
-		state_machine2.travel("GropeFrontStrokeFast_2-loop")
+		state_machine2.travel("GropeFrontStrokeFast_2")
 		
 	if(animID == "tease"):
-		state_machine.travel("GropeFrontTease_1-loop")
-		state_machine2.travel("GropeFrontTease_2-loop")
+		state_machine.travel("GropeFrontTease_1")
+		state_machine2.travel("GropeFrontTease_2")
 		isPat = true
 	if(animID == "pat"):
-		state_machine.travel("GropeFrontPat_1-loop")
-		state_machine2.travel("GropeFrontPat_2-loop")
+		state_machine.travel("GropeFrontPat_1")
+		state_machine2.travel("GropeFrontPat_2")
 		isPat = true
 	if(animID == "watchrub"):
-		state_machine.travel("GropeFrontSelfFem_1-loop")
-		state_machine2.travel("GropeFrontSelfWatch_2-loop")
+		state_machine.travel("GropeFrontSelfFem_1")
+		state_machine2.travel("GropeFrontSelfWatch_2")
 		isPat = true
 	if(animID == "watchstroke"):
-		state_machine.travel("GropeFrontSelfMale_1-loop")
+		state_machine.travel("GropeFrontSelfMale_1")
 		state_machine2.travel("GropeFrontSelfWatch_2-loop 2")
 		isPat = true
 
@@ -130,7 +130,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["onlyPC"] = {
 		type = "bool",

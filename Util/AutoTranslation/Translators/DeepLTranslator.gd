@@ -29,11 +29,13 @@ func _ready():
 	
 	req = HTTPRequest.new()
 	add_child(req)
-	var _ok = req.connect("request_completed", self, "_http_request_completed")
+	var _ok = req.connect("request_completed", Callable(self, "_http_request_completed"))
 
 
 func _http_request_completed(_result, _response_code, _headers, _body):
-	var jsonResult = (JSON.parse(_body.get_string_from_utf8()))
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(_body.get_string_from_utf8()))
+	var jsonResult = (test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		printerr(jsonResult)
 	else:
@@ -61,7 +63,7 @@ func translate(_targetLanguage, _inputText):
 	var targetLang = fixLang(_targetLanguage).to_upper()
 	var theText = _inputText
 	var iAmount = theText.count("i")
-	var unixMilli = OS.get_unix_time()*1000000
+	var unixMilli = Time.get_unix_time_from_system()*1000000
 	var timeStamp = unixMilli
 	if(iAmount > 0):
 		iAmount += 1
@@ -91,7 +93,7 @@ func translate(_targetLanguage, _inputText):
 		},
 		"id": randomid,
 	}
-	var jsonString:String = JSON.print(postData)
+	var jsonString:String = JSON.stringify(postData)
 	if((randomid + 5)%29 == 0 || (randomid + 3)%13 == 0):
 		jsonString = jsonString.replace("\"method\":\"", "\"method\" : \"")
 	else:
@@ -106,7 +108,7 @@ func translate(_targetLanguage, _inputText):
 		newreq.queue_free()
 		return theResult
 	
-	var theData = yield(newreq, "request_completed")
+	var theData = await newreq.request_completed
 	
 	if(theData == null || !(theData is Array) || theData.size() != 4):
 		theResult["error"] = true
@@ -124,7 +126,9 @@ func translate(_targetLanguage, _inputText):
 	var resultText:String = theData[3].get_string_from_utf8()
 	newreq.queue_free()
 	
-	var jsonResult = JSON.parse(resultText)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(resultText)
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"

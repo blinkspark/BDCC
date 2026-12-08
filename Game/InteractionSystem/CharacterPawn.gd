@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name CharacterPawn
 
 var location:String = "main_punishment_spot"
@@ -462,19 +462,19 @@ func getPawnColor() -> Color:
 			return customColor
 	
 	if(isLilac()):
-		return Color.purple
+		return Color.PURPLE
 	if(isGeneralInmate()):
-		return Color.orange
+		return Color.ORANGE
 	if(isHighSecInmate()):
-		return Color.red
+		return Color.RED
 	if(isGuard()):
-		return Color.blue
+		return Color.BLUE
 	if(isNurse()):
-		return Color.yellowgreen
+		return Color.YELLOW_GREEN
 	if(isEngineer()):
-		return Color.yellow
+		return Color.YELLOW
 	
-	return Color.pink
+	return Color.PINK
 
 func afterLostFight():
 	if(anger > 0.5):
@@ -711,7 +711,7 @@ func getPawnRelationshipTextAndColor() -> Array:
 	if(special):
 		return [special.getMapTag(), special.getCategoryColor()]
 	
-	return ["", Color.white]
+	return ["", Color.WHITE]
 
 func getSpecialRelationship() -> SpecialRelationshipBase:
 	return GM.main.RS.getSpecialRelationship(charID)

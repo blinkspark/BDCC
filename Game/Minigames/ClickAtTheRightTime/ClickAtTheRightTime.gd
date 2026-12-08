@@ -1,11 +1,11 @@
 extends Control
 
-onready var failArea = $GameScreen/Panel/FailZone
-onready var cursor = $GameScreen/Panel/Cursor
-onready var redZone = $GameScreen/Panel/Panel
-onready var orangeZone = $GameScreen/Panel/Panel2
-onready var goldenZone = $GameScreen/Panel/Panel3
-onready var button = $StartMenu/CenterContainer/VBoxContainer/Button
+@onready var failArea = $GameScreen/Panel/FailZone
+@onready var cursor = $GameScreen/Panel/Cursor
+@onready var redZone = $GameScreen/Panel/Panel
+@onready var orangeZone = $GameScreen/Panel/Panel2
+@onready var goldenZone = $GameScreen/Panel/Panel3
+@onready var button = $StartMenu/CenterContainer/VBoxContainer/Button
 
 var time = 0.0
 var cursorSpeed = 1.0
@@ -60,7 +60,7 @@ func generateFatalZone(_difficulty = 1.0):
 	
 	for _i in range(annoyingThingsAmount):
 		var rectangle = ColorRect.new()
-		rectangle.rect_size.y = redZone.rect_size.y
+		rectangle.size.y = redZone.size.y
 		rectangle.color = Color("5900bd")
 		
 		failArea.add_child(rectangle)
@@ -140,7 +140,7 @@ func _process(delta):
 
 		var flatStyle:StyleBoxFlat = $GameScreen/Panel.get_stylebox("panel")
 		if(isBlindFoldedVersion):
-			flatStyle.bg_color = Color.red
+			flatStyle.bg_color = Color.RED
 			
 			var score = getScore()
 			if(score >= 1000.0):
@@ -150,9 +150,9 @@ func _process(delta):
 			elif(score > 0.0):
 				flatStyle.bg_color = Color("990000").darkened(1.1 - score)
 			else:
-				flatStyle.bg_color = Color.black
+				flatStyle.bg_color = Color.BLACK
 		else:
-			flatStyle.bg_color = Color.black
+			flatStyle.bg_color = Color.BLACK
 	
 	if(Input.is_action_just_pressed("minigame_commit")):
 		if(!ingame):
@@ -277,10 +277,10 @@ func calcFinalScore():
 	return result
 
 func setStreakColor(theColor):
-	streakLabel.add_color_override("font_color", theColor)
+	streakLabel.add_theme_color_override("font_color", theColor)
 
 var tween
-onready var streakLabel = $GameScreen/StreakLabel
+@onready var streakLabel = $GameScreen/StreakLabel
 func _on_ClickAtTheRightTime_gui_input(event):
 	if(event is InputEventMouseButton):
 		if(event.pressed && !freeze):
@@ -302,14 +302,14 @@ func doCommitClick():
 				tween.kill()
 			tween = create_tween()
 			#tween.tween_method(self, "setStreakColor", Color.white, Color.red, 0.1)
-			tween.tween_method(self, "setStreakColor", Color.red, Color.white, 0.2)
+			tween.tween_method(Callable(self, "setStreakColor"), Color.RED, Color.WHITE, 0.2)
 			# reset pos
 			generateZone(difficulty)
 			return
 		
 	
 	freeze = true
-	yield(get_tree().create_timer(0.5), "timeout")
+	await get_tree().create_timer(0.5).timeout
 	freeze = false
 	#generateZone(RNG.randf_range(1.0, 10.0))
 	#setDifficulty(5)

@@ -8,11 +8,11 @@ animation = "PuppyArms-loop"
 
 [sub_resource type="AnimationNodeBlend2" id=194]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeBlend2" id=195]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Foot.L", "Doll3D/Skeleton:Foot.R", "Doll3D/Skeleton:LegDown.L", "Doll3D/Skeleton:LegDown.R" ]
+filters = [ "Doll3D/Skeleton3D:Foot.L", "Doll3D/Skeleton3D:Foot.R", "Doll3D/Skeleton3D:LegDown.L", "Doll3D/Skeleton3D:LegDown.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=196]
 animation = "PuppyBackToSit"

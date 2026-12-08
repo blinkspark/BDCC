@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name MissionSystem
 
 var current:String = ""
@@ -124,7 +124,7 @@ func didCompleteAllSideMissions() -> bool:
 	return false
 
 func isOnMission() -> bool:
-	if(!current.empty()):
+	if(!current.is_empty()):
 		return true
 	return false
 
@@ -134,10 +134,10 @@ func canStartAnyMission() -> bool:
 	return true
 
 func autoCompleteNextMainMission():
-	if(!current.empty()):
+	if(!current.is_empty()):
 		return
 	var theMainMissions:Array = GM.main.MS.getAllPossibleMainMissions()
-	if(theMainMissions.empty()):
+	if(theMainMissions.is_empty()):
 		return
 	var theMission = theMainMissions[0]
 	startMission(theMission.id, false, false)
@@ -146,7 +146,7 @@ func autoCompleteNextMainMission():
 	completeMission()
 
 func startMission(_id:String, _runScene:bool = true, _announceIt:bool = true, _replayMode:bool = false):
-	if(!current.empty()):
+	if(!current.is_empty()):
 		assert(false, "TRYING TO START A MISSION BUT WE'RE ALREADY ARE ON ONE!")
 		return
 	var theMission = GlobalRegistry.getMission(_id)
@@ -159,7 +159,7 @@ func startMission(_id:String, _runScene:bool = true, _announceIt:bool = true, _r
 	replayMode = _replayMode
 	
 	var theStartLoc:String = theMission.getStartLoc()
-	if(!theStartLoc.empty()):
+	if(!theStartLoc.is_empty()):
 		GM.pc.setLocation(theStartLoc)
 		GM.main.aimCameraAndSetLocName(theStartLoc)
 	theMission.onMissionStart()
@@ -181,7 +181,7 @@ func setMissionCompleteStatus(_missionID:String, _completed:bool):
 		completed.erase(_missionID)
 
 func canCancelCurrentMission() -> bool:
-	if(current.empty()):
+	if(current.is_empty()):
 		return false
 	var theMission = GlobalRegistry.getMission(current)
 	if(!theMission):
@@ -191,14 +191,14 @@ func canCancelCurrentMission() -> bool:
 	return true
 
 func restoreOldFlags():
-	if(oldFlags.empty()):
+	if(oldFlags.is_empty()):
 		flags.erase(current)
 	else:
 		flags[current] = oldFlags # Restore old flags
 	oldFlags = {}
 
 func cancelCurrentMission():
-	if(current.empty()):
+	if(current.is_empty()):
 		return
 	restoreOldFlags()
 	clearMissionMarkers()
@@ -278,19 +278,19 @@ func getSpecificFlag(_missionID:String, _flagID:String, _default = null):
 	return flags[_missionID][_flagID]
 
 func setFlag(_flagID:String, _value):
-	if(current.empty()):
+	if(current.is_empty()):
 		Log.printerr("TRYING TO SET A MISSION FLAG WHILE NOT ON A MISSION.")
 		return
 	setSpecificFlag(current, _flagID, _value)
 
 func getFlag(_flagID:String, _default = null):
-	if(current.empty()):
+	if(current.is_empty()):
 		Log.printerr("TRYING TO GET A MISSION FLAG WHILE NOT ON A MISSION.")
 		return _default
 	return getSpecificFlag(current, _flagID, _default)
 
 func setDecision(_flagID:String, _value):
-	if(current.empty()):
+	if(current.is_empty()):
 		Log.printerr("TRYING TO SET A MISSION DECISION WHILE NOT ON A MISSION.")
 		return
 	setDecisionSpecific(current, _flagID, _value)
@@ -328,7 +328,7 @@ func isDoingMission(_id:String) -> bool:
 	return current == _id
 
 func getMission():
-	if(current.empty()):
+	if(current.is_empty()):
 		return null
 	return GlobalRegistry.getMission(current)
 
@@ -398,7 +398,7 @@ func getDecisionsStrings(_missionID:String) -> Array:
 				theEffectsStrArray.append("Kait's Love +")
 			elif(theEffect == DECISION_EFFECT_KAIT_OBEDIENCE):
 				theEffectsStrArray.append("Kait's Obedience +")
-		result.append(theDecision["name"]+": "+theOutcome["text"]+("" if theEffectsStrArray.empty() else (" ("+Util.humanReadableList(theEffectsStrArray)+")")))
+		result.append(theDecision["name"]+": "+theOutcome["text"]+("" if theEffectsStrArray.is_empty() else (" ("+Util.humanReadableList(theEffectsStrArray)+")")))
 	return result
 	
 # Called from KaitModule
@@ -415,7 +415,7 @@ func setAvyLine(_text:String):
 	GM.main.setFlag("KaitModule.avyApproach", _text)
 
 func clearMissionMarkers():
-	if(!current.empty()):
+	if(!current.is_empty()):
 		setMissionMarkers([])
 
 func setMissionMarkers(_Ar:Array):
@@ -430,7 +430,7 @@ func internal_setMissionMarkers(_Ar:Array):
 	GM.world.setMissionRooms(_Ar)
 
 func setMissionMarker(_loc:String):
-	setMissionMarkers([_loc] if !_loc.empty() else [])
+	setMissionMarkers([_loc] if !_loc.is_empty() else [])
 
 func saveData() -> Dictionary:
 	return {

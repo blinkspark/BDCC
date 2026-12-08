@@ -2,45 +2,45 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/SexStealth.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=497]
-animation = "SexStealthFast_1-loop"
+animation = "SexStealthFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=498]
-animation = "SexStealthFast_1-loop"
+animation = "SexStealthFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=499]
-animation = "SexStealthInside_1-loop"
+animation = "SexStealthInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=500]
-animation = "SexStealthInside_1-loop"
+animation = "SexStealthInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=557]
-animation = "SexStealthRub_1-loop"
+animation = "SexStealthRub_1"
 
 [sub_resource type="AnimationNodeAnimation" id=558]
-animation = "SexStealthRub_1-loop"
+animation = "SexStealthRub_1"
 
 [sub_resource type="AnimationNodeAnimation" id=501]
-animation = "SexStealthTease_1-loop"
+animation = "SexStealthTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=502]
-animation = "SexStealthTease_1-loop"
+animation = "SexStealthTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=503]
-animation = "SexStealth_1-loop"
+animation = "SexStealth_1"
 
 [sub_resource type="AnimationNodeAnimation" id=504]
-animation = "SexStealth_1-loop"
+animation = "SexStealth_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=505]
 xfade_time = 0.5
@@ -141,8 +141,8 @@ states/SexStealth_1-loop/node = SubResource( 504 )
 states/SexStealth_1-loop/position = Vector2( 491, 208 )
 "states/SexStealth_1-loop 2/node" = SubResource( 503 )
 "states/SexStealth_1-loop 2/position" = Vector2( 764, 208 )
-transitions = [ "SexStealthTease_1-loop", "SexStealthInside_1-loop", SubResource( 505 ), "SexStealthInside_1-loop", "SexStealthTease_1-loop", SubResource( 506 ), "SexStealthTease_1-loop", "SexStealthTease_1-loop 2", SubResource( 507 ), "SexStealthTease_1-loop 2", "SexStealthTease_1-loop", SubResource( 508 ), "SexStealthTease_1-loop 2", "SexStealthInside_1-loop 2", SubResource( 509 ), "SexStealthInside_1-loop 2", "SexStealthTease_1-loop 2", SubResource( 510 ), "SexStealthInside_1-loop 2", "SexStealth_1-loop 2", SubResource( 511 ), "SexStealth_1-loop 2", "SexStealthInside_1-loop 2", SubResource( 512 ), "SexStealthInside_1-loop", "SexStealth_1-loop", SubResource( 513 ), "SexStealth_1-loop", "SexStealthInside_1-loop", SubResource( 514 ), "SexStealth_1-loop", "SexStealth_1-loop 2", SubResource( 515 ), "SexStealth_1-loop 2", "SexStealth_1-loop", SubResource( 516 ), "SexStealth_1-loop", "SexStealthFast_1-loop", SubResource( 517 ), "SexStealthFast_1-loop", "SexStealth_1-loop", SubResource( 518 ), "SexStealth_1-loop 2", "SexStealthFast_1-loop 2", SubResource( 519 ), "SexStealthFast_1-loop 2", "SexStealth_1-loop 2", SubResource( 520 ), "SexStealthFast_1-loop", "SexStealthFast_1-loop 2", SubResource( 521 ), "SexStealthFast_1-loop 2", "SexStealthFast_1-loop", SubResource( 522 ), "SexStealthInside_1-loop", "SexStealthInside_1-loop 2", SubResource( 523 ), "SexStealthInside_1-loop 2", "SexStealthInside_1-loop", SubResource( 524 ), "SexStealthTease_1-loop", "SexStealthRub_1-loop", SubResource( 559 ), "SexStealthRub_1-loop", "SexStealthTease_1-loop", SubResource( 560 ), "SexStealthRub_1-loop", "SexStealthRub_1-loop 2", SubResource( 561 ), "SexStealthRub_1-loop 2", "SexStealthRub_1-loop", SubResource( 562 ), "SexStealthRub_1-loop 2", "SexStealthTease_1-loop 2", SubResource( 563 ), "SexStealthTease_1-loop 2", "SexStealthRub_1-loop 2", SubResource( 564 ) ]
-start_node = "SexStealthTease_1-loop"
+transitions = [ "SexStealthTease_1", "SexStealthInside_1", SubResource( 505 ), "SexStealthInside_1", "SexStealthTease_1", SubResource( 506 ), "SexStealthTease_1", "SexStealthTease_1-loop 2", SubResource( 507 ), "SexStealthTease_1-loop 2", "SexStealthTease_1", SubResource( 508 ), "SexStealthTease_1-loop 2", "SexStealthInside_1-loop 2", SubResource( 509 ), "SexStealthInside_1-loop 2", "SexStealthTease_1-loop 2", SubResource( 510 ), "SexStealthInside_1-loop 2", "SexStealth_1-loop 2", SubResource( 511 ), "SexStealth_1-loop 2", "SexStealthInside_1-loop 2", SubResource( 512 ), "SexStealthInside_1", "SexStealth_1", SubResource( 513 ), "SexStealth_1", "SexStealthInside_1", SubResource( 514 ), "SexStealth_1", "SexStealth_1-loop 2", SubResource( 515 ), "SexStealth_1-loop 2", "SexStealth_1", SubResource( 516 ), "SexStealth_1", "SexStealthFast_1", SubResource( 517 ), "SexStealthFast_1", "SexStealth_1", SubResource( 518 ), "SexStealth_1-loop 2", "SexStealthFast_1-loop 2", SubResource( 519 ), "SexStealthFast_1-loop 2", "SexStealth_1-loop 2", SubResource( 520 ), "SexStealthFast_1", "SexStealthFast_1-loop 2", SubResource( 521 ), "SexStealthFast_1-loop 2", "SexStealthFast_1", SubResource( 522 ), "SexStealthInside_1", "SexStealthInside_1-loop 2", SubResource( 523 ), "SexStealthInside_1-loop 2", "SexStealthInside_1", SubResource( 524 ), "SexStealthTease_1", "SexStealthRub_1", SubResource( 559 ), "SexStealthRub_1", "SexStealthTease_1", SubResource( 560 ), "SexStealthRub_1", "SexStealthRub_1-loop 2", SubResource( 561 ), "SexStealthRub_1-loop 2", "SexStealthRub_1", SubResource( 562 ), "SexStealthRub_1-loop 2", "SexStealthTease_1-loop 2", SubResource( 563 ), "SexStealthTease_1-loop 2", "SexStealthRub_1-loop 2", SubResource( 564 ) ]
+start_node = "SexStealthTease_1"
 graph_offset = Vector2( 53, -174 )
 
 [sub_resource type="AnimationNodeBlendTree" id=526]
@@ -159,34 +159,34 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=528]
-animation = "SexStealthBusyFast_2-loop"
+animation = "SexStealthBusyFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=565]
-animation = "SexStealthBusyTease_2-loop"
+animation = "SexStealthBusyTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=529]
-animation = "SexStealthBusyTease_2-loop"
+animation = "SexStealthBusyTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=530]
-animation = "SexStealthBusy_2-loop"
+animation = "SexStealthBusy_2"
 
 [sub_resource type="AnimationNodeAnimation" id=531]
-animation = "SexStealthFast_2-loop"
+animation = "SexStealthFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=532]
-animation = "SexStealthInsideBusy_2-loop"
+animation = "SexStealthInsideBusy_2"
 
 [sub_resource type="AnimationNodeAnimation" id=533]
-animation = "SexStealthInside_2-loop"
+animation = "SexStealthInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=566]
-animation = "SexStealthTease_2-loop"
+animation = "SexStealthTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=534]
-animation = "SexStealthTease_2-loop"
+animation = "SexStealthTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=535]
-animation = "SexStealth_2-loop"
+animation = "SexStealth_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=536]
 xfade_time = 0.5
@@ -287,8 +287,8 @@ states/SexStealthTease_2-loop/position = Vector2( 505, 62 )
 "states/SexStealthTease_2-loop 2/position" = Vector2( 505, -11 )
 states/SexStealth_2-loop/node = SubResource( 535 )
 states/SexStealth_2-loop/position = Vector2( 505, 207 )
-transitions = [ "SexStealthTease_2-loop", "SexStealthInside_2-loop", SubResource( 536 ), "SexStealthInside_2-loop", "SexStealthTease_2-loop", SubResource( 537 ), "SexStealthBusyTease_2-loop", "SexStealthTease_2-loop", SubResource( 538 ), "SexStealthTease_2-loop", "SexStealthBusyTease_2-loop", SubResource( 539 ), "SexStealthBusyTease_2-loop", "SexStealthInsideBusy_2-loop", SubResource( 540 ), "SexStealthInsideBusy_2-loop", "SexStealthBusyTease_2-loop", SubResource( 541 ), "SexStealthInsideBusy_2-loop", "SexStealthInside_2-loop", SubResource( 542 ), "SexStealthInside_2-loop", "SexStealthInsideBusy_2-loop", SubResource( 543 ), "SexStealthInsideBusy_2-loop", "SexStealthBusy_2-loop", SubResource( 544 ), "SexStealthBusy_2-loop", "SexStealthInsideBusy_2-loop", SubResource( 545 ), "SexStealthInside_2-loop", "SexStealth_2-loop", SubResource( 546 ), "SexStealth_2-loop", "SexStealthInside_2-loop", SubResource( 547 ), "SexStealth_2-loop", "SexStealthBusy_2-loop", SubResource( 548 ), "SexStealthBusy_2-loop", "SexStealth_2-loop", SubResource( 549 ), "SexStealth_2-loop", "SexStealthFast_2-loop", SubResource( 550 ), "SexStealthFast_2-loop", "SexStealth_2-loop", SubResource( 551 ), "SexStealthFast_2-loop", "SexStealthBusyFast_2-loop", SubResource( 552 ), "SexStealthBusyFast_2-loop", "SexStealthFast_2-loop", SubResource( 553 ), "SexStealthBusy_2-loop", "SexStealthBusyFast_2-loop", SubResource( 554 ), "SexStealthBusyFast_2-loop", "SexStealthBusy_2-loop", SubResource( 555 ), "SexStealthTease_2-loop 2", "SexStealthTease_2-loop", SubResource( 567 ), "SexStealthTease_2-loop", "SexStealthTease_2-loop 2", SubResource( 568 ), "SexStealthTease_2-loop 2", "SexStealthBusyTease_2-loop 2", SubResource( 569 ), "SexStealthBusyTease_2-loop 2", "SexStealthTease_2-loop 2", SubResource( 570 ), "SexStealthBusyTease_2-loop 2", "SexStealthBusyTease_2-loop", SubResource( 571 ), "SexStealthBusyTease_2-loop", "SexStealthBusyTease_2-loop 2", SubResource( 572 ) ]
-start_node = "SexStealthTease_2-loop"
+transitions = [ "SexStealthTease_2", "SexStealthInside_2", SubResource( 536 ), "SexStealthInside_2", "SexStealthTease_2", SubResource( 537 ), "SexStealthBusyTease_2", "SexStealthTease_2", SubResource( 538 ), "SexStealthTease_2", "SexStealthBusyTease_2", SubResource( 539 ), "SexStealthBusyTease_2", "SexStealthInsideBusy_2", SubResource( 540 ), "SexStealthInsideBusy_2", "SexStealthBusyTease_2", SubResource( 541 ), "SexStealthInsideBusy_2", "SexStealthInside_2", SubResource( 542 ), "SexStealthInside_2", "SexStealthInsideBusy_2", SubResource( 543 ), "SexStealthInsideBusy_2", "SexStealthBusy_2", SubResource( 544 ), "SexStealthBusy_2", "SexStealthInsideBusy_2", SubResource( 545 ), "SexStealthInside_2", "SexStealth_2", SubResource( 546 ), "SexStealth_2", "SexStealthInside_2", SubResource( 547 ), "SexStealth_2", "SexStealthBusy_2", SubResource( 548 ), "SexStealthBusy_2", "SexStealth_2", SubResource( 549 ), "SexStealth_2", "SexStealthFast_2", SubResource( 550 ), "SexStealthFast_2", "SexStealth_2", SubResource( 551 ), "SexStealthFast_2", "SexStealthBusyFast_2", SubResource( 552 ), "SexStealthBusyFast_2", "SexStealthFast_2", SubResource( 553 ), "SexStealthBusy_2", "SexStealthBusyFast_2", SubResource( 554 ), "SexStealthBusyFast_2", "SexStealthBusy_2", SubResource( 555 ), "SexStealthTease_2-loop 2", "SexStealthTease_2", SubResource( 567 ), "SexStealthTease_2", "SexStealthTease_2-loop 2", SubResource( 568 ), "SexStealthTease_2-loop 2", "SexStealthBusyTease_2-loop 2", SubResource( 569 ), "SexStealthBusyTease_2-loop 2", "SexStealthTease_2-loop 2", SubResource( 570 ), "SexStealthBusyTease_2-loop 2", "SexStealthBusyTease_2", SubResource( 571 ), "SexStealthBusyTease_2", "SexStealthBusyTease_2-loop 2", SubResource( 572 ) ]
+start_node = "SexStealthTease_2"
 graph_offset = Vector2( 48, -153 )
 
 [sub_resource type="AnimationNodeBlendTree" id=527]
@@ -308,16 +308,16 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.829923, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.829923, -0.041567, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.829923, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.829923, -0.041567, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 526 )

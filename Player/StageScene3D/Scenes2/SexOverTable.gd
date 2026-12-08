@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexOverTable
@@ -68,20 +68,20 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SexOverTableTease_1-loop")
-		state_machine2.travel("SexOverTableTease_2-loop")
+		state_machine.travel("SexOverTableTease_1")
+		state_machine2.travel("SexOverTableTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SexOverTableInside_1-loop")
-		state_machine2.travel("SexOverTableInside_2-loop")
+		state_machine.travel("SexOverTableInside_1")
+		state_machine2.travel("SexOverTableInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SexOverTable_1-loop")
-		state_machine2.travel("SexOverTable_2-loop")
+		state_machine.travel("SexOverTable_1")
+		state_machine2.travel("SexOverTable_2")
 	if(animID == "fast"):
-		state_machine.travel("SexOverTableFast_1-loop")
-		state_machine2.travel("SexOverTableFast_2-loop")
+		state_machine.travel("SexOverTableFast_1")
+		state_machine2.travel("SexOverTableFast_2")
 	if(animID == "lick"):
-		state_machine.travel("SexOverTableLick_1-loop")
-		state_machine2.travel("SexOverTableLick_2-loop")
+		state_machine.travel("SexOverTableLick_1")
+		state_machine2.travel("SexOverTableLick_2")
 
 
 func canTransitionTo(_actionID, _args = []):

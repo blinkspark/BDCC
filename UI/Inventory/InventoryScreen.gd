@@ -1,11 +1,11 @@
 extends Control
 
-onready var itemListContainer = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/VBoxContainer
+@onready var itemListContainer = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/VBoxContainer
 var inventoryEntry = preload("res://UI/Inventory/InventoryEntry.tscn")
 var inventoryGroupEntry = preload("res://UI/Inventory/InventoryGroupEntry.tscn")
-onready var itemNameLabel = $MarginContainer/HBoxContainer/VBoxContainer/Label
-onready var itemDescLabel = $MarginContainer/HBoxContainer/VBoxContainer/RichTextLabel
-onready var searchInput = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/SearchLineEdit
+@onready var itemNameLabel = $MarginContainer/HBoxContainer/VBoxContainer/Label
+@onready var itemDescLabel = $MarginContainer/HBoxContainer/VBoxContainer/RichTextLabel
+@onready var searchInput = $MarginContainer/HBoxContainer/VBoxContainer2/ScrollContainer/VBoxContainer2/SearchLineEdit
 
 #var inventory: Inventory
 var itemsByGroup = {}
@@ -112,32 +112,32 @@ func updateInventory():
 		if(theItems.size() == 1):
 			var item = theItems[0]
 			if(item):
-				var entry = inventoryEntry.instance()
+				var entry = inventoryEntry.instantiate()
 				itemListContainer.add_child(entry)
 				itemEntries.append(entry)
 				filterEnteries.append(entry)
 				entry.setItem(item, currentMode)
 				
-				entry.connect("onInteractButtonPressed", self, "onEntryInteractButtonPressed")
-				entry.connect("onItemSelected", self, "onEntrySelected")
+				entry.connect("onInteractButtonPressed", Callable(self, "onEntryInteractButtonPressed"))
+				entry.connect("onItemSelected", Callable(self, "onEntrySelected"))
 		else:
-			var newGroupEntry = inventoryGroupEntry.instance()
+			var newGroupEntry = inventoryGroupEntry.instantiate()
 			itemListContainer.add_child(newGroupEntry)
 			newGroupEntry.setItem(theItems[0], currentMode)
 			filterEnteries.append(newGroupEntry)
 			
-			newGroupEntry.connect("onInteractButtonPressed", self, "onGroupEntryInteractButtonPressed")
+			newGroupEntry.connect("onInteractButtonPressed", Callable(self, "onGroupEntryInteractButtonPressed"))
 			# add entry to some group entries maybe here
 			for item in theItems:
 				if(!item):
 					continue
-				var entry = inventoryEntry.instance()
+				var entry = inventoryEntry.instantiate()
 				newGroupEntry.addEntry(entry)
 				entry.setItem(item, currentMode)
 				itemEntries.append(entry)
 				
-				entry.connect("onInteractButtonPressed", self, "onEntryInteractButtonPressed")
-				entry.connect("onItemSelected", self, "onEntrySelected")
+				entry.connect("onInteractButtonPressed", Callable(self, "onEntryInteractButtonPressed"))
+				entry.connect("onItemSelected", Callable(self, "onEntrySelected"))
 			newGroupEntry.updateCollapsed()
 			
 	updateSelectedHighlight()
@@ -152,22 +152,22 @@ func updateSelectedHighlight():
 func updateSelectedInfo():
 	if(selectedItem == null):
 		itemNameLabel.text = "Pick an item"
-		itemDescLabel.bbcode_text = ""
+		itemDescLabel.text = ""
 		return
 	itemNameLabel.text = selectedItem.getStackName()
-	itemDescLabel.bbcode_text = selectedItem.getVisibleDescription()
+	itemDescLabel.text = selectedItem.getVisibleDescription()
 	if(isBuy):
 		var price = selectedItem.getPrice()
 		var priceStr = (str(price)+" credit") if price == 1 else (str(price)+" credits")
-		itemDescLabel.bbcode_text += "\nPrice: " +priceStr
+		itemDescLabel.text += "\nPrice: " +priceStr
 		if(selectedItem.getBuyAmount() > 1):
-			itemDescLabel.bbcode_text += " (for "+str(selectedItem.getBuyAmount())+")"
+			itemDescLabel.text += " (for "+str(selectedItem.getBuyAmount())+")"
 	if(isSell):
 		var price = selectedItem.getStackSellPrice()
 		var priceStr = (str(price)+" credit") if price == 1 else (str(price)+" credits")
-		itemDescLabel.bbcode_text += "\nPrice: " +priceStr
+		itemDescLabel.text += "\nPrice: " +priceStr
 		if(selectedItem.getAmount() > 1):
-			itemDescLabel.bbcode_text += " (for "+str(selectedItem.getAmount())+")"
+			itemDescLabel.text += " (for "+str(selectedItem.getAmount())+")"
 
 func onEntryInteractButtonPressed(theItem):
 	emit_signal("onInteractWith", theItem)

@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexAgainstWall
@@ -69,17 +69,17 @@ func playAnimation(animID, _args = {}):
 		startCumPenis(doll2)
 
 	if(animID == "tease"):
-		state_machine.travel("SexAgainstWallTease_1-loop")
-		state_machine2.travel("SexAgainstWallTease_2-loop")
+		state_machine.travel("SexAgainstWallTease_1")
+		state_machine2.travel("SexAgainstWallTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SexAgainstWallInside_1-loop")
-		state_machine2.travel("SexAgainstWallInside_2-loop")
+		state_machine.travel("SexAgainstWallInside_1")
+		state_machine2.travel("SexAgainstWallInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SexAgainstWall_1-loop")
-		state_machine2.travel("SexAgainstWall_2-loop")
+		state_machine.travel("SexAgainstWall_1")
+		state_machine2.travel("SexAgainstWall_2")
 	if(animID == "fast"):
-		state_machine.travel("SexAgainstWallFast_1-loop")
-		state_machine2.travel("SexAgainstWallFast_2-loop")
+		state_machine.travel("SexAgainstWallFast_1")
+		state_machine2.travel("SexAgainstWallFast_2")
 
 
 

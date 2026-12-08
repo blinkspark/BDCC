@@ -13,11 +13,11 @@ func _init():
 	}
 	
 	pickedSkin="DappledSkin"
-	pickedSkinRColor=Color("ff53361b")
-	pickedSkinGColor=Color("ff301f10")
-	pickedSkinBColor=Color("ff927457")
+	pickedSkinRColor=Color("#53361bff")
+	pickedSkinGColor=Color("#301f10ff")
+	pickedSkinBColor=Color("#927457ff")
 	npcSkinData={
-	"hair": {"r": Color("ff993829"),"g": Color("ffea2765"),"b": Color("ff961919"),},
+	"hair": {"r": Color("#993829ff"),"g": Color("#ea2765ff"),"b": Color("#961919ff"),},
 	}
 	
 	npcLustInterests = {

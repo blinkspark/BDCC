@@ -1,9 +1,9 @@
 extends HBoxContainer
-onready var string_var_ui = $StringVarUI
-onready var spin_box = $Control/SpinBox
-onready var text_edit = $Control/TextEdit
-onready var check_box = $Control/CheckBox
-onready var selector_type = $SelectorType
+@onready var string_var_ui = $StringVarUI
+@onready var spin_box = $Control/SpinBox
+@onready var text_edit = $Control/TextEdit
+@onready var check_box = $Control/CheckBox
+@onready var selector_type = $SelectorType
 
 signal onVarEdit(varName, entry)
 signal onDeletePressed(varName)

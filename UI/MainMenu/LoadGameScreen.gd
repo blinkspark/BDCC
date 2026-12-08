@@ -1,6 +1,6 @@
 extends Control
 
-onready var savesContainer = $VBoxContainer/ScrollContainer/ScrollVBox/SavesContainer
+@onready var savesContainer = $VBoxContainer/ScrollContainer/ScrollVBox/SavesContainer
 var saveGameElemenetScene = preload("res://UI/MainMenu/SaveGameElement.tscn")
 signal onClosePressed
 var inDeleteMode = false
@@ -29,12 +29,12 @@ func updateSaves():
 	var savesPaths = SAVE.getSavesSortedByDate()
 	
 	for savePath in savesPaths:
-		var saveGameElementObject = saveGameElemenetScene.instance()
+		var saveGameElementObject = saveGameElemenetScene.instantiate()
 		savesContainer.add_child(saveGameElementObject)
 		saveGameElementObject.setSaveFile(savePath)
-		saveGameElementObject.connect("onLoadButtonPressed", self, "onSaveLoadButtonClicked")
-		saveGameElementObject.connect("onDeleteButtonPressed", self, "onDeleteButtonClicked")
-		saveGameElementObject.connect("onExportButtonPressed", self, "onExportButtonClicked")
+		saveGameElementObject.connect("onLoadButtonPressed", Callable(self, "onSaveLoadButtonClicked"))
+		saveGameElementObject.connect("onDeleteButtonPressed", Callable(self, "onDeleteButtonClicked"))
+		saveGameElementObject.connect("onExportButtonPressed", Callable(self, "onExportButtonClicked"))
 		saveGameElementObject.setDeleteMode(inDeleteMode)
 		
 func onSaveLoadButtonClicked(savePath):
@@ -59,9 +59,9 @@ func _on_DeleteButton_pressed():
 
 func onExport2ButtonClicked(_savePath:String):
 	var theText:String = Util.readFile(_savePath)
-	if(theText.empty()):
+	if(theText.is_empty()):
 		return
-	var theBytes := theText.to_utf8().compress(File.COMPRESSION_DEFLATE)
+	var theBytes := theText.to_utf8_buffer().compress(File.COMPRESSION_DEFLATE)
 	print("BYTES AMOUNT: "+str(theBytes.size()))
 	#export_save_as_text_text_edit.text = Marshalls.raw_to_base64(theBytes)
 	export_text_panel_container.visible = true
@@ -81,7 +81,7 @@ func onExportButtonClickedActually():
 		save_game.open(savePath, File.READ)
 		#var saveData = parse_json(save_game.get_as_text())
 		
-		JavaScript.download_buffer(save_game.get_as_text().to_utf8(), savePath.get_file(), "text/plain")
+		JavaScript.download_buffer(save_game.get_as_text().to_utf8_buffer(), savePath.get_file(), "text/plain")
 		save_game.close()
 		return
 	
@@ -99,7 +99,7 @@ func onExportButtonClickedActually():
 #			else:
 #				has_permissions = true
 		
-		var d = Directory.new()
+		var d = DirAccess.new()
 		var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 		var finalDir = externalDir.plus_file("BDCCSaves/")
 		d.make_dir_recursive(finalDir)
@@ -117,11 +117,11 @@ func onExportButtonClickedActually():
 func _on_ExportSaveDialog_file_selected(path):
 	if(currentExportedPath == null || currentExportedPath == ""):
 		return
-	var d = Directory.new()
+	var d = DirAccess.new()
 	d.copy(currentExportedPath, path)
 
 func _notification(notification: int) -> void:
-	if notification == MainLoop.NOTIFICATION_WM_FOCUS_IN:
+	if notification == MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN:
 		emit_signal("in_focus")
 
 # Copied from https://github.com/Orama-Interactive/Pixelorama/blob/master/src/Autoload/HTML5FileExchange.gd
@@ -166,9 +166,9 @@ func readSaveFileHTML5():
 	# Execute JS function
 	JavaScript.eval("upload_save();", true)  # Opens prompt for choosing file
 
-	yield(self, "in_focus")  # Wait until JS prompt is closed
+	await self.in_focus  # Wait until JS prompt is closed
 
-	yield(get_tree().create_timer(0.5), "timeout")  # Give some time for async JS data load
+	await get_tree().create_timer(0.5).timeout  # Give some time for async JS data load
 
 	if JavaScript.eval("canceled;", true):  # If File Dialog closed w/o file
 		return
@@ -179,7 +179,7 @@ func readSaveFileHTML5():
 		file_data = JavaScript.eval("fileData;", true)
 		if file_data != null:
 			break
-		yield(get_tree().create_timer(1.0), "timeout")  # Need more time to load data
+		await get_tree().create_timer(1.0).timeout  # Need more time to load data
 
 #	var file_type = JavaScript.eval("fileType;", true)
 	var file_name = JavaScript.eval("fileName;", true)
@@ -193,7 +193,7 @@ func _on_ImportButton_pressed():
 
 func doActuallyImportFromFile():
 	if OS.get_name() == "HTML5":
-		var saveDataAndFileName = yield(readSaveFileHTML5(), "completed")
+		var saveDataAndFileName = await readSaveFileHTML5().completed
 		if(saveDataAndFileName == null || saveDataAndFileName.size() != 2):
 			return
 		SAVE.saveGameFromText(saveDataAndFileName[0], saveDataAndFileName[1])
@@ -214,7 +214,7 @@ func doActuallyImportFromFile():
 #				else:
 #					has_permissions = true
 		
-			var d = Directory.new()
+			var d = DirAccess.new()
 			var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 			var finalDir = externalDir.plus_file("BDCCSaves")
 			d.make_dir_recursive(finalDir)
@@ -223,7 +223,7 @@ func doActuallyImportFromFile():
 
 func _on_ImportSaveDialog_file_selected(path: String):
 	print(path.get_file().get_basename())
-	var d = Directory.new()
+	var d = DirAccess.new()
 	d.copy(path, "user://saves/"+path.get_file().get_basename()+".save")
 	updateSaves()
 
@@ -231,9 +231,9 @@ func _on_ImportSaveDialog_file_selected(path: String):
 func _on_SavesButton_pressed():
 	var _ok = Util.fixed_shell_open(ProjectSettings.globalize_path("user://saves/"))
 
-onready var export_text_panel_container = $"%ExportTextPanelContainer"
-onready var import_save_panel_container = $"%ImportSavePanelContainer"
-onready var import_label = $"%ImportLabel"
+@onready var export_text_panel_container = $"%ExportTextPanelContainer"
+@onready var import_save_panel_container = $"%ImportSavePanelContainer"
+@onready var import_label = $"%ImportLabel"
 
 
 func _on_DoCloseExportTextButton_pressed():
@@ -246,9 +246,9 @@ func _on_DoExportAsFileButton_pressed():
 func _on_DoExportToClipboardButton_pressed():
 	export_text_panel_container.visible = false
 	var theText:String = Util.readFile(selectedFilePathForExport)
-	if(theText.empty()):
+	if(theText.is_empty()):
 		return
-	var theBytes := theText.to_utf8().compress(File.COMPRESSION_DEFLATE)
+	var theBytes := theText.to_utf8_buffer().compress(File.COMPRESSION_DEFLATE)
 	#print("BYTES AMOUNT: "+str(theBytes.size()))
 	#export_save_as_text_text_edit.text = Marshalls.raw_to_base64(theBytes)
 	#export_text_panel_container.visible = true
@@ -261,7 +261,7 @@ func _on_DoImportFromFileButton_pressed():
 
 func _on_DoImportFromClipboardButton_pressed():
 	var theText:String = OS.clipboard
-	if(theText.empty()):
+	if(theText.is_empty()):
 		import_label.text = "Clipboard is empty"
 		return
 	var theStuff:Array = Util.splitOnFirst(theText, "|")
@@ -270,7 +270,7 @@ func _on_DoImportFromClipboardButton_pressed():
 		return
 	var theFileName:String = theStuff[0]
 	var theSaveText:String = Marshalls.base64_to_raw(theStuff[1]).decompress_dynamic(-1, File.COMPRESSION_DEFLATE).get_string_from_utf8()
-	if(theSaveText.empty()):
+	if(theSaveText.is_empty()):
 		import_label.text = "Clipboard has a corrupted/bad save"
 		return
 	#print(Marshalls.base64_to_raw(theStuff[1]).decompress(File.COMPRESSION_DEFLATE))

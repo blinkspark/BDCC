@@ -2,28 +2,28 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/MilkingProstateFuck.gd" type="Script" id=4]
 [ext_resource path="res://Player/Props/BDSMMachine.tscn" type="PackedScene" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=575]
-animation = "MilkingProstateFuckFast_1-loop"
+animation = "MilkingProstateFuckFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=576]
-animation = "MilkingProstateFuckInside_1-loop"
+animation = "MilkingProstateFuckInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=577]
-animation = "MilkingProstateFuckTease_1-loop"
+animation = "MilkingProstateFuckTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=578]
-animation = "MilkingProstateFuck_1-loop"
+animation = "MilkingProstateFuck_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=579]
 xfade_time = 0.5
@@ -70,8 +70,8 @@ states/MilkingProstateFuckTease_1-loop/node = SubResource( 577 )
 states/MilkingProstateFuckTease_1-loop/position = Vector2( 377, 43 )
 states/MilkingProstateFuck_1-loop/node = SubResource( 578 )
 states/MilkingProstateFuck_1-loop/position = Vector2( 584, 147 )
-transitions = [ "MilkingProstateFuckTease_1-loop", "MilkingProstateFuckInside_1-loop", SubResource( 579 ), "MilkingProstateFuckInside_1-loop", "MilkingProstateFuckTease_1-loop", SubResource( 580 ), "MilkingProstateFuckTease_1-loop", "MilkingProstateFuck_1-loop", SubResource( 581 ), "MilkingProstateFuck_1-loop", "MilkingProstateFuckTease_1-loop", SubResource( 582 ), "MilkingProstateFuckTease_1-loop", "MilkingProstateFuckFast_1-loop", SubResource( 583 ), "MilkingProstateFuckFast_1-loop", "MilkingProstateFuckTease_1-loop", SubResource( 584 ), "MilkingProstateFuckInside_1-loop", "MilkingProstateFuck_1-loop", SubResource( 585 ), "MilkingProstateFuck_1-loop", "MilkingProstateFuckInside_1-loop", SubResource( 586 ), "MilkingProstateFuckInside_1-loop", "MilkingProstateFuckFast_1-loop", SubResource( 587 ), "MilkingProstateFuckFast_1-loop", "MilkingProstateFuckInside_1-loop", SubResource( 588 ), "MilkingProstateFuckFast_1-loop", "MilkingProstateFuck_1-loop", SubResource( 589 ), "MilkingProstateFuck_1-loop", "MilkingProstateFuckFast_1-loop", SubResource( 590 ) ]
-start_node = "MilkingProstateFuckTease_1-loop"
+transitions = [ "MilkingProstateFuckTease_1", "MilkingProstateFuckInside_1", SubResource( 579 ), "MilkingProstateFuckInside_1", "MilkingProstateFuckTease_1", SubResource( 580 ), "MilkingProstateFuckTease_1", "MilkingProstateFuck_1", SubResource( 581 ), "MilkingProstateFuck_1", "MilkingProstateFuckTease_1", SubResource( 582 ), "MilkingProstateFuckTease_1", "MilkingProstateFuckFast_1", SubResource( 583 ), "MilkingProstateFuckFast_1", "MilkingProstateFuckTease_1", SubResource( 584 ), "MilkingProstateFuckInside_1", "MilkingProstateFuck_1", SubResource( 585 ), "MilkingProstateFuck_1", "MilkingProstateFuckInside_1", SubResource( 586 ), "MilkingProstateFuckInside_1", "MilkingProstateFuckFast_1", SubResource( 587 ), "MilkingProstateFuckFast_1", "MilkingProstateFuckInside_1", SubResource( 588 ), "MilkingProstateFuckFast_1", "MilkingProstateFuck_1", SubResource( 589 ), "MilkingProstateFuck_1", "MilkingProstateFuckFast_1", SubResource( 590 ) ]
+start_node = "MilkingProstateFuckTease_1"
 graph_offset = Vector2( -66, -29 )
 
 [sub_resource type="AnimationNodeBlendTree" id=556]
@@ -88,16 +88,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=592]
-animation = "MilkingProstateFuckFast_2-loop"
+animation = "MilkingProstateFuckFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=593]
-animation = "MilkingProstateFuckInside_2-loop"
+animation = "MilkingProstateFuckInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=594]
-animation = "MilkingProstateFuckTease_2-loop"
+animation = "MilkingProstateFuckTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=595]
-animation = "MilkingProstateFuck_2-loop"
+animation = "MilkingProstateFuck_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=596]
 xfade_time = 0.5
@@ -144,8 +144,8 @@ states/MilkingProstateFuckTease_2-loop/node = SubResource( 594 )
 states/MilkingProstateFuckTease_2-loop/position = Vector2( 468, 96 )
 states/MilkingProstateFuck_2-loop/node = SubResource( 595 )
 states/MilkingProstateFuck_2-loop/position = Vector2( 646, 188 )
-transitions = [ "MilkingProstateFuckInside_2-loop", "MilkingProstateFuckTease_2-loop", SubResource( 596 ), "MilkingProstateFuckTease_2-loop", "MilkingProstateFuckInside_2-loop", SubResource( 597 ), "MilkingProstateFuckTease_2-loop", "MilkingProstateFuck_2-loop", SubResource( 598 ), "MilkingProstateFuck_2-loop", "MilkingProstateFuckTease_2-loop", SubResource( 599 ), "MilkingProstateFuckTease_2-loop", "MilkingProstateFuckFast_2-loop", SubResource( 600 ), "MilkingProstateFuckFast_2-loop", "MilkingProstateFuckTease_2-loop", SubResource( 601 ), "MilkingProstateFuckInside_2-loop", "MilkingProstateFuck_2-loop", SubResource( 602 ), "MilkingProstateFuck_2-loop", "MilkingProstateFuckInside_2-loop", SubResource( 603 ), "MilkingProstateFuckInside_2-loop", "MilkingProstateFuckFast_2-loop", SubResource( 604 ), "MilkingProstateFuckFast_2-loop", "MilkingProstateFuckInside_2-loop", SubResource( 605 ), "MilkingProstateFuck_2-loop", "MilkingProstateFuckFast_2-loop", SubResource( 606 ), "MilkingProstateFuckFast_2-loop", "MilkingProstateFuck_2-loop", SubResource( 607 ) ]
-start_node = "MilkingProstateFuckTease_2-loop"
+transitions = [ "MilkingProstateFuckInside_2", "MilkingProstateFuckTease_2", SubResource( 596 ), "MilkingProstateFuckTease_2", "MilkingProstateFuckInside_2", SubResource( 597 ), "MilkingProstateFuckTease_2", "MilkingProstateFuck_2", SubResource( 598 ), "MilkingProstateFuck_2", "MilkingProstateFuckTease_2", SubResource( 599 ), "MilkingProstateFuckTease_2", "MilkingProstateFuckFast_2", SubResource( 600 ), "MilkingProstateFuckFast_2", "MilkingProstateFuckTease_2", SubResource( 601 ), "MilkingProstateFuckInside_2", "MilkingProstateFuck_2", SubResource( 602 ), "MilkingProstateFuck_2", "MilkingProstateFuckInside_2", SubResource( 603 ), "MilkingProstateFuckInside_2", "MilkingProstateFuckFast_2", SubResource( 604 ), "MilkingProstateFuckFast_2", "MilkingProstateFuckInside_2", SubResource( 605 ), "MilkingProstateFuck_2", "MilkingProstateFuckFast_2", SubResource( 606 ), "MilkingProstateFuckFast_2", "MilkingProstateFuck_2", SubResource( 607 ) ]
+start_node = "MilkingProstateFuckTease_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=609]
 graph_offset = Vector2( -132.532, 67.6842 )
@@ -161,16 +161,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=473]
 
 [sub_resource type="AnimationNodeAnimation" id=610]
-animation = "MilkingProstateFuckFast_3-loop"
+animation = "MilkingProstateFuckFast_3"
 
 [sub_resource type="AnimationNodeAnimation" id=558]
-animation = "MilkingProstateFuckInside_3-loop"
+animation = "MilkingProstateFuckInside_3"
 
 [sub_resource type="AnimationNodeAnimation" id=559]
-animation = "MilkingProstateFuckTease_3-loop"
+animation = "MilkingProstateFuckTease_3"
 
 [sub_resource type="AnimationNodeAnimation" id=560]
-animation = "MilkingProstateFuck_3-loop"
+animation = "MilkingProstateFuck_3"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=561]
 xfade_time = 0.5
@@ -217,8 +217,8 @@ states/MilkingProstateFuckTease_3-loop/node = SubResource( 559 )
 states/MilkingProstateFuckTease_3-loop/position = Vector2( 449, 116 )
 states/MilkingProstateFuck_3-loop/node = SubResource( 560 )
 states/MilkingProstateFuck_3-loop/position = Vector2( 697, 231 )
-transitions = [ "MilkingProstateFuckTease_3-loop", "MilkingProstateFuckInside_3-loop", SubResource( 561 ), "MilkingProstateFuckInside_3-loop", "MilkingProstateFuckTease_3-loop", SubResource( 562 ), "MilkingProstateFuckTease_3-loop", "MilkingProstateFuck_3-loop", SubResource( 567 ), "MilkingProstateFuck_3-loop", "MilkingProstateFuckTease_3-loop", SubResource( 568 ), "MilkingProstateFuckInside_3-loop", "MilkingProstateFuck_3-loop", SubResource( 569 ), "MilkingProstateFuck_3-loop", "MilkingProstateFuckInside_3-loop", SubResource( 570 ), "MilkingProstateFuckTease_3-loop", "MilkingProstateFuckFast_3-loop", SubResource( 611 ), "MilkingProstateFuckFast_3-loop", "MilkingProstateFuckTease_3-loop", SubResource( 612 ), "MilkingProstateFuckInside_3-loop", "MilkingProstateFuckFast_3-loop", SubResource( 613 ), "MilkingProstateFuckFast_3-loop", "MilkingProstateFuckInside_3-loop", SubResource( 614 ), "MilkingProstateFuckFast_3-loop", "MilkingProstateFuck_3-loop", SubResource( 615 ), "MilkingProstateFuck_3-loop", "MilkingProstateFuckFast_3-loop", SubResource( 616 ) ]
-start_node = "MilkingProstateFuckTease_3-loop"
+transitions = [ "MilkingProstateFuckTease_3", "MilkingProstateFuckInside_3", SubResource( 561 ), "MilkingProstateFuckInside_3", "MilkingProstateFuckTease_3", SubResource( 562 ), "MilkingProstateFuckTease_3", "MilkingProstateFuck_3", SubResource( 567 ), "MilkingProstateFuck_3", "MilkingProstateFuckTease_3", SubResource( 568 ), "MilkingProstateFuckInside_3", "MilkingProstateFuck_3", SubResource( 569 ), "MilkingProstateFuck_3", "MilkingProstateFuckInside_3", SubResource( 570 ), "MilkingProstateFuckTease_3", "MilkingProstateFuckFast_3", SubResource( 611 ), "MilkingProstateFuckFast_3", "MilkingProstateFuckTease_3", SubResource( 612 ), "MilkingProstateFuckInside_3", "MilkingProstateFuckFast_3", SubResource( 613 ), "MilkingProstateFuckFast_3", "MilkingProstateFuckInside_3", SubResource( 614 ), "MilkingProstateFuckFast_3", "MilkingProstateFuck_3", SubResource( 615 ), "MilkingProstateFuck_3", "MilkingProstateFuckFast_3", SubResource( 616 ) ]
+start_node = "MilkingProstateFuckTease_3"
 graph_offset = Vector2( -35, 50 )
 
 [sub_resource type="AnimationNodeBlendTree" id=574]
@@ -231,11 +231,11 @@ node_connections = [ "output", 0, "StateMachine" ]
 [sub_resource type="AnimationNodeStateMachinePlayback" id=522]
 
 [node name="MilkingProstateFuck" instance=ExtResource( 2 )]
-transform = Transform( 0.859, 0, 0, 0, 0.859, 0, 0, 0, 0.859, -0.546624, 0.722142, 0 )
+transform = Transform3D( 0.859, 0, 0, 0, 0.859, 0, 0, 0, 0.859, -0.546624, 0.722142, 0 )
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, 2.0428 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, 2.0428 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
@@ -262,7 +262,7 @@ anim_player = NodePath("../BDSMMachine/BDSMMachine2/AnimationPlayer")
 parameters/StateMachine/playback = SubResource( 522 )
 
 [node name="BDSMMachine" parent="." index="6" instance=ExtResource( 5 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 
 [editable path="Doll3D"]
 [editable path="Doll3D/DollSkeleton"]

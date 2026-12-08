@@ -264,9 +264,9 @@ func _run():
 			addButton(CharacterPool.getVisibleName(encounterPoolID), "Pick this occupation", "occupationmenupool", [encounterPoolID])
 		
 	if(state == "occupationmenupool"):
-		var npclist = npclistScene.instance()
+		var npclist = npclistScene.instantiate()
 		GM.ui.addFullScreenCustomControl("npclist", npclist)
-		var _ok = npclist.connect("onMeetNpcButton", self, "doMeetNpc")
+		var _ok = npclist.connect("onMeetNpcButton", Callable(self, "doMeetNpc"))
 		
 		var characterIDS = GM.main.getDynamicCharacterIDsFromPool(pickedPoolToShow)
 		for characterID in characterIDS:
@@ -483,7 +483,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["pickedPoolToShow"] = pickedPoolToShow
 	data["pickedFetishToChange"] = pickedFetishToChange
@@ -496,7 +496,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	pickedPoolToShow = SAVE.loadVar(data, "pickedPoolToShow", "")
 	pickedFetishToChange = SAVE.loadVar(data, "pickedFetishToChange", "")

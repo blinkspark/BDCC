@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name MainRouteHistoryEntry
 
 var day:int = 0 # At what day did we detect that we have reached an ending

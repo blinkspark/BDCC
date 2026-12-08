@@ -77,7 +77,7 @@ func saveGame(_path):
 	var save_game = File.new()
 	save_game.open(_path, File.WRITE)
 	
-	save_game.store_line(JSON.print(saveData, "\t", true))
+	save_game.store_line(JSON.stringify(saveData, "\t", true))
 	
 	save_game.close()
 	
@@ -91,7 +91,9 @@ func loadSaveInfoCacheFromFile():
 		return
 	
 	save_game.open(saveInfoCachePath, File.READ)
-	var jsonResult = JSON.parse(save_game.get_as_text())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(save_game.get_as_text())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr("Save info cache is not a valid json file")
 		return
@@ -108,7 +110,7 @@ func loadSaveInfoCacheFromFile():
 func saveInfoCacheToFile():
 	var save_game = File.new()
 	save_game.open(saveInfoCachePath, File.WRITE)
-	save_game.store_line(JSON.print({
+	save_game.store_line(JSON.stringify({
 		version = 1,
 		saves = saveInfoCache,
 	}, "\t", true))
@@ -152,7 +154,9 @@ func loadGame(_path):
 	
 	save_game.open(_path, File.READ)
 	#var saveData = parse_json(save_game.get_as_text())
-	var jsonResult = JSON.parse(save_game.get_as_text())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(save_game.get_as_text())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		assert(false, "Trying to load a bad save file "+str(_path))
 		return
@@ -162,16 +166,16 @@ func loadGame(_path):
 	save_game.close()
 
 func switchToGameAndLoad(_path):
-	var _ok = get_tree().change_scene("res://Game/MainScene.tscn")
-	yield(get_tree(),"idle_frame")
+	var _ok = get_tree().change_scene_to_file("res://Game/MainScene.tscn")
+	await get_tree().idle_frame
 	call_deferred("loadGame", _path)
 
 func switchToGameAndResumeLatestSave():
 	var saves: Array = getSavesSortedByDate()
 	if(saves.size() == 0):
 		return
-	var _ok = get_tree().change_scene("res://Game/MainScene.tscn")
-	yield(get_tree(),"idle_frame")
+	var _ok = get_tree().change_scene_to_file("res://Game/MainScene.tscn")
+	await get_tree().idle_frame
 	call_deferred("loadGame", saves[0])
 
 func getLoadedSavefileVersion():
@@ -201,7 +205,7 @@ func loadVar(data, key, nullvalue = null):
 		Log.warning("Warning: Save doesn't have key "+key+". Using "+str(nullvalue)+" as default value. "+Util.getStackFunction())
 		return nullvalue
 		
-	if(nullvalue != null && typeof(data[key]) != typeof(nullvalue) && !(typeof(data[key]) == TYPE_REAL && typeof(nullvalue) == TYPE_INT) && !(typeof(data[key]) == TYPE_INT && typeof(nullvalue) == TYPE_REAL)):
+	if(nullvalue != null && typeof(data[key]) != typeof(nullvalue) && !(typeof(data[key]) == TYPE_FLOAT && typeof(nullvalue) == TYPE_INT) && !(typeof(data[key]) == TYPE_INT && typeof(nullvalue) == TYPE_FLOAT)):
 		Log.printerr("Warning: value mismatch when loading a save. Key '"+key+"' has type "+Util.variantTypeToString(typeof(data[key]))+" and default value has type "+Util.variantTypeToString(typeof(nullvalue))+". Is that an error? "+Util.getStackFunction())
 		
 	if(data[key] == null && nullvalue != null):
@@ -221,7 +225,7 @@ func recursiveQuickSaveMakeBackup(currentI = 1):
 		quickSaveName += " backup" + str(currentI)
 	var quickSaveFullname = "user://saves/"+quickSaveName+".save"
 	
-	var d = Directory.new()
+	var d = DirAccess.new()
 	if(d.file_exists(quickSaveFullname)):
 		recursiveQuickSaveMakeBackup(currentI + 1)
 		
@@ -258,7 +262,7 @@ func triggerAutosave():
 	isAutoSaving = true
 
 	# To make sure we're not in a middle of calculating something
-	yield(get_tree().create_timer(0.1), "timeout")
+	await get_tree().create_timer(0.1).timeout
 	
 	# Apparently autosaves can crash the game if they happen during rollback thread stuff
 	GM.main.rollbacker.waitRollbackerThread()
@@ -273,14 +277,14 @@ func triggerAutosave():
 func getAllSavePathsInFolder(path = "user://saves/"):
 	var saves = []
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	var hasHolder = dir.open(path)
 	if(hasHolder != OK):
 		return []
-	dir.list_dir_begin(true)
+	dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 	
 	var subpath = dir.get_next()
-	while(!subpath.empty()):
+	while(!subpath.is_empty()):
 		if dir.current_is_dir():
 			subpath = dir.get_next()
 			continue
@@ -315,7 +319,7 @@ func getSavesSortedByDate():
 	for path in savesPaths:
 		var fileModifTime = Util.getFileModifiedTime(path)#file.get_modified_time(path)
 		sortedSavePaths.append([path, fileModifTime])
-	sortedSavePaths.sort_custom(self, "customSavePathComparison")
+	sortedSavePaths.sort_custom(Callable(self, "customSavePathComparison"))
 	
 	var result = []
 	for sortedSaveData in sortedSavePaths:
@@ -340,7 +344,9 @@ func loadGameInformationFromSaveRaw(_path):
 		return null
 	
 	save_game.open(_path, File.READ)
-	var jsonResult = JSON.parse(save_game.get_as_text())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(save_game.get_as_text())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		return null
 
@@ -370,6 +376,6 @@ func loadGameInformationFromSaveRaw(_path):
 	}
 
 func deleteSave(path):
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	dir.remove(path)
 	invalidateCachedSaveInfoByPath(path)

@@ -254,7 +254,7 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{target.name} is being punished by {punisher.name}."
 	if(_role == "punisher"):
 		return "{punisher.name} is punishing {target.name}."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func isRoleOnALeash(_role:String) -> bool:
 	if(_role == "target" && getState() in ["pulling_to_stocks", "pulling_to_slutwall", "pulling_to_cell_tentacles"]):

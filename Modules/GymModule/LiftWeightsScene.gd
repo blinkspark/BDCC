@@ -16,10 +16,10 @@ func _run():
 		saynn("You take a seat on the bench, deciding what you wanna do.")
 		
 		if(GM.pc.hasEffect(StatusEffect.WorkOut) || GM.pc.hasEffect(StatusEffect.WorkOutLight)):
-			addDisabledButton("Light workout", "You already did a work out recently")
+			addDisabledButton("Light3D workout", "You already did a work out recently")
 			addDisabledButton("Heavy workout", "You already did a work out recently")
 		else:
-			addButtonWithChecks("Light workout", "Do some dumbbell exercises", "light_workout", [], [ButtonChecks.HasStamina])
+			addButtonWithChecks("Light3D workout", "Do some dumbbell exercises", "light_workout", [], [ButtonChecks.HasStamina])
 			addButtonWithChecks("Heavy workout", "Grab a heavy barbell", "heavy_workout", [], [ButtonChecks.HasStamina, [ButtonChecks.StatCheck, Stat.Strength, 10]])
 		addButton("Leave", "You don't wanna do anything", "endthescene")
 		GM.ES.triggerRun(Trigger.ApproachedWeightsBench)

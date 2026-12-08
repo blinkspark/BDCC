@@ -1,15 +1,15 @@
 extends Control
 
-onready var http_request = $HTTPRequest
-onready var http_request_mod = $HTTPRequestMod
+@onready var http_request = $HTTPRequest
+@onready var http_request_mod = $HTTPRequestMod
 var datapackEntryScene = preload("res://Game/Datapacks/UI/DatapackBrowserEntry.tscn")
-onready var modList = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer/ModList
-onready var modDescriptionLabel = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/RichTextLabel
-onready var downloadingContainer = $DownloadingContrainer
-onready var messageDialog = $MessageDialog
-onready var http_request_preview = $HTTPRequestPreview
-onready var preview_texture_rect = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/PreviewTextureRect
-onready var preview_downloading_image = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/PreviewDownloadingImage
+@onready var modList = $VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer/ModList
+@onready var modDescriptionLabel = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/RichTextLabel
+@onready var downloadingContainer = $DownloadingContrainer
+@onready var messageDialog = $MessageDialog
+@onready var http_request_preview = $HTTPRequestPreview
+@onready var preview_texture_rect = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/PreviewTextureRect
+@onready var preview_downloading_image = $VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer/PreviewDownloadingImage
 
 var datapackLinks = {}
 var allDatapacks = []
@@ -58,13 +58,13 @@ func updateModList(datapacksArray = allDatapacks):
 	visualModEntries.clear()
 	Util.delete_children(modList)
 	for modEntry in datapacksArray:
-		var newBrowserEntry = datapackEntryScene.instance()
+		var newBrowserEntry = datapackEntryScene.instantiate()
 		modList.add_child(newBrowserEntry)
 		newBrowserEntry.id = modEntry["id"]
 		datapackLinks[modEntry["id"]] = true
 		newBrowserEntry.index = modEntry["index"]
 		newBrowserEntry.setEntry(modEntry)
-		var _ok = newBrowserEntry.connect("onSelected", self, "onModEntrySelected")
+		var _ok = newBrowserEntry.connect("onSelected", Callable(self, "onModEntrySelected"))
 		if(modEntry["index"] == selectedDatapackIndex):
 			newBrowserEntry.makeActive()
 		visualModEntries.append(newBrowserEntry)
@@ -74,7 +74,9 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		showAlert("[DatapackBrowser] Couldn't download mods data from github")
 		return
 	
-	var jsonResult = JSON.parse(body.get_string_from_utf8())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(body.get_string_from_utf8())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		showAlert("[DatapackBrowser] Couldn't parse json data from github.")
 		return
@@ -134,7 +136,7 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		allDatapacks.append(newDatapackEntry)
 
 	sortType = "newest"
-	allDatapacks.sort_custom(self, "sort_newest")
+	allDatapacks.sort_custom(Callable(self, "sort_newest"))
 	updateModList()
 
 func getPickedEntry():
@@ -153,7 +155,7 @@ func updatePickedModEntry():
 			visualModEntry.makeInactive()
 	
 	if(selectedDatapackIndex  < 0):
-		modDescriptionLabel.bbcode_text = "Select a datapack on the left"
+		modDescriptionLabel.text = "Select a datapack on the left"
 	else:
 		var pickedModEntry = getPickedEntry()
 		var text = ""
@@ -162,7 +164,7 @@ func updatePickedModEntry():
 		text += "Author: "+str(pickedModEntry["author"])+"\n"
 		text += "Version: "+str(pickedModEntry["version"])+"\n"
 		text += "Filesize: "+ String.humanize_size(pickedModEntry["filesize"])+"\n"
-		if(!pickedModEntry["requiredMods"].empty() || !pickedModEntry["requiredDatapacks"].empty()):
+		if(!pickedModEntry["requiredMods"].is_empty() || !pickedModEntry["requiredDatapacks"].is_empty()):
 			text += Datapack.getRequiredModsStringStatic(pickedModEntry["requiredMods"], pickedModEntry["requiredDatapacks"], pickedModEntry["reqDatapackToName"], datapackLinks) + "\n"
 		text += ""+str(pickedModEntry["contains"])+"\n"
 		#text += "Mod version: "+str(pickedModEntry.modversion)+"\n"
@@ -178,7 +180,7 @@ func updatePickedModEntry():
 		text += "\n"
 		text += str(pickedModEntry["description"])
 		
-		modDescriptionLabel.bbcode_text = text
+		modDescriptionLabel.text = text
 
 func onModEntrySelected(theModEntry):
 	selectedDatapackIndex = theModEntry["index"]
@@ -251,19 +253,19 @@ static func sort_oldest(a, b):
 
 func _on_SortNameButton_pressed():
 	sortType = "name"
-	allDatapacks.sort_custom(self, "sort_name")
+	allDatapacks.sort_custom(Callable(self, "sort_name"))
 	updateModList()
 
 
 func _on_SortNewestFirstButton_pressed():
 	sortType = "newest"
-	allDatapacks.sort_custom(self, "sort_newest")
+	allDatapacks.sort_custom(Callable(self, "sort_newest"))
 	updateModList()
 
 
 func _on_SortOldestFirstButton_pressed():
 	sortType = "oldest"
-	allDatapacks.sort_custom(self, "sort_oldest")
+	allDatapacks.sort_custom(Callable(self, "sort_oldest"))
 	updateModList()
 
 func _on_CloseButton_pressed():

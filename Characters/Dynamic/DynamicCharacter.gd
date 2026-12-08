@@ -38,7 +38,7 @@ func _getName():
 func getChatColor():
 	if(npcChatColorOverride != ""):
 		return npcChatColorOverride
-	return .getChatColor()
+	return super.getChatColor()
 
 func getGender():
 	if(npcGender != null):
@@ -61,7 +61,7 @@ func getSpecies():
 func getSpeciesFullName():
 	if(npcCustomSpeciesName != ""):
 		return npcCustomSpeciesName
-	return .getSpeciesFullName()
+	return super.getSpeciesFullName()
 	
 func getThickness() -> int:
 	return npcThickness
@@ -91,7 +91,7 @@ func deleteSelf():
 	GM.main.removeDynamicCharacter(getID())
 
 func onStoppedProcessing():
-	.onStoppedProcessing()
+	super.onStoppedProcessing()
 	if(temporaryCharacter):
 		deleteSelf()
 
@@ -118,13 +118,13 @@ func isDynamicCharacter():
 
 func getLootTable(_battleName):
 	if(isSlaveToPlayer()):
-		return .getLootTable(_battleName)
+		return super.getLootTable(_battleName)
 	
 	if(npcLootOverride != null):
 		if(npcLootOverride.has("baseTableID")):
 			var baseTable = GlobalRegistry.createLootTable(npcLootOverride["baseTableID"])
 			if(baseTable == null):
-				return .getLootTable(_battleName)
+				return super.getLootTable(_battleName)
 			if(npcLootOverride.has("creditsDropChance")):
 				baseTable.creditsChance = npcLootOverride["creditsDropChance"]
 			if(npcLootOverride.has("creditsMin")):
@@ -151,11 +151,11 @@ func getLootTable(_battleName):
 		return MedicalLoot.new()
 	if(npcCharacterType == CharacterType.Inmate):
 		return InmateLoot.new()
-	return .getLootTable(_battleName)
+	return super.getLootTable(_battleName)
 
 func getDefaultArtwork(_variant = []):
 	if(false):
-		return .getDefaultArtwork(_variant)
+		return super.getDefaultArtwork(_variant)
 	
 	return Images.getGenericCharacterArt(self, _variant)
 
@@ -181,7 +181,7 @@ func setNpcSlavery(newSlav):
 	npcSlavery = newSlav
 
 func onSexEvent(_event : SexEvent):
-	.onSexEvent(_event)
+	super.onSexEvent(_event)
 	
 	if(enslaveQuest != null):
 		enslaveQuest.handleSexEvent(_event)
@@ -197,31 +197,31 @@ func shouldBeExcludedFromEncounters() -> bool:
 	if(extraSettings != null && extraSettings.excludeEncounters):
 		return true
 	
-	return .shouldBeExcludedFromEncounters()
+	return super.shouldBeExcludedFromEncounters()
 
 func canForgetCharacter() -> bool:
 	if(extraSettings != null && extraSettings.disableForget):
 		return false
 	
-	return .canForgetCharacter()
+	return super.canForgetCharacter()
 	
 func shouldGiveBirth():
 	if(extraSettings != null && extraSettings.disableBirth):
 		return false
 		
-	return .shouldGiveBirth()
+	return super.shouldGiveBirth()
 	
 func supportsDefaultGiveBirthScene() -> bool:
 	if(extraSettings != null && extraSettings.disableBirth):
 		return false
 		
-	return .supportsDefaultGiveBirthScene()
+	return super.supportsDefaultGiveBirthScene()
 	
 func canMeetCharacter() -> bool:
 	if(extraSettings != null && extraSettings.disableMeet):
 		return false
 		
-	return .canMeetCharacter()
+	return super.canMeetCharacter()
 	
 # The whole thing is hack, never expect it to work or be supported
 func copyEverythingFrom(otherCharacter): #:BaseCharacter
@@ -376,7 +376,7 @@ func saveData():
 			"data": bodyparts[slot].saveData(),
 		}
 	
-	if(!statusEffects.empty()):
+	if(!statusEffects.is_empty()):
 		data["statusEffects"] = saveStatusEffectsData()
 	data["inventory"] = inventory.saveData()
 	data["skills"] = skillsHolder.saveData()
@@ -385,9 +385,9 @@ func saveData():
 		data["menstrualCycle"] = menstrualCycle.saveData()
 	data["bodyFluids"] = bodyFluids.saveData()
 
-	if(!timedBuffs.empty()):
+	if(!timedBuffs.is_empty()):
 		data["timedBuffs"] = saveBuffsData(timedBuffs)
-	if(!timedBuffsTurns.empty()):
+	if(!timedBuffsTurns.is_empty()):
 		data["timedBuffsTurns"] = saveBuffsData(timedBuffsTurns)
 	
 	
@@ -444,13 +444,13 @@ func loadData(data):
 	consciousness = SAVE.loadVar(data, "consciousness", 1.0)
 	npcName = SAVE.loadVar(data, "npcName", "Error")
 	npcSpecies = SAVE.loadVar(data, "npcSpecies", ["canine"])
-	if(!npcSpecies.empty()):
+	if(!npcSpecies.is_empty()):
 		var specAm:int = npcSpecies.size()
 		for _i in range(npcSpecies.size()):
 			var _irev:int = specAm - _i - 1
 			if(!GlobalRegistry.getSpecies(npcSpecies[_irev])):
 				npcSpecies.remove(_irev)
-		if(npcSpecies.empty()):
+		if(npcSpecies.is_empty()):
 			npcSpecies = ["canine"]
 	if(data.has("npcCustomSpeciesName")):
 		npcCustomSpeciesName = SAVE.loadVar(data, "npcCustomSpeciesName", "")
@@ -473,7 +473,7 @@ func loadData(data):
 		var possibleRandomAttacks:Array= ["simplekickattack", "shoveattack", "stretchingAttack", "lickWounds", "ShivAttack", "biteattack", "NpcScratch"]
 		for existingAttack in npcAttacks:
 			possibleRandomAttacks.erase(existingAttack)
-		while(_missingAttacks > 0 && !possibleRandomAttacks.empty()):
+		while(_missingAttacks > 0 && !possibleRandomAttacks.is_empty()):
 			npcAttacks.append(RNG.grab(possibleRandomAttacks))
 			_missingAttacks -= 1
 		
@@ -520,7 +520,7 @@ func loadData(data):
 		var thePartID:String = SAVE.loadVar(thePartEntry, "id", "")
 		var bodypart
 		
-		if(thePartID.empty() || !GlobalRegistry.getBodypartRef(thePartID)):
+		if(thePartID.is_empty() || !GlobalRegistry.getBodypartRef(thePartID)):
 			var replacementID = BodypartSlot.findReplacement(slot, thePartID, getSpecies(), getGender())
 			if(replacementID == null || replacementID == ""):
 				Log.printerr("Couldn't find an replacement bodypart for slot "+str(slot))
@@ -534,7 +534,7 @@ func loadData(data):
 			continue
 			
 		giveBodypart(bodypart, false)
-		if(!thePartEntry.empty()):
+		if(!thePartEntry.is_empty()):
 			bodypart.loadData(SAVE.loadVar(thePartEntry, "data", {}))
 	checkSkins(true)
 	

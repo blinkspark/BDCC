@@ -1,11 +1,11 @@
 extends "res://Game/Datapacks/UI/PackVarUIs/PackVarUIBase.gd"
-onready var auto_selector_var_ui = $AutoSelectorVarUI
+@onready var auto_selector_var_ui = $AutoSelectorVarUI
 
 var data = {
 	skin = "",
-	r = Color.white,
-	g = Color.lightgray,
-	b = Color.darkgray,
+	r = Color.WHITE,
+	g = Color.LIGHT_GRAY,
+	b = Color.DARK_GRAY,
 }
 
 var noBase = false
@@ -131,7 +131,7 @@ func _on_CheckBoxR_toggled(button_pressed):
 	if(button_pressed):
 		data["r"] = null
 	else:
-		data["r"] = Color.white
+		data["r"] = Color.WHITE
 	updateEverything()
 	triggerChange(data.duplicate())
 
@@ -139,7 +139,7 @@ func _on_CheckBoxG_toggled(button_pressed):
 	if(button_pressed):
 		data["g"] = null
 	else:
-		data["g"] = Color.white
+		data["g"] = Color.WHITE
 	updateEverything()
 	triggerChange(data.duplicate())
 
@@ -147,7 +147,7 @@ func _on_CheckBoxB_toggled(button_pressed):
 	if(button_pressed):
 		data["b"] = null
 	else:
-		data["b"] = Color.white
+		data["b"] = Color.WHITE
 	updateEverything()
 	triggerChange(data.duplicate())
 
@@ -157,7 +157,7 @@ func _on_ColorPickerButtonR_color_changed(color):
 	if(isDebouncing):
 		return
 	isDebouncing = true
-	yield(get_tree().create_timer(0.1), "timeout")
+	await get_tree().create_timer(0.1).timeout
 	triggerChange(data.duplicate())
 	isDebouncing = false
 
@@ -166,7 +166,7 @@ func _on_ColorPickerButtonG_color_changed(color):
 	if(isDebouncing):
 		return
 	isDebouncing = true
-	yield(get_tree().create_timer(0.1), "timeout")
+	await get_tree().create_timer(0.1).timeout
 	triggerChange(data.duplicate())
 	isDebouncing = false
 
@@ -175,7 +175,7 @@ func _on_ColorPickerButtonB_color_changed(color):
 	if(isDebouncing):
 		return
 	isDebouncing = true
-	yield(get_tree().create_timer(0.1), "timeout")
+	await get_tree().create_timer(0.1).timeout
 	triggerChange(data.duplicate())
 	isDebouncing = false
 

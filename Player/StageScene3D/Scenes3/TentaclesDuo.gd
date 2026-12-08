@@ -1,10 +1,10 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
 #onready var doll2 = $Doll3D2
-onready var tentacles = $Tentacles
+@onready var tentacles = $Tentacles
 
 func _init():
 	id = StageScene.TentaclesDuo
@@ -83,26 +83,26 @@ func playAnimation(animID, _args = {}):
 
 	#_args["instantSleep"] = true
 	if(_args.has("instantSleep") && _args["instantSleep"]):
-		yield(get_tree(), "idle_frame")
-		yield(get_tree(), "idle_frame")
-		state_machine2.start("TentSleep-loop")
-		yield(get_tree(), "idle_frame")
-		yield(get_tree(), "idle_frame")
+		await get_tree().idle_frame
+		await get_tree().idle_frame
+		state_machine2.start("TentSleep")
+		await get_tree().idle_frame
+		await get_tree().idle_frame
 
 	if(animID == "idle"):
-		state_machine2.travel("TentIdle-loop")
+		state_machine2.travel("TentIdle")
 	if(animID == "sleep"):
-		state_machine2.travel("TentSleep-loop")
+		state_machine2.travel("TentSleep")
 	if(animID == "glare"):
-		state_machine2.travel("TentGlare-loop")
+		state_machine2.travel("TentGlare")
 	if(animID == "dance"):
-		state_machine2.travel("TentDance-loop")
+		state_machine2.travel("TentDance")
 	if(animID == "danceFast"):
-		state_machine2.travel("TentDanceFast-loop")
+		state_machine2.travel("TentDanceFast")
 	if(animID == "poke"):
-		state_machine2.travel("TentPoke-loop")
+		state_machine2.travel("TentPoke")
 	if(animID == "eat"):
-		state_machine2.travel("TentEat-loop")
+		state_machine2.travel("TentEat")
 	if(animID == "whip"):
 		state_machine2.travel("TentWhip")
 	if(animID == "whip2"):
@@ -144,7 +144,7 @@ func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["plant"] = {
 		type = "bool",

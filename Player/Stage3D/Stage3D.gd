@@ -1,8 +1,8 @@
-extends Spatial
+extends Node3D
 class_name Stage3D
 
 var currentScene: BaseStageScene3D
-onready var animPlayer = $AnimationPlayer
+@onready var animPlayer = $AnimationPlayer
 
 func _ready():
 	resetToNothing() # Player is created late
@@ -14,7 +14,7 @@ var fading:bool = false
 func play(sceneID, actionID, args = {}, skipFade = false, forceReset = false):
 	if(fading):
 		while(fading):
-			yield(get_tree(), "idle_frame")
+			await get_tree().idle_frame
 	
 	if(currentScene != null && currentScene.id == sceneID && !forceReset && currentScene.canTransitionTo(actionID, args)):
 		currentScene.playAnimationFinal(actionID, args)
@@ -24,7 +24,7 @@ func play(sceneID, actionID, args = {}, skipFade = false, forceReset = false):
 		if(!skipFade):
 			fading = true
 			animPlayer.play("Fade")
-			yield(animPlayer, "animation_finished")
+			await animPlayer.animation_finished
 			animPlayer.play_backwards("Fade")
 			fading = false
 			#emit_signal("fadingDone")

@@ -124,7 +124,7 @@ func about_to_struggle_do(_id:String, _args:Dictionary, _context:Dictionary):
 	if(_id == "continue"):
 		var inmate = getRoleChar("inmate")
 		var struggleData:Dictionary = inmate.doStruggleOutOfRestraints()
-		if(struggleData.empty()):
+		if(struggleData.is_empty()):
 			return
 		struggleText = struggleData["text"]
 		setState("after_struggle", "inmate")
@@ -475,7 +475,7 @@ func getAnimData() -> Array:
 	return [StageScene.Stocks, "idle", {pc="inmate"}]
 
 func processTime(_howMuch:int):
-	if(saverCooldowns.empty() || _howMuch <= 0):
+	if(saverCooldowns.is_empty() || _howMuch <= 0):
 		return
 	var newSaverCooldowns:Dictionary = {}
 	for charID in saverCooldowns:
@@ -502,7 +502,7 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{user.name} is using {inmate.name}."
 	if(_role == "saver"):
 		return "{saver.name} is trying to free {inmate.name} from stocks."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func checkSleep():
 	if(GM.main.isVeryLate() && getRolePawn("inmate").isPlayer()):
@@ -530,7 +530,7 @@ func saveUsingStamina() -> void:
 	saveTryCount += 1
 	var inmate = getRoleChar("inmate")
 	var struggleData:Dictionary = inmate.doStruggleOutOfRestraints(false, true, getRoleChar("saver"), 2.0)
-	if(struggleData.empty()):
+	if(struggleData.is_empty()):
 		struggleText = "Something happened.."
 	else:
 		struggleText = struggleData["text"]
@@ -554,7 +554,7 @@ func affectAffectionOnSave() -> void:
 	affectAffection("inmate", "saver", affectionGain)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["punisherID"] = punisherID
 	data["struggleText"] = struggleText
@@ -567,7 +567,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	punisherID = SAVE.loadVar(_data, "punisherID", "")
 	struggleText = SAVE.loadVar(_data, "struggleText", "")

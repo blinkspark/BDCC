@@ -218,7 +218,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["mean"] = mean
 	data["degrading"] = degrading
@@ -226,7 +226,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	mean = SAVE.loadVar(data, "mean", false)
 	degrading = SAVE.loadVar(data, "degrading", false)

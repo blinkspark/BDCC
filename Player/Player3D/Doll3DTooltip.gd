@@ -1,7 +1,7 @@
-extends Spatial
+extends Node3D
 
 var isIn = false
-export(String) var bodypartID = ""
+@export var bodypartID: String = ""
 
 signal mouseEntered(bodypartID)
 signal mouseExited(bodypartID)
@@ -10,7 +10,7 @@ func _input(event: InputEvent):
 	var viewport = get_viewport()
 	if(viewport == null):
 		return
-	var camera = viewport.get_camera()
+	var camera = viewport.get_camera_3d()
 	if(camera == null):
 		return
 	

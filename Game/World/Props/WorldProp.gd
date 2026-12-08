@@ -1,4 +1,4 @@
-tool
+@tool
 extends Node2D
 
 enum PropType {Bench, Bed, BedRed, BedLilac, CoolChair}
@@ -21,8 +21,8 @@ const propData = {
 	},
 }
 
-export(PropType) var propType setget onPropTypeChanged
-export(bool) var showShadow = true setget onShowShadowChanged
+@export var propType: PropType: set = onPropTypeChanged
+@export var showShadow: bool = true: set = onShowShadowChanged
 
 func onPropTypeChanged(newPropType):
 	propType = newPropType

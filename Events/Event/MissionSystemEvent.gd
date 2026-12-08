@@ -17,7 +17,7 @@ func react(_triggerID, _args):
 			return
 		
 		var theScene:Array = theMission.getEventSceneLoc(roomID)
-		if(theScene.empty()):
+		if(theScene.is_empty()):
 			return false
 		theMission.onSceneStart(theScene[0], theScene[1] if theScene.size() > 1 else [])
 		runScene(theScene[0], theScene[1] if theScene.size() > 1 else [])

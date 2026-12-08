@@ -50,9 +50,9 @@ var timedBuffsTurns: Array = [] # [ [buff, turns], [buff, turns], ... ]
 
 # Skin data
 var pickedSkin:String = "EmptySkin"
-var pickedSkinRColor:Color = Color.white
-var pickedSkinGColor:Color = Color.lightgray
-var pickedSkinBColor:Color = Color.darkgray
+var pickedSkinRColor:Color = Color.WHITE
+var pickedSkinGColor:Color = Color.LIGHT_GRAY
+var pickedSkinBColor:Color = Color.DARK_GRAY
 
 func _init():
 	name = "BaseCharacter"
@@ -64,17 +64,17 @@ func _ready():
 	resetSlots()
 	inventory = Inventory.new()
 	add_child(inventory)
-	var _con = inventory.connect("equipped_items_changed", self, "onEquippedItemsChange")
+	var _con = inventory.connect("equipped_items_changed", Callable(self, "onEquippedItemsChange"))
 	buffsHolder = BuffsHolder.new()
 	buffsHolder.setCharacter(self)
 	add_child(buffsHolder)
 	skillsHolder = SkillsHolder.new()
 	skillsHolder.setCharacter(self)
 	add_child(skillsHolder)
-	var _con2 = skillsHolder.connect("statChanged", self, "onStatChange")
-	var _con3 = skillsHolder.connect("experienceChanged", self, "onStatChange")
-	var _con4 = skillsHolder.connect("levelChanged", self, "onLevelChange")
-	var _con5 = skillsHolder.connect("skillLevelChanged", self, "onSkillLevelChange")
+	var _con2 = skillsHolder.connect("statChanged", Callable(self, "onStatChange"))
+	var _con3 = skillsHolder.connect("experienceChanged", Callable(self, "onStatChange"))
+	var _con4 = skillsHolder.connect("levelChanged", Callable(self, "onLevelChange"))
+	var _con5 = skillsHolder.connect("skillLevelChanged", Callable(self, "onSkillLevelChange"))
 	stamina = getMaxStamina()
 	#resetToDefault()
 	lustInterests = LustInterests.new()
@@ -254,7 +254,7 @@ func updateEffectPanel(panel: StatusEffectsPanel):
 		panel.addBattleEffect(effect.getIconColor(), effect.getEffectName(), effect.getVisisbleDescription(), effect.getEffectImage(), effect.shouldHaveWideTooltip())
 
 func processTimedBuffs(_seconds:int):
-	if(timedBuffs.empty() || _seconds <= 0):
+	if(timedBuffs.is_empty() || _seconds <= 0):
 		return
 	var newTimedBuffs:Array = []
 	for buffEntry in timedBuffs:
@@ -264,7 +264,7 @@ func processTimedBuffs(_seconds:int):
 	timedBuffs = newTimedBuffs
 
 func processBattleTurn():
-	if(!timedBuffsTurns.empty()):
+	if(!timedBuffsTurns.is_empty()):
 		var newTimedBuffs:Array = []
 		for buffEntry in timedBuffsTurns:
 			buffEntry[1] -= 1
@@ -1787,7 +1787,7 @@ func softUpdateDoll(doll: Doll3D):
 			if(fluidObject != null):
 				doll.setCumColor(fluidObject.getCumOverlayColor())
 		else:
-			doll.setCumColor(Color.white)
+			doll.setCumColor(Color.WHITE)
 	else:
 		doll.setCumAmount(0)
 	doll.call_deferred("updateMaterials")
@@ -2049,9 +2049,9 @@ func clearTallymarks():
 func addBodywriting(zone, writingID, isPermanent:bool = false, _fromCharID:String = ""):
 	addEffect(StatusEffect.HasBodyWritings, [zone, writingID, isPermanent])
 	
-	if(_fromCharID.empty() && isPlayer()):
+	if(_fromCharID.is_empty() && isPlayer()):
 		_fromCharID = "inmateMale" # Just a random placeholder npc, just so we can get the sex event
-	if(!_fromCharID.empty()):
+	if(!_fromCharID.is_empty()):
 		var theOtherChar = GlobalRegistry.getCharacter(_fromCharID)
 		if(theOtherChar):
 			var newSexEvent:SexEvent = SexEventHelper.create(
@@ -2201,7 +2201,7 @@ func processStruggleTurn(isActivelyStruggling = false):
 			texts.append(struggleData["text"])
 			#additionalStruggleText += struggleData["text"] + "\n\n"
 		
-	return {"damage": damage, "lust": addLust, "pain": addPain, "stamina": addStamina, "text": Util.join(texts, "\n\n")}
+	return {"damage": damage, "lust": addLust, "pain": addPain, "stamina": addStamina, "text": texts, "\n\n".join(Util)}
 
 func getCustomAttribute(id):
 	return buffsHolder.getCustom(id)
@@ -3351,7 +3351,7 @@ func hasTightHoles():
 	else:
 		return false
 
-func getRopeHarnessColor(defaultColor=Color.red):
+func getRopeHarnessColor(defaultColor=Color.RED):
 	var theHarness = inventory.getEquippedItemByID("ropeharness")
 	if(theHarness != null):
 		return theHarness.clothesColor
@@ -3566,7 +3566,7 @@ func getModularDialogueTags(_againstChar) -> Dictionary:
 		possible.append(["subby", subby])
 	if(subby <= -0.4):
 		possible.append(["dommy", -subby])
-	possible.sort_custom(self, "sortDialogueTagsDescending")
+	possible.sort_custom(Callable(self, "sortDialogueTagsDescending"))
 	for pEntry in possible:
 		result[pEntry[0]] = true
 		
@@ -3823,7 +3823,7 @@ func hasActiveTransformations() -> bool:
 func calculateSpeciesBasedOnParts(_limit:int = 2) -> Array:
 	var result:Array = []
 	while(_limit > 0):
-		var newBucket:Array = calculateSpeciesBasedOnPartsReq(result, 0.99 if !result.empty() else -999.9)
+		var newBucket:Array = calculateSpeciesBasedOnPartsReq(result, 0.99 if !result.is_empty() else -999.9)
 		if(newBucket.size() <= 0):
 			break
 		while(_limit > 0 && newBucket.size() > 0):
@@ -3857,7 +3857,7 @@ func calculateSpeciesBasedOnPartsReq(_ignoreSpecies:Array = [], minVal:float = -
 				speciesScores[partSpecies] = 0.0
 			speciesScores[partSpecies] += partScores[partSpecies]
 	
-	if(speciesScores.empty()):
+	if(speciesScores.is_empty()):
 		return []
 	
 	var scoreToSpecies:Dictionary = {}
@@ -3924,7 +3924,7 @@ func canApplySmartLocks() -> bool:
 
 # Do we have any drugs in our system
 func isUnderDrugsInfluence() -> bool:
-	if(!timedBuffs.empty()):
+	if(!timedBuffs.is_empty()):
 		return true
 	
 	for statusEffectID in statusEffects:
@@ -3937,7 +3937,7 @@ func isUnderDrugsInfluence() -> bool:
 
 func getDrugsInfluenceAmount() -> int:
 	var result:int = 0
-	if(!timedBuffs.empty()):
+	if(!timedBuffs.is_empty()):
 		result += timedBuffs.size()
 	
 	for statusEffectID in statusEffects:

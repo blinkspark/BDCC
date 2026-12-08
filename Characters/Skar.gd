@@ -8,15 +8,15 @@ func _init():
 	npcCharacterType = CharacterType.Guard
 	
 	pickedSkin="WoonaSkin"
-	pickedSkinRColor=Color("fffaf2ec")
-	pickedSkinGColor=Color("fff3b487")
-	pickedSkinBColor=Color("ffa37156")
+	pickedSkinRColor=Color("#faf2ecff")
+	pickedSkinGColor=Color("#f3b487ff")
+	pickedSkinBColor=Color("#a37156ff")
 	npcSkinData={
-	"head": {"b": Color("ff222222"),},
-	"hair": {"r": Color("ff232323"),"g": Color("ff141414"),"b": Color("ff505050"),},
-	"ears": {"r": Color("ff4a4a4a"),"g": Color("ff3c3c3c"),"b": Color("ff0092ff"),},
-	"arms": {"skin": "GeometricSkin","r": Color("ff4a4a56"),"g": Color("ffafafaf"),"b": Color("ff506261"),},
-	"penis": {"g": Color("ff971616"),"b": Color("ffda0707"),},
+	"head": {"b": Color("#222222ff"),},
+	"hair": {"r": Color("#232323ff"),"g": Color("#141414ff"),"b": Color("#505050ff"),},
+	"ears": {"r": Color("#4a4a4aff"),"g": Color("#3c3c3cff"),"b": Color("#0092ffff"),},
+	"arms": {"skin": "GeometricSkin","r": Color("#4a4a56ff"),"g": Color("#afafafff"),"b": Color("#506261ff"),},
+	"penis": {"g": Color("#971616ff"),"b": Color("#da0707ff"),},
 	}
 	
 	npcLustInterests = {

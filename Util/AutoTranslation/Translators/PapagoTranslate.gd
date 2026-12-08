@@ -25,7 +25,7 @@ func _ready():
 		return
 	var req = HTTPRequest.new()
 	add_child(req)
-	req.connect("request_completed", self, "_http_request_completed")
+	req.connect("request_completed", Callable(self, "_http_request_completed"))
 	
 	var theheaders = [
 		"Content-Type: application/x-www-form-urlencoded;charset=utf-8",
@@ -33,7 +33,7 @@ func _ready():
 		"X-Naver-Client-Secret: E41Lj1N0V_",
 	]
 	
-	var stuffToSend = "source=en&target=de&text="+("Hello world").percent_encode()
+	var stuffToSend = "source=en&target=de&text="+("Hello world").uri_encode()
 	
 	req.request("https://openapi.naver.com/v1/papago/n2mt", theheaders, true, HTTPClient.METHOD_POST, stuffToSend)
 
@@ -58,7 +58,7 @@ func translate(_targetLanguage, _inputText):
 		"X-Naver-Client-Secret: E41Lj1N0V_",
 	]
 	
-	var stuffToSend = "source=en&target="+_targetLanguage+"&text="+_inputText.percent_encode()
+	var stuffToSend = "source=en&target="+_targetLanguage+"&text="+_inputText.uri_encode()
 	
 	var reqerror = newreq.request("https://openapi.naver.com/v1/papago/n2mt", theheaders, true, HTTPClient.METHOD_POST, stuffToSend)
 
@@ -67,7 +67,7 @@ func translate(_targetLanguage, _inputText):
 		theResult["errorMessage"] = "An error occurred in the HTTP request."
 		return theResult
 	
-	var theData = yield(newreq, "request_completed")
+	var theData = await newreq.request_completed
 	
 	if(theData == null || !(theData is Array) || theData.size() != 4):
 		theResult["error"] = true
@@ -89,11 +89,13 @@ func translate(_targetLanguage, _inputText):
 	var body = theData[3]
 	#print(body.get_string_from_utf8())
 	var theResultText:String = body.get_string_from_utf8()
-	if(theResultText.empty()):
+	if(theResultText.is_empty()):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Empty response"
 		return theResult
-	var jsonResult = JSON.parse(theResultText)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(theResultText)
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"

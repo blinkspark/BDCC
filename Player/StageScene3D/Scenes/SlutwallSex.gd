@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SlutwallSex
@@ -67,17 +67,17 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SlutwallSexTease_1-loop")
-		state_machine2.travel("SlutwallSexTease_2-loop")
+		state_machine.travel("SlutwallSexTease_1")
+		state_machine2.travel("SlutwallSexTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SlutwallSexInside_1-loop")
-		state_machine2.travel("SlutwallSexInside_2-loop")
+		state_machine.travel("SlutwallSexInside_1")
+		state_machine2.travel("SlutwallSexInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SlutwallSex_1-loop")
-		state_machine2.travel("SlutwallSex_2-loop")
+		state_machine.travel("SlutwallSex_1")
+		state_machine2.travel("SlutwallSex_2")
 	if(animID == "fast"):
-		state_machine.travel("SlutwallSexFast_1-loop")
-		state_machine2.travel("SlutwallSexFast_2-loop")
+		state_machine.travel("SlutwallSexFast_1")
+		state_machine2.travel("SlutwallSexFast_2")
 
 
 func canTransitionTo(_actionID, _args = []):

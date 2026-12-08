@@ -4,14 +4,14 @@ func _init():
 	id = "avyArena"
 	
 	pickedSkin="WoonaSkin"
-	pickedSkinRColor=Color("ff393939")
-	pickedSkinGColor=Color("ff242424")
-	pickedSkinBColor=Color("ff1f1f1f")
+	pickedSkinRColor=Color("#393939ff")
+	pickedSkinGColor=Color("#242424ff")
+	pickedSkinBColor=Color("#1f1f1fff")
 	npcSkinData={
-	"hair": {"r": Color("ff161616"),"g": Color("ffff0000"),"b": Color("ff070707"),},
-	"ears": {"g": Color("ff890000"),"b": Color("fff00000"),},
-	"breasts": {"g": Color("ff581818"),"b": Color("ff800000"),},
-	"penis": {"g": Color("ffff0000"),"b": Color("ff8b0000"),},
+	"hair": {"r": Color("#161616ff"),"g": Color("#ff0000ff"),"b": Color("#070707ff"),},
+	"ears": {"g": Color("#890000ff"),"b": Color("#f00000ff"),},
+	"breasts": {"g": Color("#581818ff"),"b": Color("#800000ff"),},
+	"penis": {"g": Color("#ff0000ff"),"b": Color("#8b0000ff"),},
 	}
 	
 	npcLevel = 30

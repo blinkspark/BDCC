@@ -68,7 +68,7 @@ func getPillOptions() -> Dictionary:
 func canTransformFurther() -> bool:
 	if(getChar().getBreastsBaseSize() <= BreastsSize.FLAT):
 		return false
-	return .canTransformFurther()
+	return super.canTransformFurther()
 	
 func getMaxStage() -> int:
 	return stages
@@ -98,13 +98,13 @@ func onSexEvent(_event : SexEvent):
 				accelerateTimer(0.4)
 	
 func saveData() -> Dictionary:
-	var data:Dictionary = .saveData()
+	var data:Dictionary = super.saveData()
 	
 	data["st"] = stages
 	
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	stages = SAVE.loadVar(_data, "st", 3)

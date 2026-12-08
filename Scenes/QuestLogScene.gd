@@ -31,9 +31,9 @@ func _run():
 			else:
 				sideQuests.append(quest)
 		
-		mainQuests.sort_custom(MyQuestSorter, "sort_descending")
-		sideQuests.sort_custom(MyQuestSorter, "sort_descending")
-		completedQuests.sort_custom(MyQuestSorter, "sort_descending")
+		mainQuests.sort_custom(Callable(MyQuestSorter, "sort_descending"))
+		sideQuests.sort_custom(Callable(MyQuestSorter, "sort_descending"))
+		completedQuests.sort_custom(Callable(MyQuestSorter, "sort_descending"))
 		
 		var showedNpcOwnerThing:bool = false
 		for ownerID in GM.main.RS.special:

@@ -83,7 +83,7 @@ func getAboutToPassOutScore():
 	return clamp(1.0 - getConsciousness()*2.0, 0.0, 1.0)
 	
 func addPain(newpain):
-	.addPain(newpain)
+	super.addPain(newpain)
 	if(newpain >= 0.0 && getChar().getPainLevel() >= 1.0):
 		addConsciousness(-float(newpain) / 100.0)
 	
@@ -181,7 +181,7 @@ func processTurn():
 		if(getChar().isPlayer()): # AI will just choose obedient actions on its own
 			obeyMode = RNG.chance(forcedObedience*100.0)
 	
-	.processTurn()
+	super.processTurn()
 	resistanceFull += resistance
 	fearFull += fear
 	
@@ -193,7 +193,7 @@ func getAverageFear():
 	return fearFull / float(Util.maxi(1, tick))
 
 func getSexEndInfo():
-	var texts:Array = .getSexEndInfo()
+	var texts:Array = super.getSexEndInfo()
 	
 	texts.append("Average resistance: "+str(Util.roundF(getAverageResistance()*100.0, 1))+"%")
 	texts.append("Average fear: "+str(Util.roundF(getAverageFear()*100.0, 1))+"%")
@@ -275,7 +275,7 @@ func affectPersonality(_personality:Personality, _fetishHolder:FetishHolder):
 				if(_personality.addStat(PersonalityStat.Brat, RNG.randf_range(-0.05, -0.01))):
 					theChanges.append("{npc.name} became less bratty after so much intimidation.")
 	
-	return GM.ui.processString(Util.join(theChanges, "\n"), {npc=charID})
+	return GM.ui.theChanges, "\n".join(processString(Util), {npc=charID})
 
 func getOpponentInfo():
 	return getSexEngine().doms[getSexEngine().doms.keys()[0]]
@@ -314,7 +314,7 @@ func shouldFullyObey() -> bool:
 	return false
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["resistance"] = resistance
 	data["fear"] = fear
@@ -325,7 +325,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	resistance = SAVE.loadVar(data, "resistance", 0.0)
 	fear = SAVE.loadVar(data, "fear", 0.0)

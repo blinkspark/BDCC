@@ -1,4 +1,4 @@
-extends WindowDialog
+extends Window
 
 var moduleID
 var flagID
@@ -8,9 +8,9 @@ var flagKind:int = FlagType.Kind.GameFlag
 signal clearFlag(flagKind, moduleID, flagID)
 signal setFlagValue(flagKind, moduleID, flagID, value)
 
-onready var checkbox = $VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/CheckBox
-onready var spinbox = $VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/SpinBox
-onready var lineedit = $VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/LineEdit
+@onready var checkbox = $VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/CheckBox
+@onready var spinbox = $VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/SpinBox
+@onready var lineedit = $VBoxContainer/ScrollContainer/VBoxContainer/VBoxContainer/LineEdit
 
 func setDatpackFlag(newdatpackid, newflagID, flagType, flagValue):
 	setFlag(FlagType.Kind.DatapackFlag, newdatpackid, newflagID, DatapackSceneVarType.toFlagType(flagType), flagValue)
@@ -82,9 +82,9 @@ func setFlag(_kind:int, newmoduleID, newflagID, flagType, flagValue):
 		checkbox.visible = true
 		
 		if(flagValue != null):
-			checkbox.pressed = !!flagValue
+			checkbox.button_pressed = !!flagValue
 		else:
-			checkbox.pressed = false
+			checkbox.button_pressed = false
 		
 	if(flagType == FlagType.Number):
 		spinbox.visible = true

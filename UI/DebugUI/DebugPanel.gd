@@ -1,7 +1,7 @@
 extends VBoxContainer
 
-onready var tab_container = $TabContainer
-onready var missions = $TabContainer/Missions
+@onready var tab_container = $TabContainer
+@onready var missions = $TabContainer/Missions
 var missionsVisible:bool = true
 
 func setMissionsPanelVisible(_vis:bool):

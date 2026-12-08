@@ -2,34 +2,34 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/Props/Tentacles.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes3/TentaclesGrope.gd" type="Script" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=92]
-animation = "TentGropeCum_1-loop"
+animation = "TentGropeCum_1"
 
 [sub_resource type="AnimationNodeAnimation" id=93]
-animation = "TentGropeFast_1-loop"
+animation = "TentGropeFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=94]
-animation = "TentGropeStrokeFast_1-loop"
+animation = "TentGropeStrokeFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=95]
-animation = "TentGropeStroke_1-loop"
+animation = "TentGropeStroke_1"
 
 [sub_resource type="AnimationNodeAnimation" id=96]
-animation = "TentGropeTease_1-loop"
+animation = "TentGropeTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=97]
-animation = "TentGrope_1-loop"
+animation = "TentGrope_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=98]
 xfade_time = 0.5
@@ -110,8 +110,8 @@ states/TentGropeTease_1-loop/node = SubResource( 96 )
 states/TentGropeTease_1-loop/position = Vector2( 490, 52 )
 states/TentGrope_1-loop/node = SubResource( 97 )
 states/TentGrope_1-loop/position = Vector2( 218, 117 )
-transitions = [ "TentGropeTease_1-loop", "TentGrope_1-loop", SubResource( 98 ), "TentGrope_1-loop", "TentGropeTease_1-loop", SubResource( 99 ), "TentGropeTease_1-loop", "TentGropeStroke_1-loop", SubResource( 100 ), "TentGropeStroke_1-loop", "TentGropeTease_1-loop", SubResource( 101 ), "TentGropeStroke_1-loop", "TentGropeStrokeFast_1-loop", SubResource( 102 ), "TentGropeStrokeFast_1-loop", "TentGropeStroke_1-loop", SubResource( 103 ), "TentGropeStrokeFast_1-loop", "TentGropeCum_1-loop", SubResource( 104 ), "TentGropeCum_1-loop", "TentGropeStrokeFast_1-loop", SubResource( 105 ), "TentGropeFast_1-loop", "TentGropeCum_1-loop", SubResource( 106 ), "TentGropeCum_1-loop", "TentGropeFast_1-loop", SubResource( 107 ), "TentGrope_1-loop", "TentGropeStroke_1-loop", SubResource( 108 ), "TentGropeStroke_1-loop", "TentGrope_1-loop", SubResource( 109 ), "TentGrope_1-loop", "TentGropeFast_1-loop", SubResource( 110 ), "TentGropeFast_1-loop", "TentGrope_1-loop", SubResource( 111 ), "TentGropeFast_1-loop", "TentGropeStrokeFast_1-loop", SubResource( 112 ), "TentGropeStrokeFast_1-loop", "TentGropeFast_1-loop", SubResource( 113 ), "TentGrope_1-loop", "TentGropeCum_1-loop", SubResource( 114 ), "TentGropeCum_1-loop", "TentGrope_1-loop", SubResource( 115 ), "TentGropeStroke_1-loop", "TentGropeCum_1-loop", SubResource( 116 ), "TentGropeCum_1-loop", "TentGropeStroke_1-loop", SubResource( 117 ), "TentGropeTease_1-loop", "TentGropeCum_1-loop", SubResource( 118 ), "TentGropeCum_1-loop", "TentGropeTease_1-loop", SubResource( 119 ) ]
-start_node = "TentGropeTease_1-loop"
+transitions = [ "TentGropeTease_1", "TentGrope_1", SubResource( 98 ), "TentGrope_1", "TentGropeTease_1", SubResource( 99 ), "TentGropeTease_1", "TentGropeStroke_1", SubResource( 100 ), "TentGropeStroke_1", "TentGropeTease_1", SubResource( 101 ), "TentGropeStroke_1", "TentGropeStrokeFast_1", SubResource( 102 ), "TentGropeStrokeFast_1", "TentGropeStroke_1", SubResource( 103 ), "TentGropeStrokeFast_1", "TentGropeCum_1", SubResource( 104 ), "TentGropeCum_1", "TentGropeStrokeFast_1", SubResource( 105 ), "TentGropeFast_1", "TentGropeCum_1", SubResource( 106 ), "TentGropeCum_1", "TentGropeFast_1", SubResource( 107 ), "TentGrope_1", "TentGropeStroke_1", SubResource( 108 ), "TentGropeStroke_1", "TentGrope_1", SubResource( 109 ), "TentGrope_1", "TentGropeFast_1", SubResource( 110 ), "TentGropeFast_1", "TentGrope_1", SubResource( 111 ), "TentGropeFast_1", "TentGropeStrokeFast_1", SubResource( 112 ), "TentGropeStrokeFast_1", "TentGropeFast_1", SubResource( 113 ), "TentGrope_1", "TentGropeCum_1", SubResource( 114 ), "TentGropeCum_1", "TentGrope_1", SubResource( 115 ), "TentGropeStroke_1", "TentGropeCum_1", SubResource( 116 ), "TentGropeCum_1", "TentGropeStroke_1", SubResource( 117 ), "TentGropeTease_1", "TentGropeCum_1", SubResource( 118 ), "TentGropeCum_1", "TentGropeTease_1", SubResource( 119 ) ]
+start_node = "TentGropeTease_1"
 graph_offset = Vector2( 20, 48 )
 
 [sub_resource type="AnimationNodeBlendTree" id=121]
@@ -128,22 +128,22 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=91]
 
 [sub_resource type="AnimationNodeAnimation" id=122]
-animation = "TentGropeCum_2-loop"
+animation = "TentGropeCum_2"
 
 [sub_resource type="AnimationNodeAnimation" id=123]
-animation = "TentGropeFast_2-loop"
+animation = "TentGropeFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=124]
-animation = "TentGropeStrokeFast_2-loop"
+animation = "TentGropeStrokeFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=125]
-animation = "TentGropeStroke_2-loop"
+animation = "TentGropeStroke_2"
 
 [sub_resource type="AnimationNodeAnimation" id=126]
-animation = "TentGropeTease_2-loop"
+animation = "TentGropeTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=127]
-animation = "TentGrope_2-loop"
+animation = "TentGrope_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=128]
 xfade_time = 0.5
@@ -224,8 +224,8 @@ states/TentGropeTease_2-loop/node = SubResource( 126 )
 states/TentGropeTease_2-loop/position = Vector2( 428, 41 )
 states/TentGrope_2-loop/node = SubResource( 127 )
 states/TentGrope_2-loop/position = Vector2( 267, 130 )
-transitions = [ "TentGropeTease_2-loop", "TentGrope_2-loop", SubResource( 128 ), "TentGrope_2-loop", "TentGropeTease_2-loop", SubResource( 129 ), "TentGropeTease_2-loop", "TentGropeStroke_2-loop", SubResource( 130 ), "TentGropeStroke_2-loop", "TentGropeTease_2-loop", SubResource( 131 ), "TentGropeStroke_2-loop", "TentGrope_2-loop", SubResource( 132 ), "TentGrope_2-loop", "TentGropeStroke_2-loop", SubResource( 133 ), "TentGrope_2-loop", "TentGropeFast_2-loop", SubResource( 134 ), "TentGropeFast_2-loop", "TentGrope_2-loop", SubResource( 135 ), "TentGropeStroke_2-loop", "TentGropeStrokeFast_2-loop", SubResource( 136 ), "TentGropeStrokeFast_2-loop", "TentGropeStroke_2-loop", SubResource( 137 ), "TentGropeFast_2-loop", "TentGropeStrokeFast_2-loop", SubResource( 138 ), "TentGropeStrokeFast_2-loop", "TentGropeFast_2-loop", SubResource( 139 ), "TentGrope_2-loop", "TentGropeCum_2-loop", SubResource( 140 ), "TentGropeCum_2-loop", "TentGrope_2-loop", SubResource( 141 ), "TentGropeCum_2-loop", "TentGropeStrokeFast_2-loop", SubResource( 142 ), "TentGropeStrokeFast_2-loop", "TentGropeCum_2-loop", SubResource( 143 ), "TentGropeStroke_2-loop", "TentGropeCum_2-loop", SubResource( 144 ), "TentGropeCum_2-loop", "TentGropeStroke_2-loop", SubResource( 145 ), "TentGropeCum_2-loop", "TentGropeFast_2-loop", SubResource( 146 ), "TentGropeFast_2-loop", "TentGropeCum_2-loop", SubResource( 147 ), "TentGropeCum_2-loop", "TentGropeTease_2-loop", SubResource( 148 ), "TentGropeTease_2-loop", "TentGropeCum_2-loop", SubResource( 149 ) ]
-start_node = "TentGropeTease_2-loop"
+transitions = [ "TentGropeTease_2", "TentGrope_2", SubResource( 128 ), "TentGrope_2", "TentGropeTease_2", SubResource( 129 ), "TentGropeTease_2", "TentGropeStroke_2", SubResource( 130 ), "TentGropeStroke_2", "TentGropeTease_2", SubResource( 131 ), "TentGropeStroke_2", "TentGrope_2", SubResource( 132 ), "TentGrope_2", "TentGropeStroke_2", SubResource( 133 ), "TentGrope_2", "TentGropeFast_2", SubResource( 134 ), "TentGropeFast_2", "TentGrope_2", SubResource( 135 ), "TentGropeStroke_2", "TentGropeStrokeFast_2", SubResource( 136 ), "TentGropeStrokeFast_2", "TentGropeStroke_2", SubResource( 137 ), "TentGropeFast_2", "TentGropeStrokeFast_2", SubResource( 138 ), "TentGropeStrokeFast_2", "TentGropeFast_2", SubResource( 139 ), "TentGrope_2", "TentGropeCum_2", SubResource( 140 ), "TentGropeCum_2", "TentGrope_2", SubResource( 141 ), "TentGropeCum_2", "TentGropeStrokeFast_2", SubResource( 142 ), "TentGropeStrokeFast_2", "TentGropeCum_2", SubResource( 143 ), "TentGropeStroke_2", "TentGropeCum_2", SubResource( 144 ), "TentGropeCum_2", "TentGropeStroke_2", SubResource( 145 ), "TentGropeCum_2", "TentGropeFast_2", SubResource( 146 ), "TentGropeFast_2", "TentGropeCum_2", SubResource( 147 ), "TentGropeCum_2", "TentGropeTease_2", SubResource( 148 ), "TentGropeTease_2", "TentGropeCum_2", SubResource( 149 ) ]
+start_node = "TentGropeTease_2"
 graph_offset = Vector2( -59, 15 )
 
 [sub_resource type="AnimationNodeBlendTree" id=151]
@@ -238,20 +238,20 @@ node_connections = [ "output", 0, "StateMachine" ]
 [sub_resource type="AnimationNodeStateMachinePlayback" id=23]
 
 [node name="TentaclesGrope" instance=ExtResource( 2 )]
-transform = Transform( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
+transform = Transform3D( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 11.717 )
+transform = Transform3D( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 11.717 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.98887, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.98887, 0, 0 )
 
 [node name="Tentacles" parent="." index="2" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.98887, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.98887, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 121 )

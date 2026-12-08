@@ -926,13 +926,13 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["success"] = success
 
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	success = SAVE.loadVar(data, "success", 0)

@@ -1,7 +1,7 @@
 extends Node
 # heavily modified from https://github.com/jitspoe/godot-console
 
-onready var control := Control.new()
+@onready var control := Control.new()
 var consoleScene = preload("res://UI/DebugUI/DebugConsole.tscn")
 
 var commands = {}
@@ -17,12 +17,12 @@ func _ready():
 	canvas_layer.add_child(control)
 	control.visible = false
 	
-	var console = consoleScene.instance()
+	var console = consoleScene.instantiate()
 	control.add_child(console)
-	var _ok = connect("onConsoleOutput", console, "printLine")
-	var _ok2 = console.connect("consoleClosed", self, "toggleConsole")
+	var _ok = connect("onConsoleOutput", Callable(console, "printLine"))
+	var _ok2 = console.connect("consoleClosed", Callable(self, "toggleConsole"))
 
-	pause_mode = PAUSE_MODE_PROCESS
+	process_mode = PROCESS_MODE_ALWAYS
 
 	printLine("This is a development console")
 	addCommand("quit", self, "quit")
@@ -37,10 +37,10 @@ func help():
 func _unhandled_key_input(event):
 	if (event.is_action_pressed("toggle_debug_console")):
 		toggleConsole()
-		get_tree().set_input_as_handled()
+		get_viewport().set_input_as_handled()
 	elif (event.is_action_pressed("close_debug_console") && control.visible):
 		toggleConsole()
-		get_tree().set_input_as_handled()
+		get_viewport().set_input_as_handled()
 	
 
 func toggleConsole():

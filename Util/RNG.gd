@@ -8,7 +8,7 @@ static func randi_range(from: int, to: int) -> int:
 		to = from
 	#assert(to >= from)
 	
-	var randValue = int(floor(rand_range(from, to+1)))
+	var randValue = int(floor(randf_range(from, to+1)))
 	if(randValue < from):
 		randValue = from
 	if(randValue > to):
@@ -19,10 +19,10 @@ static func randi_range(from: int, to: int) -> int:
 	#return from + (randi() % (to - from + 1))
 
 static func randf_range(from: float, to: float) -> float:
-	return rand_range(from, to)
+	return randf_range(from, to)
 
 static func randf_rangeX2(from: float, to: float) -> float:
-	return (rand_range(from, to) + rand_range(from, to)) / 2.0
+	return (randf_range(from, to) + randf_range(from, to)) / 2.0
 
 # chance(100) will always be true
 # chance(3) will be true 3% of the time
@@ -37,7 +37,7 @@ static func pick(ar):
 	if(ar is Dictionary):
 		ar = ar.keys()
 		
-	if(ar.empty()):
+	if(ar.is_empty()):
 		return null
 	
 	return ar[randi() % ar.size()]
@@ -46,7 +46,7 @@ static func grab(ar):
 	if(ar is Dictionary):
 		ar = ar.keys()
 		
-	if(ar.empty()):
+	if(ar.is_empty()):
 		return null
 	
 	var elementI = randi() % ar.size()
@@ -61,14 +61,14 @@ static func pickWeighted(ar, weights: Array):
 		
 	assert(ar.size() == weights.size(), "Weights array doesn't have the same amount of elements as array")
 	
-	if(ar.empty()):
+	if(ar.is_empty()):
 		return null
 	
 	var sum = 0.0
 	for w in weights:
 		sum += max(w, 0.0)
 	
-	var r:float = rand_range(0.0, sum)
+	var r:float = randf_range(0.0, sum)
 	for i in range(weights.size()):
 		r -= max(weights[i], 0.0)
 		if r <= 0.0:
@@ -79,14 +79,14 @@ static func pickWeighted(ar, weights: Array):
 
 # RNG.pickWeightedPairs([["a", 10.0], ["b", 100.0], ["c", 10.0]]) # 'b' will show up 10 times more
 static func pickWeightedPairs(ar: Array):
-	if(ar.empty()):
+	if(ar.is_empty()):
 		return null
 		
 	var sum = 0.0
 	for pair in ar:
 		sum += max(pair[1], 0.0)
 		
-	var r:float = rand_range(0.0, sum)
+	var r:float = randf_range(0.0, sum)
 	for i in range(ar.size()):
 		r -= max(ar[i][1], 0.0)
 		if r <= 0.0:
@@ -95,14 +95,14 @@ static func pickWeightedPairs(ar: Array):
 	return ar[0][0]
 
 static func pickWeightedDict(ar: Dictionary):
-	if(ar.empty()):
+	if(ar.is_empty()):
 		return null
 		
 	var sum = 0.0
 	for value in ar:
 		sum += max(ar[value], 0.0)
 		
-	var r:float = rand_range(0.0, sum)
+	var r:float = randf_range(0.0, sum)
 	for key in ar:
 		r -= max(ar[key], 0.0)
 		if r <= 0.0:
@@ -117,14 +117,14 @@ static func grabWeighted(ar, weights: Array):
 		
 	assert(ar.size() == weights.size(), "Weights array doesn't have the same amount of elements as array")
 	
-	if(ar.empty()):
+	if(ar.is_empty()):
 		return null
 	
 	var sum = 0.0
 	for w in weights:
 		sum += max(w, 0.0)
 	
-	var r:float = rand_range(0.0, sum)
+	var r:float = randf_range(0.0, sum)
 	for i in range(weights.size()):
 		r -= max(weights[i], 0.0)
 		if r <= 0.0:
@@ -140,14 +140,14 @@ static func grabWeighted(ar, weights: Array):
 
 # Same as RNG.pickWeightedPairs() but it also removes the picked entry from the array
 static func grabWeightedPairs(ar: Array):
-	if(ar.empty()):
+	if(ar.is_empty()):
 		return null
 		
 	var sum = 0.0
 	for pair in ar:
 		sum += max(pair[1], 0.0)
 		
-	var r:float = rand_range(0.0, sum)
+	var r:float = randf_range(0.0, sum)
 	for i in range(ar.size()):
 		r -= max(ar[i][1], 0.0)
 		if r <= 0.0:

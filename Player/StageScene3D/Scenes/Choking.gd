@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Choking
@@ -61,26 +61,26 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "idle"):
-		state_machine.travel("ChokingTease_1-loop")
-		state_machine2.travel("ChokingTease_2-loop")
+		state_machine.travel("ChokingTease_1")
+		state_machine2.travel("ChokingTease_2")
 	if(animID == "choke"):
-		state_machine.travel("Choking_1-loop")
-		state_machine2.travel("Choking_2-loop")
+		state_machine.travel("Choking_1")
+		state_machine2.travel("Choking_2")
 	if(animID == "hard"):
-		state_machine.travel("ChokingHard_1-loop")
-		state_machine2.travel("ChokingHard_2-loop")
+		state_machine.travel("ChokingHard_1")
+		state_machine2.travel("ChokingHard_2")
 	if(animID == "tease"):
-		state_machine.travel("ChokingSexTease_1-loop")
-		state_machine2.travel("ChokingSexTease_2-loop")
+		state_machine.travel("ChokingSexTease_1")
+		state_machine2.travel("ChokingSexTease_2")
 	if(animID == "inside"):
-		state_machine.travel("ChokingSexInside_1-loop")
-		state_machine2.travel("ChokingSexInside_2-loop")
+		state_machine.travel("ChokingSexInside_1")
+		state_machine2.travel("ChokingSexInside_2")
 	if(animID == "sex"):
-		state_machine.travel("ChokingSex_1-loop")
-		state_machine2.travel("ChokingSex_2-loop")
+		state_machine.travel("ChokingSex_1")
+		state_machine2.travel("ChokingSex_2")
 	if(animID == "fast"):
-		state_machine.travel("ChokingSexFast_1-loop")
-		state_machine2.travel("ChokingSexFast_2-loop")
+		state_machine.travel("ChokingSexFast_1")
+		state_machine2.travel("ChokingSexFast_2")
 
 
 func canTransitionTo(_actionID, _args = []):

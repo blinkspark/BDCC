@@ -3,7 +3,7 @@ extends Node2D
 var progress = 0.0
 var waitTime = 5.0
 var deadZone = 0.1
-onready var _animation_player := $AnimationPlayer
+@onready var _animation_player := $AnimationPlayer
 var hit = false
 
 var hitEffectScene = preload("res://Game/Minigames/Struggling/StruggleHitEffect.tscn")
@@ -22,14 +22,14 @@ func _process(delta: float):
 		return
 	progress += delta / waitTime
 	
-	$Panel.rect_scale.x = 1.0 - progress / 2.0
-	$Panel.rect_scale.y = 1.0 - progress / 2.0
+	$Panel.scale.x = 1.0 - progress / 2.0
+	$Panel.scale.y = 1.0 - progress / 2.0
 	
 	if(progress >= 1.2):
 		gotHit(true)
 
 func spawnHitEffect():
-	var hitEffect = hitEffectScene.instance()
+	var hitEffect = hitEffectScene.instantiate()
 	get_parent().add_child(hitEffect)
 	hitEffect.global_position = global_position
 	return hitEffect
@@ -74,6 +74,6 @@ func getScore():
 
 func _on_HitBox_gui_input(event):
 	if event.is_action_pressed("touch"):
-		get_tree().set_input_as_handled()
+		get_viewport().set_input_as_handled()
 		gotHit()
 

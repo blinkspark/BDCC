@@ -2,20 +2,20 @@ extends Control
 
 signal onClosePressed
 
-onready var contributors_label = $"%ContributorsLabel"
+@onready var contributors_label = $"%ContributorsLabel"
 
 func _ready():
-	$VBoxContainer/ScrollContainer/ScrollVBox/ContentContainer/DonationsLabel.bbcode_text = GlobalRegistry.getDonationDataString(true)
-	var _ok = GlobalRegistry.connect("donationDataUpdated", self, "updateDonationData")
+	$VBoxContainer/ScrollContainer/ScrollVBox/ContentContainer/DonationsLabel.text = GlobalRegistry.getDonationDataString(true)
+	var _ok = GlobalRegistry.connect("donationDataUpdated", Callable(self, "updateDonationData"))
 
 	var contributorText:String = ""
 	for contributorName in GlobalRegistry.contributorsCredits:
-		contributorText += "\n"+contributorName+" ("+Util.join(GlobalRegistry.contributorsCredits[contributorName], ", ")+")"
+		contributorText += "\n"+contributorName+" ("+GlobalRegistry.contributorsCredits[contributorName], ", ".join(Util)+")"
 
-	contributors_label.bbcode_text = "[center]Contributors:"+contributorText+"[/center]"
+	contributors_label.text = "[center]Contributors:"+contributorText+"[/center]"
 
 func updateDonationData():
-	$VBoxContainer/ScrollContainer/ScrollVBox/ContentContainer/DonationsLabel.bbcode_text = GlobalRegistry.getDonationDataString(true)
+	$VBoxContainer/ScrollContainer/ScrollVBox/ContentContainer/DonationsLabel.text = GlobalRegistry.getDonationDataString(true)
 
 func _on_CloseButton_pressed():
 	emit_signal("onClosePressed")

@@ -37,14 +37,14 @@ func updateInvScreen(_screen):
 
 func _run():
 	if(state == ""):
-		var inventory = inventoryScreenScene.instance()
+		var inventory = inventoryScreenScene.instantiate()
 		inventory.shouldGrabInput = false
 		inventory.shouldGroup = false
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		updateInvScreen(inventory)
 		#var _ok = inventory.connect("onItemSelected", self, "onInventoryItemSelected")
-		var _ok2 = inventory.connect("onInteractWith", self, "onInventoryItemInteracted")
-		var _ok3 = inventory.connect("onInteractWithGroup", self, "onInventoryItemGroupInteracted")
+		var _ok2 = inventory.connect("onInteractWith", Callable(self, "onInventoryItemInteracted"))
+		var _ok3 = inventory.connect("onInteractWithGroup", Callable(self, "onInventoryItemGroupInteracted"))
 		
 		addButton("Close", "Enough messing around", "endthescene")
 		addButton("Empty it ("+str(getCurrentAmount())+"/"+str(getMaxAmount())+")", "Remove all of the eggs from this strapon", "emptyit")
@@ -121,7 +121,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["uniqueItemID"] = uniqueItemID
 	data["reportText"] = reportText
@@ -129,7 +129,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	uniqueItemID = SAVE.loadVar(data, "uniqueItemID", "")
 	reportText = SAVE.loadVar(data, "reportText", "")

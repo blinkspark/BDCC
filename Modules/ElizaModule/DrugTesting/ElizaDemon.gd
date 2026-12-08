@@ -6,16 +6,16 @@ func _init():
 	disableSerialization = true
 
 	pickedSkin="ArconSkin"
-	pickedSkinRColor=Color("fffee5c2")
-	pickedSkinGColor=Color("fffff4f5")
-	pickedSkinBColor=Color("ffd39666")
+	pickedSkinRColor=Color("#fee5c2ff")
+	pickedSkinGColor=Color("#fff4f5ff")
+	pickedSkinBColor=Color("#d39666ff")
 	npcSkinData={
 	"head": {"skin": "LynxSkin",},
-	"hair": {"r": Color("ffce74af"),"g": Color("fff1c0e0"),"b": Color("ff46460d"),},
-	"ears": {"g": Color("ffdb6b74"),},
-	"horns": {"r": Color("ffbd64a5"),"g": Color("ffebc57d"),"b": Color("ff9e0081"),},
-	"tail": {"g": Color("ffeb7dbb"),},
-	"legs": {"skin": "LuxeSkin","g": Color("ffeb7dbb"),},
+	"hair": {"r": Color("#ce74afff"),"g": Color("#f1c0e0ff"),"b": Color("#46460dff"),},
+	"ears": {"g": Color("#db6b74ff"),},
+	"horns": {"r": Color("#bd64a5ff"),"g": Color("#ebc57dff"),"b": Color("#9e0081ff"),},
+	"tail": {"g": Color("#eb7dbbff"),},
+	"legs": {"skin": "LuxeSkin","g": Color("#eb7dbbff"),},
 	}
 	
 func _getName():

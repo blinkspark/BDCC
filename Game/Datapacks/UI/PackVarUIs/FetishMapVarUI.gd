@@ -10,14 +10,14 @@ func updateMap():
 	Util.delete_children($FetishMap)
 	
 	for fetishID in GlobalRegistry.getFetishes():
-		var newFetishScene = fetishSingleScene.instance()
+		var newFetishScene = fetishSingleScene.instantiate()
 		$FetishMap.add_child(newFetishScene)
 		newFetishScene.id = fetishID
 		newFetishScene.setData({
 			fetish= fetishID,
 			value= (fetishMap[fetishID] if fetishMap.has(fetishID) else FetishInterest.Neutral),
 		})
-		newFetishScene.connect("onValueChange", self, "onFetishValueSelected")
+		newFetishScene.connect("onValueChange", Callable(self, "onFetishValueSelected"))
 		$FetishMap.add_child(HSeparator.new())
 
 func onFetishValueSelected(_id, _value):

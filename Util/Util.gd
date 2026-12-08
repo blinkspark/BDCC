@@ -24,7 +24,7 @@ static func remove_all_signals(node):
 	for cur_signal in signals:
 		var conns = node.get_signal_connection_list(cur_signal.name);
 		for cur_conn in conns:
-			node.disconnect(cur_conn.signal, cur_conn.target, cur_conn.method)
+			node.disconnect(cur_conn.signal, Callable(cur_conn.target, cur_conn.method))
 
 static func maxi(value1: int, value2: int) -> int:
 	if(value1 > value2):
@@ -80,9 +80,9 @@ static func multipleOrSingularEnding(value, word, wordMultiple = null):
 
 static func getFilesInFolder(folder):
 	var result = []
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -98,9 +98,9 @@ static func getFilesInFolder(folder):
 static func getFilesInFoldersRecursive(folder: String, ignoreBaseDir = false):
 	var result = []
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(folder) == OK:
-		dir.list_dir_begin(true)
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
@@ -155,7 +155,7 @@ static func getTimeStringHumanReadable(t):
 		result += str(_hours)+"h "
 	if(_minutes > 0):
 		result += str(_minutes)+"m "
-	if(_seconds > 0 || result.empty()):
+	if(_seconds > 0 || result.is_empty()):
 		result += str(_seconds)+"s "
 	return result.trim_suffix(" ")
 
@@ -200,8 +200,8 @@ static func ISO8601DateToDatetime(t):
 		minute = time[1],
 		second = time[2],
 	}
-	var timeUnix = OS.get_unix_time_from_datetime(dict)
-	return OS.get_datetime_from_unix_time(timeUnix)
+	var timeUnix = Time.get_unix_time_from_system_from_datetime(dict)
+	return Time.get_datetime_dict_from_system_from_unix_time(timeUnix)
 
 static func roundF(number: float, digitsAmount: int = 0):
 	var mult = 1.0
@@ -462,8 +462,8 @@ static func variantTypeToString(type):
 		return "TYPE_BOOL"
 	if(type == TYPE_INT):
 		return "TYPE_INT"
-	if(type == TYPE_REAL):
-		return "TYPE_REAL"
+	if(type == TYPE_FLOAT):
+		return "TYPE_FLOAT"
 	if(type == TYPE_STRING):
 		return "TYPE_STRING"
 	if(type == TYPE_VECTOR2):
@@ -476,14 +476,14 @@ static func variantTypeToString(type):
 		return "TYPE_TRANSFORM2D"
 	if(type == TYPE_PLANE):
 		return "TYPE_PLANE"
-	if(type == TYPE_QUAT):
-		return "TYPE_QUAT"
+	if(type == TYPE_QUATERNION):
+		return "TYPE_QUATERNION"
 	if(type == TYPE_AABB):
 		return "TYPE_AABB"
 	if(type == TYPE_BASIS):
 		return "TYPE_BASIS"
-	if(type == TYPE_TRANSFORM):
-		return "TYPE_TRANSFORM"
+	if(type == TYPE_TRANSFORM3D):
+		return "TYPE_TRANSFORM3D"
 	if(type == TYPE_COLOR):
 		return "TYPE_COLOR"
 	if(type == TYPE_NODE_PATH):
@@ -496,20 +496,20 @@ static func variantTypeToString(type):
 		return "TYPE_DICTIONARY"
 	if(type == TYPE_ARRAY):
 		return "TYPE_ARRAY"
-	if(type == TYPE_RAW_ARRAY):
-		return "TYPE_RAW_ARRAY"
-	if(type == TYPE_INT_ARRAY):
-		return "TYPE_INT_ARRAY"
-	if(type == TYPE_REAL_ARRAY):
-		return "TYPE_REAL_ARRAY"
-	if(type == TYPE_STRING_ARRAY):
-		return "TYPE_STRING_ARRAY"
-	if(type == TYPE_VECTOR2_ARRAY):
-		return "TYPE_VECTOR2_ARRAY"
-	if(type == TYPE_VECTOR3_ARRAY):
-		return "TYPE_VECTOR3_ARRAY"
-	if(type == TYPE_COLOR_ARRAY):
-		return "TYPE_COLOR_ARRAY"
+	if(type == TYPE_PACKED_BYTE_ARRAY):
+		return "TYPE_PACKED_BYTE_ARRAY"
+	if(type == TYPE_PACKED_INT32_ARRAY):
+		return "TYPE_PACKED_INT32_ARRAY"
+	if(type == TYPE_PACKED_FLOAT32_ARRAY):
+		return "TYPE_PACKED_FLOAT32_ARRAY"
+	if(type == TYPE_PACKED_STRING_ARRAY):
+		return "TYPE_PACKED_STRING_ARRAY"
+	if(type == TYPE_PACKED_VECTOR2_ARRAY):
+		return "TYPE_PACKED_VECTOR2_ARRAY"
+	if(type == TYPE_PACKED_VECTOR3_ARRAY):
+		return "TYPE_PACKED_VECTOR3_ARRAY"
+	if(type == TYPE_PACKED_COLOR_ARRAY):
+		return "TYPE_PACKED_COLOR_ARRAY"
 	return "UNKNOWN_TYPE"
 
 const spaceCharacters = {
@@ -623,13 +623,13 @@ static func cmToString(cm):
 	return str(roundF(cm, 2))+" cm"
 
 static func removeDirectory(path):
-	var directory = Directory.new()
+	var directory = DirAccess.new()
 	
 	# Open directory
 	var error = directory.open(path)
 	if error == OK:
 		# List directory content
-		directory.list_dir_begin(true)
+		directory.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = directory.get_next()
 		while file_name != "":
 			if directory.current_is_dir():
@@ -644,7 +644,7 @@ static func removeDirectory(path):
 		print("Error removing " + path)
 
 static func removeFile(path):
-	var directory = Directory.new()
+	var directory = DirAccess.new()
 	return directory.remove(path)
 
 # input splitOnFirst("Test.Meow.Woof", ".")
@@ -800,7 +800,7 @@ static func distanceToHalfWithIntervalEased(value: float, halfpoint: float = 0.5
 		return 0.0
 
 static func folderExists(path:String) -> bool:
-	var dir := Directory.new()
+	var dir := DirAccess.new()
 	
 	if dir.open(path) == OK:
 		return true
@@ -819,18 +819,18 @@ static func tryFixColor(_colorVal, allowNull:bool = true):
 			return null
 		else:
 			Log.printerr("Null color detected in tryFixColor: "+str(_colorVal))
-			return Color.black
+			return Color.BLACK
 	if(_colorVal is Color):
 		return _colorVal
 	if(!(_colorVal is String)):
 		Log.printerr("Bad color detected in tryFixColor: "+str(_colorVal))
-		return Color.black
+		return Color.BLACK
 	
 	if("," in _colorVal):
 		var nums:Array = _colorVal.split(",")
 		if(nums.size() != 3 && nums.size() != 4):
 			Log.printerr("Bad color detected in tryFixColor: "+str(_colorVal))
-			return Color.black
+			return Color.BLACK
 		var rVal:float = float(nums[0])
 		var gVal:float = float(nums[1])
 		var bVal:float = float(nums[2])
@@ -849,11 +849,11 @@ static func shuffleWordLetters(_sentence:String, _chance:float) -> String:
 		if(letters_chars.has(lc)):
 			curWord += letter
 		else:
-			if(!curWord.empty()):
+			if(!curWord.is_empty()):
 				theWords.append(curWord)
 				curWord = ""
 			theWords.append(letter)
-	if(!curWord.empty()):
+	if(!curWord.is_empty()):
 		theWords.append(curWord)
 		curWord = ""
 	
@@ -903,7 +903,7 @@ static func getAndroidSaveFolder() -> String:
 	if(OS.get_name() != "Android"):
 		Log.error("Calling getAndroidSaveFolder() when not on android!")
 		return "user://"
-	var theDir := Directory.new()
+	var theDir := DirAccess.new()
 	
 	var theFold:String = ANDROID_SAVE_PATH
 	if(OPTIONS.androidSaveFolder == OPTIONS.ANDROID_SAVE_FOLDER_DOCUMENTS):

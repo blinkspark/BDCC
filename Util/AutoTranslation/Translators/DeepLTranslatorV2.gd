@@ -47,7 +47,7 @@ func translate(_targetLanguage, _inputText):
 		resultText = "No text provided",
 	}
 	
-	var theStuff = yield(requestTranslate(_inputText.replace("\"", "'"), "EN", deeplLangCode.get(_targetLanguage, _targetLanguage)), "completed")
+	var theStuff = await requestTranslate(_inputText.replace("\"", "'"), "EN", deeplLangCode.get(_targetLanguage, _targetLanguage)).completed
 	
 	if(!(theStuff is String)):
 		theResult["error"] = true
@@ -78,7 +78,7 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 		http.queue_free()
 		return null
 	
-	var response = yield(http, "request_completed")
+	var response = await http.request_completed
 	var result = response[0]
 	var response_code = response[1]
 	var body_response = response[3].get_string_from_utf8()
@@ -87,7 +87,9 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 	if result != OK or response_code != 200:
 		return null
 	
-	var json_parse = JSON.parse(body_response)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(body_response)
+	var json_parse = test_json_conv.get_data()
 	if json_parse.error != OK:
 		return null
 	var theRes = json_parse.result
@@ -125,7 +127,7 @@ func _getRandomNumber() -> int:
 	return rand * 1000
 
 func _getTimeStamp(iCount: int) -> int:
-	var ts = int(OS.get_unix_time() * 1000)
+	var ts = int(Time.get_unix_time_from_system() * 1000)
 	if iCount != 0:
 		iCount += 1
 		return ts - (ts % iCount) + iCount
@@ -134,7 +136,7 @@ func _getTimeStamp(iCount: int) -> int:
 	
 func _getDeeplJsonText(post_data: Dictionary) -> String:
 	var id = post_data["id"]
-	var post_str = JSON.print(post_data)
+	var post_str = JSON.stringify(post_data)
 	if (id + 5) % 29 == 0 or (id + 3) % 13 == 0:
 		post_str = post_str.replace('"method":"', '"method" : "')
 	else:

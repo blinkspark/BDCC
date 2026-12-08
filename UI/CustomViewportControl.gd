@@ -4,8 +4,8 @@ extends TextureRect
 # Declare member variables here. Examples:
 # var a = 2
 # var b = "text"
-export(NodePath) var viewportPath
-var viewport:Viewport
+@export var viewportPath: NodePath
+var viewport:SubViewport
 
 var ignoreEvents:bool = false
 
@@ -39,7 +39,7 @@ func getPixelSize():
 		return viewport.size
 	
 	if(get_viewport().is_size_override_enabled()):
-		newSize = globalRect.size / get_viewport().get_size_override() * get_viewport().size
+		newSize = globalRect.size / get_viewport().get_size_2d_override() * get_viewport().size
 	else:
 		newSize = globalRect.size
 	
@@ -59,7 +59,7 @@ func _notification(what):
 		return
 	
 	if what == NOTIFICATION_RESIZED:
-		viewport.size = getPixelSize()#rect_size
+		viewport.size = getPixelSize()#size
 
 func _input(event):
 	if(ignoreEvents):
@@ -70,7 +70,7 @@ func _input(event):
 		#var newevent = event.xformed_by(globalTrans.affine_inverse())
 		
 		var scale_xf:Transform2D = Transform2D.IDENTITY
-		scale_xf = globalTrans.scaled(Vector2(1.0,1.0) / get_viewport().get_size_override() * get_viewport().size)
+		scale_xf = globalTrans.scaled(Vector2(1.0,1.0) / get_viewport().get_size_2d_override() * get_viewport().size)
 		#scale_xf = scale_xf.translated(camera.get_camera_screen_center())
 		
 		var newevent = event.xformed_by(scale_xf)

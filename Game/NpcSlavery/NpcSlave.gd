@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name NpcSlave
 
 var npc:WeakRef
@@ -342,7 +342,7 @@ func getDebugInfo():
 		"lastDayOrgasmed: "+str(lastDayOrgasmed),
 		"neediness: "+str(Util.roundF(neediness, 2)),
 	]
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func slaveStatToString(theStat, theStrings:Array = ["Very low", "Low", "Below medium", "Medium", "Above medium", "High", "Very high"]):
 	theStat = clamp(theStat, 0.0, 1.0)
@@ -363,7 +363,7 @@ func getMindreaderInfo():
 		"Unhappiness: "+str(Util.roundF(unhappiness/40.0*100.0, 2))+"%",
 		"Neediness: "+str(Util.roundF(neediness/1.0, 2))+"%",
 	]
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func onNewDay():
 	if(hasRandomEvent && randomEventWillHappenID != ""):
@@ -796,7 +796,7 @@ func generateLevelUpTasks():
 	
 	levelupTasks = NpcBreakTaskBase.generateTasksFor(getChar(), slaveType, true, taskAmount, difficultyMin, difficultyMax)
 	for task in levelupTasks:
-		var _ok = task.connect("onTaskCompleted", self, "onLevelupTaskCompleted")
+		var _ok = task.connect("onTaskCompleted", Callable(self, "onLevelupTaskCompleted"))
 
 func addExperience(howMuch:int):
 	slaveExperience += howMuch
@@ -857,7 +857,7 @@ func getLevelupTaskProgressText():
 		else:
 			result.append("[color=red]"+str(taskString)+"[/color]")
 	
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func fetishScore(fetishes = {}, addscore = 0.0):
 	var fetishHolder: FetishHolder = getChar().getFetishHolder()
@@ -1156,7 +1156,7 @@ func getLevelUpHintText():
 		if(hintString != null && hintString != ""):
 			result.append(" - "+hintString)
 	
-	return Util.join(result, "\n")
+	return result, "\n".join(Util)
 
 func checkIfTasksGotCompleted():
 	var theChar = getChar()
@@ -1325,5 +1325,5 @@ func loadData(data):
 		if(taskObj == null):
 			continue
 		taskObj.loadData(SAVE.loadVar(taskData, "data", {}))
-		var _ok = taskObj.connect("onTaskCompleted", self, "onLevelupTaskCompleted")
+		var _ok = taskObj.connect("onTaskCompleted", Callable(self, "onLevelupTaskCompleted"))
 		levelupTasks.append(taskObj)

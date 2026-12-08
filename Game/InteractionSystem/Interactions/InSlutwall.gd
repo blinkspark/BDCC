@@ -152,20 +152,20 @@ func getPreviewLineForRole(_role:String) -> String:
 		return "{user.name} is using {inmate.name}."
 	if(_role == "saver"):
 		return "{saver.name} is trying to free {inmate.name} from the slutwall."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func getTipsAmountString() -> String:
 	return (str(tips)+" credit"+("" if(tips == 1) else "s"))
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["useCount"] = useCount
 	data["tips"] = tips
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	useCount = SAVE.loadVar(_data, "useCount", 0)
 	tips = SAVE.loadVar(_data, "tips", 0)

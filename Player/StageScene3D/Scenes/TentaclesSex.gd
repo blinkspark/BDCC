@@ -1,10 +1,10 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
 #onready var doll2 = $Doll3D2
-onready var tentacles = $Tentacles
+@onready var tentacles = $Tentacles
 
 func _init():
 	id = StageScene.TentaclesSex
@@ -54,21 +54,21 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("TentaclesSexIdle_1-loop")
-		state_machine2.travel("TentaclesSexIdle_2-loop")
+		state_machine.travel("TentaclesSexIdle_1")
+		state_machine2.travel("TentaclesSexIdle_2")
 	if(animID == "inside"):
-		state_machine.travel("TentaclesSexInside_1-loop")
-		state_machine2.travel("TentaclesSexInside_2-loop")
+		state_machine.travel("TentaclesSexInside_1")
+		state_machine2.travel("TentaclesSexInside_2")
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 	if(animID == "sex"):
-		state_machine.travel("TentaclesSex_1-loop")
-		state_machine2.travel("TentaclesSex_2-loop")
+		state_machine.travel("TentaclesSex_1")
+		state_machine2.travel("TentaclesSex_2")
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 	if(animID == "fast"):
-		state_machine.travel("TentaclesSexFast_1-loop")
-		state_machine2.travel("TentaclesSexFast_2-loop")
+		state_machine.travel("TentaclesSexFast_1")
+		state_machine2.travel("TentaclesSexFast_2")
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 
@@ -88,7 +88,7 @@ func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["plant"] = {
 		type = "bool",

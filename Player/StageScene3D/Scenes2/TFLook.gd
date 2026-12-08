@@ -1,7 +1,7 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var doll = $Doll3D
 
 func _init():
 	id = StageScene.TFLook
@@ -32,15 +32,15 @@ func playAnimation(animID, _args = {}):
 	#updateSubAnims()
 	var state_machine = animationTree["parameters/StateMachine/playback"]
 	if(animID == "start"):
-		state_machine.travel("TFLookStart-loop")
+		state_machine.travel("TFLookStart")
 	elif(animID == "breasts"):
-		state_machine.travel("TFLookBreasts-loop")
+		state_machine.travel("TFLookBreasts")
 	elif(animID == "crotch"):
-		state_machine.travel("TFLookCrotch-loop")
+		state_machine.travel("TFLookCrotch")
 	elif(animID == "hands"):
-		state_machine.travel("TFLookHands-loop")
+		state_machine.travel("TFLookHands")
 	elif(animID == "head"):
-		state_machine.travel("TFLookHead-loop")
+		state_machine.travel("TFLookHead")
 	else:
 		Log.printerr("Action "+str(animID)+" is not found for stage "+str(id))
 

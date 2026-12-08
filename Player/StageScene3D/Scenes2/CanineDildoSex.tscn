@@ -2,43 +2,43 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/Props/CanineDildo.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes2/CanineDildoSex.gd" type="Script" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=593]
-animation = "CanineDildoRideFast_1-loop"
+animation = "CanineDildoRideFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=594]
-animation = "CanineDildoRideHover_1-loop"
+animation = "CanineDildoRideHover_1"
 
 [sub_resource type="AnimationNodeAnimation" id=595]
-animation = "CanineDildoRideInside_1-loop"
+animation = "CanineDildoRideInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=596]
-animation = "CanineDildoRideKnotFast_1-loop"
+animation = "CanineDildoRideKnotFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=597]
-animation = "CanineDildoRideKnotInside_1-loop"
+animation = "CanineDildoRideKnotInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=598]
-animation = "CanineDildoRideKnot_1-loop"
+animation = "CanineDildoRideKnot_1"
 
 [sub_resource type="AnimationNodeAnimation" id=599]
-animation = "CanineDildoRideTeaseToHover_1-loop"
+animation = "CanineDildoRideTeaseToHover_1"
 
 [sub_resource type="AnimationNodeAnimation" id=600]
-animation = "CanineDildoRideTease_1-loop"
+animation = "CanineDildoRideTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=601]
-animation = "CanineDildoRide_1-loop"
+animation = "CanineDildoRide_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=602]
 xfade_time = 0.2
@@ -106,8 +106,8 @@ states/CanineDildoRideTease_1-loop/node = SubResource( 600 )
 states/CanineDildoRideTease_1-loop/position = Vector2( 541, 56 )
 states/CanineDildoRide_1-loop/node = SubResource( 601 )
 states/CanineDildoRide_1-loop/position = Vector2( 372, 382 )
-transitions = [ "CanineDildoRideTease_1-loop", "CanineDildoRideTeaseToHover_1-loop", SubResource( 602 ), "CanineDildoRideTeaseToHover_1-loop", "CanineDildoRideHover_1-loop", SubResource( 603 ), "CanineDildoRideHover_1-loop", "CanineDildoRideTease_1-loop", SubResource( 604 ), "CanineDildoRideHover_1-loop", "CanineDildoRideInside_1-loop", SubResource( 605 ), "CanineDildoRideInside_1-loop", "CanineDildoRideHover_1-loop", SubResource( 606 ), "CanineDildoRideInside_1-loop", "CanineDildoRide_1-loop", SubResource( 607 ), "CanineDildoRide_1-loop", "CanineDildoRideInside_1-loop", SubResource( 608 ), "CanineDildoRideInside_1-loop", "CanineDildoRideKnotInside_1-loop", SubResource( 609 ), "CanineDildoRideKnotInside_1-loop", "CanineDildoRideInside_1-loop", SubResource( 610 ), "CanineDildoRideKnotInside_1-loop", "CanineDildoRideKnot_1-loop", SubResource( 611 ), "CanineDildoRideKnot_1-loop", "CanineDildoRideKnotInside_1-loop", SubResource( 612 ), "CanineDildoRideKnot_1-loop", "CanineDildoRideKnotFast_1-loop", SubResource( 613 ), "CanineDildoRideKnotFast_1-loop", "CanineDildoRideKnot_1-loop", SubResource( 614 ), "CanineDildoRide_1-loop", "CanineDildoRideFast_1-loop", SubResource( 615 ), "CanineDildoRideFast_1-loop", "CanineDildoRide_1-loop", SubResource( 616 ) ]
-start_node = "CanineDildoRideTease_1-loop"
+transitions = [ "CanineDildoRideTease_1", "CanineDildoRideTeaseToHover_1", SubResource( 602 ), "CanineDildoRideTeaseToHover_1", "CanineDildoRideHover_1", SubResource( 603 ), "CanineDildoRideHover_1", "CanineDildoRideTease_1", SubResource( 604 ), "CanineDildoRideHover_1", "CanineDildoRideInside_1", SubResource( 605 ), "CanineDildoRideInside_1", "CanineDildoRideHover_1", SubResource( 606 ), "CanineDildoRideInside_1", "CanineDildoRide_1", SubResource( 607 ), "CanineDildoRide_1", "CanineDildoRideInside_1", SubResource( 608 ), "CanineDildoRideInside_1", "CanineDildoRideKnotInside_1", SubResource( 609 ), "CanineDildoRideKnotInside_1", "CanineDildoRideInside_1", SubResource( 610 ), "CanineDildoRideKnotInside_1", "CanineDildoRideKnot_1", SubResource( 611 ), "CanineDildoRideKnot_1", "CanineDildoRideKnotInside_1", SubResource( 612 ), "CanineDildoRideKnot_1", "CanineDildoRideKnotFast_1", SubResource( 613 ), "CanineDildoRideKnotFast_1", "CanineDildoRideKnot_1", SubResource( 614 ), "CanineDildoRide_1", "CanineDildoRideFast_1", SubResource( 615 ), "CanineDildoRideFast_1", "CanineDildoRide_1", SubResource( 616 ) ]
+start_node = "CanineDildoRideTease_1"
 graph_offset = Vector2( -43, 181 )
 
 [sub_resource type="AnimationNodeBlendTree" id=565]
@@ -124,31 +124,31 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=566]
-animation = "CanineDildoRideFast_2-loop"
+animation = "CanineDildoRideFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=567]
-animation = "CanineDildoRideHover_2-loop"
+animation = "CanineDildoRideHover_2"
 
 [sub_resource type="AnimationNodeAnimation" id=568]
-animation = "CanineDildoRideInside_2-loop"
+animation = "CanineDildoRideInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=569]
-animation = "CanineDildoRideKnotFast_2-loop"
+animation = "CanineDildoRideKnotFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=570]
-animation = "CanineDildoRideKnotInside_2-loop"
+animation = "CanineDildoRideKnotInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=571]
-animation = "CanineDildoRideKnot_2-loop"
+animation = "CanineDildoRideKnot_2"
 
 [sub_resource type="AnimationNodeAnimation" id=572]
-animation = "CanineDildoRideTeaseToHover_2-loop"
+animation = "CanineDildoRideTeaseToHover_2"
 
 [sub_resource type="AnimationNodeAnimation" id=573]
-animation = "CanineDildoRideTease_2-loop"
+animation = "CanineDildoRideTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=574]
-animation = "CanineDildoRide_2-loop"
+animation = "CanineDildoRide_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=575]
 xfade_time = 0.2
@@ -216,8 +216,8 @@ states/CanineDildoRideTease_2-loop/node = SubResource( 573 )
 states/CanineDildoRideTease_2-loop/position = Vector2( 506, 77 )
 states/CanineDildoRide_2-loop/node = SubResource( 574 )
 states/CanineDildoRide_2-loop/position = Vector2( 554, 451 )
-transitions = [ "CanineDildoRideTease_2-loop", "CanineDildoRideTeaseToHover_2-loop", SubResource( 575 ), "CanineDildoRideTeaseToHover_2-loop", "CanineDildoRideHover_2-loop", SubResource( 576 ), "CanineDildoRideHover_2-loop", "CanineDildoRideInside_2-loop", SubResource( 579 ), "CanineDildoRideInside_2-loop", "CanineDildoRideHover_2-loop", SubResource( 580 ), "CanineDildoRideInside_2-loop", "CanineDildoRide_2-loop", SubResource( 581 ), "CanineDildoRide_2-loop", "CanineDildoRideInside_2-loop", SubResource( 582 ), "CanineDildoRideInside_2-loop", "CanineDildoRideKnotInside_2-loop", SubResource( 583 ), "CanineDildoRideKnotInside_2-loop", "CanineDildoRideInside_2-loop", SubResource( 584 ), "CanineDildoRide_2-loop", "CanineDildoRideFast_2-loop", SubResource( 585 ), "CanineDildoRideFast_2-loop", "CanineDildoRide_2-loop", SubResource( 586 ), "CanineDildoRideKnotInside_2-loop", "CanineDildoRideKnot_2-loop", SubResource( 587 ), "CanineDildoRideKnot_2-loop", "CanineDildoRideKnotInside_2-loop", SubResource( 588 ), "CanineDildoRideKnot_2-loop", "CanineDildoRideKnotFast_2-loop", SubResource( 589 ), "CanineDildoRideKnotFast_2-loop", "CanineDildoRideKnot_2-loop", SubResource( 590 ), "CanineDildoRideHover_2-loop", "CanineDildoRideTease_2-loop", SubResource( 618 ) ]
-start_node = "CanineDildoRideTease_2-loop"
+transitions = [ "CanineDildoRideTease_2", "CanineDildoRideTeaseToHover_2", SubResource( 575 ), "CanineDildoRideTeaseToHover_2", "CanineDildoRideHover_2", SubResource( 576 ), "CanineDildoRideHover_2", "CanineDildoRideInside_2", SubResource( 579 ), "CanineDildoRideInside_2", "CanineDildoRideHover_2", SubResource( 580 ), "CanineDildoRideInside_2", "CanineDildoRide_2", SubResource( 581 ), "CanineDildoRide_2", "CanineDildoRideInside_2", SubResource( 582 ), "CanineDildoRideInside_2", "CanineDildoRideKnotInside_2", SubResource( 583 ), "CanineDildoRideKnotInside_2", "CanineDildoRideInside_2", SubResource( 584 ), "CanineDildoRide_2", "CanineDildoRideFast_2", SubResource( 585 ), "CanineDildoRideFast_2", "CanineDildoRide_2", SubResource( 586 ), "CanineDildoRideKnotInside_2", "CanineDildoRideKnot_2", SubResource( 587 ), "CanineDildoRideKnot_2", "CanineDildoRideKnotInside_2", SubResource( 588 ), "CanineDildoRideKnot_2", "CanineDildoRideKnotFast_2", SubResource( 589 ), "CanineDildoRideKnotFast_2", "CanineDildoRideKnot_2", SubResource( 590 ), "CanineDildoRideHover_2", "CanineDildoRideTease_2", SubResource( 618 ) ]
+start_node = "CanineDildoRideTease_2"
 graph_offset = Vector2( -15, -43 )
 
 [sub_resource type="AnimationNodeBlendTree" id=592]
@@ -233,16 +233,16 @@ node_connections = [ "output", 0, "StateMachine" ]
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="CanineDildo" parent="." index="1" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105933, -0.042, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105933, -0.042, 0 )
 
 [node name="Doll3D" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105856, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.105856, -0.041567, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 565 )

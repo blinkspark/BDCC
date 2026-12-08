@@ -1,10 +1,10 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
 #onready var doll2 = $Doll3D2
-onready var tentacles = $Tentacles
+@onready var tentacles = $Tentacles
 
 func _init():
 	id = StageScene.TentaclesGrope
@@ -60,23 +60,23 @@ func playAnimation(animID, _args = {}):
 	#		doll.setTemporaryState("mouth", "open")
 
 	if(animID == "tease"):
-		state_machine.travel("TentGropeTease_1-loop")
-		state_machine2.travel("TentGropeTease_2-loop")
+		state_machine.travel("TentGropeTease_1")
+		state_machine2.travel("TentGropeTease_2")
 	if(animID == "grope"):
-		state_machine.travel("TentGrope_1-loop")
-		state_machine2.travel("TentGrope_2-loop")
+		state_machine.travel("TentGrope_1")
+		state_machine2.travel("TentGrope_2")
 	if(animID == "gropefast"):
-		state_machine.travel("TentGropeFast_1-loop")
-		state_machine2.travel("TentGropeFast_2-loop")
+		state_machine.travel("TentGropeFast_1")
+		state_machine2.travel("TentGropeFast_2")
 	elif(animID == "stroke"):
-		state_machine.travel("TentGropeStroke_1-loop")
-		state_machine2.travel("TentGropeStroke_2-loop")
+		state_machine.travel("TentGropeStroke_1")
+		state_machine2.travel("TentGropeStroke_2")
 	elif(animID == "strokefast"):
-		state_machine.travel("TentGropeStrokeFast_1-loop")
-		state_machine2.travel("TentGropeStrokeFast_2-loop")
+		state_machine.travel("TentGropeStrokeFast_1")
+		state_machine2.travel("TentGropeStrokeFast_2")
 	elif(animID == "cum"):
-		state_machine.travel("TentGropeCum_1-loop")
-		state_machine2.travel("TentGropeCum_2-loop")
+		state_machine.travel("TentGropeCum_1")
+		state_machine2.travel("TentGropeCum_2")
 
 
 func canTransitionTo(_actionID, _args = []):
@@ -95,7 +95,7 @@ func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["plant"] = {
 		type = "bool",

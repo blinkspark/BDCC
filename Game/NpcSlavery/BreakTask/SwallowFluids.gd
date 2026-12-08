@@ -17,7 +17,7 @@ func isPossibleFor(_npc, _isSlaveLevelup):
 func isPossibleForSlutlock(_npc):
 	if(_npc.isOralBlocked()):
 		return false
-	return .isPossibleForSlutlock(_npc)
+	return super.isPossibleForSlutlock(_npc)
 
 func isPossibleForPC(_pc, _npc, _isSlaveLevelup):
 	if(_pc.hasReachablePenis()):

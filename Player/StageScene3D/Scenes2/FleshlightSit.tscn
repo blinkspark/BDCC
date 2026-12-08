@@ -2,41 +2,41 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
-[ext_resource path="res://Player/Props/chair.png" type="Texture" id=4]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
+[ext_resource path="res://Player/Props/chair.png" type="Texture2D" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes2/FleshlightSit.gd" type="Script" id=5]
 [ext_resource path="res://Player/Player3D/Parts/MyBoneAttachment.gd" type="Script" id=6]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=461]
-animation = "FleshlightSit-loop"
+animation = "FleshlightSit"
 
 [sub_resource type="AnimationNodeAnimation" id=462]
-animation = "FleshlightSitCum-loop"
+animation = "FleshlightSitCum"
 
 [sub_resource type="AnimationNodeAnimation" id=463]
-animation = "FleshlightSitFast-loop"
+animation = "FleshlightSitFast"
 
 [sub_resource type="AnimationNodeAnimation" id=464]
-animation = "FleshlightSitInside-loop"
+animation = "FleshlightSitInside"
 
 [sub_resource type="AnimationNodeAnimation" id=465]
-animation = "FleshlightSitStand-loop"
+animation = "FleshlightSitStand"
 
 [sub_resource type="AnimationNodeAnimation" id=466]
-animation = "FleshlightSitStandFast-loop"
+animation = "FleshlightSitStandFast"
 
 [sub_resource type="AnimationNodeAnimation" id=472]
-animation = "FleshlightSitStandInside-loop"
+animation = "FleshlightSitStandInside"
 
 [sub_resource type="AnimationNodeAnimation" id=467]
-animation = "FleshlightSitTease-loop"
+animation = "FleshlightSitTease"
 
 [sub_resource type="AnimationNodeAnimation" id=468]
 animation = "FleshlightSitToStand"
@@ -161,8 +161,8 @@ states/FleshlightSitToStand/node = SubResource( 468 )
 states/FleshlightSitToStand/position = Vector2( 536, 195 )
 states/FleshlightStandToSit/node = SubResource( 469 )
 states/FleshlightStandToSit/position = Vector2( 515, 298 )
-transitions = [ "FleshlightSitTease-loop", "FleshlightSitInside-loop", SubResource( 473 ), "FleshlightSitInside-loop", "FleshlightSitTease-loop", SubResource( 474 ), "FleshlightSitInside-loop", "FleshlightSit-loop", SubResource( 475 ), "FleshlightSit-loop", "FleshlightSitInside-loop", SubResource( 476 ), "FleshlightSit-loop", "FleshlightSitFast-loop", SubResource( 477 ), "FleshlightSitFast-loop", "FleshlightSit-loop", SubResource( 478 ), "FleshlightSitCum-loop", "FleshlightSit-loop", SubResource( 479 ), "FleshlightSit-loop", "FleshlightSitCum-loop", SubResource( 480 ), "FleshlightSitCum-loop", "FleshlightSitFast-loop", SubResource( 481 ), "FleshlightSitFast-loop", "FleshlightSitCum-loop", SubResource( 482 ), "FleshlightSitInside-loop", "FleshlightSitCum-loop", SubResource( 483 ), "FleshlightSitCum-loop", "FleshlightSitInside-loop", SubResource( 484 ), "FleshlightSitCum-loop", "FleshlightSitTease-loop", SubResource( 485 ), "FleshlightSitTease-loop", "FleshlightSitCum-loop", SubResource( 486 ), "FleshlightSitInside-loop", "FleshlightSitToStand", SubResource( 487 ), "FleshlightSit-loop", "FleshlightSitToStand", SubResource( 488 ), "FleshlightSitFast-loop", "FleshlightSitToStand", SubResource( 489 ), "FleshlightSitToStand", "FleshlightSitStandInside-loop", SubResource( 490 ), "FleshlightSitToStand", "FleshlightSitStand-loop", SubResource( 491 ), "FleshlightSitToStand", "FleshlightSitStandFast-loop", SubResource( 492 ), "FleshlightSitStandFast-loop", "FleshlightStandToSit", SubResource( 493 ), "FleshlightSitStand-loop", "FleshlightStandToSit", SubResource( 494 ), "FleshlightSitStandInside-loop", "FleshlightStandToSit", SubResource( 495 ), "FleshlightStandToSit", "FleshlightSitFast-loop", SubResource( 496 ), "FleshlightStandToSit", "FleshlightSit-loop", SubResource( 497 ), "FleshlightStandToSit", "FleshlightSitInside-loop", SubResource( 498 ), "FleshlightSitStand-loop", "FleshlightSitStandFast-loop", SubResource( 499 ), "FleshlightSitStandFast-loop", "FleshlightSitStand-loop", SubResource( 500 ), "FleshlightSitStandInside-loop", "FleshlightSitStand-loop", SubResource( 501 ), "FleshlightSitStand-loop", "FleshlightSitStandInside-loop", SubResource( 502 ) ]
-start_node = "FleshlightSitTease-loop"
+transitions = [ "FleshlightSitTease", "FleshlightSitInside", SubResource( 473 ), "FleshlightSitInside", "FleshlightSitTease", SubResource( 474 ), "FleshlightSitInside", "FleshlightSit", SubResource( 475 ), "FleshlightSit", "FleshlightSitInside", SubResource( 476 ), "FleshlightSit", "FleshlightSitFast", SubResource( 477 ), "FleshlightSitFast", "FleshlightSit", SubResource( 478 ), "FleshlightSitCum", "FleshlightSit", SubResource( 479 ), "FleshlightSit", "FleshlightSitCum", SubResource( 480 ), "FleshlightSitCum", "FleshlightSitFast", SubResource( 481 ), "FleshlightSitFast", "FleshlightSitCum", SubResource( 482 ), "FleshlightSitInside", "FleshlightSitCum", SubResource( 483 ), "FleshlightSitCum", "FleshlightSitInside", SubResource( 484 ), "FleshlightSitCum", "FleshlightSitTease", SubResource( 485 ), "FleshlightSitTease", "FleshlightSitCum", SubResource( 486 ), "FleshlightSitInside", "FleshlightSitToStand", SubResource( 487 ), "FleshlightSit", "FleshlightSitToStand", SubResource( 488 ), "FleshlightSitFast", "FleshlightSitToStand", SubResource( 489 ), "FleshlightSitToStand", "FleshlightSitStandInside", SubResource( 490 ), "FleshlightSitToStand", "FleshlightSitStand", SubResource( 491 ), "FleshlightSitToStand", "FleshlightSitStandFast", SubResource( 492 ), "FleshlightSitStandFast", "FleshlightStandToSit", SubResource( 493 ), "FleshlightSitStand", "FleshlightStandToSit", SubResource( 494 ), "FleshlightSitStandInside", "FleshlightStandToSit", SubResource( 495 ), "FleshlightStandToSit", "FleshlightSitFast", SubResource( 496 ), "FleshlightStandToSit", "FleshlightSit", SubResource( 497 ), "FleshlightStandToSit", "FleshlightSitInside", SubResource( 498 ), "FleshlightSitStand", "FleshlightSitStandFast", SubResource( 499 ), "FleshlightSitStandFast", "FleshlightSitStand", SubResource( 500 ), "FleshlightSitStandInside", "FleshlightSitStand", SubResource( 501 ), "FleshlightSitStand", "FleshlightSitStandInside", SubResource( 502 ) ]
+start_node = "FleshlightSitTease"
 graph_offset = Vector2( -195, -16 )
 
 [sub_resource type="AnimationNodeBlendTree" id=471]
@@ -182,42 +182,42 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -0.553263 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47607, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47607, -0.041567, 0 )
 
-[node name="HandR" type="Position3D" parent="Doll3D" index="6"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13183, 4.18655, -0.234508 )
+[node name="HandR" type="Marker3D" parent="Doll3D" index="6"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13183, 4.18655, -0.234508 )
 script = ExtResource( 6 )
-skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton")
+skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "ForeArm.R"
 
-[node name="HandL" type="Position3D" parent="Doll3D" index="7"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0197369, 4.18655, 0.446691 )
+[node name="HandL" type="Marker3D" parent="Doll3D" index="7"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0197369, 4.18655, 0.446691 )
 script = ExtResource( 6 )
-skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton")
+skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "ForeArm.L"
 
-[node name="Neck" type="Position3D" parent="Doll3D" index="8"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.327019, 6.76119, 0.0919827 )
+[node name="Neck" type="Marker3D" parent="Doll3D" index="8"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.327019, 6.76119, 0.0919827 )
 script = ExtResource( 6 )
-skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton")
+skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "Neck"
 
-[node name="AnkleR" type="Position3D" parent="Doll3D" index="9"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.398759, 0.82918, -0.234508 )
+[node name="AnkleR" type="Marker3D" parent="Doll3D" index="9"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.398759, 0.82918, -0.234508 )
 script = ExtResource( 6 )
-skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton")
+skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "LegDown.R"
 
-[node name="AnkleL" type="Position3D" parent="Doll3D" index="10"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.435559, 0.82918, 0.443335 )
+[node name="AnkleL" type="Marker3D" parent="Doll3D" index="10"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.435559, 0.82918, 0.443335 )
 script = ExtResource( 6 )
-skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton")
+skeleton = NodePath("../DollSkeleton/Doll3D/Skeleton3D")
 boneId = "LegDown.L"
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="2"]
@@ -227,7 +227,7 @@ parameters/CuffsBlend/blend_amount = 0
 parameters/StateMachine/playback = SubResource( 460 )
 
 [node name="Chair" type="Sprite3D" parent="." index="3"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.503214, 1.85534, 0.069 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.503214, 1.85534, 0.069 )
 texture = ExtResource( 4 )
 
 [editable path="Doll3D"]

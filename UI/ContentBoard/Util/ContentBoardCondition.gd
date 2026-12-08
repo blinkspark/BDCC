@@ -7,11 +7,11 @@ const InProgress := 2
 const Impossible := 3
 
 const StatusToColor:Dictionary = {
-	Incomplete: Color.white,
-	Complete: Color.green,
-	InProgress: Color.yellow,
-	Impossible: Color.red,
+	Incomplete: Color.WHITE,
+	Complete: Color.GREEN,
+	InProgress: Color.YELLOW,
+	Impossible: Color.RED,
 }
 
 static func getColor(_status:int) -> Color:
-	return StatusToColor.get(_status, Color.red)
+	return StatusToColor.get(_status, Color.RED)

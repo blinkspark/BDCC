@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name AuctionAction
 
 var id:String = "error"
@@ -69,7 +69,7 @@ func onActFinal(_char:BaseCharacter, _auction, _slaveTraits:Dictionary):
 		theResult = {}
 	
 	if(savedTexts.size() > 0):
-		theResult["text"] = Util.join(savedTexts, "\n\n")
+		theResult["text"] = savedTexts, "\n\n".join(Util)
 	savedTexts.clear()
 	return theResult
 
@@ -175,7 +175,7 @@ func isEmphasizeAction() -> bool:
 func getNameFromTraits() -> String:
 	var theTraits:Dictionary = getTraits()
 	
-	if(theTraits.empty()):
+	if(theTraits.is_empty()):
 		return "ERROR??"
 	
 	var traitID:String = theTraits.keys()[0]

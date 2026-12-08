@@ -92,7 +92,7 @@ func getFluidLevelForOptimalSize() -> float:
 	return clamp(getFluidAmount() / capacity, 0.0, 1.0)
 
 func processTime(seconds: int):
-	.processTime(seconds)
+	super.processTime(seconds)
 	
 	var pc = getCharacter()
 	if(pc != null):
@@ -126,7 +126,7 @@ func getFluidSource():
 	return FluidSource.Breasts
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	data["lactationTimer"] = lactationTimer
 	data["lactationProgress"] = lactationProgress
 	
@@ -136,4 +136,4 @@ func loadData(_data):
 	lactationTimer = SAVE.loadVar(_data, "lactationTimer", 0)
 	lactationProgress = SAVE.loadVar(_data, "lactationProgress", 0.0)
 	
-	.loadData(_data)
+	super.loadData(_data)

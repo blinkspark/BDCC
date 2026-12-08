@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Hug
@@ -69,11 +69,11 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "idle"):
-		state_machine.travel("PreHug_1-loop")
-		state_machine2.travel("PreHug_2-loop")
+		state_machine.travel("PreHug_1")
+		state_machine2.travel("PreHug_2")
 	if(animID == "hug"):
-		state_machine.travel("Hug_1-loop")
-		state_machine2.travel("Hug_2-loop")
+		state_machine.travel("Hug_1")
+		state_machine2.travel("Hug_2")
 	if(animID == "kiss"):
 		state_machine.travel("Kissing")
 		state_machine2.travel("Kissing2")

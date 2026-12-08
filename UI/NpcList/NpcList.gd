@@ -1,17 +1,17 @@
 extends Control
 
-onready var npcRow = load("res://UI/NpcList/NPCRow.tscn")
-onready var container = $PanelContainer/VBoxC/ScrollC/VboxC2
-onready var nameButton = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/Name
-onready var genderButton = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/Gender
-onready var personalityButton = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/Personality
-onready var childrenButton = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/ChildrenAmount
-onready var popupWindow = $CenterContainer/Notification
-onready var popupWindowLabel = $CenterContainer/Notification/NotificationLabel
-onready var popupForgetButton = $CenterContainer/Notification/HBoxC/Forget
-onready var popupOkButton = $CenterContainer/Notification/HBoxC/Ok
-onready var popupCancelButton = $CenterContainer/Notification/HBoxC/Cancel
-onready var relationship = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/Relationship
+@onready var npcRow = load("res://UI/NpcList/NPCRow.tscn")
+@onready var container = $PanelContainer/VBoxC/ScrollC/VboxC2
+@onready var nameButton = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/Name
+@onready var genderButton = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/Gender
+@onready var personalityButton = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/Personality
+@onready var childrenButton = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/ChildrenAmount
+@onready var popupWindow = $CenterContainer/Notification
+@onready var popupWindowLabel = $CenterContainer/Notification/NotificationLabel
+@onready var popupForgetButton = $CenterContainer/Notification/HBoxC/Forget
+@onready var popupOkButton = $CenterContainer/Notification/HBoxC/Ok
+@onready var popupCancelButton = $CenterContainer/Notification/HBoxC/Cancel
+@onready var relationship = $PanelContainer/VBoxC/UpperPanel/HBoxContainer/Relationship
 
 var _nameBtnState: bool = true
 var _genderBtnState: bool = true
@@ -22,7 +22,7 @@ var nodeToFree
 signal onMeetNpcButton(ID, occupation)
 
 func addRow(name: String, gender: String, subbyStat: float, ID: String, occupation: String, children: int = 0, canForget: bool = true, canMeet: bool = true):
-	var newRow = npcRow.instance()
+	var newRow = npcRow.instantiate()
 	container.add_child(newRow)
 	newRow.initData(name, gender, subbyStat, ID, occupation, children, canForget, canMeet)
 	newRow.setRelationShipData(GM.main.RS.getAffection("pc", ID), GM.main.RS.getLust("pc", ID))
@@ -30,8 +30,8 @@ func addRow(name: String, gender: String, subbyStat: float, ID: String, occupati
 		var theSpecial:Array = GM.main.RS.getSpecialTextAndColor(ID)
 		if(theSpecial.size() >= 2):
 			newRow.setSpecialRelationship(theSpecial[0], theSpecial[1])
-	newRow.connect("onForgetButtonPressed", self, "forgetNPC")
-	newRow.connect("onMeetButtonPressed", self, "meetNPC")
+	newRow.connect("onForgetButtonPressed", Callable(self, "forgetNPC"))
+	newRow.connect("onMeetButtonPressed", Callable(self, "meetNPC"))
 	
 
 var showedForgetPopup = false
@@ -85,14 +85,14 @@ func resetNotificationWindow():
 
 func _on_Name_pressed():
 	unpressAllButtons()
-	nameButton.pressed = true
+	nameButton.button_pressed = true
 	
 	var nodesSortedArr = container.get_children()
 	
 	if(_nameBtnState):
-		nodesSortedArr.sort_custom(self, "sortNameAscending")
+		nodesSortedArr.sort_custom(Callable(self, "sortNameAscending"))
 	else:
-		nodesSortedArr.sort_custom(self, "sortNameDescending")
+		nodesSortedArr.sort_custom(Callable(self, "sortNameDescending"))
 		
 	for nodeNum in nodesSortedArr.size():
 		container.move_child(nodesSortedArr[nodeNum], nodeNum)
@@ -110,14 +110,14 @@ func sortNameDescending(a: Node, b: Node):
 
 func _on_Gender_pressed():
 	unpressAllButtons()
-	genderButton.pressed = true
+	genderButton.button_pressed = true
 	
 	var nodesSortedArr = container.get_children()
 	
 	if(_genderBtnState):
-		nodesSortedArr.sort_custom(self, "sortGenderAscending")
+		nodesSortedArr.sort_custom(Callable(self, "sortGenderAscending"))
 	else:
-		nodesSortedArr.sort_custom(self, "sortGenderDescending")
+		nodesSortedArr.sort_custom(Callable(self, "sortGenderDescending"))
 		
 	for nodeNum in nodesSortedArr.size():
 		container.move_child(nodesSortedArr[nodeNum], nodeNum)
@@ -135,14 +135,14 @@ func sortGenderDescending(a: Node, b: Node):
 
 func _on_Personality_pressed():
 	unpressAllButtons()
-	personalityButton.pressed = true
+	personalityButton.button_pressed = true
 	
 	var nodesSortedArr = container.get_children()
 	
 	if(_personalityBtnState):
-		nodesSortedArr.sort_custom(self, "sortPersonalityAscending")
+		nodesSortedArr.sort_custom(Callable(self, "sortPersonalityAscending"))
 	else:
-		nodesSortedArr.sort_custom(self, "sortPersonalityDescending")
+		nodesSortedArr.sort_custom(Callable(self, "sortPersonalityDescending"))
 		
 	for nodeNum in nodesSortedArr.size():
 		container.move_child(nodesSortedArr[nodeNum], nodeNum)
@@ -160,14 +160,14 @@ func sortPersonalityDescending(a: Node, b: Node):
 
 func _on_ChildrenAmount_pressed():
 	unpressAllButtons()
-	childrenButton.pressed = true
+	childrenButton.button_pressed = true
 	
 	var nodesSortedArr = container.get_children()
 	
 	if(_childrenBtnState):
-		nodesSortedArr.sort_custom(self, "sortChildrenAmountAscending")
+		nodesSortedArr.sort_custom(Callable(self, "sortChildrenAmountAscending"))
 	else:
-		nodesSortedArr.sort_custom(self, "sortChildrenAmountDescending")
+		nodesSortedArr.sort_custom(Callable(self, "sortChildrenAmountDescending"))
 		
 	for nodeNum in nodesSortedArr.size():
 		container.move_child(nodesSortedArr[nodeNum], nodeNum)
@@ -184,23 +184,23 @@ func sortChildrenAmountDescending(a: Node, b: Node):
 
 
 func unpressAllButtons():
-	nameButton.pressed = false
-	genderButton.pressed = false
-	personalityButton.pressed = false
-	childrenButton.pressed = false
-	relationship.pressed = false
+	nameButton.button_pressed = false
+	genderButton.button_pressed = false
+	personalityButton.button_pressed = false
+	childrenButton.button_pressed = false
+	relationship.button_pressed = false
 
 
 func _on_Relationship_pressed():
 	unpressAllButtons()
-	relationship.pressed = true
+	relationship.button_pressed = true
 	
 	var nodesSortedArr = container.get_children()
 	
 	if(_childrenBtnState):
-		nodesSortedArr.sort_custom(self, "sortRelationship")
+		nodesSortedArr.sort_custom(Callable(self, "sortRelationship"))
 	else:
-		nodesSortedArr.sort_custom(self, "sortRelationshipDescending")
+		nodesSortedArr.sort_custom(Callable(self, "sortRelationshipDescending"))
 		
 	for nodeNum in nodesSortedArr.size():
 		container.move_child(nodesSortedArr[nodeNum], nodeNum)

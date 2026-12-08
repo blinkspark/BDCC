@@ -4,11 +4,11 @@ func _init():
 	id = "nurse"
 	
 	pickedSkin="MonsterGirl"
-	pickedSkinRColor=Color("fffbfcfd")
-	pickedSkinGColor=Color("ffffb9bd")
-	pickedSkinBColor=Color("ffe48e93")
+	pickedSkinRColor=Color("#fbfcfdff")
+	pickedSkinGColor=Color("#ffb9bdff")
+	pickedSkinBColor=Color("#e48e93ff")
 	npcSkinData={
-	"hair": {"r": Color("ff191919"),"g": Color("ff591919"),"b": Color("ff0bc700"),},
+	"hair": {"r": Color("#191919ff"),"g": Color("#591919ff"),"b": Color("#0bc700ff"),},
 	}
 	
 	npcArmor = {

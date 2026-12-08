@@ -1,11 +1,11 @@
 extends Control
-onready var datapack_item_list = $DatapackViewer/VBoxContainer/HBoxContainer/DatapackItemList
-onready var datapack_desc_label = $DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/DatapackDescLabel
-onready var new_pack_confirmation_dialog = $DatapackViewer/NewPackConfirmationDialog
-onready var edit_datapack_button = $DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/EditDatapackButton
-onready var delete_datapack_button = $DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/DeleteDatapackButton
-onready var export_datapack_button = $DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/ExportDatapackButton
-onready var import_pack_button = $DatapackViewer/VBoxContainer/GridContainer/ImportPackButton
+@onready var datapack_item_list = $DatapackViewer/VBoxContainer/HBoxContainer/DatapackItemList
+@onready var datapack_desc_label = $DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/DatapackDescLabel
+@onready var new_pack_confirmation_dialog = $DatapackViewer/NewPackConfirmationDialog
+@onready var edit_datapack_button = $DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/EditDatapackButton
+@onready var delete_datapack_button = $DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/DeleteDatapackButton
+@onready var export_datapack_button = $DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/ExportDatapackButton
+@onready var import_pack_button = $DatapackViewer/VBoxContainer/GridContainer/ImportPackButton
 
 signal onClosePressed
 
@@ -38,12 +38,12 @@ func updateDatapackDesc(theDatapack:Datapack):
 	finalText += "id="+theDatapack.id
 	finalText += "\n"+theDatapack.name
 	finalText += "\nAuthor: "+theDatapack.author
-	if(!theDatapack.requiredMods.empty() || !theDatapack.requiredDatapacks.empty()):
+	if(!theDatapack.requiredMods.is_empty() || !theDatapack.requiredDatapacks.is_empty()):
 		finalText += "\n"+theDatapack.getRequiredModsString()
 	finalText += "\n\n"+theDatapack.description
 	finalText += "\n\n"+theDatapack.getContainsString()
 	
-	datapack_desc_label.bbcode_text = finalText
+	datapack_desc_label.text = finalText
 
 func isDatapackMenu():
 	return true
@@ -72,12 +72,12 @@ func _on_NewPackConfirmationDialog_confirmed():
 	startEditingDatapack(newDatapack)
 
 func startEditingDatapack(datapack:Datapack):
-	var datapackEditorScreen = preload("res://Game/Datapacks/UI/DatapackEditor.tscn").instance()
+	var datapackEditorScreen = preload("res://Game/Datapacks/UI/DatapackEditor.tscn").instantiate()
 	pushMenu(datapackEditorScreen)
 	
 	datapackEditorScreen.setDatapack(datapack)
-	datapackEditorScreen.connect("onSaveButtonPressed", self, "onSaveDatapackPressed")
-	datapackEditorScreen.connect("onCancelButtonPressed", self, "onCancelDatapackPressed")
+	datapackEditorScreen.connect("onSaveButtonPressed", Callable(self, "onSaveDatapackPressed"))
+	datapackEditorScreen.connect("onCancelButtonPressed", Callable(self, "onCancelDatapackPressed"))
 
 func onSaveDatapackPressed(_menu, datapack:Datapack):
 	
@@ -108,7 +108,7 @@ func showAlert(theText:String):
 func reloadAndUpdatePacks():
 	GlobalRegistry.reloadPacks()
 	updateDatapackList()
-	datapack_desc_label.bbcode_text = ""
+	datapack_desc_label.text = ""
 
 func _on_UpdateButton_pressed():
 	reloadAndUpdatePacks()
@@ -126,11 +126,11 @@ func pushMenu(newMenu:Control):
 
 	
 func popMenu():
-	if(!menuStack.empty()):
+	if(!menuStack.is_empty()):
 		menuStack.back().queue_free()
 		menuStack.pop_back()
 		
-		if(menuStack.empty()):
+		if(menuStack.is_empty()):
 			$DatapackViewer.visible = true
 			onMenuPopped()
 		else:
@@ -182,8 +182,8 @@ func _on_DatapackFolderButton_pressed():
 
 var datapackBrowserScene = preload("res://Game/Datapacks/UI/DatapackBrowser.tscn")
 func _on_DatapackBrowserButton_pressed():
-	var newMenu = datapackBrowserScene.instance()
-	newMenu.connect("closePressed", self, "popMenu")
+	var newMenu = datapackBrowserScene.instantiate()
+	newMenu.connect("closePressed", Callable(self, "popMenu"))
 
 	pushMenu(newMenu)
 
@@ -218,7 +218,7 @@ func _on_ExportDatapackButton_pressed():
 		save_game.open(datapackPath, File.READ)
 		#var saveData = parse_json(save_game.get_as_text())
 		
-		JavaScript.download_buffer(save_game.get_buffer(save_game.get_len()), datapackPath.get_file())
+		JavaScript.download_buffer(save_game.get_buffer(save_game.get_length()), datapackPath.get_file())
 		save_game.close()
 		return
 

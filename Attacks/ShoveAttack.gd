@@ -42,7 +42,7 @@ func getAnticipationText(_attacker, _receiver):
 func getAIScore(_attacker, _receiver):
 	if(_receiver.hasEffect(StatusEffect.Collapsed)):
 		return 0
-	return .getAIScore(_attacker, _receiver)
+	return super.getAIScore(_attacker, _receiver)
 
 func getAttackSoloAnimation():
 	return "shove"

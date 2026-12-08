@@ -1,6 +1,6 @@
 extends Control
 
-onready var modsLabel = $VBoxContainer/ScrollContainer/VBoxContainer/ModsLabel
+@onready var modsLabel = $VBoxContainer/ScrollContainer/VBoxContainer/ModsLabel
 signal onClosePressed
 signal in_focus
 var showedModDialog = false
@@ -43,7 +43,7 @@ func _ready():
 		text += module.id + " by " + module.author+"\n"
 		
 		
-	modsLabel.bbcode_text = text
+	modsLabel.text = text
 	
 func _on_CloseButton_pressed():
 	emit_signal("onClosePressed")
@@ -55,7 +55,7 @@ func _on_ModsFolderButton_pressed():
 
 func _on_ImportModDialog_file_selected(path:String):
 	print(path)
-	var d = Directory.new()
+	var d = DirAccess.new()
 	d.copy(path, "user://mods/"+path.get_file())
 	if(!showedModDialog):
 		showedModDialog = true
@@ -97,7 +97,7 @@ func _define_js():
 	)
 	
 func _notification(notification: int) -> void:
-	if notification == MainLoop.NOTIFICATION_WM_FOCUS_IN:
+	if notification == MainLoop.NOTIFICATION_APPLICATION_FOCUS_IN:
 		emit_signal("in_focus")
 	
 func readModHTML5():
@@ -107,9 +107,9 @@ func readModHTML5():
 	# Execute JS function
 	JavaScript.eval("upload_mod();", true)  # Opens prompt for choosing file
 
-	yield(self, "in_focus")  # Wait until JS prompt is closed
+	await self.in_focus  # Wait until JS prompt is closed
 
-	yield(get_tree().create_timer(0.5), "timeout")  # Give some time for async JS data load
+	await get_tree().create_timer(0.5).timeout  # Give some time for async JS data load
 
 	if JavaScript.eval("canceled;", true):  # If File Dialog closed w/o file
 		return
@@ -120,7 +120,7 @@ func readModHTML5():
 		file_data = JavaScript.eval("fileData;", true)
 		if file_data != null:
 			break
-		yield(get_tree().create_timer(1.0), "timeout")  # Need more time to load data
+		await get_tree().create_timer(1.0).timeout  # Need more time to load data
 
 #	var file_type = JavaScript.eval("fileType;", true)
 	var file_name = JavaScript.eval("fileName;", true)
@@ -130,7 +130,7 @@ func readModHTML5():
 
 func _on_AddModButton_pressed():
 	if OS.get_name() == "HTML5":
-		var modDataAndFileName = yield(readModHTML5(), "completed")
+		var modDataAndFileName = await readModHTML5().completed
 		if(modDataAndFileName == null || modDataAndFileName.size() != 2):
 			return
 			
@@ -158,7 +158,7 @@ func _on_AddModButton_pressed():
 #				else:
 #					has_permissions = true
 					
-			var d = Directory.new()
+			var d = DirAccess.new()
 			var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
 			var finalDir = externalDir.plus_file("BDCCMods")
 			d.make_dir_recursive(finalDir)
@@ -177,9 +177,9 @@ func _on_RemoveModsButton_pressed():
 func _on_ConfirmationDialog_confirmed():
 	var modsFolder = "user://mods"
 	
-	var dir = Directory.new()
+	var dir = DirAccess.new()
 	if dir.open(modsFolder) == OK:
-		dir.list_dir_begin()
+		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():

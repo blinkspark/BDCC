@@ -92,13 +92,13 @@ func translate(_targetLanguage, _inputText):
 	theurl += "&dj=1"
 	theurl += "&source=input"
 	theurl += "&tk="+makeToken(_inputText)
-	var reqerror = newreq.request(theurl, headers2, true, HTTPClient.METHOD_POST, "q="+_inputText.percent_encode())
+	var reqerror = newreq.request(theurl, headers2, true, HTTPClient.METHOD_POST, "q="+_inputText.uri_encode())
 	if(reqerror != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "An error occurred in the HTTP request."
 		return theResult
 	
-	var theData = yield(newreq, "request_completed")
+	var theData = await newreq.request_completed
 	
 	if(theData == null || !(theData is Array) || theData.size() != 4):
 		theResult["error"] = true
@@ -120,11 +120,13 @@ func translate(_targetLanguage, _inputText):
 	var body = theData[3]
 	#print(body.get_string_from_utf8())
 	var theResultText:String = body.get_string_from_utf8()
-	if(theResultText.empty()):
+	if(theResultText.is_empty()):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Empty response"
 		return theResult
-	var jsonResult = JSON.parse(theResultText)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(theResultText)
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"

@@ -1,8 +1,8 @@
 extends Control
 
-onready var skillsContainer = $ScrollContainer/VBoxContainer/SkillsContainer
-onready var basePerksInfo = $ScrollContainer/VBoxContainer/BasePerksInfo
-onready var basePerksLabel = $ScrollContainer/VBoxContainer/BasePerksInfo/BasePerksLabel
+@onready var skillsContainer = $ScrollContainer/VBoxContainer/SkillsContainer
+@onready var basePerksInfo = $ScrollContainer/VBoxContainer/BasePerksInfo
+@onready var basePerksLabel = $ScrollContainer/VBoxContainer/BasePerksInfo/BasePerksLabel
 var skillOverviewPanelScene = preload("res://UI/SkillsUI/SkillOverviewPanel.tscn")
 
 signal openPerksButton(skillID)
@@ -13,10 +13,10 @@ func updateSkills():
 	
 	var skills = GM.pc.getSkillsHolder().getSkills()
 	for skillID in skills:
-		var skillPanel = skillOverviewPanelScene.instance()
+		var skillPanel = skillOverviewPanelScene.instantiate()
 		skillsContainer.add_child(skillPanel)
 		skillPanel.setSkillID(skillID)
-		skillPanel.connect("perksButton", self, "onPerksButton")
+		skillPanel.connect("perksButton", Callable(self, "onPerksButton"))
 	
 	var basePerksAmount = GM.pc.getSkillsHolder().getVisibleBasePerksIDs().size()
 	if(basePerksAmount == 0):

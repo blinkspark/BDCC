@@ -1,4 +1,4 @@
-tool
+@tool
 extends Node2D
 
 enum LightType {Default, Big, BigGlow}
@@ -18,8 +18,8 @@ const propData = {
 	},
 }
 
-export(LightType) var lightType setget onPropTypeChanged
-export(bool) var aboveWalls = true setget onAboveWallsChanged
+@export var lightType: LightType: set = onPropTypeChanged
+@export var aboveWalls: bool = true: set = onAboveWallsChanged
 
 func onPropTypeChanged(newPropType):
 	lightType = newPropType

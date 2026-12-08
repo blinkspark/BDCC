@@ -97,7 +97,7 @@ class ComputerFile:
 	var id = -1 # set automatically if -1, otherwise you can set it manually
 	var catFont : String = "" # path of font file, can be empty
 	
-	var method : String = "" # method to call if file is .exe (requires localCmd_ prefix for method, added automatically; eg. to call open, method="open" and calls localCmd_open())
+	var method : String = "" # method to call if file is super.exe (requires localCmd_ prefix for method, added automatically; eg. to call open, method="open" and calls localCmd_open())
 
 class ComputerFileSorting:
 	static func sortComputerFileObjects(a:ComputerFile, b:ComputerFile):
@@ -212,7 +212,7 @@ func cat(_args:Array=[]):
 	var currentServer : NetworkedComputerServer = getServer(connectedTo)
 	if !currentServer:
 		return "ERROR: no connected server"
-	if !str(_args[0]).is_valid_integer(): # invalid arg
+	if !str(_args[0]).is_valid_int(): # invalid arg
 		return "Error. Invalid index"
 	var file = currentServer.getFileFromId(int(_args[0]))
 	if !file:
@@ -333,7 +333,7 @@ func getServersData() -> Dictionary:
 	return sd
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["serversData"] = getServersData()
 	data["connectedTo"]=connectedTo
@@ -341,7 +341,7 @@ func saveData():
 	return data
 	
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	connectedTo = SAVE.loadVar(_data, "connectedTo", "")
 	var sd:Dictionary = SAVE.loadVar(_data, "serversData", {})

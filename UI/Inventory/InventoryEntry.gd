@@ -2,9 +2,9 @@ extends Control
 
 signal onInteractButtonPressed(item)
 signal onItemSelected(item)
-onready var itemNameLabel = $HBoxContainer/Control/Info/Label
-onready var itemTextureRect = $HBoxContainer/Control/Info/TextureRect
-onready var select_button = $HBoxContainer/Control/SelectButton
+@onready var itemNameLabel = $HBoxContainer/Control/Info/Label
+@onready var itemTextureRect = $HBoxContainer/Control/Info/TextureRect
+@onready var select_button = $HBoxContainer/Control/SelectButton
 
 var item: ItemBase
 var isSelected = false
@@ -20,8 +20,8 @@ var isEquipTake = false
 
 func _ready():
 	var minSizeInv = OPTIONS.getInventoryIconSize()
-	$HBoxContainer/Control/Info/TextureRect.rect_min_size.x = minSizeInv
-	$HBoxContainer/Control/Info/TextureRect.rect_min_size.y = minSizeInv
+	$HBoxContainer/Control/Info/TextureRect.custom_minimum_size.x = minSizeInv
+	$HBoxContainer/Control/Info/TextureRect.custom_minimum_size.y = minSizeInv
 	setSelected(false)
 
 func setItem(theItem:ItemBase, theMode):
@@ -52,7 +52,7 @@ func setItem(theItem:ItemBase, theMode):
 	if(isGive):
 		$HBoxContainer/HBoxContainer/InteractButton.text = "Give"
 	if(isEquipTake):
-		if(!item.getClothingSlotSafe().empty()):
+		if(!item.getClothingSlotSafe().is_empty()):
 			if(item.isWornByWearer()):
 				$HBoxContainer/HBoxContainer/InteractButton.text = "Unequip"
 			else:

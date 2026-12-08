@@ -1,4 +1,4 @@
-tool
+@tool
 extends EditorPlugin
 
 const BoneDock = preload( "BoneDock.tscn" )
@@ -9,7 +9,7 @@ var bone_editor
 func _enter_tree( ):
 	self.bone_dock_instance = BoneDock.instance( )
 	self.add_control_to_container( CONTAINER_SPATIAL_EDITOR_MENU, self.bone_dock_instance )
-	self.add_custom_type( "BoneEditor", "Spatial", preload("BoneEditor.gd"), preload("icon.png") )
+	self.add_custom_type( "BoneEditor", "Node3D", preload("BoneEditor.gd"), preload("icon.png") )
 
 func _exit_tree( ):
 	self.remove_custom_type( "BoneEditor" )
@@ -37,5 +37,5 @@ func handles( obj ):
 
 	return false
 
-func get_plugin_name( ):
+func _get_plugin_name( ):
 	return "Bone Editor"

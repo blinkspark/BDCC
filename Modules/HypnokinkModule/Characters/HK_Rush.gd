@@ -11,19 +11,19 @@ func _init():
 	
 	
 	pickedSkin="EmptySkin"
-	pickedSkinRColor=Color("ff3c3c3c")
-	pickedSkinGColor=Color("ff5356a0")
-	pickedSkinBColor=Color("ff00377e")
+	pickedSkinRColor=Color("#3c3c3cff")
+	pickedSkinGColor=Color("#5356a0ff")
+	pickedSkinBColor=Color("#00377eff")
 	npcSkinData={
 	"head": {"skin": "SoftSpikySkin",},
-	"hair": {"r": Color("ff56c0c2"),"g": Color("ff202d96"),"b": Color("ffb75129"),},
-	"ears": {"r": Color("ff3c3c3c"),"g": Color("ff936c86"),"b": Color("ff5356a0"),},
-	"horns": {"r": Color("ff5a4444"),"g": Color("ffe4e4e4"),"b": Color("ffb75129"),},
+	"hair": {"r": Color("#56c0c2ff"),"g": Color("#202d96ff"),"b": Color("#b75129ff"),},
+	"ears": {"r": Color("#3c3c3cff"),"g": Color("#936c86ff"),"b": Color("#5356a0ff"),},
+	"horns": {"r": Color("#5a4444ff"),"g": Color("#e4e4e4ff"),"b": Color("#b75129ff"),},
 	"body": {"skin": "SoftSpikySkin",},
-	"arms": {"skin": "WoonaSkin","r": Color("ff5054ba"),"g": Color("ff3c3c3c"),"b": Color("ff3c3c3c"),},
-	"penis": {"r": Color("ff4b4fbc"),"g": Color("ff9d1818"),"b": Color("ffdd3b61"),},
-	"tail": {"skin": "SoftSpikySkin","r": Color("ff3c3c3c"),"g": Color("ff56c0c2"),"b": Color("ff5356a0"),},
-	"legs": {"skin": "StripesSkin","g": Color("ff432d23"),"b": Color("ff5458c2"),},
+	"arms": {"skin": "WoonaSkin","r": Color("#5054baff"),"g": Color("#3c3c3cff"),"b": Color("#3c3c3cff"),},
+	"penis": {"r": Color("#4b4fbcff"),"g": Color("#9d1818ff"),"b": Color("#dd3b61ff"),},
+	"tail": {"skin": "SoftSpikySkin","r": Color("#3c3c3cff"),"g": Color("#56c0c2ff"),"b": Color("#5356a0ff"),},
+	"legs": {"skin": "StripesSkin","g": Color("#432d23ff"),"b": Color("#5458c2ff"),},
 	}
 	npcPersonality = {
 		PersonalityStat.Brat: 0.0,

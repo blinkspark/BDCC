@@ -5,23 +5,23 @@
 [ext_resource path="res://Player/StageScene3D/Scenes2/ShoweringDuo.gd" type="Script" id=3]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=448]
-animation = "ShoweringDuoRub_1-loop"
+animation = "ShoweringDuoRub_1"
 
 [sub_resource type="AnimationNodeAnimation" id=449]
-animation = "ShoweringDuoStroke_1-loop"
+animation = "ShoweringDuoStroke_1"
 
 [sub_resource type="AnimationNodeAnimation" id=450]
-animation = "ShoweringDuoTease_1-loop"
+animation = "ShoweringDuoTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=451]
-animation = "ShoweringDuo_1-loop"
+animation = "ShoweringDuo_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=452]
 xfade_time = 0.5
@@ -62,8 +62,8 @@ states/ShoweringDuoTease_1-loop/node = SubResource( 450 )
 states/ShoweringDuoTease_1-loop/position = Vector2( 485, 65 )
 states/ShoweringDuo_1-loop/node = SubResource( 451 )
 states/ShoweringDuo_1-loop/position = Vector2( 332, 155 )
-transitions = [ "ShoweringDuoTease_1-loop", "ShoweringDuo_1-loop", SubResource( 452 ), "ShoweringDuo_1-loop", "ShoweringDuoTease_1-loop", SubResource( 453 ), "ShoweringDuo_1-loop", "ShoweringDuoStroke_1-loop", SubResource( 454 ), "ShoweringDuoStroke_1-loop", "ShoweringDuo_1-loop", SubResource( 455 ), "ShoweringDuoRub_1-loop", "ShoweringDuoStroke_1-loop", SubResource( 458 ), "ShoweringDuoStroke_1-loop", "ShoweringDuoRub_1-loop", SubResource( 459 ), "ShoweringDuoTease_1-loop", "ShoweringDuoRub_1-loop", SubResource( 460 ), "ShoweringDuoRub_1-loop", "ShoweringDuoTease_1-loop", SubResource( 461 ), "ShoweringDuoTease_1-loop", "ShoweringDuoStroke_1-loop", SubResource( 462 ), "ShoweringDuoStroke_1-loop", "ShoweringDuoTease_1-loop", SubResource( 463 ) ]
-start_node = "ShoweringDuoTease_1-loop"
+transitions = [ "ShoweringDuoTease_1", "ShoweringDuo_1", SubResource( 452 ), "ShoweringDuo_1", "ShoweringDuoTease_1", SubResource( 453 ), "ShoweringDuo_1", "ShoweringDuoStroke_1", SubResource( 454 ), "ShoweringDuoStroke_1", "ShoweringDuo_1", SubResource( 455 ), "ShoweringDuoRub_1", "ShoweringDuoStroke_1", SubResource( 458 ), "ShoweringDuoStroke_1", "ShoweringDuoRub_1", SubResource( 459 ), "ShoweringDuoTease_1", "ShoweringDuoRub_1", SubResource( 460 ), "ShoweringDuoRub_1", "ShoweringDuoTease_1", SubResource( 461 ), "ShoweringDuoTease_1", "ShoweringDuoStroke_1", SubResource( 462 ), "ShoweringDuoStroke_1", "ShoweringDuoTease_1", SubResource( 463 ) ]
+start_node = "ShoweringDuoTease_1"
 graph_offset = Vector2( -21, -97 )
 
 [sub_resource type="AnimationNodeBlendTree" id=465]
@@ -80,16 +80,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=485]
 
 [sub_resource type="AnimationNodeAnimation" id=466]
-animation = "ShoweringDuoRub_2-loop"
+animation = "ShoweringDuoRub_2"
 
 [sub_resource type="AnimationNodeAnimation" id=467]
-animation = "ShoweringDuoStroke_2-loop"
+animation = "ShoweringDuoStroke_2"
 
 [sub_resource type="AnimationNodeAnimation" id=468]
-animation = "ShoweringDuoTease_2-loop"
+animation = "ShoweringDuoTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=469]
-animation = "ShoweringDuo_2-loop"
+animation = "ShoweringDuo_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=470]
 xfade_time = 0.5
@@ -130,8 +130,8 @@ states/ShoweringDuoTease_2-loop/node = SubResource( 468 )
 states/ShoweringDuoTease_2-loop/position = Vector2( 437, 54 )
 states/ShoweringDuo_2-loop/node = SubResource( 469 )
 states/ShoweringDuo_2-loop/position = Vector2( 211, 144 )
-transitions = [ "ShoweringDuo_2-loop", "ShoweringDuoTease_2-loop", SubResource( 470 ), "ShoweringDuoTease_2-loop", "ShoweringDuo_2-loop", SubResource( 471 ), "ShoweringDuoTease_2-loop", "ShoweringDuoRub_2-loop", SubResource( 472 ), "ShoweringDuoRub_2-loop", "ShoweringDuoTease_2-loop", SubResource( 473 ), "ShoweringDuoTease_2-loop", "ShoweringDuoStroke_2-loop", SubResource( 474 ), "ShoweringDuoStroke_2-loop", "ShoweringDuoTease_2-loop", SubResource( 475 ), "ShoweringDuo_2-loop", "ShoweringDuoRub_2-loop", SubResource( 478 ), "ShoweringDuoRub_2-loop", "ShoweringDuo_2-loop", SubResource( 479 ), "ShoweringDuoRub_2-loop", "ShoweringDuoStroke_2-loop", SubResource( 480 ), "ShoweringDuoStroke_2-loop", "ShoweringDuoRub_2-loop", SubResource( 481 ) ]
-start_node = "ShoweringDuoTease_2-loop"
+transitions = [ "ShoweringDuo_2", "ShoweringDuoTease_2", SubResource( 470 ), "ShoweringDuoTease_2", "ShoweringDuo_2", SubResource( 471 ), "ShoweringDuoTease_2", "ShoweringDuoRub_2", SubResource( 472 ), "ShoweringDuoRub_2", "ShoweringDuoTease_2", SubResource( 473 ), "ShoweringDuoTease_2", "ShoweringDuoStroke_2", SubResource( 474 ), "ShoweringDuoStroke_2", "ShoweringDuoTease_2", SubResource( 475 ), "ShoweringDuo_2", "ShoweringDuoRub_2", SubResource( 478 ), "ShoweringDuoRub_2", "ShoweringDuo_2", SubResource( 479 ), "ShoweringDuoRub_2", "ShoweringDuoStroke_2", SubResource( 480 ), "ShoweringDuoStroke_2", "ShoweringDuoRub_2", SubResource( 481 ) ]
+start_node = "ShoweringDuoTease_2"
 graph_offset = Vector2( -41, -57 )
 
 [sub_resource type="AnimationNodeBlendTree" id=483]
@@ -151,14 +151,14 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 3 )
 
 [node name="Doll3D" parent="." index="2"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32166, 0.0337869, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32166, 0.0337869, 0 )
 
 [node name="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 465 )
 parameters/StateMachine/playback = SubResource( 485 )
 
 [node name="Doll3D2" parent="." index="6" instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32166, 0.0337869, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32166, 0.0337869, 0 )
 
 [node name="AnimationTree2" type="AnimationTree" parent="." index="7"]
 tree_root = SubResource( 483 )

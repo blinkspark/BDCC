@@ -2,45 +2,45 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes3/GropeBehind.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=518]
-animation = "GropeBehindButt_1-loop"
+animation = "GropeBehindButt_1"
 
 [sub_resource type="AnimationNodeAnimation" id=519]
-animation = "GropeBehindFast_1-loop"
+animation = "GropeBehindFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=520]
-animation = "GropeBehindIdleNeck_1-loop"
+animation = "GropeBehindIdleNeck_1"
 
 [sub_resource type="AnimationNodeAnimation" id=521]
-animation = "GropeBehindIdle_1-loop"
+animation = "GropeBehindIdle_1"
 
 [sub_resource type="AnimationNodeAnimation" id=522]
-animation = "GropeBehindOrgasm_1-loop"
+animation = "GropeBehindOrgasm_1"
 
 [sub_resource type="AnimationNodeAnimation" id=523]
-animation = "GropeBehindRubFast_1-loop"
+animation = "GropeBehindRubFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=524]
-animation = "GropeBehindRub_1-loop"
+animation = "GropeBehindRub_1"
 
 [sub_resource type="AnimationNodeAnimation" id=525]
-animation = "GropeBehindStrokeFast_1-loop"
+animation = "GropeBehindStrokeFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=526]
-animation = "GropeBehindStroke_1-loop"
+animation = "GropeBehindStroke_1"
 
 [sub_resource type="AnimationNodeAnimation" id=527]
-animation = "GropeBehind_1-loop"
+animation = "GropeBehind_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=528]
 xfade_time = 0.5
@@ -153,8 +153,8 @@ states/GropeBehindStroke_1-loop/node = SubResource( 526 )
 states/GropeBehindStroke_1-loop/position = Vector2( 540, 197 )
 states/GropeBehind_1-loop/node = SubResource( 527 )
 states/GropeBehind_1-loop/position = Vector2( 263, 143 )
-transitions = [ "GropeBehindIdle_1-loop", "GropeBehind_1-loop", SubResource( 528 ), "GropeBehind_1-loop", "GropeBehindIdle_1-loop", SubResource( 529 ), "GropeBehind_1-loop", "GropeBehindFast_1-loop", SubResource( 530 ), "GropeBehindFast_1-loop", "GropeBehind_1-loop", SubResource( 531 ), "GropeBehindFast_1-loop", "GropeBehindOrgasm_1-loop", SubResource( 532 ), "GropeBehindOrgasm_1-loop", "GropeBehindFast_1-loop", SubResource( 533 ), "GropeBehindIdle_1-loop", "GropeBehindIdleNeck_1-loop", SubResource( 534 ), "GropeBehindIdleNeck_1-loop", "GropeBehindIdle_1-loop", SubResource( 535 ), "GropeBehindIdle_1-loop", "GropeBehindButt_1-loop", SubResource( 536 ), "GropeBehindButt_1-loop", "GropeBehindIdle_1-loop", SubResource( 537 ), "GropeBehindIdle_1-loop", "GropeBehindStroke_1-loop", SubResource( 538 ), "GropeBehindStroke_1-loop", "GropeBehindIdle_1-loop", SubResource( 539 ), "GropeBehindStroke_1-loop", "GropeBehindStrokeFast_1-loop", SubResource( 540 ), "GropeBehindStrokeFast_1-loop", "GropeBehindStroke_1-loop", SubResource( 541 ), "GropeBehindStrokeFast_1-loop", "GropeBehindOrgasm_1-loop", SubResource( 542 ), "GropeBehindOrgasm_1-loop", "GropeBehindStrokeFast_1-loop", SubResource( 543 ), "GropeBehindIdle_1-loop", "GropeBehindRub_1-loop", SubResource( 544 ), "GropeBehindRub_1-loop", "GropeBehindIdle_1-loop", SubResource( 545 ), "GropeBehindRub_1-loop", "GropeBehindRubFast_1-loop", SubResource( 546 ), "GropeBehindRubFast_1-loop", "GropeBehindRub_1-loop", SubResource( 547 ), "GropeBehindRubFast_1-loop", "GropeBehindOrgasm_1-loop", SubResource( 548 ), "GropeBehindOrgasm_1-loop", "GropeBehindRubFast_1-loop", SubResource( 549 ), "GropeBehindStrokeFast_1-loop", "GropeBehindRubFast_1-loop", SubResource( 550 ), "GropeBehindRubFast_1-loop", "GropeBehindStrokeFast_1-loop", SubResource( 551 ), "GropeBehindStroke_1-loop", "GropeBehindRub_1-loop", SubResource( 552 ), "GropeBehindRub_1-loop", "GropeBehindStroke_1-loop", SubResource( 553 ), "GropeBehind_1-loop", "GropeBehindStroke_1-loop", SubResource( 554 ), "GropeBehindStroke_1-loop", "GropeBehind_1-loop", SubResource( 555 ), "GropeBehindFast_1-loop", "GropeBehindStrokeFast_1-loop", SubResource( 556 ), "GropeBehindStrokeFast_1-loop", "GropeBehindFast_1-loop", SubResource( 557 ) ]
-start_node = "GropeBehindIdle_1-loop"
+transitions = [ "GropeBehindIdle_1", "GropeBehind_1", SubResource( 528 ), "GropeBehind_1", "GropeBehindIdle_1", SubResource( 529 ), "GropeBehind_1", "GropeBehindFast_1", SubResource( 530 ), "GropeBehindFast_1", "GropeBehind_1", SubResource( 531 ), "GropeBehindFast_1", "GropeBehindOrgasm_1", SubResource( 532 ), "GropeBehindOrgasm_1", "GropeBehindFast_1", SubResource( 533 ), "GropeBehindIdle_1", "GropeBehindIdleNeck_1", SubResource( 534 ), "GropeBehindIdleNeck_1", "GropeBehindIdle_1", SubResource( 535 ), "GropeBehindIdle_1", "GropeBehindButt_1", SubResource( 536 ), "GropeBehindButt_1", "GropeBehindIdle_1", SubResource( 537 ), "GropeBehindIdle_1", "GropeBehindStroke_1", SubResource( 538 ), "GropeBehindStroke_1", "GropeBehindIdle_1", SubResource( 539 ), "GropeBehindStroke_1", "GropeBehindStrokeFast_1", SubResource( 540 ), "GropeBehindStrokeFast_1", "GropeBehindStroke_1", SubResource( 541 ), "GropeBehindStrokeFast_1", "GropeBehindOrgasm_1", SubResource( 542 ), "GropeBehindOrgasm_1", "GropeBehindStrokeFast_1", SubResource( 543 ), "GropeBehindIdle_1", "GropeBehindRub_1", SubResource( 544 ), "GropeBehindRub_1", "GropeBehindIdle_1", SubResource( 545 ), "GropeBehindRub_1", "GropeBehindRubFast_1", SubResource( 546 ), "GropeBehindRubFast_1", "GropeBehindRub_1", SubResource( 547 ), "GropeBehindRubFast_1", "GropeBehindOrgasm_1", SubResource( 548 ), "GropeBehindOrgasm_1", "GropeBehindRubFast_1", SubResource( 549 ), "GropeBehindStrokeFast_1", "GropeBehindRubFast_1", SubResource( 550 ), "GropeBehindRubFast_1", "GropeBehindStrokeFast_1", SubResource( 551 ), "GropeBehindStroke_1", "GropeBehindRub_1", SubResource( 552 ), "GropeBehindRub_1", "GropeBehindStroke_1", SubResource( 553 ), "GropeBehind_1", "GropeBehindStroke_1", SubResource( 554 ), "GropeBehindStroke_1", "GropeBehind_1", SubResource( 555 ), "GropeBehindFast_1", "GropeBehindStrokeFast_1", SubResource( 556 ), "GropeBehindStrokeFast_1", "GropeBehindFast_1", SubResource( 557 ) ]
+start_node = "GropeBehindIdle_1"
 graph_offset = Vector2( 60, -147 )
 
 [sub_resource type="AnimationNodeBlendTree" id=559]
@@ -171,41 +171,41 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=560]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=561]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=562]
-animation = "GropeBehindButt_2-loop"
+animation = "GropeBehindButt_2"
 
 [sub_resource type="AnimationNodeAnimation" id=563]
-animation = "GropeBehindFast_2-loop"
+animation = "GropeBehindFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=564]
-animation = "GropeBehindIdleNeck_2-loop"
+animation = "GropeBehindIdleNeck_2"
 
 [sub_resource type="AnimationNodeAnimation" id=565]
-animation = "GropeBehindIdle_2-loop"
+animation = "GropeBehindIdle_2"
 
 [sub_resource type="AnimationNodeAnimation" id=566]
-animation = "GropeBehindOrgasm_2-loop"
+animation = "GropeBehindOrgasm_2"
 
 [sub_resource type="AnimationNodeAnimation" id=567]
-animation = "GropeBehindRubFast_2-loop"
+animation = "GropeBehindRubFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=568]
-animation = "GropeBehindRub_2-loop"
+animation = "GropeBehindRub_2"
 
 [sub_resource type="AnimationNodeAnimation" id=569]
-animation = "GropeBehindStrokeFast_2-loop"
+animation = "GropeBehindStrokeFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=570]
-animation = "GropeBehindStroke_2-loop"
+animation = "GropeBehindStroke_2"
 
 [sub_resource type="AnimationNodeAnimation" id=571]
-animation = "GropeBehind_2-loop"
+animation = "GropeBehind_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=572]
 xfade_time = 0.5
@@ -318,8 +318,8 @@ states/GropeBehindStroke_2-loop/node = SubResource( 570 )
 states/GropeBehindStroke_2-loop/position = Vector2( 540, 197 )
 states/GropeBehind_2-loop/node = SubResource( 571 )
 states/GropeBehind_2-loop/position = Vector2( 263, 143 )
-transitions = [ "GropeBehindIdle_2-loop", "GropeBehind_2-loop", SubResource( 572 ), "GropeBehind_2-loop", "GropeBehindIdle_2-loop", SubResource( 573 ), "GropeBehind_2-loop", "GropeBehindFast_2-loop", SubResource( 574 ), "GropeBehindFast_2-loop", "GropeBehind_2-loop", SubResource( 575 ), "GropeBehindFast_2-loop", "GropeBehindOrgasm_2-loop", SubResource( 576 ), "GropeBehindOrgasm_2-loop", "GropeBehindFast_2-loop", SubResource( 577 ), "GropeBehindIdle_2-loop", "GropeBehindIdleNeck_2-loop", SubResource( 578 ), "GropeBehindIdleNeck_2-loop", "GropeBehindIdle_2-loop", SubResource( 579 ), "GropeBehindIdle_2-loop", "GropeBehindButt_2-loop", SubResource( 580 ), "GropeBehindButt_2-loop", "GropeBehindIdle_2-loop", SubResource( 581 ), "GropeBehindIdle_2-loop", "GropeBehindStroke_2-loop", SubResource( 582 ), "GropeBehindStroke_2-loop", "GropeBehindIdle_2-loop", SubResource( 583 ), "GropeBehindStroke_2-loop", "GropeBehindStrokeFast_2-loop", SubResource( 584 ), "GropeBehindStrokeFast_2-loop", "GropeBehindStroke_2-loop", SubResource( 585 ), "GropeBehindStrokeFast_2-loop", "GropeBehindOrgasm_2-loop", SubResource( 586 ), "GropeBehindOrgasm_2-loop", "GropeBehindStrokeFast_2-loop", SubResource( 587 ), "GropeBehindIdle_2-loop", "GropeBehindRub_2-loop", SubResource( 588 ), "GropeBehindRub_2-loop", "GropeBehindIdle_2-loop", SubResource( 589 ), "GropeBehindRub_2-loop", "GropeBehindRubFast_2-loop", SubResource( 590 ), "GropeBehindRubFast_2-loop", "GropeBehindRub_2-loop", SubResource( 591 ), "GropeBehindRubFast_2-loop", "GropeBehindOrgasm_2-loop", SubResource( 592 ), "GropeBehindOrgasm_2-loop", "GropeBehindRubFast_2-loop", SubResource( 593 ), "GropeBehindStrokeFast_2-loop", "GropeBehindRubFast_2-loop", SubResource( 594 ), "GropeBehindRubFast_2-loop", "GropeBehindStrokeFast_2-loop", SubResource( 595 ), "GropeBehindStroke_2-loop", "GropeBehindRub_2-loop", SubResource( 596 ), "GropeBehindRub_2-loop", "GropeBehindStroke_2-loop", SubResource( 597 ), "GropeBehind_2-loop", "GropeBehindStroke_2-loop", SubResource( 598 ), "GropeBehindStroke_2-loop", "GropeBehind_2-loop", SubResource( 599 ), "GropeBehindFast_2-loop", "GropeBehindStrokeFast_2-loop", SubResource( 600 ), "GropeBehindStrokeFast_2-loop", "GropeBehindFast_2-loop", SubResource( 601 ) ]
-start_node = "GropeBehindIdle_2-loop"
+transitions = [ "GropeBehindIdle_2", "GropeBehind_2", SubResource( 572 ), "GropeBehind_2", "GropeBehindIdle_2", SubResource( 573 ), "GropeBehind_2", "GropeBehindFast_2", SubResource( 574 ), "GropeBehindFast_2", "GropeBehind_2", SubResource( 575 ), "GropeBehindFast_2", "GropeBehindOrgasm_2", SubResource( 576 ), "GropeBehindOrgasm_2", "GropeBehindFast_2", SubResource( 577 ), "GropeBehindIdle_2", "GropeBehindIdleNeck_2", SubResource( 578 ), "GropeBehindIdleNeck_2", "GropeBehindIdle_2", SubResource( 579 ), "GropeBehindIdle_2", "GropeBehindButt_2", SubResource( 580 ), "GropeBehindButt_2", "GropeBehindIdle_2", SubResource( 581 ), "GropeBehindIdle_2", "GropeBehindStroke_2", SubResource( 582 ), "GropeBehindStroke_2", "GropeBehindIdle_2", SubResource( 583 ), "GropeBehindStroke_2", "GropeBehindStrokeFast_2", SubResource( 584 ), "GropeBehindStrokeFast_2", "GropeBehindStroke_2", SubResource( 585 ), "GropeBehindStrokeFast_2", "GropeBehindOrgasm_2", SubResource( 586 ), "GropeBehindOrgasm_2", "GropeBehindStrokeFast_2", SubResource( 587 ), "GropeBehindIdle_2", "GropeBehindRub_2", SubResource( 588 ), "GropeBehindRub_2", "GropeBehindIdle_2", SubResource( 589 ), "GropeBehindRub_2", "GropeBehindRubFast_2", SubResource( 590 ), "GropeBehindRubFast_2", "GropeBehindRub_2", SubResource( 591 ), "GropeBehindRubFast_2", "GropeBehindOrgasm_2", SubResource( 592 ), "GropeBehindOrgasm_2", "GropeBehindRubFast_2", SubResource( 593 ), "GropeBehindStrokeFast_2", "GropeBehindRubFast_2", SubResource( 594 ), "GropeBehindRubFast_2", "GropeBehindStrokeFast_2", SubResource( 595 ), "GropeBehindStroke_2", "GropeBehindRub_2", SubResource( 596 ), "GropeBehindRub_2", "GropeBehindStroke_2", SubResource( 597 ), "GropeBehind_2", "GropeBehindStroke_2", SubResource( 598 ), "GropeBehindStroke_2", "GropeBehind_2", SubResource( 599 ), "GropeBehindFast_2", "GropeBehindStrokeFast_2", SubResource( 600 ), "GropeBehindStrokeFast_2", "GropeBehindFast_2", SubResource( 601 ) ]
+start_node = "GropeBehindIdle_2"
 graph_offset = Vector2( 43, -9 )
 
 [sub_resource type="AnimationNodeBlendTree" id=603]
@@ -339,16 +339,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0133686, -0.411049, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0133686, -0.411049, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.867721, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.867721, -0.120824, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.867721, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.867721, -0.120824, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 559 )

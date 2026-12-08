@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.PuppySexStart
@@ -62,14 +62,14 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "start"):
-		state_machine.travel("PuppySexStart_1-loop")
-		state_machine2.travel("PuppySexStart_2-loop")
+		state_machine.travel("PuppySexStart_1")
+		state_machine2.travel("PuppySexStart_2")
 	if(animID == "pat" || animID == "pet"):
-		state_machine.travel("PuppySexStartPat_1-loop")
-		state_machine2.travel("PuppySexStartPat_2-loop")
+		state_machine.travel("PuppySexStartPat_1")
+		state_machine2.travel("PuppySexStartPat_2")
 	if(animID == "sad"):
 		state_machine.travel("PuppySexStart_1-loop 2")
-		state_machine2.travel("PuppySexStartSad_2-loop")
+		state_machine2.travel("PuppySexStartSad_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

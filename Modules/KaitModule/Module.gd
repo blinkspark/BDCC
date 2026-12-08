@@ -11,8 +11,8 @@ func getFlags():
 		"gotBallgag": flag(FlagType.Bool), # The staff member has dropped a ballgag for us
 		"caughtRahi": flag(FlagType.Bool), # Did we catch Rahi and bring her for recruiting
 		"introCompleted": flag(FlagType.Bool), # Did we recruit Rahi and got access to everything now
-		"didAvyDomIntro": flag(FlagType.Bool), # Did we do the Light Domination option with Avy
-		"didKaitDomIntro": flag(FlagType.Bool), # Did we do the Light Domination option with Kait
+		"didAvyDomIntro": flag(FlagType.Bool), # Did we do the Light3D Domination option with Avy
+		"didKaitDomIntro": flag(FlagType.Bool), # Did we do the Light3D Domination option with Kait
 		
 		"m1gotpills": flag(FlagType.Bool), # mission 1, did we receive painkillers from Avy? Not a mission flag because we only wanna receive them once
 		

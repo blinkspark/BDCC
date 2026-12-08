@@ -286,11 +286,11 @@ func _run():
 				actions = theActions,
 			}
 			
-		var inventory = genericInventoryScreenScene.instance()
+		var inventory = genericInventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setRightPanelStretchRation(0.75)
 		inventory.setEntries(entries)
-		var _ok = inventory.connect("onInteractWith", self, "onMakeInteract")
+		var _ok = inventory.connect("onInteractWith", Callable(self, "onMakeInteract"))
 	
 	if(state == "database"):
 		addButton("Back", "Back to the previous menu", "")
@@ -367,7 +367,7 @@ func _run():
 			
 
 			
-		var inventory = genericInventoryScreenScene.instance()
+		var inventory = genericInventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setRightPanelStretchRation(0.75)
 		inventory.setEntries(entries)
@@ -422,11 +422,11 @@ func _run():
 				desc = "No upgrades left to unlock! AlphaCorp is proud of you!",
 			}
 	
-		var inventory = genericInventoryScreenScene.instance()
+		var inventory = genericInventoryScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("inventory", inventory)
 		inventory.setRightPanelStretchRation(0.75)
 		inventory.setEntries(entries)
-		var _ok = inventory.connect("onInteractWith", self, "onUpgradesInteract")
+		var _ok = inventory.connect("onInteractWith", Callable(self, "onUpgradesInteract"))
 	
 	if(state == "lookAtUpgrade"):
 		var upgradeInfo:Dictionary = GM.main.SCI.getUpgrades()[pickedUpgrade]
@@ -498,7 +498,7 @@ func _run():
 		var option:Dictionary = options[pickedTFOption]
 		
 		if(option.has("color") && option["color"]):
-			var colorPicker = colorPickerScene.instance()
+			var colorPicker = colorPickerScene.instantiate()
 			GM.ui.addFullScreenCustomControl("colorpicker", colorPicker)
 			colorPicker.setCurrentColor(Color(pickedArgs[pickedTFOption]))
 			
@@ -666,7 +666,7 @@ func _react(_action: String, _args):
 						if(valueEntry[0] == pickedArgs[optionID]):
 							currentOptionName = valueEntry[1]
 					configDescAr.append(option["name"]+": "+currentOptionName)
-			newPill.setConfigDesc(Util.join(configDescAr, "\n"))
+			newPill.configDescAr, "\n".join(setConfigDesc(Util))
 			
 			addMessage("You have created a "+tf.getPillName()+" pill!")
 			GM.pc.getInventory().addItem(newPill)
@@ -844,7 +844,7 @@ func doDebugAction(_id, _args = {}):
 		GM.main.SCI.testedTFs.clear()
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["pickedUpgrade"] = pickedUpgrade
 	data["pickedTF"] = pickedTF
@@ -855,7 +855,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	pickedUpgrade = SAVE.loadVar(data, "pickedUpgrade", "")
 	pickedTF = SAVE.loadVar(data, "pickedTF", "")

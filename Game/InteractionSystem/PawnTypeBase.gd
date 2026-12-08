@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name PawnTypeBase
 
 var id:String = "error"
@@ -88,7 +88,7 @@ func customProcessTimeForPawn(_pawn, _seconds:int) -> bool:
 	return false
 
 func getCustomPawnColor(_pawn):
-	return null #Color.pink
+	return null #Color.PINK
 
 func shouldPersueGoalOverride(_pawn, _goalID:String) -> bool:
 	#if(_goalID == InteractionGoal.Eat): # EVERYONE will get hungry

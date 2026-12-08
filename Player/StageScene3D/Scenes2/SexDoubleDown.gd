@@ -1,11 +1,11 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var doll3 = $Doll3D3
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var doll3 = $Doll3D3
 
 func _init():
 	id = StageScene.SexDoubleDown
@@ -85,33 +85,33 @@ func playAnimation(animID, _args = {}):
 	var state_machine3 = animationTree3["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SexDoubleDownTease_1-loop")
-		state_machine2.travel("SexDoubleDownTease_2-loop")
-		state_machine3.travel("SexDoubleDownTease_3-loop")
+		state_machine.travel("SexDoubleDownTease_1")
+		state_machine2.travel("SexDoubleDownTease_2")
+		state_machine3.travel("SexDoubleDownTease_3")
 	if(animID == "inside"):
-		state_machine.travel("SexDoubleDownInside_1-loop")
-		state_machine2.travel("SexDoubleDownInside_2-loop")
-		state_machine3.travel("SexDoubleDownInside_3-loop")
+		state_machine.travel("SexDoubleDownInside_1")
+		state_machine2.travel("SexDoubleDownInside_2")
+		state_machine3.travel("SexDoubleDownInside_3")
 	if(animID == "sex"):
-		state_machine.travel("SexDoubleDown_1-loop")
-		state_machine2.travel("SexDoubleDown_2-loop")
-		state_machine3.travel("SexDoubleDown_3-loop")
+		state_machine.travel("SexDoubleDown_1")
+		state_machine2.travel("SexDoubleDown_2")
+		state_machine3.travel("SexDoubleDown_3")
 	if(animID == "fast"):
-		state_machine.travel("SexDoubleDownFast_1-loop")
-		state_machine2.travel("SexDoubleDownFast_2-loop")
-		state_machine3.travel("SexDoubleDownFast_3-loop")
+		state_machine.travel("SexDoubleDownFast_1")
+		state_machine2.travel("SexDoubleDownFast_2")
+		state_machine3.travel("SexDoubleDownFast_3")
 	if(animID == "teasenohand"):
 		state_machine.travel("SexDoubleDownTease_1-loop 2")
-		state_machine2.travel("SexDoubleDownTeaseNoHands_2-loop")
-		state_machine3.travel("SexDoubleDownTeaseNoHands_3-loop")
+		state_machine2.travel("SexDoubleDownTeaseNoHands_2")
+		state_machine3.travel("SexDoubleDownTeaseNoHands_3")
 	if(animID == "sexnohand"):
 		state_machine.travel("SexDoubleDown_1-loop 2")
-		state_machine2.travel("SexDoubleDownNoHand_2-loop")
+		state_machine2.travel("SexDoubleDownNoHand_2")
 		state_machine3.travel("SexDoubleDown_3-loop 2")
 	if(animID == "sexhands"):
 		state_machine.travel("SexDoubleDown_1-loop 3")
-		state_machine2.travel("SexDoubleDownHands_2-loop")
-		state_machine3.travel("SexDoubleDownHands_3-loop")
+		state_machine2.travel("SexDoubleDownHands_2")
+		state_machine3.travel("SexDoubleDownHands_3")
 
 
 func canTransitionTo(_actionID, _args = []):

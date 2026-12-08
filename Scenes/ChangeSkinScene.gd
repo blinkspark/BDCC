@@ -2,7 +2,7 @@ extends "res://Scenes/SceneBase.gd"
 
 var whichColorIsEdited = 0
 var pickedBodypartSlot = BodypartSlot.Body
-var rememberedColor = Color.white
+var rememberedColor = Color.WHITE
 var editingID = "pc"
 var thePC
 var debugMode = false
@@ -26,7 +26,7 @@ func _init():
 
 func _run():
 	if(debugMode && state != "changebasecolormenu" && state != "changepartcolormenu"):
-		var textEdit = textWidgetScene.instance()
+		var textEdit = textWidgetScene.instantiate()
 		GM.ui.addCustomControl("textedit", textEdit)
 		
 		var outputText = []
@@ -52,7 +52,7 @@ func _run():
 				outputText.append('"'+bodypartSlot+'": {'+changedValues+'},')
 		outputText.append("}")
 		
-		textEdit.setText("\t"+Util.join(outputText, "\n\t"))
+		textEdit.setText("\t"+outputText, "\n\t".join(Util))
 	
 	if(state == ""):
 		if(debugMode):
@@ -98,7 +98,7 @@ func _run():
 			GM.ui.setCurrentPage(savedPage)
 
 	if(state == "changebasecolormenu"):
-		var colorPicker = colorPickerScene.instance()
+		var colorPicker = colorPickerScene.instantiate()
 		GM.ui.addFullScreenCustomControl("colorpicker", colorPicker)
 		if(whichColorIsEdited == 0):
 			colorPicker.setCurrentColor(thePC.pickedSkinRColor)
@@ -109,7 +109,7 @@ func _run():
 		if(whichColorIsEdited == 2):
 			colorPicker.setCurrentColor(thePC.pickedSkinBColor)
 			rememberedColor = thePC.pickedSkinBColor
-		colorPicker.connect("color_changed", self, "changebasecolormenu_colorchanged")
+		colorPicker.connect("color_changed", Callable(self, "changebasecolormenu_colorchanged"))
 			
 		addButton("Back", "Go back", "resetcolor_basemenu")
 		addButton("Confirm", "Select this color", "changebasecolormenu_select")
@@ -122,7 +122,7 @@ func _run():
 		if(!bodypart.hasCustomSkinPattern()):
 			addButton("Skin", "Change part's skin", "changepartskinmenu")
 		else:
-			if(!GlobalRegistry.getPartSkins(bodypart.id).empty() || bodypart.pickedSkin != null):
+			if(!GlobalRegistry.getPartSkins(bodypart.id).is_empty() || bodypart.pickedSkin != null):
 				addButton("Skin", "Change part's skin", "changepartskinmenu")
 		addButton("Primary color", "Change part's primary color", "changepartcolormenu", [0])
 		addButton("Secondary color", "Change part's secondary color", "changepartcolormenu", [1])
@@ -160,7 +160,7 @@ func _run():
 		
 	if(state == "changepartcolormenu"):
 		var bodypart = thePC.getBodypart(pickedBodypartSlot)
-		var colorPicker = colorPickerScene.instance()
+		var colorPicker = colorPickerScene.instantiate()
 		GM.ui.addFullScreenCustomControl("colorpicker", colorPicker)
 		if(whichColorIsEdited == 0):
 			colorPicker.setCurrentColor(bodypart.pickedRColor)
@@ -171,7 +171,7 @@ func _run():
 		if(whichColorIsEdited == 2):
 			colorPicker.setCurrentColor(bodypart.pickedBColor)
 			rememberedColor = bodypart.pickedBColor
-		colorPicker.connect("color_changed", self, "changepartcolormenu_colorchanged")
+		colorPicker.connect("color_changed", Callable(self, "changepartcolormenu_colorchanged"))
 			
 		addButton("Back", "Go back", "resetcolor_bodypartmenu")
 		addButton("Confirm", "Select this color", "changepartcolormenu_select")
@@ -182,7 +182,7 @@ func changebasecolormenu_colorchanged(_theColor):
 	if(isChanging):
 		return
 	isChanging = true
-	yield(get_tree().create_timer(0.3), "timeout")
+	await get_tree().create_timer(0.3).timeout
 	if(GM.ui.getCustomControl("colorpicker") == null):
 		isChanging = false
 		return
@@ -200,7 +200,7 @@ func changepartcolormenu_colorchanged(_theColor):
 	if(isChanging):
 		return
 	isChanging = true
-	yield(get_tree().create_timer(0.3), "timeout")
+	await get_tree().create_timer(0.3).timeout
 	if(GM.ui.getCustomControl("colorpicker") == null):
 		isChanging = false
 		return
@@ -323,7 +323,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["whichColorIsEdited"] = whichColorIsEdited
 	data["pickedBodypartSlot"] = pickedBodypartSlot
@@ -334,7 +334,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	whichColorIsEdited = SAVE.loadVar(data, "whichColorIsEdited", 0)
 	pickedBodypartSlot = SAVE.loadVar(data, "pickedBodypartSlot", BodypartSlot.Body)

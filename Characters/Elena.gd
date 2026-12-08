@@ -6,12 +6,12 @@ func _init():
 	npcCharacterType = CharacterType.Generic
 	
 	pickedSkin="HumanSkin"
-	pickedSkinRColor=Color("ffff89a6")
-	pickedSkinGColor=Color("ffbd57fd")
-	pickedSkinBColor=Color("ff2ce9ff")
+	pickedSkinRColor=Color("#ff89a6ff")
+	pickedSkinGColor=Color("#bd57fdff")
+	pickedSkinBColor=Color("#2ce9ffff")
 	npcSkinData={
-	"hair": {"r": Color("ffa37bfd"),"g": Color("ffe982d3"),"b": Color("ffff87e5"),},
-	"breasts": {"b": Color("ffcd91ff"),},
+	"hair": {"r": Color("#a37bfdff"),"g": Color("#e982d3ff"),"b": Color("#ff87e5ff"),},
+	"breasts": {"b": Color("#cd91ffff"),},
 	}
 	
 func _getName():

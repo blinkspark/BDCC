@@ -2,11 +2,11 @@ extends Control
 
 # Can be used to quickly convert a scene from a google docs document into code
 
-onready var inputTextEdit = $VBoxContainer/TextEdit
-onready var outputTextEdit = $VBoxContainer/TextEdit2
+@onready var inputTextEdit = $VBoxContainer/TextEdit
+@onready var outputTextEdit = $VBoxContainer/TextEdit2
 
 func _ready():
-	$VBoxContainer/TextEdit2.add_color_region('#', '', Color.cadetblue)
+	$VBoxContainer/TextEdit2.add_color_region('#', '', Color.CADET_BLUE)
 
 func _on_Button_pressed():
 	var result = ""

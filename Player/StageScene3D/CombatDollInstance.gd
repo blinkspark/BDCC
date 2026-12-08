@@ -1,8 +1,8 @@
-extends Spatial
+extends Node3D
 
-onready var doll = $Doll3D
-onready var animationTree = $AnimationTree
-onready var chair = $Chair
+@onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var chair = $Chair
 var savedChar
 var stance:int = CombatStance.STANCE_COMBAT_DEFAULT
 
@@ -67,11 +67,11 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 		pass
 	elif(animID == "walk"):
 		if(!thedoll.getLegsCuffed()):
-			state_machine.travel("Walk-loop")
+			state_machine.travel("Walk")
 		else:
-			state_machine.travel("ShacklesWalk-loop")
+			state_machine.travel("ShacklesWalk")
 	elif(animID == "jog"):
-		state_machine.travel("Jogging-loop")
+		state_machine.travel("Jogging")
 	elif(animID == "stand"):
 		state_machine.travel("IDLE")
 		_animTree["parameters/StateMachine/IDLE/IDLE_PICK/current"] = 0
@@ -81,11 +81,11 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 		#if(args.size() > 1): # Better way to do this?
 		#	thedoll.attachTemporaryUnriggedPart("hand.R", args[1])
 	elif(animID == "kneel"):
-		state_machine.travel("Kneeling-loop")
+		state_machine.travel("Kneeling")
 	elif(animID == "defeat"):
 		state_machine.travel("Defeat")
 	elif(animID == "sit"):
-		state_machine.travel("Sitting-loop")
+		state_machine.travel("Sitting")
 	elif(animID == "bite"):
 		state_machine.travel("Bite")
 	elif(animID == "block"):
@@ -101,9 +101,9 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 		state_machine.travel("Punch")
 		thedoll.setTemporaryState("hands", "fists")
 	elif(animID == "allfours"):
-		state_machine.travel("AllFours-loop")
+		state_machine.travel("AllFours")
 	elif(animID == "crawl"):
-		state_machine.travel("AllFoursCrawl-loop")
+		state_machine.travel("AllFoursCrawl")
 	elif(animID == "stunbaton"):
 		state_machine.travel("WeaponSwing")
 		if(args.size() > 1):
@@ -117,14 +117,14 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 			thedoll.attachTemporaryUnriggedPart("hand.R", args[1])
 		thedoll.setTemporaryState("hands", "fists")
 	elif(animID == "holdpistol"):
-		state_machine.travel("WeaponGunHold-loop")
+		state_machine.travel("WeaponGunHold")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", args[1])
 		else:
 			thedoll.attachTemporaryUnriggedPart("hand.L", "res://Inventory/UnriggedModels/EnergyPistol/EnergyPistolBlue.tscn")
 		thedoll.setTemporaryState("hands", "fists")
 	elif(animID == "aimpistol"):
-		state_machine.travel("WeaponGunAim-loop")
+		state_machine.travel("WeaponGunAim")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", args[1])
 		else:
@@ -147,13 +147,13 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 	elif(animID == "shove"):
 		state_machine.travel("Shove")
 	elif(animID == "struggle"):
-		state_machine.travel("StruggleGeneric-loop")
+		state_machine.travel("StruggleGeneric")
 	elif(animID == "struggle_gag"):
-		state_machine.travel("StruggleGag-loop")
+		state_machine.travel("StruggleGag")
 	elif(animID == "struggle_legs"):
-		state_machine.travel("StruggleLegs-loop")
+		state_machine.travel("StruggleLegs")
 	elif(animID == "hold_object"):
-		state_machine.travel("HoldObject-loop")
+		state_machine.travel("HoldObject")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", args[1])
 	else:

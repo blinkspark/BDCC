@@ -58,7 +58,7 @@ func _run():
 
 		saynn("The steam wraps around you as you approach. You haven't felt water this warm since forever.. What a strange sensation.")
 
-		saynn("The woman hasn't noticed yet. She is humming softly, some tune you don't recognize, her hands have finished working through her hair and are now washing her forms.")
+		saynn("The woman hasn't noticed yet. She is humming softly, some tune you don't _recognize, her hands have finished working through her hair and are now washing her forms.")
 
 		saynn("You step under the spray behind her. The hot water hits your shoulders. You let it run for a moment.. watching her.")
 

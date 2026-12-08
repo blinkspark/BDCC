@@ -651,7 +651,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["kmaster"] = kmaster
 	data["kMaster"] = kMaster
@@ -661,7 +661,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	kmaster = SAVE.loadVar(data, "kmaster", "master")
 	kMaster = SAVE.loadVar(data, "kMaster", "Master")

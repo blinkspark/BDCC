@@ -90,7 +90,7 @@ func loadData(data):
 		newskill.setCharacter(npc)
 		newskill.loadData(skillData)
 		skills[skillID] = newskill
-		var _ok = newskill.connect("levelChanged", self, "onSkillLevelChanged")
+		var _ok = newskill.connect("levelChanged", Callable(self, "onSkillLevelChanged"))
 		
 	var loadedPerks = SAVE.loadVar(data, "perks", [])
 	for loadedPerk in loadedPerks:
@@ -175,7 +175,7 @@ func ensureSkillExists(skillID):
 			return
 		newskill.setCharacter(npc)
 		skills[skillID] = newskill
-		var _ok = newskill.connect("levelChanged", self, "onSkillLevelChanged")
+		var _ok = newskill.connect("levelChanged", Callable(self, "onSkillLevelChanged"))
 	
 func onNewDay():
 	for skillID in skills:

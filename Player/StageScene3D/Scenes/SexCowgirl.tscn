@@ -2,27 +2,27 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/SexCowgirl.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=29]
-animation = "Sex_CowgirlFast_1-loop"
+animation = "Sex_CowgirlFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=35]
-animation = "Sex_CowgirlInside_1-loop"
+animation = "Sex_CowgirlInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=15]
-animation = "Sex_CowgirlTease_1-loop"
+animation = "Sex_CowgirlTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=5]
-animation = "Sex_Cowgirl_1-loop"
+animation = "Sex_Cowgirl_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=30]
 xfade_time = 0.5
@@ -51,8 +51,8 @@ states/Sex_CowgirlTease_1-loop/node = SubResource( 15 )
 states/Sex_CowgirlTease_1-loop/position = Vector2( 219, -31 )
 states/Sex_Cowgirl_1-loop/node = SubResource( 5 )
 states/Sex_Cowgirl_1-loop/position = Vector2( 226, 144 )
-transitions = [ "Sex_Cowgirl_1-loop", "Sex_CowgirlFast_1-loop", SubResource( 30 ), "Sex_CowgirlFast_1-loop", "Sex_Cowgirl_1-loop", SubResource( 31 ), "Sex_CowgirlTease_1-loop", "Sex_CowgirlInside_1-loop", SubResource( 36 ), "Sex_CowgirlInside_1-loop", "Sex_CowgirlTease_1-loop", SubResource( 37 ), "Sex_Cowgirl_1-loop", "Sex_CowgirlInside_1-loop", SubResource( 38 ), "Sex_CowgirlInside_1-loop", "Sex_Cowgirl_1-loop", SubResource( 39 ) ]
-start_node = "Sex_CowgirlTease_1-loop"
+transitions = [ "Sex_Cowgirl_1", "Sex_CowgirlFast_1", SubResource( 30 ), "Sex_CowgirlFast_1", "Sex_Cowgirl_1", SubResource( 31 ), "Sex_CowgirlTease_1", "Sex_CowgirlInside_1", SubResource( 36 ), "Sex_CowgirlInside_1", "Sex_CowgirlTease_1", SubResource( 37 ), "Sex_Cowgirl_1", "Sex_CowgirlInside_1", SubResource( 38 ), "Sex_CowgirlInside_1", "Sex_Cowgirl_1", SubResource( 39 ) ]
+start_node = "Sex_CowgirlTease_1"
 graph_offset = Vector2( -244, -138 )
 
 [sub_resource type="AnimationNodeBlendTree" id=20]
@@ -69,16 +69,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=32]
-animation = "Sex_CowgirlFast_2-loop"
+animation = "Sex_CowgirlFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=40]
-animation = "Sex_CowgirlTease_2-loop"
+animation = "Sex_CowgirlTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=24]
-animation = "Sex_CowgirlTease_2-loop"
+animation = "Sex_CowgirlTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=25]
-animation = "Sex_Cowgirl_2-loop"
+animation = "Sex_Cowgirl_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=33]
 xfade_time = 0.5
@@ -107,8 +107,8 @@ states/Sex_CowgirlTease_2-loop/node = SubResource( 24 )
 states/Sex_CowgirlTease_2-loop/position = Vector2( 450, 36 )
 states/Sex_Cowgirl_2-loop/node = SubResource( 25 )
 states/Sex_Cowgirl_2-loop/position = Vector2( 461, 191 )
-transitions = [ "Sex_Cowgirl_2-loop", "Sex_CowgirlFast_2-loop", SubResource( 33 ), "Sex_CowgirlFast_2-loop", "Sex_Cowgirl_2-loop", SubResource( 34 ), "Sex_CowgirlTease_2-loop", "Sex_CowgirlInside_2-loop", SubResource( 41 ), "Sex_CowgirlInside_2-loop", "Sex_CowgirlTease_2-loop", SubResource( 42 ), "Sex_Cowgirl_2-loop", "Sex_CowgirlInside_2-loop", SubResource( 43 ), "Sex_CowgirlInside_2-loop", "Sex_Cowgirl_2-loop", SubResource( 44 ) ]
-start_node = "Sex_CowgirlTease_2-loop"
+transitions = [ "Sex_Cowgirl_2", "Sex_CowgirlFast_2", SubResource( 33 ), "Sex_CowgirlFast_2", "Sex_Cowgirl_2", SubResource( 34 ), "Sex_CowgirlTease_2", "Sex_CowgirlInside_2", SubResource( 41 ), "Sex_CowgirlInside_2", "Sex_CowgirlTease_2", SubResource( 42 ), "Sex_Cowgirl_2", "Sex_CowgirlInside_2", SubResource( 43 ), "Sex_CowgirlInside_2", "Sex_Cowgirl_2", SubResource( 44 ) ]
+start_node = "Sex_CowgirlTease_2"
 graph_offset = Vector2( -5, -64 )
 
 [sub_resource type="AnimationNodeBlendTree" id=21]
@@ -128,16 +128,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.40621, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.40621, 0, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, -1.40621, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, -1.40621, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 20 )

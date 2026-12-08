@@ -187,7 +187,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(usedBodypart == BodypartSlot.Anus && !_subInfo.getChar().hasReachableAnus()):
 		return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func isActivityImpossibleShouldStop() -> bool:
 	if(!getDom().hasReachablePenis() && !getDom().isWearingStrapon()):
@@ -1016,7 +1016,7 @@ func doJoinAction(_sexInfo:SexInfoBase, _args):
 		switchCurrentActivityTo("ThreeDDS_Train", [usedBodypart, S_ANUS, _sexInfo.getCharID()])
 	
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["times"] = times
 	data["gonnaCumOutside"] = gonnaCumOutside
@@ -1027,7 +1027,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	times = SAVE.loadVar(data, "times", 0)
 	gonnaCumOutside = SAVE.loadVar(data, "gonnaCumOutside", false)

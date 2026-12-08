@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name CombatAnimApplier
 
 var theCombatAnimTree:AnimationNodeStateMachine = preload("res://Player/StageScene3D/Scenes3/CombatAnimTree.tres")
@@ -7,7 +7,7 @@ func applyCombatAnims():
 	for theID in GlobalRegistry.combatAnims:
 		var theAnim:CombatAnimBase = GlobalRegistry.combatAnims[theID]
 		
-		if(!theAnim.animName.empty()):
+		if(!theAnim.animName.is_empty()):
 			if(theCombatAnimTree.has_node(theAnim.animName)):
 				if(!theAnim.allowStateReuse):
 					Log.printerr("ANIM STATE "+theAnim.animName+" ALREADY EXISTS")
@@ -20,7 +20,7 @@ func applyCombatAnims():
 				addTransition("IDLE", theAnim.animName, theAnim.fadeIn)
 				addTransition(theAnim.animName, "IDLE", theAnim.fadeOut, !theAnim.isLooped)
 				
-		if(!theAnim.animNameKnockedDown.empty()):
+		if(!theAnim.animNameKnockedDown.is_empty()):
 			if(theCombatAnimTree.has_node(theAnim.animNameKnockedDown)):
 				if(!theAnim.allowStateReuse):
 					Log.printerr("KNOCKED DOWN ANIM STATE "+theAnim.animNameKnockedDown+" ALREADY EXISTS")
@@ -30,8 +30,8 @@ func applyCombatAnims():
 				
 				theCombatAnimTree.add_node(theAnim.animNameKnockedDown, newAnimNode)
 				
-				addTransition("KnockedDown-loop", theAnim.animNameKnockedDown, theAnim.fadeIn)
-				addTransition(theAnim.animNameKnockedDown, "KnockedDown-loop", theAnim.fadeOut, !theAnim.isLooped)
+				addTransition("KnockedDown", theAnim.animNameKnockedDown, theAnim.fadeIn)
+				addTransition(theAnim.animNameKnockedDown, "KnockedDown", theAnim.fadeOut, !theAnim.isLooped)
 				
 
 func addTransition(_from:String, _to:String, _time:float, _autoAdvance:bool = false):

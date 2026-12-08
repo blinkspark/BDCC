@@ -2,19 +2,19 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/Props/FuckMachine.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes/HangingSexFuckmachine.gd" type="Script" id=5]
-[ext_resource path="res://Player/Props/Chain.png" type="Texture" id=6]
+[ext_resource path="res://Player/Props/Chain.png" type="Texture2D" id=6]
 
 [sub_resource type="AnimationNodeAnimation" id=24]
-animation = "HangingIdle-loop"
+animation = "HangingIdle"
 
 [sub_resource type="AnimationNodeAnimation" id=25]
-animation = "HangingSexFast_1-loop"
+animation = "HangingSexFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=26]
-animation = "HangingSex_1-loop"
+animation = "HangingSex_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=27]
 xfade_time = 0.5
@@ -35,8 +35,8 @@ states/HangingSexFast_1-loop/node = SubResource( 25 )
 states/HangingSexFast_1-loop/position = Vector2( 309, 287 )
 states/HangingSex_1-loop/node = SubResource( 26 )
 states/HangingSex_1-loop/position = Vector2( 309, 200 )
-transitions = [ "HangingIdle-loop", "HangingSex_1-loop", SubResource( 27 ), "HangingSex_1-loop", "HangingIdle-loop", SubResource( 28 ), "HangingSex_1-loop", "HangingSexFast_1-loop", SubResource( 29 ), "HangingSexFast_1-loop", "HangingSex_1-loop", SubResource( 30 ) ]
-start_node = "HangingIdle-loop"
+transitions = [ "HangingIdle", "HangingSex_1", SubResource( 27 ), "HangingSex_1", "HangingIdle", SubResource( 28 ), "HangingSex_1", "HangingSexFast_1", SubResource( 29 ), "HangingSexFast_1", "HangingSex_1", SubResource( 30 ) ]
+start_node = "HangingIdle"
 
 [sub_resource type="AnimationNodeBlendTree" id=32]
 graph_offset = Vector2( -271.821, 46.258 )
@@ -48,13 +48,13 @@ node_connections = [ "output", 0, "StateMachine" ]
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=33]
-animation = "Fuckmachine_idle-loop"
+animation = "Fuckmachine_idle"
 
 [sub_resource type="AnimationNodeAnimation" id=34]
-animation = "Fuckmachine_sex-loop"
+animation = "Fuckmachine_sex"
 
 [sub_resource type="AnimationNodeAnimation" id=35]
-animation = "Fuckmachine_sexFast-loop"
+animation = "Fuckmachine_sexFast"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=36]
 xfade_time = 0.5
@@ -75,8 +75,8 @@ states/Fuckmachine_sex-loop/node = SubResource( 34 )
 states/Fuckmachine_sex-loop/position = Vector2( 452, 206 )
 states/Fuckmachine_sexFast-loop/node = SubResource( 35 )
 states/Fuckmachine_sexFast-loop/position = Vector2( 459, 286 )
-transitions = [ "Fuckmachine_idle-loop", "Fuckmachine_sex-loop", SubResource( 36 ), "Fuckmachine_sex-loop", "Fuckmachine_idle-loop", SubResource( 37 ), "Fuckmachine_sex-loop", "Fuckmachine_sexFast-loop", SubResource( 38 ), "Fuckmachine_sexFast-loop", "Fuckmachine_sex-loop", SubResource( 39 ) ]
-start_node = "Fuckmachine_idle-loop"
+transitions = [ "Fuckmachine_idle", "Fuckmachine_sex", SubResource( 36 ), "Fuckmachine_sex", "Fuckmachine_idle", SubResource( 37 ), "Fuckmachine_sex", "Fuckmachine_sexFast", SubResource( 38 ), "Fuckmachine_sexFast", "Fuckmachine_sex", SubResource( 39 ) ]
+start_node = "Fuckmachine_idle"
 
 [sub_resource type="AnimationNodeBlendTree" id=41]
 graph_offset = Vector2( -199.532, -23.3158 )
@@ -91,19 +91,19 @@ node_connections = [ "output", 0, "StateMachine" ]
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Sprite3D2" type="Sprite3D" parent="." index="1"]
-transform = Transform( 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 11.5028, -1.77462 )
+transform = Transform3D( 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 11.5028, -1.77462 )
 texture = ExtResource( 6 )
 
 [node name="Doll3D" parent="." index="2" instance=ExtResource( 1 )]
 
 [node name="FuckMachine" parent="." index="3" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.005 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.005 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="4"]
 tree_root = SubResource( 32 )

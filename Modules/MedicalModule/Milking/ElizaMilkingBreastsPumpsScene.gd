@@ -108,7 +108,7 @@ func _run():
 
 func _react(_action: String, _args):
 	if(_action == "endthescene"):
-		if(!removedItemID.empty()):
+		if(!removedItemID.is_empty()):
 			var theItem = GM.pc.getInventory().getItemByUniqueID(removedItemID)
 			if(theItem):
 				GM.pc.getInventory().equipItem(theItem)
@@ -151,7 +151,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["amountCollected"] = amountCollected
 	data["removedItemID"] = removedItemID
@@ -159,7 +159,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	amountCollected = SAVE.loadVar(data, "amountCollected", 0.0)
 	removedItemID = SAVE.loadVar(data, "removedItemID", "")

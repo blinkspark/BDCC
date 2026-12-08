@@ -13,7 +13,7 @@ func _run():
 		saynn("You approach Kait, the snow leopard. She is standing near the mission board, thinking.")
 
 		var theUniqieLine:String = getFlag("KaitModule.kaitApproach", "")
-		if (theUniqieLine.empty()):
+		if (theUniqieLine.is_empty()):
 			saynn("[say=kait]Hey there.[/say]")
 
 		else:
@@ -61,7 +61,7 @@ func _run():
 		saynn("How do you wanna dominate Kait?")
 
 		addButton("Back", "You changed your mind", "")
-		addButton("Light domination", "(Obedience 2+) Try to dominate Kait and see what happens", "dom_light")
+		addButton("Light3D domination", "(Obedience 2+) Try to dominate Kait and see what happens", "dom_light")
 		if (!getFlag("KaitModule.didKaitDomIntro")):
 			addDisabledButton("Oral sex", "You need to dominate Kait first before doing this!")
 		else:
@@ -334,7 +334,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["kaitLove"] = kaitLove
 	data["kaitObedience"] = kaitObedience
@@ -342,7 +342,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	kaitLove = SAVE.loadVar(data, "kaitLove", 0)
 	kaitObedience = SAVE.loadVar(data, "kaitObedience", 0)

@@ -5,12 +5,12 @@ func _init():
 	npcCharacterType = CharacterType.Generic
 	
 	pickedSkin="CrystalineSkin"
-	pickedSkinRColor=Color("ffebfcfd")
-	pickedSkinGColor=Color("ff2d8287")
-	pickedSkinBColor=Color("ff9cc9cc")
+	pickedSkinRColor=Color("#ebfcfdff")
+	pickedSkinGColor=Color("#2d8287ff")
+	pickedSkinBColor=Color("#9cc9ccff")
 	npcSkinData={
-	"hair": {"skin": "ponytail3highlight","r": Color("ff28dbd5"),"g": Color("ff28dbd5"),"b": Color("ff6924ea"),},
-	"breasts": {"b": Color("ff26dbd5"),},
+	"hair": {"skin": "ponytail3highlight","r": Color("#28dbd5ff"),"g": Color("#28dbd5ff"),"b": Color("#6924eaff"),},
+	"breasts": {"b": Color("#26dbd5ff"),},
 	}
 	
 	npcHasMenstrualCycle = true

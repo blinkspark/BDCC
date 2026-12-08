@@ -17,7 +17,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(!_domInfo.getChar().hasReachableVagina() || !_subInfo.getChar().hasReachableVagina()):
 		return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func isActivityImpossibleShouldStop() -> bool:
 	if(!getSub().hasReachableVagina() || !getDom().hasReachableVagina()):
@@ -214,13 +214,13 @@ func getAnimation():
 	return [StageScene.SexTribadism, "sex", {pc=DOM_0, npc=SUB_0}]
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["cumAmount"] = cumAmount
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	cumAmount = SAVE.loadVar(data, "cumAmount", 0)

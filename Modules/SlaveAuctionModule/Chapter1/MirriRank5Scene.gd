@@ -299,7 +299,7 @@ func _run():
 
 		saynn("Luxe's fur lights up, the tips dancing and swaying. But Mirri just keeps going at it..")
 
-		saynn("[say=mirri]Oh, so it's all my fault, is it? Maybe you should recognize your daughter before wanting to build trust with her? Maybe you should stop being so fucking silent and vague all the time. Maybe you should acknowledge my successes rather than dismiss them?[/say]")
+		saynn("[say=mirri]Oh, so it's all my fault, is it? Maybe you should _recognize your daughter before wanting to build trust with her? Maybe you should stop being so fucking silent and vague all the time. Maybe you should acknowledge my successes rather than dismiss them?[/say]")
 
 		saynn("[say=luxe]I said good job. It will take time, Mirri..[/say]")
 

@@ -2,5 +2,5 @@
 
 [ext_resource path="res://UI/ContentBoard/Util/ContentSprite.gd" type="Script" id=1]
 
-[node name="ContentSprite" type="Sprite"]
+[node name="ContentSprite" type="Sprite2D"]
 script = ExtResource( 1 )

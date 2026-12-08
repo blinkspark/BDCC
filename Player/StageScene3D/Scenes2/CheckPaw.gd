@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.CheckPaw
@@ -65,20 +65,20 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("CheckFootTease_1-loop")
-		state_machine2.travel("CheckFootTease_2-loop")
+		state_machine.travel("CheckFootTease_1")
+		state_machine2.travel("CheckFootTease_2")
 	if(animID == "check"):
-		state_machine.travel("CheckFoot_1-loop")
-		state_machine2.travel("CheckFoot_2-loop")
+		state_machine.travel("CheckFoot_1")
+		state_machine2.travel("CheckFoot_2")
 	if(animID == "lick"):
-		state_machine.travel("CheckFootLick_1-loop")
-		state_machine2.travel("CheckFootLick_2-loop")
+		state_machine.travel("CheckFootLick_1")
+		state_machine2.travel("CheckFootLick_2")
 	if(animID == "beans"):
-		state_machine.travel("CheckFootBeans_1-loop")
-		state_machine2.travel("CheckFootBeans_2-loop")
+		state_machine.travel("CheckFootBeans_1")
+		state_machine2.travel("CheckFootBeans_2")
 	if(animID == "crotch"):
-		state_machine.travel("CheckFootRubCrotch_1-loop")
-		state_machine2.travel("CheckFootRubCrotch_2-loop")
+		state_machine.travel("CheckFootRubCrotch_1")
+		state_machine2.travel("CheckFootRubCrotch_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

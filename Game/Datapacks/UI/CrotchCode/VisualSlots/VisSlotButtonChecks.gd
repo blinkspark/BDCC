@@ -1,6 +1,6 @@
 extends VBoxContainer
 
-onready var open_editor_button = $OpenEditorButton
+@onready var open_editor_button = $OpenEditorButton
 
 var slotButtonChecks
 var editor
@@ -8,13 +8,13 @@ var editor
 var buttonChecksEditor = preload("res://Game/Datapacks/UI/CrotchCode/UI/ButtonChecksEditorWindow.tscn")
 
 func _on_OpenEditorButton_pressed():
-	var newWindow = buttonChecksEditor.instance()
+	var newWindow = buttonChecksEditor.instantiate()
 	
 	add_child(newWindow)
 	
 	newWindow.setChecks(slotButtonChecks.checks)
-	newWindow.connect("onCancel", self, "doHideEditor")
-	newWindow.connect("onConfirm", self, "doSaveButtonChecks")
+	newWindow.connect("onCancel", Callable(self, "doHideEditor"))
+	newWindow.connect("onConfirm", Callable(self, "doSaveButtonChecks"))
 
 	newWindow.popup_centered()
 

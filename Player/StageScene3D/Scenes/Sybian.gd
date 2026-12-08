@@ -1,7 +1,7 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var doll = $Doll3D
 
 func _init():
 	id = StageScene.Sybian
@@ -47,11 +47,11 @@ func playAnimation(animID, _args = {}):
 	elif(animID == "ride"):
 		state_machine.travel("Ride")
 	elif(animID == "intense"):
-		state_machine.travel("SybianIntense-loop")
+		state_machine.travel("SybianIntense")
 	elif(animID == "hump"):
-		state_machine.travel("SybianHump-loop")
+		state_machine.travel("SybianHump")
 	elif(animID == "humpfast"):
-		state_machine.travel("SybianHumpFast-loop")
+		state_machine.travel("SybianHumpFast")
 	else:
 		Log.printerr("Action "+str(animID)+" is not found for stage "+str(id))
 
@@ -62,7 +62,7 @@ func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["chained"] = {
 		type = "bool",

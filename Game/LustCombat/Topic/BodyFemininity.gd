@@ -39,7 +39,7 @@ func getChatName(_topicID) -> String:
 	if(_topicID == InterestTopic.MasculineBody):
 		return "masculinity"
 	
-	return .getChatName(_topicID)
+	return super.getChatName(_topicID)
 
 func getAddsToFocus(_topicID, _focus) -> float:
 	if(_focus == LustFocus.Body):

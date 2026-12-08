@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Beg
@@ -66,11 +66,11 @@ func playAnimation(animID, _args = {}):
 	
 	doll.setTemporaryState("hands", "fists")
 	if(animID == "beg"):
-		state_machine.travel("Beg_1-loop")
-		state_machine2.travel("Beg_2-loop")
+		state_machine.travel("Beg_1")
+		state_machine2.travel("Beg_2")
 	if(animID == "pat"):
-		state_machine.travel("BegPat_1-loop")
-		state_machine2.travel("BegPat_2-loop")
+		state_machine.travel("BegPat_1")
+		state_machine2.travel("BegPat_2")
 		
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

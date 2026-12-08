@@ -9,7 +9,7 @@
 [node name="Tentacles" instance=ExtResource( 1 )]
 script = ExtResource( 3 )
 
-[node name="Tentacle" parent="TentaclesArmature/Skeleton" index="0"]
+[node name="Tentacle" parent="TentaclesArmature/Skeleton3D" index="0"]
 software_skinning_transform_normals = false
 material/0 = ExtResource( 2 )
 
@@ -20,8 +20,8 @@ root_node = NodePath("../..")
 
 [node name="TentaclesTiny" parent="." index="3" instance=ExtResource( 5 )]
 
-[node name="TentacleTiny" parent="TentaclesTiny/TentaclesArmature/Skeleton" index="0"]
-skeleton = NodePath("../../../../TentaclesArmature/Skeleton")
+[node name="TentacleTiny" parent="TentaclesTiny/TentaclesArmature/Skeleton3D" index="0"]
+skeleton = NodePath("../../../../TentaclesArmature/Skeleton3D")
 software_skinning_transform_normals = false
 
 [editable path="TentaclesAnims3"]

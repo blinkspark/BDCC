@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexPortal
@@ -81,17 +81,17 @@ func playAnimation(animID, _args = {}):
 	doll.attachTemporaryUnriggedPart("hand.R", "res://Inventory/UnriggedModels/Fleshlight/Fleshlight.tscn")
 	doll.clampPenisScale(0.7, 1.2)
 	if(animID == "tease"):
-		state_machine.travel("PortalSexTease_1-loop")
-		state_machine2.travel("PortalSexTease_2-loop")
+		state_machine.travel("PortalSexTease_1")
+		state_machine2.travel("PortalSexTease_2")
 	if(animID == "inside"):
-		state_machine.travel("PortalSexInside_1-loop")
-		state_machine2.travel("PortalSexInside_2-loop")
+		state_machine.travel("PortalSexInside_1")
+		state_machine2.travel("PortalSexInside_2")
 	if(animID == "sex"):
-		state_machine.travel("PortalSex_1-loop")
-		state_machine2.travel("PortalSex_2-loop")
+		state_machine.travel("PortalSex_1")
+		state_machine2.travel("PortalSex_2")
 	if(animID == "fast"):
-		state_machine.travel("PortalSexFast_1-loop")
-		state_machine2.travel("PortalSexFast_2-loop")
+		state_machine.travel("PortalSexFast_1")
+		state_machine2.travel("PortalSexFast_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -112,7 +112,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["onlyLeft"] = {
 		type = "bool",

@@ -100,7 +100,7 @@ func translate(_targetLanguage, _inputText):
 		resultText = "No text provided",
 	}
 	
-	var theStuff = yield(requestTranslate(_inputText.replace("\"", "'"), "en", yandexLangCode.get(_targetLanguage, _targetLanguage)), "completed")
+	var theStuff = await requestTranslate(_inputText.replace("\"", "'"), "en", yandexLangCode.get(_targetLanguage, _targetLanguage)).completed
 	
 	if(!(theStuff is String)):
 		theResult["error"] = true
@@ -140,7 +140,7 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 		return null
 	
 	# Wait for response
-	var response = yield(http, "request_completed")
+	var response = await http.request_completed
 	var result_code = response[0]
 	var response_code = response[1]
 	var body_response = response[3].get_string_from_utf8()
@@ -149,7 +149,9 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 	if result_code != OK or response_code != 200:
 		return null
 	
-	var json_parse = JSON.parse(body_response)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(body_response)
+	var json_parse = test_json_conv.get_data()
 	if json_parse.error != OK:
 		return null
 	var theRes = json_parse.result

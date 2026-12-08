@@ -1,11 +1,11 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var bdsm_machine = $BDSMMachine
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var bdsm_machine = $BDSMMachine
 
 func _init():
 	id = StageScene.MilkingProstateFuck
@@ -72,21 +72,21 @@ func playAnimation(animID, _args = {}):
 	var state_machine3 = animationTree3["parameters/StateMachine/playback"]
 	
 	if(animID == "tease"):
-		state_machine.travel("MilkingProstateFuckTease_1-loop")
-		state_machine2.travel("MilkingProstateFuckTease_2-loop")
-		state_machine3.travel("MilkingProstateFuckTease_3-loop")
+		state_machine.travel("MilkingProstateFuckTease_1")
+		state_machine2.travel("MilkingProstateFuckTease_2")
+		state_machine3.travel("MilkingProstateFuckTease_3")
 	if(animID == "inside"):
-		state_machine.travel("MilkingProstateFuckInside_1-loop")
-		state_machine2.travel("MilkingProstateFuckInside_2-loop")
-		state_machine3.travel("MilkingProstateFuckInside_3-loop")
+		state_machine.travel("MilkingProstateFuckInside_1")
+		state_machine2.travel("MilkingProstateFuckInside_2")
+		state_machine3.travel("MilkingProstateFuckInside_3")
 	if(animID == "sex"):
-		state_machine.travel("MilkingProstateFuck_1-loop")
-		state_machine2.travel("MilkingProstateFuck_2-loop")
-		state_machine3.travel("MilkingProstateFuck_3-loop")
+		state_machine.travel("MilkingProstateFuck_1")
+		state_machine2.travel("MilkingProstateFuck_2")
+		state_machine3.travel("MilkingProstateFuck_3")
 	if(animID == "fast"):
-		state_machine.travel("MilkingProstateFuckFast_1-loop")
-		state_machine2.travel("MilkingProstateFuckFast_2-loop")
-		state_machine3.travel("MilkingProstateFuckFast_3-loop")
+		state_machine.travel("MilkingProstateFuckFast_1")
+		state_machine2.travel("MilkingProstateFuckFast_2")
+		state_machine3.travel("MilkingProstateFuckFast_3")
 		
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

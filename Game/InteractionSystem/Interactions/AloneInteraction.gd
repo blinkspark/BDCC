@@ -4,7 +4,7 @@ var goal:InteractionGoalBase
 var nextGoalTestIn:int = 200
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["ngti"] = nextGoalTestIn
 	if(goal != null):
@@ -19,7 +19,7 @@ func saveData():
 	return data
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 
 	nextGoalTestIn = SAVE.loadVar(_data, "ngti", 200)
 	goal = null
@@ -125,7 +125,7 @@ func switchGoalToObject(newGoal:InteractionGoalBase):
 		return false
 	var thePawn := getRolePawn("main")
 	if(goal):
-		if(!goal.globalTask.empty()):
+		if(!goal.globalTask.is_empty()):
 			var theGlobalTask:GlobalTask = GM.main.IS.getGlobalTask(goal.globalTask)
 			if(theGlobalTask):
 				theGlobalTask.onPawnStoppedDoingTask(thePawn)
@@ -135,7 +135,7 @@ func switchGoalToObject(newGoal:InteractionGoalBase):
 	goal = newGoal
 	goal.onGoalStart()
 	
-	if(!goal.globalTask.empty()):
+	if(!goal.globalTask.is_empty()):
 		var theGlobalTask:GlobalTask = GM.main.IS.getGlobalTask(goal.globalTask)
 		if(theGlobalTask):
 			theGlobalTask.onPawnStartedDoingTask(thePawn)
@@ -145,7 +145,7 @@ func switchGoalToObject(newGoal:InteractionGoalBase):
 func onStopped():
 	var thePawn := getRolePawn("main")
 	if(goal):
-		if(!goal.globalTask.empty()):
+		if(!goal.globalTask.is_empty()):
 			var theGlobalTask:GlobalTask = GM.main.IS.getGlobalTask(goal.globalTask)
 			if(theGlobalTask):
 				theGlobalTask.onPawnStoppedDoingTask(thePawn)
@@ -189,7 +189,7 @@ func doesStealControlFromPC() -> bool:
 	return false
 
 func getDebugInfo():
-	var res:Array = .getDebugInfo()
+	var res:Array = super.getDebugInfo()
 	
 	if(goal != null):
 		res.append("")
@@ -294,12 +294,12 @@ func getPreviewLineForRole(_role:String) -> String:
 			return goal.getText().split("\n")[0]
 		else:
 			return "{main.name} is deciding what to do next.."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func getActivityIconForRole(_role:String):
 	if(isPlayerInvolved()):
 		return RoomStuff.PawnActivity.None
 	if(goal == null):
-		return .getActivityIconForRole(_role)
+		return super.getActivityIconForRole(_role)
 	
 	return goal.getActivityIcon()

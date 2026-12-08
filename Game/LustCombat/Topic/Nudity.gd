@@ -71,7 +71,7 @@ func getChatName(_topicID) -> String:
 	if(_topicID == InterestTopic.ExposedBra):
 		return "bras"
 	
-	return .getChatName(_topicID)
+	return super.getChatName(_topicID)
 
 func getAddsToFocus(_topicID, _focus) -> float:
 	if(_topicID == InterestTopic.FullyNaked):

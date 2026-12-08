@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name SensitiveZone
 
 var sensitivity:float = 1.0
@@ -196,7 +196,7 @@ func getMeInfo() -> Array:
 	return result
 
 func getInfoString() -> String:
-	return Util.join(getInfo(), "\n")
+	return getInfo(.join(Util), "\n")
 
 func getStimulation() -> float:
 	return stimulation

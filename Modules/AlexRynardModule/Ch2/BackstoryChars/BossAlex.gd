@@ -6,14 +6,14 @@ func _init():
 	npcCharacterType = CharacterType.Generic
 	
 	pickedSkin="VerySpiky"
-	pickedSkinRColor=Color("ffc78006")
-	pickedSkinGColor=Color("ff3d1717")
-	pickedSkinBColor=Color("ff904141")
+	pickedSkinRColor=Color("#c78006ff")
+	pickedSkinGColor=Color("#3d1717ff")
+	pickedSkinBColor=Color("#904141ff")
 	npcSkinData={
-	"hair": {"r": Color("ff361840"),"g": Color("ff8b2d2d"),"b": Color("ff090909"),},
-	"ears": {"b": Color("ffffffff"),},
-	"arms": {"g": Color("ff070707"),},
-	"legs": {"g": Color("ff070707"),},
+	"hair": {"r": Color("#361840ff"),"g": Color("#8b2d2dff"),"b": Color("#090909ff"),},
+	"ears": {"b": Color("#ffffffff"),},
+	"arms": {"g": Color("#070707ff"),},
+	"legs": {"g": Color("#070707ff"),},
 	}
 	
 	disableSerialization = true

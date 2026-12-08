@@ -13,11 +13,11 @@ func _init():
 	npcCharacterType = CharacterType.Guard
 	
 	pickedSkin="TaviSkin"
-	pickedSkinRColor=Color("fff7fafe")
-	pickedSkinGColor=Color("ff1d2f50")
-	pickedSkinBColor=Color("ff99a3b6")
+	pickedSkinRColor=Color("#f7fafeff")
+	pickedSkinGColor=Color("#1d2f50ff")
+	pickedSkinBColor=Color("#99a3b6ff")
 	npcSkinData={
-	"hair": {"r": Color("ff0d2254"),"g": Color("ff8096bb"),"b": Color("ff8096bb"),},
+	"hair": {"r": Color("#0d2254ff"),"g": Color("#8096bbff"),"b": Color("#8096bbff"),},
 	}
 	
 	npcLustInterests = {

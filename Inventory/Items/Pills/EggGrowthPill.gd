@@ -110,4 +110,4 @@ func getInventoryImage():
 	return "res://Images/Items/medical/pill.png"
 
 func getInventoryImageColor():
-	return Color.darkgreen
+	return Color.DARK_GREEN

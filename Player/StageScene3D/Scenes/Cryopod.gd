@@ -1,7 +1,7 @@
 extends BaseStageScene3D
 
-onready var animationPlayer = $AnimationPlayer
-onready var doll = $Doll3D
+@onready var animationPlayer = $AnimationPlayer
+@onready var doll = $Doll3D
 
 func _init():
 	id = StageScene.Cryopod
@@ -22,15 +22,15 @@ func playAnimation(animID, _args = {}):
 		doll.applyBodyState({})
 	
 	if(_args.has("nopod") && _args["nopod"]):
-		$MeshInstance.visible = false
+		$MeshInstance3D.visible = false
 		$MeshInstance2.visible = false
-		$CPUParticles.visible = false
+		$CPUParticles3D.visible = false
 		$Sprite3D.visible = false
 		$Hose.visible = false
 	else:
-		$MeshInstance.visible = true
+		$MeshInstance3D.visible = true
 		$MeshInstance2.visible = true
-		$CPUParticles.visible = true
+		$CPUParticles3D.visible = true
 		$Sprite3D.visible = true
 		$Hose.visible = true
 	
@@ -47,7 +47,7 @@ func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["nopod"] = {
 		type = "bool",

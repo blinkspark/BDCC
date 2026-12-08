@@ -18,7 +18,7 @@ func shouldDoStruggleMinigame(_pc):
 	var _handsFree = !_pc.hasBlockedHands()
 	if(_handsFree):
 		return false
-	return .shouldDoStruggleMinigame(_pc)
+	return super.shouldDoStruggleMinigame(_pc)
 
 func doStruggle(_pc, _minigame:MinigameResult):
 	var _handsFree = !_pc.hasBlockedHands()
@@ -82,26 +82,26 @@ func processStruggleTurn(_pc, _isActivelyStruggling):
 	
 	
 func resetOnNewDay():
-	.resetOnNewDay()
+	super.resetOnNewDay()
 	turnedOn = false
 
 func resetOnNewTry():
-	.resetOnNewTry()
+	super.resetOnNewTry()
 	#tightness = 1
 
 func onStruggleRemoval():
-	.onStruggleRemoval()
+	super.onStruggleRemoval()
 	turnedOn = false
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["turnedOn"] = turnedOn
 
 	return data
 	
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	turnedOn = SAVE.loadVar(_data, "turnedOn", false)
 

@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name ItemBase
 
 var id = "baditem"
@@ -8,7 +8,7 @@ var currentInventory = null
 var restraintData: RestraintData
 var itemState: ItemState
 var fluids: Fluids
-var clothesColor: Color = Color.white
+var clothesColor: Color = Color.WHITE
 
 func _init():
 	#if(uniqueID == null):
@@ -106,7 +106,7 @@ func getVisisbleDescription():
 		else:
 			text += "\n"
 		if(!fluids.isEmpty()):
-			text += "\nContents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n")
+			text += "\nContents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n")
 		else:
 			text += "\nContents: Empty"
 			
@@ -677,7 +677,7 @@ func getInventoryImage():
 	return null
 
 func getInventoryImageColor():
-	return Color.white
+	return Color.WHITE
 
 func onUnequipped():
 	if(itemState != null):

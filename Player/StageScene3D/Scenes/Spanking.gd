@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Spanking
@@ -65,14 +65,14 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SpankingTease_1-loop")
-		state_machine2.travel("SpankingTease_2-loop")
+		state_machine.travel("SpankingTease_1")
+		state_machine2.travel("SpankingTease_2")
 	if(animID == "spank"):
-		state_machine.travel("Spanking_1-loop")
-		state_machine2.travel("Spanking_2-loop")
+		state_machine.travel("Spanking_1")
+		state_machine2.travel("Spanking_2")
 	if(animID == "fast"):
-		state_machine.travel("SpankingFast_1-loop")
-		state_machine2.travel("SpankingFast_2-loop")
+		state_machine.travel("SpankingFast_1")
+		state_machine2.travel("SpankingFast_2")
 	if(animID == "spankonce"):
 		state_machine.travel("Spanking_1-loop 2")
 		state_machine2.travel("Spanking_2-loop 2")

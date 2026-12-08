@@ -136,7 +136,7 @@ func _run():
 		addCharacter("avy")
 		saynn("Dark foxy approaches you two, a little smirk on her face.")
 
-		saynn("[say=avy]I recognize that cat. Hm. What can I say.. I approve.[/say]")
+		saynn("[say=avy]I _recognize that cat. Hm. What can I say.. I approve.[/say]")
 
 		saynn("She crouches near panting, blushing Rahi.. and then flicks her snout.")
 
@@ -249,7 +249,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["gentle"] = gentle
 	data["mean"] = mean
@@ -257,7 +257,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	gentle = SAVE.loadVar(data, "gentle", false)
 	mean = SAVE.loadVar(data, "mean", false)

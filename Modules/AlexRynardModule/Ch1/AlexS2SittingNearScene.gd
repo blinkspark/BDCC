@@ -402,7 +402,7 @@ func _run():
 
 		saynn("While trying to lift it off the bench.. your eyes stumble upon some schematics that are pinned to the board above it.")
 
-		saynn("Huh. These are the schematics of the datapads that Alex is repairing. Each part is labeled. Strangely enough, you recognize most of them by now. Cool.")
+		saynn("Huh. These are the schematics of the datapads that Alex is repairing. Each part is labeled. Strangely enough, you _recognize most of them by now. Cool.")
 
 		saynn("But, there are also some other schematics there. Like the little portal device that you saw on the portal panties.. But also some other prototypes that you have never seen.")
 
@@ -613,13 +613,13 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["howManyTimes"] = howManyTimes
 
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	howManyTimes = SAVE.loadVar(data, "howManyTimes", 0)

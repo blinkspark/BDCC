@@ -1,7 +1,7 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var doll = $Doll3D
 
 func _init():
 	id = StageScene.GivingBirth
@@ -34,9 +34,9 @@ func playAnimation(animID, _args = {}):
 	
 	var state_machine = animationTree["parameters/StateMachine/playback"]
 	if(animID == "idle"):
-		state_machine.travel("GivingBirthIdle-loop")
+		state_machine.travel("GivingBirthIdle")
 	elif(animID == "birth"):
-		state_machine.travel("GivingBirth-loop")
+		state_machine.travel("GivingBirth")
 	else:
 		Log.printerr("Action "+str(animID)+" is not found for stage "+str(id))
 

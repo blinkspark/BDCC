@@ -26,7 +26,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 		return false
 	if(_domInfo.getChar().isPlayer() && !_domInfo.getChar().hasPerk(Perk.HypnosisAmateurHypnotist)):
 		return false
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func getTags(_indx:int) -> Array:
 	if(_indx == DOM_0):

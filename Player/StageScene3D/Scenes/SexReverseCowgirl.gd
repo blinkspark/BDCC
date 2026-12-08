@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexReverseCowgirl
@@ -67,17 +67,17 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("Sex_ReverseCowgirlTease_1-loop")
-		state_machine2.travel("Sex_ReverseCowgirlTease_2-loop")
+		state_machine.travel("Sex_ReverseCowgirlTease_1")
+		state_machine2.travel("Sex_ReverseCowgirlTease_2")
 	if(animID == "inside"):
-		state_machine.travel("Sex_ReverseCowgirlInside_1-loop")
-		state_machine2.travel("Sex_ReverseCowgirlInside_2-loop")
+		state_machine.travel("Sex_ReverseCowgirlInside_1")
+		state_machine2.travel("Sex_ReverseCowgirlInside_2")
 	if(animID == "sex"):
-		state_machine.travel("Sex_ReverseCowgirl_1-loop")
-		state_machine2.travel("Sex_ReverseCowgirl_2-loop")
+		state_machine.travel("Sex_ReverseCowgirl_1")
+		state_machine2.travel("Sex_ReverseCowgirl_2")
 	if(animID == "fast"):
-		state_machine.travel("Sex_ReverseCowgirlFast_1-loop")
-		state_machine2.travel("Sex_ReverseCowgirlFast_2-loop")
+		state_machine.travel("Sex_ReverseCowgirlFast_1")
+		state_machine2.travel("Sex_ReverseCowgirlFast_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -98,7 +98,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["uncon"] = {
 		type = "bool",

@@ -6,13 +6,13 @@ func _init():
 	npcCharacterType = CharacterType.Engineer
 	
 	pickedSkin="SocketSkin"
-	pickedSkinRColor=Color("ffa37d64")
-	pickedSkinGColor=Color("ffe4c7b9")
-	pickedSkinBColor=Color("ff834d35")
+	pickedSkinRColor=Color("#a37d64ff")
+	pickedSkinGColor=Color("#e4c7b9ff")
+	pickedSkinBColor=Color("#834d35ff")
 	npcSkinData={
-	"hair": {"r": Color("ff351d18"),"g": Color("ff4f2c23"),"b": Color("ff351d18"),},
-	"ears": {"g": Color("ffdfa19b"),"b": Color("ffe9d8d2"),},
-	"breasts": {"r": Color("ffeba794"),"b": Color("ffb7736c"),},
+	"hair": {"r": Color("#351d18ff"),"g": Color("#4f2c23ff"),"b": Color("#351d18ff"),},
+	"ears": {"g": Color("#dfa19bff"),"b": Color("#e9d8d2ff"),},
+	"breasts": {"r": Color("#eba794ff"),"b": Color("#b7736cff"),},
 	}
 	
 	npcPersonality = {

@@ -8,15 +8,15 @@ func _init():
 	npcCharacterType = CharacterType.Nurse
 	
 	pickedSkin="ArconSkin"
-	pickedSkinRColor=Color("fffee5c2")
-	pickedSkinGColor=Color("fffff4f5")
-	pickedSkinBColor=Color("ffd39666")
+	pickedSkinRColor=Color("#fee5c2ff")
+	pickedSkinGColor=Color("#fff4f5ff")
+	pickedSkinBColor=Color("#d39666ff")
 	npcSkinData={
 	"head": {"skin": "LynxSkin",},
-	"hair": {"r": Color("ffd6aac7"),"g": Color("fff1c0e0"),"b": Color("ff46460d"),},
-	"ears": {"g": Color("ffdb6b74"),},
-	"horns": {"r": Color("ffbd64a5"),"g": Color("ffebc57d"),"b": Color("ff9e0081"),},
-	"penis": {"g": Color("ffff90e8"),"b": Color("ff8b0089"),},
+	"hair": {"r": Color("#d6aac7ff"),"g": Color("#f1c0e0ff"),"b": Color("#46460dff"),},
+	"ears": {"g": Color("#db6b74ff"),},
+	"horns": {"r": Color("#bd64a5ff"),"g": Color("#ebc57dff"),"b": Color("#9e0081ff"),},
+	"penis": {"g": Color("#ff90e8ff"),"b": Color("#8b0089ff"),},
 	}
 	
 	npcLustInterests = {
@@ -263,51 +263,51 @@ func updateBodyparts():
 	
 	if(elizaSkinType == "catgirl"):
 		pickedSkin="FurGirl"
-		pickedSkinRColor=Color("ffeebcad")
-		pickedSkinGColor=Color("ffea8432")
-		pickedSkinBColor=Color("fffee5c2")
+		pickedSkinRColor=Color("#eebcadff")
+		pickedSkinGColor=Color("#ea8432ff")
+		pickedSkinBColor=Color("#fee5c2ff")
 		npcSkinData={
-		"hair": {"r": Color("ffd6aac7"),"g": Color("fff1c0e0"),"b": Color("ff46460d"),},
-		"ears": {"r": Color("ffd6aac7"),"g": Color("ffdb6b74"),},
-		"penis": {"g": Color("ffff90e8"),"b": Color("ff8b0089"),},
-		"tail": {"g": Color("ffd6aac7"),},
+		"hair": {"r": Color("#d6aac7ff"),"g": Color("#f1c0e0ff"),"b": Color("#46460dff"),},
+		"ears": {"r": Color("#d6aac7ff"),"g": Color("#db6b74ff"),},
+		"penis": {"g": Color("#ff90e8ff"),"b": Color("#8b0089ff"),},
+		"tail": {"g": Color("#d6aac7ff"),},
 		}
 	elif(elizaSkinType == "demon"):
 		pickedSkin="ArconSkin"
-		pickedSkinRColor=Color("fffee5c2")
-		pickedSkinGColor=Color("fffff4f5")
-		pickedSkinBColor=Color("ffd39666")
+		pickedSkinRColor=Color("#fee5c2ff")
+		pickedSkinGColor=Color("#fff4f5ff")
+		pickedSkinBColor=Color("#d39666ff")
 		npcSkinData={
 		"head": {"skin": "LynxSkin",},
-		"hair": {"r": Color("ffce74af"),"g": Color("fff1c0e0"),"b": Color("ff46460d"),},
-		"ears": {"g": Color("ffdb6b74"),},
-		"horns": {"r": Color("ffbd64a5"),"g": Color("ffebc57d"),"b": Color("ff9e0081"),},
-		"tail": {"g": Color("ffeb7dbb"),},
-		"legs": {"skin": "LuxeSkin","g": Color("ffeb7dbb"),},
-		"penis": {"g": Color("ffff90e8"),"b": Color("ff8b0089"),},
+		"hair": {"r": Color("#ce74afff"),"g": Color("#f1c0e0ff"),"b": Color("#46460dff"),},
+		"ears": {"g": Color("#db6b74ff"),},
+		"horns": {"r": Color("#bd64a5ff"),"g": Color("#ebc57dff"),"b": Color("#9e0081ff"),},
+		"tail": {"g": Color("#eb7dbbff"),},
+		"legs": {"skin": "LuxeSkin","g": Color("#eb7dbbff"),},
+		"penis": {"g": Color("#ff90e8ff"),"b": Color("#8b0089ff"),},
 		}
 	elif(elizaSkinType == "human"):
 		pickedSkin="FurGirl"
-		pickedSkinRColor=Color("ffeebcad")
-		pickedSkinGColor=Color("ffea8432")
-		pickedSkinBColor=Color("ffebb7a0")
+		pickedSkinRColor=Color("#eebcadff")
+		pickedSkinGColor=Color("#ea8432ff")
+		pickedSkinBColor=Color("#ebb7a0ff")
 		npcSkinData={
-		"hair": {"r": Color("ffd6aac7"),"g": Color("fff1c0e0"),"b": Color("ff46460d"),},
-		"ears": {"g": Color("ffd79482"),},
-		"penis": {"g": Color("ffffb290"),"b": Color("ffe0957e"),},
-		"tail": {"g": Color("ffd6aac7"),},
+		"hair": {"r": Color("#d6aac7ff"),"g": Color("#f1c0e0ff"),"b": Color("#46460dff"),},
+		"ears": {"g": Color("#d79482ff"),},
+		"penis": {"g": Color("#ffb290ff"),"b": Color("#e0957eff"),},
+		"tail": {"g": Color("#d6aac7ff"),},
 		}
 	else:
 		pickedSkin="ArconSkin"
-		pickedSkinRColor=Color("fffee5c2")
-		pickedSkinGColor=Color("fffff4f5")
-		pickedSkinBColor=Color("ffd39666")
+		pickedSkinRColor=Color("#fee5c2ff")
+		pickedSkinGColor=Color("#fff4f5ff")
+		pickedSkinBColor=Color("#d39666ff")
 		npcSkinData={
 		"head": {"skin": "LynxSkin",},
-		"hair": {"r": Color("ffd6aac7"),"g": Color("fff1c0e0"),"b": Color("ff46460d"),},
-		"ears": {"g": Color("ffdb6b74"),},
-		"horns": {"r": Color("ffbd64a5"),"g": Color("ffebc57d"),"b": Color("ff9e0081"),},
-		"penis": {"g": Color("ffff90e8"),"b": Color("ff8b0089"),},
+		"hair": {"r": Color("#d6aac7ff"),"g": Color("#f1c0e0ff"),"b": Color("#46460dff"),},
+		"ears": {"g": Color("#db6b74ff"),},
+		"horns": {"r": Color("#bd64a5ff"),"g": Color("#ebc57dff"),"b": Color("#9e0081ff"),},
+		"penis": {"g": Color("#ff90e8ff"),"b": Color("#8b0089ff"),},
 		}
 	
 	if(shouldPaint):

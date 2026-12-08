@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexMissionary
@@ -68,17 +68,17 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("Sex_MissionaryTease_1-loop")
-		state_machine2.travel("Sex_MissionaryTease_2-loop")
+		state_machine.travel("Sex_MissionaryTease_1")
+		state_machine2.travel("Sex_MissionaryTease_2")
 	if(animID == "inside"):
-		state_machine.travel("Sex_MissionaryInside_1-loop")
-		state_machine2.travel("Sex_MissionaryInside_2-loop")
+		state_machine.travel("Sex_MissionaryInside_1")
+		state_machine2.travel("Sex_MissionaryInside_2")
 	if(animID == "sex"):
-		state_machine.travel("Sex_Missionary_1-loop")
-		state_machine2.travel("Sex_Missionary_2-loop")
+		state_machine.travel("Sex_Missionary_1")
+		state_machine2.travel("Sex_Missionary_2")
 	if(animID == "fast"):
-		state_machine.travel("Sex_MissionaryFast_1-loop")
-		state_machine2.travel("Sex_MissionaryFast_2-loop")
+		state_machine.travel("Sex_MissionaryFast_1")
+		state_machine2.travel("Sex_MissionaryFast_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -99,7 +99,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["uncon"] = {
 		type = "bool",

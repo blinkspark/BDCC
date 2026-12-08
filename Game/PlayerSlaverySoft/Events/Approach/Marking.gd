@@ -375,7 +375,7 @@ func cumMarkUrinalMarked():
 	addContinue("endEvent")
 	
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	
 	data["markedAmount"] = markedAmount
 	data["enough"] = enough
@@ -383,7 +383,7 @@ func saveData() -> Dictionary:
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	markedAmount = SAVE.loadVar(_data, "markedAmount", 0)
 	enough = SAVE.loadVar(_data, "enough", false)

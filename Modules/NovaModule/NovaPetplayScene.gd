@@ -864,7 +864,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["isPuppy"] = isPuppy
 	data["usedCondom"] = usedCondom
@@ -873,7 +873,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	isPuppy = SAVE.loadVar(data, "isPuppy", false)
 	usedCondom = SAVE.loadVar(data, "usedCondom", false)

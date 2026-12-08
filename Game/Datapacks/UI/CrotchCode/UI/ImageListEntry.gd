@@ -1,8 +1,8 @@
 extends HBoxContainer
-onready var id_label = $IDLabel
-onready var artist_label = $ArtistLabel
-onready var image_scale = $ImageScale
-onready var image_var_ui = $ImageVarUI
+@onready var id_label = $IDLabel
+@onready var artist_label = $ArtistLabel
+@onready var image_scale = $ImageScale
+@onready var image_var_ui = $ImageVarUI
 
 var entry:DatapackSceneImage
 signal onIDChanged(oldID, newID)

@@ -61,7 +61,7 @@ func getSettings() -> Dictionary:
 func applySetting(_varid:String, _value):
 	if(_varid == "localHost"):
 		localHost = str(_value).strip_edges()
-		if localHost.empty():
+		if localHost.is_empty():
 			localHost = DEFAULT_LOCAL_HOST
 		return true
 
@@ -110,7 +110,7 @@ func vibrate(_toy, _strength:float):
 	var toyData:Dictionary = _toy.backendData
 
 	var theToyId:String = str(toyData.get("toy", ""))
-	if(theToyId.empty()):
+	if(theToyId.is_empty()):
 		logError("Missing Lovense toy id in backendData")
 		return
 	
@@ -153,7 +153,7 @@ func _process(_delta:float):
 	if(requestTimer > 0.0):
 		requestTimer -= _delta
 	
-	if(requestTimer <= 0.0 && !requestQueue.empty()):
+	if(requestTimer <= 0.0 && !requestQueue.is_empty()):
 		var theRequestID:String = requestQueue.keys().front()
 		var _data:Dictionary = requestQueue[theRequestID]
 		var _am:int = requestRepeat.get(theRequestID, 0)
@@ -170,14 +170,14 @@ func _send_local_command(payload:Dictionary) -> bool:
 	var req := HTTPRequest.new()
 	add_child(req)
 
-	req.connect("request_completed", self, "_on_local_request_completed", [req, payload.get("command", "")])
+	req.connect("request_completed", Callable(self, "_on_local_request_completed").bind(req, payload.get("command", "")))
 
 	var headers := [
 		"Content-Type: application/json",
 		"X-platform: BDCC",
 	]
 
-	var body := JSON.print(payload)
+	var body := JSON.stringify(payload)
 	if DEBUG_LOVENSE:
 		logDebug("SENDING   " + str(body))
 
@@ -191,7 +191,7 @@ func _send_local_command(payload:Dictionary) -> bool:
 
 	return true
 
-func _on_local_request_completed(result:int, response_code:int, _headers:Array, body:PoolByteArray, req:HTTPRequest, kind:String):
+func _on_local_request_completed(result:int, response_code:int, _headers:Array, body:PackedByteArray, req:HTTPRequest, kind:String):
 	if is_instance_valid(req):
 		req.queue_free()
 
@@ -202,7 +202,9 @@ func _on_local_request_completed(result:int, response_code:int, _headers:Array, 
 
 	var text := body.get_string_from_utf8()
 
-	var parsed := JSON.parse(text)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(text)
+	var parsed := test_json_conv.get_data()
 	if(parsed.error != OK):
 		connectionStatus = STATUS_DISCONNECTED
 		logError("Invalid JSON response: "+str(parsed.error_string))
@@ -245,7 +247,9 @@ func _handle_get_toys_response(response:Dictionary):
 	if toys_field is Dictionary:
 		toys_dict = toys_field
 	else:
-		var parsed_toys := JSON.parse(str(toys_field))
+		var test_json_conv = JSON.new()
+		test_json_conv.parse(str(toys_field))
+		var parsed_toys := test_json_conv.get_data()
 		if parsed_toys.error != OK or not (parsed_toys.result is Dictionary):
 			logError("Could not parse toys payload: " + str(toys_field))
 			setToys([])
@@ -265,7 +269,7 @@ func _handle_get_toys_response(response:Dictionary):
 		var theDBToyInfo:Dictionary = getToyInfo(theReportedName)
 		var theNickname:String = toy_info.get("nickName", "")
 		
-		var theFinalName:String = theNickname if !theNickname.empty() else theDBToyInfo.get("name", "Lovense Toy")
+		var theFinalName:String = theNickname if !theNickname.is_empty() else theDBToyInfo.get("name", "Lovense Toy")
 		var _group:int = 0
 		var _i:int = 0
 #		for theFeature in theDBToyInfo["features"]: # Didn't really work sadly
@@ -370,7 +374,7 @@ func getToyInfo(_name:String) -> Dictionary:
 	var resultFeatures:Array = []
 	var theRawFeatures:Array = theFoundConf.get("features", [])
 	for theRawFeature in theRawFeatures:
-		if(!theRawFeature.has("output") || theRawFeature["output"].empty()):
+		if(!theRawFeature.has("output") || theRawFeature["output"].is_empty()):
 			continue
 		var theOutputStuff:Dictionary = theRawFeature["output"]
 		var theOutputType:String = theOutputStuff.keys()[0] # Luckily all the entries only have 1 output key
@@ -400,15 +404,15 @@ func getToyInfo(_name:String) -> Dictionary:
 	
 
 func saveData() -> Dictionary:
-	var theData := .saveData()
+	var theData := super.saveData()
 	theData["localHost"] = localHost
 	return theData
 
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 
 	localHost = SAVE.loadVar(_data, "localHost", DEFAULT_LOCAL_HOST)
 
-	if localHost.empty():
+	if localHost.is_empty():
 		localHost = DEFAULT_LOCAL_HOST

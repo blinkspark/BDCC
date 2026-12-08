@@ -81,4 +81,4 @@ func getPositiveReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String
 			'So thick, I love it.',
 		])
 	
-	return .getPositiveReaction(_char, _slaveTraits)
+	return super.getPositiveReaction(_char, _slaveTraits)

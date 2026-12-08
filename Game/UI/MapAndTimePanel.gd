@@ -1,16 +1,16 @@
 extends VBoxContainer
 
-onready var locationLabel = $LocationLabel
-onready var timeLabel = $timeLabel
-onready var sceneCreatorLabel = $sceneCreatorLabel
+@onready var locationLabel = $LocationLabel
+@onready var timeLabel = $timeLabel
+@onready var sceneCreatorLabel = $sceneCreatorLabel
 var worldScene = preload("res://Game/World/World.tscn")
-onready var world = $Viewport/World
+@onready var world = $SubViewport/World
 signal onDevComButton
-onready var compact_label = $"%CompactLabel"
-onready var custom_viewport_control = $"%CustomViewportControl"
+@onready var compact_label = $"%CompactLabel"
+@onready var custom_viewport_control = $"%CustomViewportControl"
 
 
-export var compactMode:bool = false
+@export var compactMode:bool = false
 
 func _ready():
 #	if(OS.get_name() == "Android"):
@@ -53,21 +53,21 @@ func recreateWorld():
 	if(world != null):
 		world.queue_free()
 		world = null
-	world = worldScene.instance()
-	$Viewport.add_child(world)
+	world = worldScene.instantiate()
+	$SubViewport.add_child(world)
 
 
 func _on_TextureButton_pressed():
 	emit_signal("onDevComButton")
 
 func a_gui_input(event: InputEvent):
-	if event is InputEventMouseButton && event.button_index == BUTTON_MIDDLE:
+	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_MIDDLE:
 		world.zoomReset()
 	
 	if event is InputEventMouseButton:
-		if(event.button_index == BUTTON_WHEEL_UP):
+		if(event.button_index == MOUSE_BUTTON_WHEEL_UP):
 			world.zoomOut()
-		if(event.button_index == BUTTON_WHEEL_DOWN):
+		if(event.button_index == MOUSE_BUTTON_WHEEL_DOWN):
 			world.zoomIn()
 
 	if event is InputEventScreenTouch:
@@ -115,7 +115,7 @@ func _handle_drag(event: InputEventScreenDrag):
 				return
 			pivot_point = touch_points[pivot_index]
 		else:
-			pivot_point = custom_viewport_control.rect_position + custom_viewport_control.rect_size*0.5 #Vector2(0.0, 0.0)
+			pivot_point = custom_viewport_control.position + custom_viewport_control.size*0.5 #Vector2(0.0, 0.0)
 		
 		var old_point: Vector2 = touch_points[event.index]
 		var new_point: Vector2 = event.position

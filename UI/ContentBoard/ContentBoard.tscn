@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://UI/ContentBoard/ContentBoard.gd" type="Script" id=1]
-[ext_resource path="res://icon.png" type="Texture" id=2]
+[ext_resource path="res://icon.png" type="Texture2D" id=2]
 [ext_resource path="res://UI/ContentBoard/ContentBoardContent.tscn" type="PackedScene" id=3]
 [ext_resource path="res://UI/ContentBoard/ContentBoardInfoPanel.tscn" type="PackedScene" id=4]
 [ext_resource path="res://GlobalTheme.tres" type="Theme" id=5]
@@ -18,7 +18,7 @@ script = ExtResource( 1 )
 unique_name_in_owner = true
 current = true
 
-[node name="Icon" type="Sprite" parent="."]
+[node name="Icon" type="Sprite2D" parent="."]
 visible = false
 position = Vector2( -73, -41 )
 texture = ExtResource( 2 )
@@ -26,10 +26,10 @@ texture = ExtResource( 2 )
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="CloseButton" type="Button" parent="CanvasLayer"]
-margin_left = 12.0
-margin_top = 11.0
-margin_right = 126.0
-margin_bottom = 54.0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = 126.0
+offset_bottom = 54.0
 theme = ExtResource( 5 )
 text = "Close"
 
@@ -45,7 +45,7 @@ anchor_bottom = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-custom_styles/panel = SubResource( 1 )
+theme_override_styles/panel = SubResource( 1 )
 
 [node name="ContentBoardInfoPanel" parent="RightPanelCanvas/TextureButton" instance=ExtResource( 4 )]
 unique_name_in_owner = true

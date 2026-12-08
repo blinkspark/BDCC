@@ -4,12 +4,12 @@ func _init():
 	id = "stud"
 	
 	pickedSkin="MonsterGirl"
-	pickedSkinRColor=Color("ff8c5c3b")
-	pickedSkinGColor=Color("ff412b1c")
-	pickedSkinBColor=Color("ffb98764")
+	pickedSkinRColor=Color("#8c5c3bff")
+	pickedSkinGColor=Color("#412b1cff")
+	pickedSkinBColor=Color("#b98764ff")
 	npcSkinData={
-	"hair": {"r": Color("ffa87c4a"),"g": Color("ffc99667"),"b": Color("ffdfa865"),},
-	"penis": {"g": Color("ffb70000"),"b": Color("ff882121"),},
+	"hair": {"r": Color("#a87c4aff"),"g": Color("#c99667ff"),"b": Color("#dfa865ff"),},
+	"penis": {"g": Color("#b70000ff"),"b": Color("#882121ff"),},
 	}
 	
 	npcLevel = 5

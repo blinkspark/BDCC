@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexOralForced
@@ -64,35 +64,35 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SexOralForcedTease_1-loop")
-		state_machine2.travel("SexOralForcedTease_2-loop")
+		state_machine.travel("SexOralForcedTease_1")
+		state_machine2.travel("SexOralForcedTease_2")
 	if(animID == "suck"):
-		state_machine.travel("SexOralForced_1-loop")
-		state_machine2.travel("SexOralForced_2-loop")
+		state_machine.travel("SexOralForced_1")
+		state_machine2.travel("SexOralForced_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "suckfast"):
-		state_machine.travel("SexOralForcedFast_1-loop")
-		state_machine2.travel("SexOralForcedFast_2-loop")
+		state_machine.travel("SexOralForcedFast_1")
+		state_machine2.travel("SexOralForcedFast_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "suckinside"):
-		state_machine.travel("SexOralForcedInside_1-loop")
-		state_machine2.travel("SexOralForcedInside_2-loop")
+		state_machine.travel("SexOralForcedInside_1")
+		state_machine2.travel("SexOralForcedInside_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "lick"):
-		state_machine.travel("SexOralForcedLick_1-loop")
-		state_machine2.travel("SexOralForcedLick_2-loop")
+		state_machine.travel("SexOralForcedLick_1")
+		state_machine2.travel("SexOralForcedLick_2")
 	if(animID == "lickfast"):
-		state_machine.travel("SexOralForcedLickFast_1-loop")
-		state_machine2.travel("SexOralForcedLickFast_2-loop")
+		state_machine.travel("SexOralForcedLickFast_1")
+		state_machine2.travel("SexOralForcedLickFast_2")
 	if(animID == "lickinside"):
-		state_machine.travel("SexOralForcedLickInside_1-loop")
-		state_machine2.travel("SexOralForcedLickInside_2-loop")
+		state_machine.travel("SexOralForcedLickInside_1")
+		state_machine2.travel("SexOralForcedLickInside_2")
 
 
 func canTransitionTo(_actionID, _args = []):

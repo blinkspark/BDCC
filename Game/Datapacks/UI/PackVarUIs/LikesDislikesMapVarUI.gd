@@ -11,14 +11,14 @@ func updateMap():
 	
 	for lustTopicObject in GlobalRegistry.getLustTopicObjects():
 		for interestID in lustTopicObject.handles_ids:
-			var newFetishScene = fetishSingleScene.instance()
+			var newFetishScene = fetishSingleScene.instantiate()
 			$FetishMap.add_child(newFetishScene)
 			newFetishScene.id = interestID
 			newFetishScene.setData({
 				interestTopic= interestID,
 				value= (interestMap[interestID] if interestMap.has(interestID) else Interest.Neutral),
 			})
-			newFetishScene.connect("onValueChange", self, "onFetishValueSelected")
+			newFetishScene.connect("onValueChange", Callable(self, "onFetishValueSelected"))
 			$FetishMap.add_child(HSeparator.new())
 
 func onFetishValueSelected(_id, _value):

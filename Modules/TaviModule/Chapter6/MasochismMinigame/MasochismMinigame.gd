@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 
 var allActions = {}
 var allEffects = {}
@@ -266,7 +266,7 @@ func getLastText():
 func getAllDifficulties():
 	return {
 		0: {
-			name = "Light spanks",
+			name = "Light3D spanks",
 			actions = ["wait", "lightspank"],
 			amountOfActions = 3,
 			winID = "firstspanks",

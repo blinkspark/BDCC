@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=3 format=2]
 
-[ext_resource path="res://Player/Props/latexmatcap.png" type="Texture" id=1]
+[ext_resource path="res://Player/Props/latexmatcap.png" type="Texture2D" id=1]
 
 [sub_resource type="Shader" id=1]
 code = "/*
@@ -11,9 +11,9 @@ code = "/*
 
 shader_type spatial;
 render_mode async_visible,blend_mix,depth_draw_opaque,diffuse_burley,specular_schlick_ggx,unshaded;
-uniform sampler2D matcap : hint_black_albedo;
+uniform sampler2D matcap : hint_default_black;
 uniform float metalness : hint_range(0.0,1.0) = 1.0;
-uniform vec4 color : hint_color = vec4(1.0);
+uniform vec4 color : source_color = vec4(1.0);
 
 void fragment() {
 	vec2 matcap_uv = (NORMAL.xy * vec2(0.5, -0.5) + vec2(0.5, 0.5));

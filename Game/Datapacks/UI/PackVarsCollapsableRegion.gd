@@ -1,8 +1,8 @@
 extends PanelContainer
 
 var prefix = "Test"
-export var collapseName:String = ""
-export var keepText:bool = false
+@export var collapseName:String = ""
+@export var keepText:bool = false
 
 var codeBlockMode = false
 var editor
@@ -36,10 +36,10 @@ func _on_TextureButton_pressed():
 	toggleRegion()
 
 
-func can_drop_data(_position, _data):
+func _can_drop_data(_position, _data):
 	return codeBlockMode
 
-func drop_data(_position, _data):
+func _drop_data(_position, _data):
 	if(_data.has("ref")):
 		var theRef = _data["ref"]
 		

@@ -29,10 +29,10 @@ func getDescription():
 		contentsList.append(theItem.getStackName())
 	
 	text += "\n\nEgg storage ("+str(getCurrentOvipositorEggAmount())+"/"+str(getMaxOvipositorEggAmount())+"):"
-	if(contentsList.empty()):
+	if(contentsList.is_empty()):
 		text += "\n- Empty\n"
 	else:
-		text += "\n" + Util.join(contentsList, "\n") + "\n"
+		text += "\n" + contentsList, "\n".join(Util) + "\n"
 	
 	return text
 
@@ -72,7 +72,7 @@ func getStraponTraits() -> Dictionary:
 	}
 
 func getPossibleActions():
-	var theActions:Array = .getPossibleActions()
+	var theActions:Array = super.getPossibleActions()
 	
 	theActions.append({
 		name = "Load with eggs",
@@ -98,12 +98,12 @@ func getTags():
 	return theTags
 
 func saveData():
-	var theData:Dictionary = .saveData()
+	var theData:Dictionary = super.saveData()
 	theData["eggInv"] = eggInv.saveData()
 	return theData
 
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	eggInv.loadData(SAVE.loadVar(_data, "eggInv", {}))
 

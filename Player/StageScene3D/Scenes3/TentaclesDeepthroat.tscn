@@ -2,28 +2,28 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/Props/Tentacles.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Player/StageScene3D/Scenes3/TentaclesDeepthroat.gd" type="Script" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=113]
-animation = "TentDeepFast_1-loop"
+animation = "TentDeepFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=114]
-animation = "TentDeepInside_1-loop"
+animation = "TentDeepInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=115]
-animation = "TentDeepTease_1-loop"
+animation = "TentDeepTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=116]
-animation = "TentDeep_1-loop"
+animation = "TentDeep_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=117]
 xfade_time = 0.5
@@ -70,8 +70,8 @@ states/TentDeepTease_1-loop/node = SubResource( 115 )
 states/TentDeepTease_1-loop/position = Vector2( 429, 55 )
 states/TentDeep_1-loop/node = SubResource( 116 )
 states/TentDeep_1-loop/position = Vector2( 616, 154 )
-transitions = [ "TentDeepTease_1-loop", "TentDeepInside_1-loop", SubResource( 117 ), "TentDeepInside_1-loop", "TentDeepFast_1-loop", SubResource( 118 ), "TentDeepInside_1-loop", "TentDeepTease_1-loop", SubResource( 119 ), "TentDeepFast_1-loop", "TentDeepInside_1-loop", SubResource( 120 ), "TentDeepInside_1-loop", "TentDeep_1-loop", SubResource( 121 ), "TentDeep_1-loop", "TentDeepInside_1-loop", SubResource( 122 ), "TentDeepTease_1-loop", "TentDeepFast_1-loop", SubResource( 123 ), "TentDeepFast_1-loop", "TentDeepTease_1-loop", SubResource( 124 ), "TentDeepTease_1-loop", "TentDeep_1-loop", SubResource( 125 ), "TentDeep_1-loop", "TentDeepTease_1-loop", SubResource( 126 ), "TentDeep_1-loop", "TentDeepFast_1-loop", SubResource( 127 ), "TentDeepFast_1-loop", "TentDeep_1-loop", SubResource( 128 ) ]
-start_node = "TentDeepTease_1-loop"
+transitions = [ "TentDeepTease_1", "TentDeepInside_1", SubResource( 117 ), "TentDeepInside_1", "TentDeepFast_1", SubResource( 118 ), "TentDeepInside_1", "TentDeepTease_1", SubResource( 119 ), "TentDeepFast_1", "TentDeepInside_1", SubResource( 120 ), "TentDeepInside_1", "TentDeep_1", SubResource( 121 ), "TentDeep_1", "TentDeepInside_1", SubResource( 122 ), "TentDeepTease_1", "TentDeepFast_1", SubResource( 123 ), "TentDeepFast_1", "TentDeepTease_1", SubResource( 124 ), "TentDeepTease_1", "TentDeep_1", SubResource( 125 ), "TentDeep_1", "TentDeepTease_1", SubResource( 126 ), "TentDeep_1", "TentDeepFast_1", SubResource( 127 ), "TentDeepFast_1", "TentDeep_1", SubResource( 128 ) ]
+start_node = "TentDeepTease_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=130]
 graph_offset = Vector2( -102.736, 100.243 )
@@ -87,16 +87,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=91]
 
 [sub_resource type="AnimationNodeAnimation" id=132]
-animation = "TentDeepFast_2-loop"
+animation = "TentDeepFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=133]
-animation = "TentDeepInside_2-loop"
+animation = "TentDeepInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=134]
-animation = "TentDeepTease_2-loop"
+animation = "TentDeepTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=135]
-animation = "TentDeep_2-loop"
+animation = "TentDeep_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=136]
 xfade_time = 0.5
@@ -143,8 +143,8 @@ states/TentDeepTease_2-loop/node = SubResource( 134 )
 states/TentDeepTease_2-loop/position = Vector2( 498, 68 )
 states/TentDeep_2-loop/node = SubResource( 135 )
 states/TentDeep_2-loop/position = Vector2( 699, 146 )
-transitions = [ "TentDeepTease_2-loop", "TentDeepInside_2-loop", SubResource( 136 ), "TentDeepInside_2-loop", "TentDeepTease_2-loop", SubResource( 137 ), "TentDeepInside_2-loop", "TentDeepFast_2-loop", SubResource( 138 ), "TentDeepFast_2-loop", "TentDeepInside_2-loop", SubResource( 139 ), "TentDeepFast_2-loop", "TentDeep_2-loop", SubResource( 140 ), "TentDeep_2-loop", "TentDeepFast_2-loop", SubResource( 141 ), "TentDeepTease_2-loop", "TentDeep_2-loop", SubResource( 142 ), "TentDeep_2-loop", "TentDeepTease_2-loop", SubResource( 143 ), "TentDeepTease_2-loop", "TentDeepFast_2-loop", SubResource( 144 ), "TentDeepFast_2-loop", "TentDeepTease_2-loop", SubResource( 145 ), "TentDeepInside_2-loop", "TentDeep_2-loop", SubResource( 146 ), "TentDeep_2-loop", "TentDeepInside_2-loop", SubResource( 147 ) ]
-start_node = "TentDeepTease_2-loop"
+transitions = [ "TentDeepTease_2", "TentDeepInside_2", SubResource( 136 ), "TentDeepInside_2", "TentDeepTease_2", SubResource( 137 ), "TentDeepInside_2", "TentDeepFast_2", SubResource( 138 ), "TentDeepFast_2", "TentDeepInside_2", SubResource( 139 ), "TentDeepFast_2", "TentDeep_2", SubResource( 140 ), "TentDeep_2", "TentDeepFast_2", SubResource( 141 ), "TentDeepTease_2", "TentDeep_2", SubResource( 142 ), "TentDeep_2", "TentDeepTease_2", SubResource( 143 ), "TentDeepTease_2", "TentDeepFast_2", SubResource( 144 ), "TentDeepFast_2", "TentDeepTease_2", SubResource( 145 ), "TentDeepInside_2", "TentDeep_2", SubResource( 146 ), "TentDeep_2", "TentDeepInside_2", SubResource( 147 ) ]
+start_node = "TentDeepTease_2"
 graph_offset = Vector2( -78, -30 )
 
 [sub_resource type="AnimationNodeBlendTree" id=131]
@@ -157,20 +157,20 @@ node_connections = [ "output", 0, "StateMachine" ]
 [sub_resource type="AnimationNodeStateMachinePlayback" id=23]
 
 [node name="TentaclesDeepthroat" instance=ExtResource( 2 )]
-transform = Transform( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
+transform = Transform3D( 0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -0.038, 0, 0 )
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 11.717 )
+transform = Transform3D( 1.528, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 11.717 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55809, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55809, 0, 0 )
 
 [node name="Tentacles" parent="." index="2" instance=ExtResource( 4 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55809, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55809, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 130 )

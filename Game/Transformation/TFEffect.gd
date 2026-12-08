@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name TFEffect
 
 var holderRef:WeakRef
@@ -54,12 +54,12 @@ func generateShortTransformText(_result:Dictionary):
 func generateTransformTextFinal(_result:Dictionary) -> String:
 	tfTexts.clear()
 	generateTransformText(_result)
-	return Util.join(tfTexts, "\n\n")
+	return tfTexts, "\n\n".join(Util)
 
 func generateShortTransformTextFinal(_result:Dictionary) -> String:
 	tfTexts.clear()
 	generateShortTransformText(_result)
-	return Util.join(tfTexts, " ")
+	return tfTexts, " ".join(Util)
 
 func canReplace(otherEffect) -> bool:
 	if(id == otherEffect.id && tfID == otherEffect.tfID && slot == otherEffect.slot):

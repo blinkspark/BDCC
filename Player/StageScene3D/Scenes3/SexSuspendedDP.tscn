@@ -2,27 +2,27 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes3/SexSuspendedDP.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=472]
-animation = "SuspendedDPFast_1-loop"
+animation = "SuspendedDPFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=473]
-animation = "SuspendedDPInside_1-loop"
+animation = "SuspendedDPInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=474]
-animation = "SuspendedDPTease_1-loop"
+animation = "SuspendedDPTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=475]
-animation = "SuspendedDP_1-loop"
+animation = "SuspendedDP_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=476]
 xfade_time = 0.5
@@ -69,8 +69,8 @@ states/SuspendedDPTease_1-loop/node = SubResource( 474 )
 states/SuspendedDPTease_1-loop/position = Vector2( 491, 88 )
 states/SuspendedDP_1-loop/node = SubResource( 475 )
 states/SuspendedDP_1-loop/position = Vector2( 667, 178 )
-transitions = [ "SuspendedDPTease_1-loop", "SuspendedDPInside_1-loop", SubResource( 476 ), "SuspendedDPInside_1-loop", "SuspendedDPTease_1-loop", SubResource( 477 ), "SuspendedDPInside_1-loop", "SuspendedDPFast_1-loop", SubResource( 478 ), "SuspendedDPFast_1-loop", "SuspendedDPInside_1-loop", SubResource( 479 ), "SuspendedDPFast_1-loop", "SuspendedDP_1-loop", SubResource( 480 ), "SuspendedDP_1-loop", "SuspendedDPFast_1-loop", SubResource( 481 ), "SuspendedDPTease_1-loop", "SuspendedDP_1-loop", SubResource( 482 ), "SuspendedDP_1-loop", "SuspendedDPTease_1-loop", SubResource( 483 ), "SuspendedDPInside_1-loop", "SuspendedDP_1-loop", SubResource( 484 ), "SuspendedDP_1-loop", "SuspendedDPInside_1-loop", SubResource( 485 ), "SuspendedDPTease_1-loop", "SuspendedDPFast_1-loop", SubResource( 486 ), "SuspendedDPFast_1-loop", "SuspendedDPTease_1-loop", SubResource( 487 ) ]
-start_node = "SuspendedDPTease_1-loop"
+transitions = [ "SuspendedDPTease_1", "SuspendedDPInside_1", SubResource( 476 ), "SuspendedDPInside_1", "SuspendedDPTease_1", SubResource( 477 ), "SuspendedDPInside_1", "SuspendedDPFast_1", SubResource( 478 ), "SuspendedDPFast_1", "SuspendedDPInside_1", SubResource( 479 ), "SuspendedDPFast_1", "SuspendedDP_1", SubResource( 480 ), "SuspendedDP_1", "SuspendedDPFast_1", SubResource( 481 ), "SuspendedDPTease_1", "SuspendedDP_1", SubResource( 482 ), "SuspendedDP_1", "SuspendedDPTease_1", SubResource( 483 ), "SuspendedDPInside_1", "SuspendedDP_1", SubResource( 484 ), "SuspendedDP_1", "SuspendedDPInside_1", SubResource( 485 ), "SuspendedDPTease_1", "SuspendedDPFast_1", SubResource( 486 ), "SuspendedDPFast_1", "SuspendedDPTease_1", SubResource( 487 ) ]
+start_node = "SuspendedDPTease_1"
 graph_offset = Vector2( -123, -2 )
 
 [sub_resource type="AnimationNodeBlendTree" id=489]
@@ -87,23 +87,23 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=456]
 
 [sub_resource type="AnimationNodeAnimation" id=490]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=491]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=492]
-animation = "SuspendedDPFast_2-loop"
+animation = "SuspendedDPFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=493]
-animation = "SuspendedDPInside_2-loop"
+animation = "SuspendedDPInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=494]
-animation = "SuspendedDPTease_2-loop"
+animation = "SuspendedDPTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=495]
-animation = "SuspendedDP_2-loop"
+animation = "SuspendedDP_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=496]
 xfade_time = 0.5
@@ -150,8 +150,8 @@ states/SuspendedDPTease_2-loop/node = SubResource( 494 )
 states/SuspendedDPTease_2-loop/position = Vector2( 491, 88 )
 states/SuspendedDP_2-loop/node = SubResource( 495 )
 states/SuspendedDP_2-loop/position = Vector2( 667, 178 )
-transitions = [ "SuspendedDPTease_2-loop", "SuspendedDPInside_2-loop", SubResource( 496 ), "SuspendedDPInside_2-loop", "SuspendedDPTease_2-loop", SubResource( 497 ), "SuspendedDPInside_2-loop", "SuspendedDPFast_2-loop", SubResource( 498 ), "SuspendedDPFast_2-loop", "SuspendedDPInside_2-loop", SubResource( 499 ), "SuspendedDPFast_2-loop", "SuspendedDP_2-loop", SubResource( 500 ), "SuspendedDP_2-loop", "SuspendedDPFast_2-loop", SubResource( 501 ), "SuspendedDPTease_2-loop", "SuspendedDP_2-loop", SubResource( 502 ), "SuspendedDP_2-loop", "SuspendedDPTease_2-loop", SubResource( 503 ), "SuspendedDPInside_2-loop", "SuspendedDP_2-loop", SubResource( 504 ), "SuspendedDP_2-loop", "SuspendedDPInside_2-loop", SubResource( 505 ), "SuspendedDPTease_2-loop", "SuspendedDPFast_2-loop", SubResource( 506 ), "SuspendedDPFast_2-loop", "SuspendedDPTease_2-loop", SubResource( 507 ) ]
-start_node = "SuspendedDPTease_2-loop"
+transitions = [ "SuspendedDPTease_2", "SuspendedDPInside_2", SubResource( 496 ), "SuspendedDPInside_2", "SuspendedDPTease_2", SubResource( 497 ), "SuspendedDPInside_2", "SuspendedDPFast_2", SubResource( 498 ), "SuspendedDPFast_2", "SuspendedDPInside_2", SubResource( 499 ), "SuspendedDPFast_2", "SuspendedDP_2", SubResource( 500 ), "SuspendedDP_2", "SuspendedDPFast_2", SubResource( 501 ), "SuspendedDPTease_2", "SuspendedDP_2", SubResource( 502 ), "SuspendedDP_2", "SuspendedDPTease_2", SubResource( 503 ), "SuspendedDPInside_2", "SuspendedDP_2", SubResource( 504 ), "SuspendedDP_2", "SuspendedDPInside_2", SubResource( 505 ), "SuspendedDPTease_2", "SuspendedDPFast_2", SubResource( 506 ), "SuspendedDPFast_2", "SuspendedDPTease_2", SubResource( 507 ) ]
+start_node = "SuspendedDPTease_2"
 graph_offset = Vector2( -123, -2 )
 
 [sub_resource type="AnimationNodeBlendTree" id=509]
@@ -168,23 +168,23 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=462]
 
 [sub_resource type="AnimationNodeAnimation" id=510]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=511]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=512]
-animation = "SuspendedDPFast_3-loop"
+animation = "SuspendedDPFast_3"
 
 [sub_resource type="AnimationNodeAnimation" id=513]
-animation = "SuspendedDPInside_3-loop"
+animation = "SuspendedDPInside_3"
 
 [sub_resource type="AnimationNodeAnimation" id=514]
-animation = "SuspendedDPTease_3-loop"
+animation = "SuspendedDPTease_3"
 
 [sub_resource type="AnimationNodeAnimation" id=515]
-animation = "SuspendedDP_3-loop"
+animation = "SuspendedDP_3"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=516]
 xfade_time = 0.5
@@ -231,8 +231,8 @@ states/SuspendedDPTease_3-loop/node = SubResource( 514 )
 states/SuspendedDPTease_3-loop/position = Vector2( 491, 88 )
 states/SuspendedDP_3-loop/node = SubResource( 515 )
 states/SuspendedDP_3-loop/position = Vector2( 667, 178 )
-transitions = [ "SuspendedDPTease_3-loop", "SuspendedDPInside_3-loop", SubResource( 516 ), "SuspendedDPInside_3-loop", "SuspendedDPTease_3-loop", SubResource( 517 ), "SuspendedDPInside_3-loop", "SuspendedDPFast_3-loop", SubResource( 518 ), "SuspendedDPFast_3-loop", "SuspendedDPInside_3-loop", SubResource( 519 ), "SuspendedDPFast_3-loop", "SuspendedDP_3-loop", SubResource( 520 ), "SuspendedDP_3-loop", "SuspendedDPFast_3-loop", SubResource( 521 ), "SuspendedDPTease_3-loop", "SuspendedDP_3-loop", SubResource( 522 ), "SuspendedDP_3-loop", "SuspendedDPTease_3-loop", SubResource( 523 ), "SuspendedDPInside_3-loop", "SuspendedDP_3-loop", SubResource( 524 ), "SuspendedDP_3-loop", "SuspendedDPInside_3-loop", SubResource( 525 ), "SuspendedDPTease_3-loop", "SuspendedDPFast_3-loop", SubResource( 526 ), "SuspendedDPFast_3-loop", "SuspendedDPTease_3-loop", SubResource( 527 ) ]
-start_node = "SuspendedDPTease_3-loop"
+transitions = [ "SuspendedDPTease_3", "SuspendedDPInside_3", SubResource( 516 ), "SuspendedDPInside_3", "SuspendedDPTease_3", SubResource( 517 ), "SuspendedDPInside_3", "SuspendedDPFast_3", SubResource( 518 ), "SuspendedDPFast_3", "SuspendedDPInside_3", SubResource( 519 ), "SuspendedDPFast_3", "SuspendedDP_3", SubResource( 520 ), "SuspendedDP_3", "SuspendedDPFast_3", SubResource( 521 ), "SuspendedDPTease_3", "SuspendedDP_3", SubResource( 522 ), "SuspendedDP_3", "SuspendedDPTease_3", SubResource( 523 ), "SuspendedDPInside_3", "SuspendedDP_3", SubResource( 524 ), "SuspendedDP_3", "SuspendedDPInside_3", SubResource( 525 ), "SuspendedDPTease_3", "SuspendedDPFast_3", SubResource( 526 ), "SuspendedDPFast_3", "SuspendedDPTease_3", SubResource( 527 ) ]
+start_node = "SuspendedDPTease_3"
 graph_offset = Vector2( -123, -2 )
 
 [sub_resource type="AnimationNodeBlendTree" id=529]
@@ -252,19 +252,19 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193066, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193066, -0.120824, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193066, -0.120824, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193066, -0.120824, 0 )
 
 [node name="Doll3D3" parent="." index="3" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193066, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193066, -0.120824, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="4"]
 tree_root = SubResource( 489 )

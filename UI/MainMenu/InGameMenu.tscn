@@ -33,60 +33,60 @@ anchor_bottom = 1.0
 size_flags_horizontal = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/MainMenuCenter"]
-margin_left = 572.0
-margin_top = 209.0
-margin_right = 707.0
-margin_bottom = 511.0
+offset_left = 572.0
+offset_top = 209.0
+offset_right = 707.0
+offset_bottom = 511.0
 size_flags_horizontal = 3
-custom_constants/separation = 20
+theme_override_constants/separation = 20
 
 [node name="ResumeButton" type="Button" parent="MainMenu/MainMenuCenter/VBoxContainer"]
 unique_name_in_owner = true
-margin_right = 135.0
-margin_bottom = 26.0
+offset_right = 135.0
+offset_bottom = 26.0
 text = "Resume"
 
 [node name="SaveGameButton" type="Button" parent="MainMenu/MainMenuCenter/VBoxContainer"]
 unique_name_in_owner = true
-margin_top = 46.0
-margin_right = 135.0
-margin_bottom = 72.0
+offset_top = 46.0
+offset_right = 135.0
+offset_bottom = 72.0
 text = "Save Game"
 
 [node name="LoadGameButton" type="Button" parent="MainMenu/MainMenuCenter/VBoxContainer"]
 unique_name_in_owner = true
-margin_top = 92.0
-margin_right = 135.0
-margin_bottom = 118.0
+offset_top = 92.0
+offset_right = 135.0
+offset_bottom = 118.0
 text = "Load Game"
 
 [node name="DatapacksButton" type="Button" parent="MainMenu/MainMenuCenter/VBoxContainer"]
 unique_name_in_owner = true
-margin_top = 138.0
-margin_right = 135.0
-margin_bottom = 164.0
+offset_top = 138.0
+offset_right = 135.0
+offset_bottom = 164.0
 text = "Datapacks"
 
 [node name="ContentBoardButton" type="Button" parent="MainMenu/MainMenuCenter/VBoxContainer"]
 unique_name_in_owner = true
-margin_top = 184.0
-margin_right = 135.0
-margin_bottom = 210.0
-hint_tooltip = "Might contain spoilers!"
+offset_top = 184.0
+offset_right = 135.0
+offset_bottom = 210.0
+tooltip_text = "Might contain spoilers!"
 text = "Content Board"
 
 [node name="SexToyManagerButton" type="Button" parent="MainMenu/MainMenuCenter/VBoxContainer"]
 unique_name_in_owner = true
-margin_top = 230.0
-margin_right = 135.0
-margin_bottom = 256.0
+offset_top = 230.0
+offset_right = 135.0
+offset_bottom = 256.0
 text = "Buttplug.io"
 
 [node name="MainMenuButton" type="Button" parent="MainMenu/MainMenuCenter/VBoxContainer"]
 unique_name_in_owner = true
-margin_top = 276.0
-margin_right = 135.0
-margin_bottom = 302.0
+offset_top = 276.0
+offset_right = 135.0
+offset_bottom = 302.0
 text = "Main Menu"
 
 [node name="DatapackIngameMenu" parent="." instance=ExtResource( 5 )]

@@ -46,7 +46,7 @@ func canStartActivity(_sexEngine: SexEngine, _domInfo: SexDomInfo, _subInfo: Sex
 	if(!_subInfo.getChar().hasReachablePenis()):
 		return false
 	
-	return .canStartActivity(_sexEngine, _domInfo, _subInfo)
+	return super.canStartActivity(_sexEngine, _domInfo, _subInfo)
 
 func getTags(_indx:int) -> Array:
 	if(_indx == DOM_0):
@@ -190,7 +190,7 @@ func doAction(_indx:int, _id:String, _action:Dictionary):
 		else:
 			talkText(DOM_0, RNG.pick([
 				"Wonder if you know them.",
-				"Can you recognize who it is just by their holes?",
+				"Can you _recognize who it is just by their holes?",
 				"Ready to feel them around your cock?",
 				"Ready to fuck someone else?",
 			]))
@@ -305,7 +305,7 @@ func clearTargetIndx():
 		subs.remove(1)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["targetID"] = targetID
 	data["targetHole"] = targetHole
@@ -313,7 +313,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	targetID = SAVE.loadVar(data, "targetID", "")
 	targetHole = SAVE.loadVar(data, "targetHole", S_ANUS)

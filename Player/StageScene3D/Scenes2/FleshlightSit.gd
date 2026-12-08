@@ -1,8 +1,8 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
+@onready var animationTree = $AnimationTree
 #onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var doll = $Doll3D
 #onready var dildo = $CanineDildo
 
 func _init():
@@ -63,21 +63,21 @@ func playAnimation(animID, _args = {}):
 	doll.attachTemporaryUnriggedPart("hand.L", "res://Inventory/UnriggedModels/Fleshlight/FleshlightSitAnim.tscn")
 	doll.clampPenisScale(0.7, 1.2)
 	if(animID == "tease"):
-		state_machine.travel("FleshlightSitTease-loop")
+		state_machine.travel("FleshlightSitTease")
 	if(animID == "inside"):
-		state_machine.travel("FleshlightSitInside-loop")
+		state_machine.travel("FleshlightSitInside")
 	if(animID == "sex"):
-		state_machine.travel("FleshlightSit-loop")
+		state_machine.travel("FleshlightSit")
 	if(animID == "fast"):
-		state_machine.travel("FleshlightSitFast-loop")
+		state_machine.travel("FleshlightSitFast")
 	if(animID == "cum"):
-		state_machine.travel("FleshlightSitCum-loop")
+		state_machine.travel("FleshlightSitCum")
 	if(animID == "standinside"):
-		state_machine.travel("FleshlightSitStandInside-loop")
+		state_machine.travel("FleshlightSitStandInside")
 	if(animID == "standsex"):
-		state_machine.travel("FleshlightSitStand-loop")
+		state_machine.travel("FleshlightSitStand")
 	if(animID == "standfast"):
-		state_machine.travel("FleshlightSitStandFast-loop")
+		state_machine.travel("FleshlightSitStandFast")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

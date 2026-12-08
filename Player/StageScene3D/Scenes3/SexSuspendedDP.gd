@@ -1,11 +1,11 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var animationTree3 = $AnimationTree3
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
-onready var doll3 = $Doll3D3
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var animationTree3 = $AnimationTree3
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
+@onready var doll3 = $Doll3D3
 
 func _init():
 	id = StageScene.SexSuspendedDP
@@ -82,21 +82,21 @@ func playAnimation(animID, _args = {}):
 	var state_machine3 = animationTree3["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SuspendedDPTease_1-loop")
-		state_machine2.travel("SuspendedDPTease_2-loop")
-		state_machine3.travel("SuspendedDPTease_3-loop")
+		state_machine.travel("SuspendedDPTease_1")
+		state_machine2.travel("SuspendedDPTease_2")
+		state_machine3.travel("SuspendedDPTease_3")
 	if(animID == "inside"):
-		state_machine.travel("SuspendedDPInside_1-loop")
-		state_machine2.travel("SuspendedDPInside_2-loop")
-		state_machine3.travel("SuspendedDPInside_3-loop")
+		state_machine.travel("SuspendedDPInside_1")
+		state_machine2.travel("SuspendedDPInside_2")
+		state_machine3.travel("SuspendedDPInside_3")
 	if(animID == "sex"):
-		state_machine.travel("SuspendedDP_1-loop")
-		state_machine2.travel("SuspendedDP_2-loop")
-		state_machine3.travel("SuspendedDP_3-loop")
+		state_machine.travel("SuspendedDP_1")
+		state_machine2.travel("SuspendedDP_2")
+		state_machine3.travel("SuspendedDP_3")
 	if(animID == "fast"):
-		state_machine.travel("SuspendedDPFast_1-loop")
-		state_machine2.travel("SuspendedDPFast_2-loop")
-		state_machine3.travel("SuspendedDPFast_3-loop")
+		state_machine.travel("SuspendedDPFast_1")
+		state_machine2.travel("SuspendedDPFast_2")
+		state_machine3.travel("SuspendedDPFast_3")
 
 
 func canTransitionTo(_actionID, _args = []):

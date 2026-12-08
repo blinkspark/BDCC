@@ -28,11 +28,11 @@ func apply(_buffHolder):
 
 func getBuffColor():
 	if(amount < 0):
-		return Color.red
-	return Color.greenyellow
+		return Color.RED
+	return Color.GREEN_YELLOW
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["statusEffect"] = statusEffect
 	data["amount"] = amount
@@ -40,7 +40,7 @@ func saveData():
 	return data
 	
 func loadData(_data):
-	.loadData(_data)
+	super.loadData(_data)
 	statusEffect = SAVE.loadVar(_data, "statusEffect", "")
 	amount = SAVE.loadVar(_data, "amount", 0)
 

@@ -5,14 +5,14 @@ var allTopics:Array = [[0], [1]]
 var pickedTopics:Array = []
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["pickedTopics"] = pickedTopics
 	
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	pickedTopics = SAVE.loadVar(data, "pickedTopics", [])
 
@@ -23,7 +23,7 @@ func do_ask_next():
 			if(!pickedTopics.has(theStateIndx)):
 				thePossible.append(theStateIndx)
 		
-		if(!thePossible.empty()):
+		if(!thePossible.is_empty()):
 			var thePickedTopic = RNG.pick(thePossible)
 			pickedTopics.append(thePickedTopic)
 			setState(str(thePickedTopic))

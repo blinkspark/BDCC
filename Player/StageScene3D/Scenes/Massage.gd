@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Massage
@@ -56,12 +56,12 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "back"):
-		state_machine.travel("Massage_1-loop")
-		state_machine2.travel("Massage_2-loop")
+		state_machine.travel("Massage_1")
+		state_machine2.travel("Massage_2")
 		$Doll3D.transform.origin.x = 0.0
 	if(animID == "butt"):
-		state_machine.travel("Massage_1-loop")
-		state_machine2.travel("Massage_2-loop")
+		state_machine.travel("Massage_1")
+		state_machine2.travel("Massage_2")
 		$Doll3D.transform.origin.x = 1.36
 
 

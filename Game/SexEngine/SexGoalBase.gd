@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name SexGoalBase
 
 var id = "error"

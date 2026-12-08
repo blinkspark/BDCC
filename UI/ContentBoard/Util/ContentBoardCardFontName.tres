@@ -1,15 +1,15 @@
-[gd_resource type="DynamicFont" load_steps=5 format=2]
+[gd_resource type="FontFile" load_steps=5 format=2]
 
-[sub_resource type="DynamicFontData" id=9]
+[sub_resource type="FontFile" id=9]
 font_path = "res://Fonts/SourceCodePro/SourceCodePro-Regular.otf"
 
-[sub_resource type="DynamicFontData" id=13]
+[sub_resource type="FontFile" id=13]
 font_path = "res://Fonts/DroidSansJapanese.woff2"
 
-[sub_resource type="DynamicFontData" id=14]
+[sub_resource type="FontFile" id=14]
 font_path = "res://Fonts/DroidSansFallback.woff2"
 
-[sub_resource type="DynamicFontData" id=12]
+[sub_resource type="FontFile" id=12]
 font_path = "res://Fonts/Titillium-Regular.otf"
 
 [resource]

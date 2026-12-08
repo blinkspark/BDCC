@@ -89,12 +89,12 @@ func getChatName(_topicID) -> String:
 	if(_topicID == InterestTopic.HasCockOnly):
 		return "just cocks"
 	
-	return .getChatName(_topicID)
+	return super.getChatName(_topicID)
 
 func canUseInChat(_topicID) -> bool:
 	if(_topicID in [InterestTopic.NoVagina, InterestTopic.HasVaginaOnly, InterestTopic.NoCock, InterestTopic.HasCockOnly]):
 		return false
-	return .canUseInChat(_topicID)
+	return super.canUseInChat(_topicID)
 
 func getAddsToFocus(_topicID, _focus) -> float:
 	if(_focus == LustFocus.Crotch):

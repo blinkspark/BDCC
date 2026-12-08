@@ -15,7 +15,7 @@ func setTexturePath(newPath):
 		customTexture.create(32, 32)
 		return
 	
-	customTexture.create_from_image(image, 4)
+	customTexture.create_from_image(image) #,4
 	
 	calculatedFitting = {}
 	if("_f" in customName):

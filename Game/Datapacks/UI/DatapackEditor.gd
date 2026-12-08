@@ -1,7 +1,7 @@
 extends Control
 
 var datapack:Datapack
-onready var pack_variables = $VBoxContainer/HBoxContainer/PackVariablesScroll/PackVariables
+@onready var pack_variables = $VBoxContainer/HBoxContainer/PackVariablesScroll/PackVariables
 
 signal onSaveButtonPressed(menu, datapack)
 signal onCancelButtonPressed(menu, datapack)

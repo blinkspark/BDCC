@@ -1,8 +1,8 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
 #onready var doll2 = $Doll3D2
 
 func _init():
@@ -55,26 +55,26 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("BDSMMachineAltFuckIdle_1-loop")
-		state_machine2.travel("BDSMMachineAltFuckIdle_2-loop")
+		state_machine.travel("BDSMMachineAltFuckIdle_1")
+		state_machine2.travel("BDSMMachineAltFuckIdle_2")
 	if(animID == "inside"):
-		state_machine.travel("BDSMMachineAltFuckInside_1-loop")
-		state_machine2.travel("BDSMMachineAltFuckInside_2-loop")
+		state_machine.travel("BDSMMachineAltFuckInside_1")
+		state_machine2.travel("BDSMMachineAltFuckInside_2")
 	if(animID == "sex"):
-		state_machine.travel("BDSMMachineAltFuck_1-loop")
-		state_machine2.travel("BDSMMachineAltFuck_2-loop")
+		state_machine.travel("BDSMMachineAltFuck_1")
+		state_machine2.travel("BDSMMachineAltFuck_2")
 	if(animID == "fast"):
-		state_machine.travel("BDSMMachineAltFuckFast_1-loop")
-		state_machine2.travel("BDSMMachineAltFuckFast_2-loop")
+		state_machine.travel("BDSMMachineAltFuckFast_1")
+		state_machine2.travel("BDSMMachineAltFuckFast_2")
 	if(animID == "insidedouble"):
-		state_machine.travel("BDSMMachineAltDoubleFuckInside_1-loop")
-		state_machine2.travel("BDSMMachineAltDoubleFuckInside_2-loop")
+		state_machine.travel("BDSMMachineAltDoubleFuckInside_1")
+		state_machine2.travel("BDSMMachineAltDoubleFuckInside_2")
 	if(animID == "sexdouble"):
-		state_machine.travel("BDSMMachineAltDoubleFuck_1-loop")
-		state_machine2.travel("BDSMMachineAltDoubleFuck_2-loop")
+		state_machine.travel("BDSMMachineAltDoubleFuck_1")
+		state_machine2.travel("BDSMMachineAltDoubleFuck_2")
 	if(animID == "fastdouble"):
-		state_machine.travel("BDSMMachineAltDoubleFuckFast_1-loop")
-		state_machine2.travel("BDSMMachineAltDoubleFuckFast_2-loop")
+		state_machine.travel("BDSMMachineAltDoubleFuckFast_1")
+		state_machine2.travel("BDSMMachineAltDoubleFuckFast_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -91,13 +91,13 @@ func getSupportedStates():
 func getChainPoint(_pointID):
 	if(_pointID == "milkIntake"):
 		return $MilkIntake
-	return .getChainPoint(_pointID)
+	return super.getChainPoint(_pointID)
 
 func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["cum"] = {
 		type = "bool",

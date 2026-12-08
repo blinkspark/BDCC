@@ -5,14 +5,14 @@ func _init():
 	npcCharacterType = CharacterType.Inmate
 	
 	pickedSkin="WildSkin"
-	pickedSkinRColor=Color("ff232323")
-	pickedSkinGColor=Color("ff605f5f")
-	pickedSkinBColor=Color("ffd4cfcb")
+	pickedSkinRColor=Color("#232323ff")
+	pickedSkinGColor=Color("#605f5fff")
+	pickedSkinBColor=Color("#d4cfcbff")
 	npcSkinData={
-	"hair": {"r": Color("ff212121"),"g": Color("ff890000"),"b": Color("ff7d2b2b"),},
-	"ears": {"b": Color("ff636363"),},
-	"arms": {"g": Color("ff473934"),},
-	"legs": {"g": Color("ff473934"),},
+	"hair": {"r": Color("#212121ff"),"g": Color("#890000ff"),"b": Color("#7d2b2bff"),},
+	"ears": {"b": Color("#636363ff"),},
+	"arms": {"g": Color("#473934ff"),},
+	"legs": {"g": Color("#473934ff"),},
 	}
 	npcHasMenstrualCycle = true
 	

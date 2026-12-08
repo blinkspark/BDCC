@@ -56,7 +56,7 @@ func getColorStringForGender(gender:int):
 	return "#FF0000"
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["randomName"] = randomName
 	data["randomNameGender"] = randomNameGender
@@ -64,7 +64,7 @@ func saveData():
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	randomName = SAVE.loadVar(data, "randomName", "")
 	randomNameGender = SAVE.loadVar(data, "randomNameGender", Gender.Other)

@@ -12,10 +12,10 @@ func _reactInit():
 
 func _run():
 	if(state == ""):
-		var levelUpScreen = levelUpScreenScene.instance()
+		var levelUpScreen = levelUpScreenScene.instantiate()
 		GM.ui.addFullScreenCustomControl("levelUpScreen", levelUpScreen)
 		levelUpScreen.setData(GM.main.DrugDenRun.handledPCLevel+1, perksList, GM.main.DrugDenRun.lastSelectedStat if GM.main.DrugDenRun != null else "")
-		var _ok = levelUpScreen.connect("onConfirm", self, "onConfirmPressed")
+		var _ok = levelUpScreen.connect("onConfirm", Callable(self, "onConfirmPressed"))
 		
 		addButton("Confirm", "You're content with this", "doConfirm")
 
@@ -46,13 +46,13 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["perksList"] = perksList
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	perksList = SAVE.loadVar(data, "perksList", [])

@@ -2,33 +2,33 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/Zonked.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=474]
-animation = "Zonked-loop"
+animation = "Zonked"
 
 [sub_resource type="AnimationNodeAnimation" id=475]
-animation = "ZonkedCum-loop"
+animation = "ZonkedCum"
 
 [sub_resource type="AnimationNodeAnimation" id=476]
-animation = "ZonkedRub-loop"
+animation = "ZonkedRub"
 
 [sub_resource type="AnimationNodeAnimation" id=477]
-animation = "ZonkedRubCum-loop"
+animation = "ZonkedRubCum"
 
 [sub_resource type="AnimationNodeAnimation" id=478]
-animation = "ZonkedStroke-loop"
+animation = "ZonkedStroke"
 
 [sub_resource type="AnimationNodeAnimation" id=479]
-animation = "ZonkedStrokeCum-loop"
+animation = "ZonkedStrokeCum"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=480]
 xfade_time = 0.5
@@ -121,8 +121,8 @@ states/ZonkedStroke-loop/node = SubResource( 478 )
 states/ZonkedStroke-loop/position = Vector2( 854, 126 )
 states/ZonkedStrokeCum-loop/node = SubResource( 479 )
 states/ZonkedStrokeCum-loop/position = Vector2( 872, 212 )
-transitions = [ "Zonked-loop", "ZonkedCum-loop", SubResource( 480 ), "ZonkedCum-loop", "Zonked-loop", SubResource( 481 ), "ZonkedRub-loop", "Zonked-loop", SubResource( 482 ), "Zonked-loop", "ZonkedRub-loop", SubResource( 483 ), "ZonkedRub-loop", "ZonkedRubCum-loop", SubResource( 484 ), "ZonkedRubCum-loop", "ZonkedRub-loop", SubResource( 485 ), "ZonkedCum-loop", "ZonkedStroke-loop", SubResource( 486 ), "ZonkedStroke-loop", "ZonkedCum-loop", SubResource( 487 ), "Zonked-loop", "ZonkedStroke-loop", SubResource( 488 ), "ZonkedStroke-loop", "Zonked-loop", SubResource( 489 ), "ZonkedRub-loop", "ZonkedCum-loop", SubResource( 490 ), "ZonkedCum-loop", "ZonkedRub-loop", SubResource( 491 ), "ZonkedStroke-loop", "ZonkedStrokeCum-loop", SubResource( 492 ), "ZonkedStrokeCum-loop", "ZonkedStroke-loop", SubResource( 493 ), "ZonkedRubCum-loop", "ZonkedStrokeCum-loop", SubResource( 494 ), "ZonkedStrokeCum-loop", "ZonkedRubCum-loop", SubResource( 495 ), "ZonkedRub-loop", "ZonkedStroke-loop", SubResource( 496 ), "ZonkedStroke-loop", "ZonkedRub-loop", SubResource( 497 ), "ZonkedRub-loop", "ZonkedStrokeCum-loop", SubResource( 498 ), "ZonkedStrokeCum-loop", "ZonkedRub-loop", SubResource( 499 ), "ZonkedRubCum-loop", "ZonkedStroke-loop", SubResource( 500 ), "ZonkedStroke-loop", "ZonkedRubCum-loop", SubResource( 501 ), "ZonkedRubCum-loop", "ZonkedCum-loop", SubResource( 507 ), "ZonkedCum-loop", "ZonkedRubCum-loop", SubResource( 508 ), "ZonkedCum-loop", "ZonkedStrokeCum-loop", SubResource( 509 ), "ZonkedStrokeCum-loop", "ZonkedCum-loop", SubResource( 510 ) ]
-start_node = "Zonked-loop"
+transitions = [ "Zonked", "ZonkedCum", SubResource( 480 ), "ZonkedCum", "Zonked", SubResource( 481 ), "ZonkedRub", "Zonked", SubResource( 482 ), "Zonked", "ZonkedRub", SubResource( 483 ), "ZonkedRub", "ZonkedRubCum", SubResource( 484 ), "ZonkedRubCum", "ZonkedRub", SubResource( 485 ), "ZonkedCum", "ZonkedStroke", SubResource( 486 ), "ZonkedStroke", "ZonkedCum", SubResource( 487 ), "Zonked", "ZonkedStroke", SubResource( 488 ), "ZonkedStroke", "Zonked", SubResource( 489 ), "ZonkedRub", "ZonkedCum", SubResource( 490 ), "ZonkedCum", "ZonkedRub", SubResource( 491 ), "ZonkedStroke", "ZonkedStrokeCum", SubResource( 492 ), "ZonkedStrokeCum", "ZonkedStroke", SubResource( 493 ), "ZonkedRubCum", "ZonkedStrokeCum", SubResource( 494 ), "ZonkedStrokeCum", "ZonkedRubCum", SubResource( 495 ), "ZonkedRub", "ZonkedStroke", SubResource( 496 ), "ZonkedStroke", "ZonkedRub", SubResource( 497 ), "ZonkedRub", "ZonkedStrokeCum", SubResource( 498 ), "ZonkedStrokeCum", "ZonkedRub", SubResource( 499 ), "ZonkedRubCum", "ZonkedStroke", SubResource( 500 ), "ZonkedStroke", "ZonkedRubCum", SubResource( 501 ), "ZonkedRubCum", "ZonkedCum", SubResource( 507 ), "ZonkedCum", "ZonkedRubCum", SubResource( 508 ), "ZonkedCum", "ZonkedStrokeCum", SubResource( 509 ), "ZonkedStrokeCum", "ZonkedCum", SubResource( 510 ) ]
+start_node = "Zonked"
 graph_offset = Vector2( 13, -49 )
 
 [sub_resource type="AnimationNodeBlendTree" id=503]
@@ -139,12 +139,12 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=504]
-animation = "Beg_2-loop"
+animation = "Beg_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=505]
 states/Beg_2-loop/node = SubResource( 504 )
 states/Beg_2-loop/position = Vector2( 471, 91 )
-start_node = "Beg_2-loop"
+start_node = "Beg_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=506]
 graph_offset = Vector2( -322.532, 74.6842 )
@@ -163,16 +163,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.324891, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.324891, -0.120824, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68412, -0.120824, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68412, -0.120824, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 503 )

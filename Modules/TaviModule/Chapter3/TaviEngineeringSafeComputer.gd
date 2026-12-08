@@ -35,7 +35,7 @@ func _init():
 func localCmd_wget(_args):
 	if(_args.size() != 1):
 		return "'wget' command expects 0 arguments"
-	if !str(_args[0]).is_valid_integer():
+	if !str(_args[0]).is_valid_int():
 		return "Invalid index"
 	if connectedTo=="": # can't download our own files
 		return "Can't download from local server"

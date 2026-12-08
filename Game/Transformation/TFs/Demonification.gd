@@ -69,12 +69,12 @@ func canTransformFurther() -> bool:
 	var theChar:BaseCharacter = getChar()
 	if(theChar.hasPenis() && theChar.getPenisSize() <= 20):
 		return true
-	return .canTransformFurther()
+	return super.canTransformFurther()
 
 func doProgress(_context:Dictionary) -> Dictionary:
-	var result:Dictionary = .doProgress(_context)
+	var result:Dictionary = super.doProgress(_context)
 	
-	if(!result.empty()):
+	if(!result.is_empty()):
 		return result
 	
 	var theChar:BaseCharacter = getChar()

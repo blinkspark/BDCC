@@ -1,15 +1,15 @@
 extends Control
 
-onready var nameLabel = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/NameLabel
-onready var levelBar = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/LevelBar
-onready var freeStatsLabel = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/PanelContainer2/VBoxContainer/FreeStatsLabel
-onready var attribList = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/PanelContainer2/VBoxContainer/AttribList
+@onready var nameLabel = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/NameLabel
+@onready var levelBar = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/LevelBar
+@onready var freeStatsLabel = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/PanelContainer2/VBoxContainer/FreeStatsLabel
+@onready var attribList = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/PanelContainer2/VBoxContainer/AttribList
 signal onClosePressed
-onready var applyButton = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/PanelContainer2/VBoxContainer/HBoxContainer/ApplyButton
-onready var cancelButton = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/PanelContainer2/VBoxContainer/HBoxContainer/CancelButton
-onready var tabContainer = $VBoxContainer/TabContainer
-onready var damageStatsLabel = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/DamageStatsLabel
-onready var extraStatsLabel = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/SecondPanel/VBoxContainer/ExtraStatsLabel
+@onready var applyButton = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/PanelContainer2/VBoxContainer/HBoxContainer/ApplyButton
+@onready var cancelButton = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/PanelContainer2/VBoxContainer/HBoxContainer/CancelButton
+@onready var tabContainer = $VBoxContainer/TabContainer
+@onready var damageStatsLabel = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/PanelContainer/VBoxContainer/DamageStatsLabel
+@onready var extraStatsLabel = $VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer/Vbox/SecondPanel/VBoxContainer/ExtraStatsLabel
 
 var skillStatLineScene = preload("res://UI/SkillsUI/SkillStatLine.tscn")
 var statObjects = {}
@@ -75,11 +75,11 @@ func createAttribList():
 	Util.delete_children(attribList)
 	
 	for statID in Stat.getAll():
-		var skillStatLine = skillStatLineScene.instance()
+		var skillStatLine = skillStatLineScene.instantiate()
 		attribList.add_child(skillStatLine)
 		skillStatLine.statID = statID
 
-		skillStatLine.connect("onPlusButton", self, "onStatPlusButton")
+		skillStatLine.connect("onPlusButton", Callable(self, "onStatPlusButton"))
 		statObjects[statID] = skillStatLine
 		
 	updateAttribList()
@@ -172,14 +172,14 @@ func updateDamageStatsLabel():
 	var accuracy = GM.pc.getAttackAccuracy() + 1.0
 	text += str(accuracy * 100.0)+"%\n"
 		
-	damageStatsLabel.bbcode_text = text
+	damageStatsLabel.text = text
 
 
 	text = ""
 	text += "Ambient lust: "+str(GM.pc.getAmbientLust()) +"\n"
 	text += "Ambient pain: "+str(GM.pc.getAmbientPain()) + "\n"
 	text += "Exposure: "+str(int(GM.pc.getExposure()*100))+"%" + "\n"
-	extraStatsLabel.bbcode_text = text
+	extraStatsLabel.text = text
 
 
 func _on_Skills_openPerksButton(skillID):
@@ -188,7 +188,7 @@ func _on_Skills_openPerksButton(skillID):
 		openedSkillTab = null
 	
 	var tabID = tabContainer.get_child_count()
-	var skillTab = skillTabScene.instance()
+	var skillTab = skillTabScene.instantiate()
 	tabContainer.add_child(skillTab)
 	skillTab.setSkillID(skillID)
 	openedSkillTab = skillTab
@@ -202,7 +202,7 @@ func _on_Skills_openBasePerks():
 		openedSkillTab = null
 	
 	var tabID = tabContainer.get_child_count()
-	var skillTab = basePerksTabScene.instance()
+	var skillTab = basePerksTabScene.instantiate()
 	tabContainer.add_child(skillTab)
 	#skillTab.setSkillID(skillID)
 	openedSkillTab = skillTab

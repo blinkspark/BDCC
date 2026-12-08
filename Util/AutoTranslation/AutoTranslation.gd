@@ -124,12 +124,12 @@ func translateDict(_textsByID:Dictionary) -> Dictionary:
 		
 		var theIDText:String = _textsByID[theID]
 		
-		if(!theBigText.empty()):
+		if(!theBigText.is_empty()):
 			theBigText += "\n\n"
 		theBigText += _theGenID + "\n" + theIDText + "\n" + "[[]]"
 	
-	var theTranslatedText:String = yield(translate(theBigText), "completed")
-	if(theTranslatedText.empty()):
+	var theTranslatedText:String = await translate(theBigText).completed
+	if(theTranslatedText.is_empty()):
 		Log.printerr("Translator failed to translate")
 		return _textsByID
 	
@@ -141,17 +141,17 @@ func translateDict(_textsByID:Dictionary) -> Dictionary:
 		if(theLine.begins_with("[[")):
 			theLine = theLine.strip_edges()
 			if(_idRemap.has(theLine.strip_edges())):
-				if(currentID.empty()):
+				if(currentID.is_empty()):
 					currentID = _idRemap[theLine]
 			elif(theLine == "[[]]"):
-				result[currentID] = Util.join(savedLines, "\n")
+				result[currentID] = savedLines, "\n".join(Util)
 				currentID = ""
 				savedLines.clear()
-		elif(!currentID.empty()):
+		elif(!currentID.is_empty()):
 			savedLines.append(theLine)
 	
 	if(result.size() != _textsByID.size()):
-		Log.printerr("Something went wrong during translation")
+		Log.printerr("Something went wrong during position")
 		for theID in _textsByID:
 			if(!result.has(theID)):
 				result[theID] = _textsByID[theID]
@@ -185,7 +185,7 @@ func translate(inputText:String) -> String:
 				usedTranslators.append(translator)
 			var theResult = translator.translateFinal(targetLanguage, theText)
 			if(theResult is GDScriptFunctionState):
-				theResult = yield(theResult, "completed")
+				theResult = await theResult.completed
 			if(theResult == null || !(theResult is Dictionary) || !(theResult.has("success")) || !theResult["success"]):
 				if(DEBUG_TRANSLATION):
 					printerr(translator.id+" RETURNED BAD RESULT: "+str(theResult))
@@ -206,7 +206,7 @@ func translate(inputText:String) -> String:
 		
 		_i += 1
 		if(_i < amountOfTexts):
-			yield(get_tree().create_timer(2.0), "timeout")
+			await get_tree().create_timer(2.0).timeout
 	
 	if(theResultedArray.size() == 0):
 		for translator in usedTranslators:
@@ -225,7 +225,7 @@ func translate(inputText:String) -> String:
 			print(theLine)
 		print(" == END ==")
 	
-	statusText = Util.join(usedTranslatorsNames, ",")
+	statusText = usedTranslatorsNames, ",".join(Util)
 	return join(theResultedArray, "\n")
 
 func splitBySize(inputText:String, maxSize):
@@ -309,7 +309,7 @@ func saveToFile():
 	var save_game = File.new()
 	save_game.open(configFilePath, File.WRITE)
 	
-	save_game.store_line(JSON.print(saveData, "\t", true))
+	save_game.store_line(JSON.stringify(saveData, "\t", true))
 	
 	save_game.close()
 
@@ -321,7 +321,9 @@ func loadFromFile():
 	
 	save_game.open(configFilePath, File.READ)
 	#var saveData = parse_json(save_game.get_as_text())
-	var jsonResult = JSON.parse(save_game.get_as_text())
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(save_game.get_as_text())
+	var jsonResult = test_json_conv.get_data()
 	if(jsonResult.error != OK):
 		Log.printerr("AutoTranslation: Error while loading the options file, the file is not a valid json")
 		return

@@ -89,7 +89,7 @@ func init_processTurn():
 		if(damageText != ""):
 			text.append(damageText)
 			
-	addText(Util.join(text, " "))
+	text, " ".join(addText(Util))
 	react(SexReaction.BeatingUp, [30.0, 30.0])
 
 func getActions(_indx:int):
@@ -137,13 +137,13 @@ func doAction(_indx:int, _actionID:String, _action:Dictionary):
 			doWound(DOM_0, SUB_0)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["ticks"] = ticks
 
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	ticks = SAVE.loadVar(data, "ticks", 0)

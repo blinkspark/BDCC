@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name CombatAnimPlayerChar
 
 var id:int
@@ -25,11 +25,11 @@ func addAnim(_anim:String, _args:Array = []):
 	addWait(getAnimLen(_anim)+0.01)
 
 func isBusy() -> bool:
-	return !queue.empty()
+	return !queue.is_empty()
 
 func processQueue(_dt:float):
-	var _hasSomething:bool = !queue.empty()
-	while(!queue.empty()):
+	var _hasSomething:bool = !queue.is_empty()
+	while(!queue.is_empty()):
 		var curEl:Array = queue.front()
 		var elType:int = curEl[0]
 		
@@ -43,7 +43,7 @@ func processQueue(_dt:float):
 		
 		queue.pop_front()
 	
-	if(_hasSomething && queue.empty()):
+	if(_hasSomething && queue.is_empty()):
 		emit_signal("queueCompleted", id)
 		
 func doProcess(_dt:float):

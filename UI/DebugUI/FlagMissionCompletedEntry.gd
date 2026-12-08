@@ -1,6 +1,6 @@
 extends HBoxContainer
 
-onready var check_box:CheckBox = $"%CheckBox"
+@onready var check_box:CheckBox = $"%CheckBox"
 
 var missionID:String = ""
 

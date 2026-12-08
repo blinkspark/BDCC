@@ -2,24 +2,24 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/Hug.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=24]
-animation = "Hug_1-loop"
+animation = "Hug_1"
 
 [sub_resource type="AnimationNodeAnimation" id=30]
-animation = "KissFar_1-loop"
+animation = "KissFar_1"
 
 [sub_resource type="AnimationNodeAnimation" id=31]
-animation = "Kiss_1-loop"
+animation = "Kiss_1"
 
 [sub_resource type="AnimationNodeBlend2" id=32]
 
@@ -34,10 +34,10 @@ nodes/KissBlend/position = Vector2( 60, 120 )
 node_connections = [ "KissBlend", 0, "Animation", "KissBlend", 1, "Animation 2", "output", 0, "KissBlend" ]
 
 [sub_resource type="AnimationNodeAnimation" id=34]
-animation = "PreHug_1-loop"
+animation = "PreHug_1"
 
 [sub_resource type="AnimationNodeAnimation" id=35]
-animation = "StartHug_1-loop"
+animation = "StartHug_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=36]
 xfade_time = 0.1
@@ -64,8 +64,8 @@ states/PreHug_1-loop/node = SubResource( 34 )
 states/PreHug_1-loop/position = Vector2( 438, -65 )
 states/StartHug_1-loop/node = SubResource( 35 )
 states/StartHug_1-loop/position = Vector2( 297, 41 )
-transitions = [ "PreHug_1-loop", "StartHug_1-loop", SubResource( 36 ), "StartHug_1-loop", "Hug_1-loop", SubResource( 37 ), "Hug_1-loop", "Kissing", SubResource( 38 ), "Kissing", "Hug_1-loop", SubResource( 39 ), "Hug_1-loop", "PreHug_1-loop", SubResource( 40 ) ]
-start_node = "PreHug_1-loop"
+transitions = [ "PreHug_1", "StartHug_1", SubResource( 36 ), "StartHug_1", "Hug_1", SubResource( 37 ), "Hug_1", "Kissing", SubResource( 38 ), "Kissing", "Hug_1", SubResource( 39 ), "Hug_1", "PreHug_1", SubResource( 40 ) ]
+start_node = "PreHug_1"
 graph_offset = Vector2( -196, -157 )
 
 [sub_resource type="AnimationNodeBlendTree" id=26]
@@ -82,13 +82,13 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=27]
-animation = "Hug_2-loop"
+animation = "Hug_2"
 
 [sub_resource type="AnimationNodeAnimation" id=41]
-animation = "KissFar_2-loop"
+animation = "KissFar_2"
 
 [sub_resource type="AnimationNodeAnimation" id=42]
-animation = "Kiss_2-loop"
+animation = "Kiss_2"
 
 [sub_resource type="AnimationNodeBlend2" id=43]
 
@@ -104,10 +104,10 @@ nodes/output/position = Vector2( 560, 180 )
 node_connections = [ "KissBlend", 0, "Animation", "KissBlend", 1, "Animation 2", "output", 0, "KissBlend" ]
 
 [sub_resource type="AnimationNodeAnimation" id=45]
-animation = "PreHug_2-loop"
+animation = "PreHug_2"
 
 [sub_resource type="AnimationNodeAnimation" id=46]
-animation = "StartHug_2-loop"
+animation = "StartHug_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=47]
 xfade_time = 0.1
@@ -134,8 +134,8 @@ states/PreHug_2-loop/node = SubResource( 45 )
 states/PreHug_2-loop/position = Vector2( 447, -115 )
 states/StartHug_2-loop/node = SubResource( 46 )
 states/StartHug_2-loop/position = Vector2( 288, -13 )
-transitions = [ "PreHug_2-loop", "StartHug_2-loop", SubResource( 47 ), "StartHug_2-loop", "Hug_2-loop", SubResource( 48 ), "Hug_2-loop", "PreHug_2-loop", SubResource( 49 ), "Hug_2-loop", "Kissing2", SubResource( 50 ), "Kissing2", "Hug_2-loop", SubResource( 51 ) ]
-start_node = "PreHug_2-loop"
+transitions = [ "PreHug_2", "StartHug_2", SubResource( 47 ), "StartHug_2", "Hug_2", SubResource( 48 ), "Hug_2", "PreHug_2", SubResource( 49 ), "Hug_2", "Kissing2", SubResource( 50 ), "Kissing2", "Hug_2", SubResource( 51 ) ]
+start_node = "PreHug_2"
 graph_offset = Vector2( -130, -120 )
 
 [sub_resource type="AnimationNodeBlendTree" id=29]
@@ -155,16 +155,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00507566, 0, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 26 )

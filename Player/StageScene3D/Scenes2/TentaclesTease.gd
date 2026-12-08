@@ -1,10 +1,10 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
 #onready var doll2 = $Doll3D2
-onready var tentacles = $Tentacles
+@onready var tentacles = $Tentacles
 
 func _init():
 	id = StageScene.TentaclesTease
@@ -55,11 +55,11 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("TentaclesNearTease_1-loop")
-		state_machine2.travel("TentaclesNearTease_2-loop")
+		state_machine.travel("TentaclesNearTease_1")
+		state_machine2.travel("TentaclesNearTease_2")
 	if(animID == "inside"):
-		state_machine.travel("TentaclesNear_1-loop")
-		state_machine2.travel("TentaclesNear_2-loop")
+		state_machine.travel("TentaclesNear_1")
+		state_machine2.travel("TentaclesNear_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"
@@ -77,7 +77,7 @@ func getVarNpcs():
 	return ["pc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["plant"] = {
 		type = "bool",

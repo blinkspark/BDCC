@@ -2,39 +2,39 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes3/SexChoke.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=715]
-animation = "SexChokeFast_1-loop"
+animation = "SexChokeFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=679]
-animation = "SexChokeFast_1-loop"
+animation = "SexChokeFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=716]
-animation = "SexChokeInside_1-loop"
+animation = "SexChokeInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=680]
-animation = "SexChokeInside_1-loop"
+animation = "SexChokeInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=717]
-animation = "SexChokeTease_1-loop"
+animation = "SexChokeTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=681]
-animation = "SexChokeTease_1-loop"
+animation = "SexChokeTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=718]
-animation = "SexChoke_1-loop"
+animation = "SexChoke_1"
 
 [sub_resource type="AnimationNodeAnimation" id=682]
-animation = "SexChoke_1-loop"
+animation = "SexChoke_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=683]
 xfade_time = 0.5
@@ -149,8 +149,8 @@ states/SexChoke_1-loop/node = SubResource( 682 )
 states/SexChoke_1-loop/position = Vector2( 217, 153 )
 "states/SexChoke_1-loop 2/node" = SubResource( 718 )
 "states/SexChoke_1-loop 2/position" = Vector2( 73, 55 )
-transitions = [ "SexChokeTease_1-loop", "SexChoke_1-loop", SubResource( 683 ), "SexChoke_1-loop", "SexChokeTease_1-loop", SubResource( 684 ), "SexChokeTease_1-loop", "SexChokeInside_1-loop", SubResource( 685 ), "SexChokeInside_1-loop", "SexChokeTease_1-loop", SubResource( 686 ), "SexChoke_1-loop", "SexChokeInside_1-loop", SubResource( 687 ), "SexChokeInside_1-loop", "SexChoke_1-loop", SubResource( 688 ), "SexChoke_1-loop", "SexChokeFast_1-loop", SubResource( 689 ), "SexChokeFast_1-loop", "SexChoke_1-loop", SubResource( 690 ), "SexChokeFast_1-loop", "SexChokeInside_1-loop", SubResource( 691 ), "SexChokeInside_1-loop", "SexChokeFast_1-loop", SubResource( 692 ), "SexChokeFast_1-loop", "SexChokeTease_1-loop", SubResource( 693 ), "SexChokeTease_1-loop", "SexChokeFast_1-loop", SubResource( 694 ), "SexChokeTease_1-loop 2", "SexChoke_1-loop 2", SubResource( 719 ), "SexChoke_1-loop 2", "SexChokeTease_1-loop 2", SubResource( 720 ), "SexChokeTease_1-loop 2", "SexChokeInside_1-loop 2", SubResource( 721 ), "SexChokeInside_1-loop 2", "SexChokeTease_1-loop 2", SubResource( 722 ), "SexChoke_1-loop 2", "SexChokeInside_1-loop 2", SubResource( 723 ), "SexChokeInside_1-loop 2", "SexChoke_1-loop 2", SubResource( 724 ), "SexChoke_1-loop 2", "SexChokeFast_1-loop 2", SubResource( 725 ), "SexChokeFast_1-loop 2", "SexChoke_1-loop 2", SubResource( 726 ), "SexChokeFast_1-loop 2", "SexChokeInside_1-loop 2", SubResource( 727 ), "SexChokeInside_1-loop 2", "SexChokeFast_1-loop 2", SubResource( 728 ), "SexChokeTease_1-loop 2", "SexChokeFast_1-loop 2", SubResource( 729 ), "SexChokeFast_1-loop 2", "SexChokeTease_1-loop 2", SubResource( 730 ), "SexChokeTease_1-loop", "SexChokeTease_1-loop 2", SubResource( 731 ), "SexChokeTease_1-loop 2", "SexChokeTease_1-loop", SubResource( 732 ), "SexChoke_1-loop 2", "SexChoke_1-loop", SubResource( 733 ), "SexChoke_1-loop", "SexChoke_1-loop 2", SubResource( 734 ), "SexChokeInside_1-loop 2", "SexChokeInside_1-loop", SubResource( 735 ), "SexChokeInside_1-loop", "SexChokeInside_1-loop 2", SubResource( 736 ), "SexChokeFast_1-loop", "SexChokeFast_1-loop 2", SubResource( 737 ), "SexChokeFast_1-loop 2", "SexChokeFast_1-loop", SubResource( 738 ) ]
-start_node = "SexChokeTease_1-loop"
+transitions = [ "SexChokeTease_1", "SexChoke_1", SubResource( 683 ), "SexChoke_1", "SexChokeTease_1", SubResource( 684 ), "SexChokeTease_1", "SexChokeInside_1", SubResource( 685 ), "SexChokeInside_1", "SexChokeTease_1", SubResource( 686 ), "SexChoke_1", "SexChokeInside_1", SubResource( 687 ), "SexChokeInside_1", "SexChoke_1", SubResource( 688 ), "SexChoke_1", "SexChokeFast_1", SubResource( 689 ), "SexChokeFast_1", "SexChoke_1", SubResource( 690 ), "SexChokeFast_1", "SexChokeInside_1", SubResource( 691 ), "SexChokeInside_1", "SexChokeFast_1", SubResource( 692 ), "SexChokeFast_1", "SexChokeTease_1", SubResource( 693 ), "SexChokeTease_1", "SexChokeFast_1", SubResource( 694 ), "SexChokeTease_1-loop 2", "SexChoke_1-loop 2", SubResource( 719 ), "SexChoke_1-loop 2", "SexChokeTease_1-loop 2", SubResource( 720 ), "SexChokeTease_1-loop 2", "SexChokeInside_1-loop 2", SubResource( 721 ), "SexChokeInside_1-loop 2", "SexChokeTease_1-loop 2", SubResource( 722 ), "SexChoke_1-loop 2", "SexChokeInside_1-loop 2", SubResource( 723 ), "SexChokeInside_1-loop 2", "SexChoke_1-loop 2", SubResource( 724 ), "SexChoke_1-loop 2", "SexChokeFast_1-loop 2", SubResource( 725 ), "SexChokeFast_1-loop 2", "SexChoke_1-loop 2", SubResource( 726 ), "SexChokeFast_1-loop 2", "SexChokeInside_1-loop 2", SubResource( 727 ), "SexChokeInside_1-loop 2", "SexChokeFast_1-loop 2", SubResource( 728 ), "SexChokeTease_1-loop 2", "SexChokeFast_1-loop 2", SubResource( 729 ), "SexChokeFast_1-loop 2", "SexChokeTease_1-loop 2", SubResource( 730 ), "SexChokeTease_1", "SexChokeTease_1-loop 2", SubResource( 731 ), "SexChokeTease_1-loop 2", "SexChokeTease_1", SubResource( 732 ), "SexChoke_1-loop 2", "SexChoke_1", SubResource( 733 ), "SexChoke_1", "SexChoke_1-loop 2", SubResource( 734 ), "SexChokeInside_1-loop 2", "SexChokeInside_1", SubResource( 735 ), "SexChokeInside_1", "SexChokeInside_1-loop 2", SubResource( 736 ), "SexChokeFast_1", "SexChokeFast_1-loop 2", SubResource( 737 ), "SexChokeFast_1-loop 2", "SexChokeFast_1", SubResource( 738 ) ]
+start_node = "SexChokeTease_1"
 graph_offset = Vector2( -105, -140 )
 
 [sub_resource type="AnimationNodeBlendTree" id=696]
@@ -167,35 +167,35 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=677]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=678]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=739]
-animation = "SexChokeFastUncon_2-loop"
+animation = "SexChokeFastUncon_2"
 
 [sub_resource type="AnimationNodeAnimation" id=699]
-animation = "SexChokeFast_2-loop"
+animation = "SexChokeFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=740]
-animation = "SexChokeInsideUncon_2-loop"
+animation = "SexChokeInsideUncon_2"
 
 [sub_resource type="AnimationNodeAnimation" id=700]
-animation = "SexChokeInside_2-loop"
+animation = "SexChokeInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=741]
-animation = "SexChokeTeaseUncon_2-loop"
+animation = "SexChokeTeaseUncon_2"
 
 [sub_resource type="AnimationNodeAnimation" id=701]
-animation = "SexChokeTease_2-loop"
+animation = "SexChokeTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=742]
-animation = "SexChokeUncon_2-loop"
+animation = "SexChokeUncon_2"
 
 [sub_resource type="AnimationNodeAnimation" id=702]
-animation = "SexChoke_2-loop"
+animation = "SexChoke_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=703]
 xfade_time = 0.5
@@ -310,8 +310,8 @@ states/SexChokeUncon_2-loop/node = SubResource( 742 )
 states/SexChokeUncon_2-loop/position = Vector2( 947, 210 )
 states/SexChoke_2-loop/node = SubResource( 702 )
 states/SexChoke_2-loop/position = Vector2( 300, 202 )
-transitions = [ "SexChoke_2-loop", "SexChokeTease_2-loop", SubResource( 703 ), "SexChokeTease_2-loop", "SexChoke_2-loop", SubResource( 704 ), "SexChoke_2-loop", "SexChokeInside_2-loop", SubResource( 705 ), "SexChokeInside_2-loop", "SexChoke_2-loop", SubResource( 706 ), "SexChokeTease_2-loop", "SexChokeInside_2-loop", SubResource( 707 ), "SexChokeInside_2-loop", "SexChokeTease_2-loop", SubResource( 708 ), "SexChokeFast_2-loop", "SexChokeTease_2-loop", SubResource( 709 ), "SexChokeTease_2-loop", "SexChokeFast_2-loop", SubResource( 710 ), "SexChoke_2-loop", "SexChokeFast_2-loop", SubResource( 711 ), "SexChokeFast_2-loop", "SexChoke_2-loop", SubResource( 712 ), "SexChokeFast_2-loop", "SexChokeInside_2-loop", SubResource( 713 ), "SexChokeInside_2-loop", "SexChokeFast_2-loop", SubResource( 714 ), "SexChokeTeaseUncon_2-loop", "SexChokeUncon_2-loop", SubResource( 743 ), "SexChokeUncon_2-loop", "SexChokeTeaseUncon_2-loop", SubResource( 744 ), "SexChokeTeaseUncon_2-loop", "SexChokeInsideUncon_2-loop", SubResource( 745 ), "SexChokeInsideUncon_2-loop", "SexChokeTeaseUncon_2-loop", SubResource( 746 ), "SexChokeUncon_2-loop", "SexChokeInsideUncon_2-loop", SubResource( 747 ), "SexChokeInsideUncon_2-loop", "SexChokeUncon_2-loop", SubResource( 748 ), "SexChokeTeaseUncon_2-loop", "SexChokeFastUncon_2-loop", SubResource( 749 ), "SexChokeFastUncon_2-loop", "SexChokeTeaseUncon_2-loop", SubResource( 750 ), "SexChokeUncon_2-loop", "SexChokeFastUncon_2-loop", SubResource( 751 ), "SexChokeFastUncon_2-loop", "SexChokeUncon_2-loop", SubResource( 752 ), "SexChokeFastUncon_2-loop", "SexChokeInsideUncon_2-loop", SubResource( 753 ), "SexChokeInsideUncon_2-loop", "SexChokeFastUncon_2-loop", SubResource( 754 ), "SexChokeTease_2-loop", "SexChokeTeaseUncon_2-loop", SubResource( 755 ), "SexChokeTeaseUncon_2-loop", "SexChokeTease_2-loop", SubResource( 756 ), "SexChokeInsideUncon_2-loop", "SexChokeInside_2-loop", SubResource( 757 ), "SexChokeInside_2-loop", "SexChokeInsideUncon_2-loop", SubResource( 758 ), "SexChokeUncon_2-loop", "SexChoke_2-loop", SubResource( 759 ), "SexChoke_2-loop", "SexChokeUncon_2-loop", SubResource( 760 ), "SexChokeFastUncon_2-loop", "SexChokeFast_2-loop", SubResource( 761 ), "SexChokeFast_2-loop", "SexChokeFastUncon_2-loop", SubResource( 762 ) ]
-start_node = "SexChokeTease_2-loop"
+transitions = [ "SexChoke_2", "SexChokeTease_2", SubResource( 703 ), "SexChokeTease_2", "SexChoke_2", SubResource( 704 ), "SexChoke_2", "SexChokeInside_2", SubResource( 705 ), "SexChokeInside_2", "SexChoke_2", SubResource( 706 ), "SexChokeTease_2", "SexChokeInside_2", SubResource( 707 ), "SexChokeInside_2", "SexChokeTease_2", SubResource( 708 ), "SexChokeFast_2", "SexChokeTease_2", SubResource( 709 ), "SexChokeTease_2", "SexChokeFast_2", SubResource( 710 ), "SexChoke_2", "SexChokeFast_2", SubResource( 711 ), "SexChokeFast_2", "SexChoke_2", SubResource( 712 ), "SexChokeFast_2", "SexChokeInside_2", SubResource( 713 ), "SexChokeInside_2", "SexChokeFast_2", SubResource( 714 ), "SexChokeTeaseUncon_2", "SexChokeUncon_2", SubResource( 743 ), "SexChokeUncon_2", "SexChokeTeaseUncon_2", SubResource( 744 ), "SexChokeTeaseUncon_2", "SexChokeInsideUncon_2", SubResource( 745 ), "SexChokeInsideUncon_2", "SexChokeTeaseUncon_2", SubResource( 746 ), "SexChokeUncon_2", "SexChokeInsideUncon_2", SubResource( 747 ), "SexChokeInsideUncon_2", "SexChokeUncon_2", SubResource( 748 ), "SexChokeTeaseUncon_2", "SexChokeFastUncon_2", SubResource( 749 ), "SexChokeFastUncon_2", "SexChokeTeaseUncon_2", SubResource( 750 ), "SexChokeUncon_2", "SexChokeFastUncon_2", SubResource( 751 ), "SexChokeFastUncon_2", "SexChokeUncon_2", SubResource( 752 ), "SexChokeFastUncon_2", "SexChokeInsideUncon_2", SubResource( 753 ), "SexChokeInsideUncon_2", "SexChokeFastUncon_2", SubResource( 754 ), "SexChokeTease_2", "SexChokeTeaseUncon_2", SubResource( 755 ), "SexChokeTeaseUncon_2", "SexChokeTease_2", SubResource( 756 ), "SexChokeInsideUncon_2", "SexChokeInside_2", SubResource( 757 ), "SexChokeInside_2", "SexChokeInsideUncon_2", SubResource( 758 ), "SexChokeUncon_2", "SexChoke_2", SubResource( 759 ), "SexChoke_2", "SexChokeUncon_2", SubResource( 760 ), "SexChokeFastUncon_2", "SexChokeFast_2", SubResource( 761 ), "SexChokeFast_2", "SexChokeFastUncon_2", SubResource( 762 ) ]
+start_node = "SexChokeTease_2"
 graph_offset = Vector2( 150, -75 )
 
 [sub_resource type="AnimationNodeBlendTree" id=698]
@@ -328,20 +328,20 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=479]
 
 [node name="SexChoke" instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.620885, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.620885, 0 )
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.21966, -0.411049, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.21966, -0.411049, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.32246, -0.120824, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 3.32246, -0.120824, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 3.32246, -0.120824, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 3.32246, -0.120824, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 696 )

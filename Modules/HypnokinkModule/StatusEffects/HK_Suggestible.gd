@@ -8,8 +8,8 @@ func _init():
 	isSexEngineOnly = false
 	
 func setCharacter(c):
-	.setCharacter(c)
-	character.connect("pain_changed", self, "_on_pain_changed")
+	super.setCharacter(c)
+	character.connect("pain_changed", Callable(self, "_on_pain_changed"))
 	
 func initArgs(_args = []):
 	if(_args.size() > 0):

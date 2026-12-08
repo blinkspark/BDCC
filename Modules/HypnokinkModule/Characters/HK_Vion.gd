@@ -9,15 +9,15 @@ func _init():
 	npcCharacterType = CharacterType.Inmate
 	
 	pickedSkin="SoftSpikySkin"
-	pickedSkinRColor=Color("ffecd5d0")
-	pickedSkinGColor=Color("ff7f4f45")
-	pickedSkinBColor=Color("ff8a8cac")
+	pickedSkinRColor=Color("#ecd5d0ff")
+	pickedSkinGColor=Color("#7f4f45ff")
+	pickedSkinBColor=Color("#8a8cacff")
 	npcSkinData={
-		"head": {"skin": "NovaSkin","g": Color("ff0d0909"),"b": Color("ff8a6161"),},
-		"hair": {"r": Color("ff5a0e2e"),"g": Color("ffd165fd"),"b": Color("ff250202"),},
-		"ears": {"g": Color("ffac4545"),"b": Color("ffb615b7"),},
-		"penis": {"g": Color("ff9f2c90"),"b": Color("ffc41111"),},
-		"tail": {"skin": "ArconSkin","b": Color("ffb24695"),},
+		"head": {"skin": "NovaSkin","g": Color("#0d0909ff"),"b": Color("#8a6161ff"),},
+		"hair": {"r": Color("#5a0e2eff"),"g": Color("#d165fdff"),"b": Color("#250202ff"),},
+		"ears": {"g": Color("#ac4545ff"),"b": Color("#b615b7ff"),},
+		"penis": {"g": Color("#9f2c90ff"),"b": Color("#c41111ff"),},
+		"tail": {"skin": "ArconSkin","b": Color("#b24695ff"),},
 	}
 	
 	npcPersonality = {

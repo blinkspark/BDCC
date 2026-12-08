@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.PuppySexOral
@@ -62,32 +62,32 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("PuppySexOralTease_1-loop")
-		state_machine2.travel("PuppySexOralTease_2-loop")
+		state_machine.travel("PuppySexOralTease_1")
+		state_machine2.travel("PuppySexOralTease_2")
 	if(animID == "grind"):
-		state_machine.travel("PuppySexOralGrind_1-loop")
-		state_machine2.travel("PuppySexOralGrind_2-loop")
+		state_machine.travel("PuppySexOralGrind_1")
+		state_machine2.travel("PuppySexOralGrind_2")
 	if(animID == "grindfast"):
-		state_machine.travel("PuppySexOralGrindFast_1-loop")
-		state_machine2.travel("PuppySexOralGrindFast_2-loop")
+		state_machine.travel("PuppySexOralGrindFast_1")
+		state_machine2.travel("PuppySexOralGrindFast_2")
 	if(animID == "grindinside"):
-		state_machine.travel("PuppySexOralGrindInside_1-loop")
-		state_machine2.travel("PuppySexOralGrindInside_2-loop")
+		state_machine.travel("PuppySexOralGrindInside_1")
+		state_machine2.travel("PuppySexOralGrindInside_2")
 	if(animID == "sex"):
-		state_machine.travel("PuppySexOral_1-loop")
-		state_machine2.travel("PuppySexOral_2-loop")
+		state_machine.travel("PuppySexOral_1")
+		state_machine2.travel("PuppySexOral_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "fast"):
-		state_machine.travel("PuppySexOralFast_1-loop")
-		state_machine2.travel("PuppySexOralFast_2-loop")
+		state_machine.travel("PuppySexOralFast_1")
+		state_machine2.travel("PuppySexOralFast_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")
 	if(animID == "inside"):
-		state_machine.travel("PuppySexOralInside_1-loop")
-		state_machine2.travel("PuppySexOralInside_2-loop")
+		state_machine.travel("PuppySexOralInside_1")
+		state_machine2.travel("PuppySexOralInside_2")
 		doll.clampPenisScale(0.95, 1.1)
 		if(doll2.getState("mouth") in ["", null]):
 			doll2.setTemporaryState("mouth", "open")

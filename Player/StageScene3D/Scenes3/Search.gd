@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.Search
@@ -68,59 +68,59 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "idle"):
-		state_machine.travel("SearchIdle_1-loop")
-		state_machine2.travel("SearchIdle_2-loop")
+		state_machine.travel("SearchIdle_1")
+		state_machine2.travel("SearchIdle_2")
 	if(animID == "butt"):
-		state_machine.travel("SearchButt_1-loop")
-		state_machine2.travel("SearchButt_2-loop")
+		state_machine.travel("SearchButt_1")
+		state_machine2.travel("SearchButt_2")
 	if(animID == "search"):
-		state_machine.travel("Search_1-loop")
-		state_machine2.travel("Search_2-loop")
+		state_machine.travel("Search_1")
+		state_machine2.travel("Search_2")
 	if(animID == "stroke"):
-		state_machine.travel("SearchStroke_1-loop")
-		state_machine2.travel("SearchStroke_2-loop")
+		state_machine.travel("SearchStroke_1")
+		state_machine2.travel("SearchStroke_2")
 	if(animID == "strokefast"):
-		state_machine.travel("SearchStrokeFast_1-loop")
-		state_machine2.travel("SearchStrokeFast_2-loop")
+		state_machine.travel("SearchStrokeFast_1")
+		state_machine2.travel("SearchStrokeFast_2")
 	if(animID == "rub"):
-		state_machine.travel("SearchRub_1-loop")
-		state_machine2.travel("SearchRub_2-loop")
+		state_machine.travel("SearchRub_1")
+		state_machine2.travel("SearchRub_2")
 	if(animID == "rubfast"):
-		state_machine.travel("SearchRubFast_1-loop")
-		state_machine2.travel("SearchRubFast_2-loop")
+		state_machine.travel("SearchRubFast_1")
+		state_machine2.travel("SearchRubFast_2")
 	if(animID == "lick"):
-		state_machine.travel("SearchLick_1-loop")
-		state_machine2.travel("SearchLick_2-loop")
+		state_machine.travel("SearchLick_1")
+		state_machine2.travel("SearchLick_2")
 	if(animID == "lickfast"):
-		state_machine.travel("SearchLickFast_1-loop")
-		state_machine2.travel("SearchLickFast_2-loop")
+		state_machine.travel("SearchLickFast_1")
+		state_machine2.travel("SearchLickFast_2")
 	if(animID == "standidle"):
-		state_machine.travel("SearchStandIdle_1-loop")
-		state_machine2.travel("SearchStandIdle_2-loop")
+		state_machine.travel("SearchStandIdle_1")
+		state_machine2.travel("SearchStandIdle_2")
 	if(animID == "stand"):
-		state_machine.travel("SearchStand_1-loop")
-		state_machine2.travel("SearchStand_2-loop")
+		state_machine.travel("SearchStand_1")
+		state_machine2.travel("SearchStand_2")
 	if(animID == "breasts"):
-		state_machine.travel("SearchStandBreasts_1-loop")
-		state_machine2.travel("SearchStandBreasts_2-loop")
+		state_machine.travel("SearchStandBreasts_1")
+		state_machine2.travel("SearchStandBreasts_2")
 	if(animID == "tease"):
-		state_machine.travel("SearchSexTease_1-loop")
-		state_machine2.travel("SearchSexTease_2-loop")
+		state_machine.travel("SearchSexTease_1")
+		state_machine2.travel("SearchSexTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SearchSexInside_1-loop")
-		state_machine2.travel("SearchSexInside_2-loop")
+		state_machine.travel("SearchSexInside_1")
+		state_machine2.travel("SearchSexInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SearchSex_1-loop")
-		state_machine2.travel("SearchSex_2-loop")
+		state_machine.travel("SearchSex_1")
+		state_machine2.travel("SearchSex_2")
 	if(animID == "fast"):
-		state_machine.travel("SearchSexFast_1-loop")
-		state_machine2.travel("SearchSexFast_2-loop")
+		state_machine.travel("SearchSexFast_1")
+		state_machine2.travel("SearchSexFast_2")
 	if(animID == "prod"):
-		state_machine.travel("SearchButtProd_1-loop")
-		state_machine2.travel("SearchButtProd_2-loop")
+		state_machine.travel("SearchButtProd_1")
+		state_machine2.travel("SearchButtProd_2")
 	if(animID == "prodfast"):
-		state_machine.travel("SearchButtProdFast_1-loop")
-		state_machine2.travel("SearchButtProdFast_2-loop")
+		state_machine.travel("SearchButtProdFast_1")
+		state_machine2.travel("SearchButtProdFast_2")
 		
 	#"stand", "breasts", "tease", "inside", "sex", "fast"
 	

@@ -13,7 +13,7 @@ var displayOverrides : Dictionary = {
 	FetishInterest.ReallyDislikes: "---",
 }
 
-onready var buttonsc : Container = $buttonshb
+@onready var buttonsc : Container = $buttonshb
 
 signal valueChanged
 
@@ -35,14 +35,14 @@ func redisplay(nval:float) -> void:
 	for i in vals.size():
 		var b : Button = addInterestButton(vals[i])
 		b.text = displayOverrides.get(vals[i], texts[i])
-		b.hint_tooltip = texts[i]
+		b.tooltip_text = texts[i]
 	
 
 func addInterestButton(value:float) -> Button:
 	var nb := Button.new()
 	
 	nb.set_meta("value", value)
-	nb.connect("pressed", self, "onButtonPressed", [value])
+	nb.connect("pressed", Callable(self, "onButtonPressed").bind(value))
 	
 	buttonsc.add_child(nb)
 	
@@ -53,8 +53,8 @@ func onButtonPressed(newValue:float) -> void:
 		button.disabled = button.get_meta("value")==newValue
 	
 	currentValue = newValue
-	$name.hint_tooltip = "NPC %s %s" % [ FetishInterest.getVisibleName(currentValue), fetish.getVisibleName() ]
-	$name.add_color_override("font_color", FetishInterest.getColorString(currentValue))
+	$name.tooltip_text = "NPC %s %s" % [ FetishInterest.getVisibleName(currentValue), fetish.getVisibleName() ]
+	$name.add_theme_color_override("font_color", FetishInterest.getColorString(currentValue))
 	emit_signal("valueChanged")
 
 func getValue() -> float:

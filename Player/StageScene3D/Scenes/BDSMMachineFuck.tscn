@@ -2,40 +2,40 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/BDSMMachineFuck.gd" type="Script" id=5]
 [ext_resource path="res://Player/Props/BDSMMachine.tscn" type="PackedScene" id=6]
 
 [sub_resource type="AnimationNodeAnimation" id=3]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=4]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=72]
-animation = "BDSMMachineDoubleFuckFast_1-loop"
+animation = "BDSMMachineDoubleFuckFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=73]
-animation = "BDSMMachineDoubleFuckInside_1-loop"
+animation = "BDSMMachineDoubleFuckInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=74]
-animation = "BDSMMachineDoubleFuck_1-loop"
+animation = "BDSMMachineDoubleFuck_1"
 
 [sub_resource type="AnimationNodeAnimation" id=75]
-animation = "BDSMMachineFuckFast_1-loop"
+animation = "BDSMMachineFuckFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=76]
-animation = "BDSMMachineFuckInside_1-loop"
+animation = "BDSMMachineFuckInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=77]
-animation = "BDSMMachineFuck_1-loop"
+animation = "BDSMMachineFuck_1"
 
 [sub_resource type="AnimationNodeAnimation" id=78]
-animation = "BDSMMachineIdle_1-loop"
+animation = "BDSMMachineIdle_1"
 
 [sub_resource type="AnimationNodeAnimation" id=79]
-animation = "BDSMMachineWand_1-loop"
+animation = "BDSMMachineWand_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=80]
 xfade_time = 0.5
@@ -96,8 +96,8 @@ states/BDSMMachineIdle_1-loop/node = SubResource( 78 )
 states/BDSMMachineIdle_1-loop/position = Vector2( 401, 63 )
 states/BDSMMachineWand_1-loop/node = SubResource( 79 )
 states/BDSMMachineWand_1-loop/position = Vector2( 698, 63 )
-transitions = [ "BDSMMachineIdle_1-loop", "BDSMMachineWand_1-loop", SubResource( 80 ), "BDSMMachineWand_1-loop", "BDSMMachineIdle_1-loop", SubResource( 81 ), "BDSMMachineIdle_1-loop", "BDSMMachineDoubleFuckInside_1-loop", SubResource( 82 ), "BDSMMachineDoubleFuckInside_1-loop", "BDSMMachineIdle_1-loop", SubResource( 83 ), "BDSMMachineIdle_1-loop", "BDSMMachineFuckInside_1-loop", SubResource( 84 ), "BDSMMachineFuckInside_1-loop", "BDSMMachineIdle_1-loop", SubResource( 85 ), "BDSMMachineDoubleFuckInside_1-loop", "BDSMMachineDoubleFuck_1-loop", SubResource( 86 ), "BDSMMachineDoubleFuck_1-loop", "BDSMMachineDoubleFuckInside_1-loop", SubResource( 87 ), "BDSMMachineDoubleFuck_1-loop", "BDSMMachineDoubleFuckFast_1-loop", SubResource( 88 ), "BDSMMachineDoubleFuckFast_1-loop", "BDSMMachineDoubleFuck_1-loop", SubResource( 89 ), "BDSMMachineFuckInside_1-loop", "BDSMMachineFuck_1-loop", SubResource( 90 ), "BDSMMachineFuck_1-loop", "BDSMMachineFuckInside_1-loop", SubResource( 91 ), "BDSMMachineFuck_1-loop", "BDSMMachineFuckFast_1-loop", SubResource( 92 ), "BDSMMachineFuckFast_1-loop", "BDSMMachineFuck_1-loop", SubResource( 93 ) ]
-start_node = "BDSMMachineIdle_1-loop"
+transitions = [ "BDSMMachineIdle_1", "BDSMMachineWand_1", SubResource( 80 ), "BDSMMachineWand_1", "BDSMMachineIdle_1", SubResource( 81 ), "BDSMMachineIdle_1", "BDSMMachineDoubleFuckInside_1", SubResource( 82 ), "BDSMMachineDoubleFuckInside_1", "BDSMMachineIdle_1", SubResource( 83 ), "BDSMMachineIdle_1", "BDSMMachineFuckInside_1", SubResource( 84 ), "BDSMMachineFuckInside_1", "BDSMMachineIdle_1", SubResource( 85 ), "BDSMMachineDoubleFuckInside_1", "BDSMMachineDoubleFuck_1", SubResource( 86 ), "BDSMMachineDoubleFuck_1", "BDSMMachineDoubleFuckInside_1", SubResource( 87 ), "BDSMMachineDoubleFuck_1", "BDSMMachineDoubleFuckFast_1", SubResource( 88 ), "BDSMMachineDoubleFuckFast_1", "BDSMMachineDoubleFuck_1", SubResource( 89 ), "BDSMMachineFuckInside_1", "BDSMMachineFuck_1", SubResource( 90 ), "BDSMMachineFuck_1", "BDSMMachineFuckInside_1", SubResource( 91 ), "BDSMMachineFuck_1", "BDSMMachineFuckFast_1", SubResource( 92 ), "BDSMMachineFuckFast_1", "BDSMMachineFuck_1", SubResource( 93 ) ]
+start_node = "BDSMMachineIdle_1"
 graph_offset = Vector2( -113, 120 )
 
 [sub_resource type="AnimationNodeBlendTree" id=95]
@@ -114,28 +114,28 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=22]
 
 [sub_resource type="AnimationNodeAnimation" id=48]
-animation = "BDSMMachineDoubleFuckFast_2-loop"
+animation = "BDSMMachineDoubleFuckFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=49]
-animation = "BDSMMachineDoubleFuckInside_2-loop"
+animation = "BDSMMachineDoubleFuckInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=50]
-animation = "BDSMMachineDoubleFuck_2-loop"
+animation = "BDSMMachineDoubleFuck_2"
 
 [sub_resource type="AnimationNodeAnimation" id=51]
-animation = "BDSMMachineFuckFast_2-loop"
+animation = "BDSMMachineFuckFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=52]
-animation = "BDSMMachineFuckInside_2-loop"
+animation = "BDSMMachineFuckInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=53]
-animation = "BDSMMachineFuck_2-loop"
+animation = "BDSMMachineFuck_2"
 
 [sub_resource type="AnimationNodeAnimation" id=54]
-animation = "BDSMMachineIdle_2-loop"
+animation = "BDSMMachineIdle_2"
 
 [sub_resource type="AnimationNodeAnimation" id=55]
-animation = "BDSMMachineWand_2-loop"
+animation = "BDSMMachineWand_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=56]
 xfade_time = 0.5
@@ -196,8 +196,8 @@ states/BDSMMachineIdle_2-loop/node = SubResource( 54 )
 states/BDSMMachineIdle_2-loop/position = Vector2( 368, 65 )
 states/BDSMMachineWand_2-loop/node = SubResource( 55 )
 states/BDSMMachineWand_2-loop/position = Vector2( 691, 65 )
-transitions = [ "BDSMMachineIdle_2-loop", "BDSMMachineWand_2-loop", SubResource( 56 ), "BDSMMachineWand_2-loop", "BDSMMachineIdle_2-loop", SubResource( 57 ), "BDSMMachineIdle_2-loop", "BDSMMachineDoubleFuckInside_2-loop", SubResource( 58 ), "BDSMMachineDoubleFuckInside_2-loop", "BDSMMachineIdle_2-loop", SubResource( 59 ), "BDSMMachineDoubleFuckInside_2-loop", "BDSMMachineDoubleFuck_2-loop", SubResource( 60 ), "BDSMMachineDoubleFuck_2-loop", "BDSMMachineDoubleFuckInside_2-loop", SubResource( 61 ), "BDSMMachineDoubleFuck_2-loop", "BDSMMachineDoubleFuckFast_2-loop", SubResource( 62 ), "BDSMMachineDoubleFuckFast_2-loop", "BDSMMachineDoubleFuck_2-loop", SubResource( 63 ), "BDSMMachineIdle_2-loop", "BDSMMachineFuckInside_2-loop", SubResource( 64 ), "BDSMMachineFuckInside_2-loop", "BDSMMachineIdle_2-loop", SubResource( 65 ), "BDSMMachineFuckInside_2-loop", "BDSMMachineFuck_2-loop", SubResource( 66 ), "BDSMMachineFuck_2-loop", "BDSMMachineFuckInside_2-loop", SubResource( 67 ), "BDSMMachineFuck_2-loop", "BDSMMachineFuckFast_2-loop", SubResource( 68 ), "BDSMMachineFuckFast_2-loop", "BDSMMachineFuck_2-loop", SubResource( 69 ) ]
-start_node = "BDSMMachineIdle_2-loop"
+transitions = [ "BDSMMachineIdle_2", "BDSMMachineWand_2", SubResource( 56 ), "BDSMMachineWand_2", "BDSMMachineIdle_2", SubResource( 57 ), "BDSMMachineIdle_2", "BDSMMachineDoubleFuckInside_2", SubResource( 58 ), "BDSMMachineDoubleFuckInside_2", "BDSMMachineIdle_2", SubResource( 59 ), "BDSMMachineDoubleFuckInside_2", "BDSMMachineDoubleFuck_2", SubResource( 60 ), "BDSMMachineDoubleFuck_2", "BDSMMachineDoubleFuckInside_2", SubResource( 61 ), "BDSMMachineDoubleFuck_2", "BDSMMachineDoubleFuckFast_2", SubResource( 62 ), "BDSMMachineDoubleFuckFast_2", "BDSMMachineDoubleFuck_2", SubResource( 63 ), "BDSMMachineIdle_2", "BDSMMachineFuckInside_2", SubResource( 64 ), "BDSMMachineFuckInside_2", "BDSMMachineIdle_2", SubResource( 65 ), "BDSMMachineFuckInside_2", "BDSMMachineFuck_2", SubResource( 66 ), "BDSMMachineFuck_2", "BDSMMachineFuckInside_2", SubResource( 67 ), "BDSMMachineFuck_2", "BDSMMachineFuckFast_2", SubResource( 68 ), "BDSMMachineFuckFast_2", "BDSMMachineFuck_2", SubResource( 69 ) ]
+start_node = "BDSMMachineIdle_2"
 graph_offset = Vector2( -247, 32 )
 
 [sub_resource type="AnimationNodeBlendTree" id=71]
@@ -210,11 +210,11 @@ node_connections = [ "output", 0, "StateMachine" ]
 [sub_resource type="AnimationNodeStateMachinePlayback" id=23]
 
 [node name="BDSMMachineFuck" instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.492385, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.492385, 0, 0 )
 script = ExtResource( 5 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.196641, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
@@ -234,8 +234,8 @@ tree_root = SubResource( 71 )
 anim_player = NodePath("../BDSMMachine/AnimationPlayer")
 parameters/StateMachine/playback = SubResource( 23 )
 
-[node name="MilkIntake" type="Position3D" parent="." index="5"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.846375, 11.2418, 0.0936075 )
+[node name="MilkIntake" type="Marker3D" parent="." index="5"]
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.846375, 11.2418, 0.0936075 )
 
 [editable path="Doll3D"]
 [editable path="Doll3D/DollSkeleton"]

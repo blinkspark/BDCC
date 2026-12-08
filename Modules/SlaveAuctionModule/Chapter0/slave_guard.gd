@@ -4,11 +4,11 @@ func _init():
 	id = "slave_guard"
 	
 	pickedSkin="DappledSkin"
-	pickedSkinRColor=Color("ff4d3327")
-	pickedSkinGColor=Color("ffa07e6e")
-	pickedSkinBColor=Color("ff6a4d40")
+	pickedSkinRColor=Color("#4d3327ff")
+	pickedSkinGColor=Color("#a07e6eff")
+	pickedSkinBColor=Color("#6a4d40ff")
 	npcSkinData={
-	"hair": {"r": Color("ffd7c2b0"),"g": Color("ffa19183"),"b": Color("ffffffff"),},
+	"hair": {"r": Color("#d7c2b0ff"),"g": Color("#a19183ff"),"b": Color("#ffffffff"),},
 	}
 	
 	npcCharacterType = CharacterType.Generic

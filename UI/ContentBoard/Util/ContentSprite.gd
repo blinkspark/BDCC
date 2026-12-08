@@ -1,18 +1,18 @@
-extends Sprite
+extends Sprite2D
 class_name ContentAutoSprite
 
-export(String) var contentID:String = ""
+@export var contentID: String = ""
 
 var darkSpriteMat := preload("res://UI/ContentBoard/Util/DarkSpriteMat.tres")
 
 func _ready():
 	#if(true):
 	#	return
-	if(contentID.empty()):
+	if(contentID.is_empty()):
 		var theParent = get_parent()
 		if(theParent && theParent.has_method("getContentID")):
 			contentID = theParent.getContentID()
-			if(contentID.empty()):
+			if(contentID.is_empty()):
 				return
 		else:
 			return
@@ -29,13 +29,13 @@ func _ready():
 	
 	if(!shouldSh):
 		material = darkSpriteMat
-		modulate = Color.black
+		modulate = Color.BLACK
 		modulate.a = 0.15
 	else:
 		material = null
-		modulate = Color.white
+		modulate = Color.WHITE
 
-func _unhandled_key_input(event: InputEventKey):
-	if(event.pressed && event.physical_scancode == KEY_P): # Tshhhhhhhhh-
+func _unhandled_key_input(event: InputEvent):
+	if(event.pressed && event.physical_keycode == KEY_P): # Tshhhhhhhhh-
 		material = null
-		modulate = Color.white
+		modulate = Color.WHITE

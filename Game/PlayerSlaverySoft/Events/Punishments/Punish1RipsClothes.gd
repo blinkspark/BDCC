@@ -24,7 +24,7 @@ func trySubEventStart(_event, _tag:String, _args:Array, _context:Dictionary) -> 
 		var damageText:String = theResult[1]
 		var damageItem:ItemBase = theResult[2]
 		
-		if(!damageTexts.empty()):
+		if(!damageTexts.is_empty()):
 			damageTexts.append(RNG.pick([
 				"{npc.name} keeps ripping your clothes!",
 				"{npc.name} is still going!",
@@ -46,13 +46,13 @@ func start():
 	addContinue("endEvent")
 
 func saveData() -> Dictionary:
-	var data := .saveData()
+	var data := super.saveData()
 	
 	data["damageTexts"] = damageTexts
 	
 	return data
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	damageTexts = SAVE.loadVar(_data, "damageTexts", [])

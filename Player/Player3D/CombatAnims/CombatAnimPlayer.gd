@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name CombatAnimPlayer
 
 const ID_PC := 0
@@ -32,9 +32,9 @@ func _init():
 func addChar(_id:int):
 	var theChar := CombatAnimPlayerChar.new()
 	theChar.id = _id
-	theChar.connect("playAnim", self, "onCharPlayAnim")
-	theChar.connect("queueCompleted", self, "onCharQueueCompleted")
-	theChar.connect("updateAppearance", self, "onCharUpdateAppearance")
+	theChar.connect("playAnim", Callable(self, "onCharPlayAnim"))
+	theChar.connect("queueCompleted", Callable(self, "onCharQueueCompleted"))
+	theChar.connect("updateAppearance", Callable(self, "onCharUpdateAppearance"))
 	chars[_id] = theChar
 
 func onCharUpdateAppearance(_id:int):
@@ -85,7 +85,7 @@ func isAnyoneBusy() -> bool:
 	return false
 
 func processQueue(_dt:float):
-	if(queue.empty()):
+	if(queue.is_empty()):
 		return
 	
 	var theEntry:Array = queue.front()
@@ -107,7 +107,7 @@ func processQueue(_dt:float):
 			var theWeaponLeft:String = theAttack.weaponLeft
 			var theWeaponRight:String = theAttack.weaponRight
 			var theFists:bool = theAttack.fists
-			if(!theCustomWeapon.empty()):
+			if(!theCustomWeapon.is_empty()):
 				if(theAttack.weaponOverrideLeft):
 					theWeaponLeft = theCustomWeapon
 				else:
@@ -119,16 +119,16 @@ func processQueue(_dt:float):
 		else: # Just a normal anim
 			var theCustomWeaponRight:String = theEntry[5]
 			var theFists:bool = theEntry[6]
-			if(!theCustomWeapon.empty() || !theCustomWeaponRight.empty()):
+			if(!theCustomWeapon.is_empty() || !theCustomWeaponRight.is_empty()):
 				theFists = true
 			
 			if(!_isKnockedDown):
 				var theAnim:String = theEntry[2]
-				if(!theAnim.empty()):
+				if(!theAnim.is_empty()):
 					theChar.addAnim(theAnim, [theFists, theCustomWeapon, theCustomWeaponRight])
 			else:
 				var theAnim:String = theEntry[3]
-				if(!theAnim.empty()):
+				if(!theAnim.is_empty()):
 					theChar.addAnim(theAnim, [theFists, theCustomWeapon, theCustomWeaponRight])
 		
 	elif(theType == QUEUE_STATUSCHECK):
@@ -145,7 +145,7 @@ func processQueue(_dt:float):
 	
 	elif(theType == QUEUE_ATTACK):
 		var theAttackID:String = theEntry[1]
-		if(theAttackID.empty()):
+		if(theAttackID.is_empty()):
 			queue.pop_front()
 			return
 		var theAttack:CombatAnimBase = GlobalRegistry.getCombatAnim(theAttackID)
@@ -163,7 +163,7 @@ func processQueue(_dt:float):
 		var theWeaponLeft:String = theAttack.weaponLeft
 		var theWeaponRight:String = theAttack.weaponRight
 		var theFists:bool = theAttack.fists
-		if(!theCustomWeapon.empty()):
+		if(!theCustomWeapon.is_empty()):
 			if(theAttack.weaponOverrideLeft):
 				theWeaponLeft = theCustomWeapon
 			else:
@@ -187,7 +187,7 @@ func processQueue(_dt:float):
 	
 	elif(theType == QUEUE_ATTACKREACTION):
 		var theAttackID:String = theEntry[1]
-		if(theAttackID.empty()):
+		if(theAttackID.is_empty()):
 			queue.pop_front()
 			return
 		var theAttack:CombatAnimBase = GlobalRegistry.getCombatAnim(theAttackID)

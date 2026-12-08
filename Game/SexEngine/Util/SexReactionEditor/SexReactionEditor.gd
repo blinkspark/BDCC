@@ -6,31 +6,31 @@ var data:Dictionary = {
 	reactions = {},
 }
 const SavePath = "res://Game/SexEngine/Util/SexReactionEditor/DefaultReactions.txt"
-onready var new_reaction_list:OptionButton = $"%NewReactionList"
-onready var reaction_list = $"%ReactionList"
-onready var main_tab = $"%MainTab"
-onready var reaction_tab = $"%ReactionTab"
-onready var output_tab = $"%OutputTab"
+@onready var new_reaction_list:OptionButton = $"%NewReactionList"
+@onready var reaction_list = $"%ReactionList"
+@onready var main_tab = $"%MainTab"
+@onready var reaction_tab = $"%ReactionTab"
+@onready var output_tab = $"%OutputTab"
 
-onready var role_selector = $"%RoleSelector"
+@onready var role_selector = $"%RoleSelector"
 
-onready var chance_spinbox = $"%ChanceSpinbox"
-onready var say_together_checkbox = $"%SayTogetherCheckbox"
-onready var chances_line_edit = $"%ChancesLineEdit"
+@onready var chance_spinbox = $"%ChanceSpinbox"
+@onready var say_together_checkbox = $"%SayTogetherCheckbox"
+@onready var chances_line_edit = $"%ChancesLineEdit"
 
-onready var reaction_entries_list = $"%ReactionEntriesList"
-onready var condition_text_edit = $"%ConditionTextEdit"
-onready var lines_text_edit = $"%LinesTextEdit"
+@onready var reaction_entries_list = $"%ReactionEntriesList"
+@onready var condition_text_edit = $"%ConditionTextEdit"
+@onready var lines_text_edit = $"%LinesTextEdit"
 
-onready var output_text_edit = $"%OutputTextEdit"
+@onready var output_text_edit = $"%OutputTextEdit"
 
-onready var prompt_text_edit = $"%PromptTextEdit"
+@onready var prompt_text_edit = $"%PromptTextEdit"
 
 
 func saveToFile():
 	var file := File.new()
 	file.open(SavePath, File.WRITE)
-	file.store_string(var2str(data))
+	file.store_string(var_to_str(data))
 	file.close()
 
 func loadFromFile():
@@ -39,7 +39,7 @@ func loadFromFile():
 		Log.printerr("Something bad happened")
 		return
 	var content:String = file.get_as_text()
-	data = str2var(content)
+	data = str_to_var(content)
 	file.close()
 	
 	# Call update funcs here
@@ -266,7 +266,7 @@ func _on_GenerateCodeButton_pressed():
 		
 		
 		for _i in range(4):
-			if(!reactionEntry["lines"].has(_i) || reactionEntry["lines"][_i].empty()):
+			if(!reactionEntry["lines"].has(_i) || reactionEntry["lines"][_i].is_empty()):
 				continue
 			var theTabs:String = "\t\t\t\t"
 			var roleName:String = ROLES_NAMES[_i]
@@ -312,7 +312,7 @@ func calcConditionTree(entries:Array) -> Dictionary:
 		var theLines:String = theLinesEntry["lines"]
 		var linesSplit:Array = theLines.split("\n", false)
 		
-		if(linesSplit.empty()):
+		if(linesSplit.is_empty()):
 			continue
 		var dictToAddLinesTo:Dictionary = result
 		for conditionText in conditionSplit:
@@ -330,10 +330,10 @@ func calcConditionTree(entries:Array) -> Dictionary:
 func conditionTreeToArrayOfLines(_tree:Dictionary, _condition:Array = []) -> Array:
 	var result:Array = []
 	
-	if(!_condition.empty()):
+	if(!_condition.is_empty()):
 		#Util.join(_condition, " && ")
 		result.append("\t".repeat(_condition.size()-1)+"if("+_condition.back()+"):")
-	if(!_tree["lines"].empty()):
+	if(!_tree["lines"].is_empty()):
 		var theTabs:String = "\t".repeat(_condition.size())
 		result.append(theTabs+"addLines([")
 		for line in _tree["lines"]:
@@ -372,7 +372,7 @@ func _on_CleanLinesButton_pressed():
 				continue
 			newLines.append(newLine)
 		
-		lines_text_edit.text = Util.join(newLines, "\n")
+		lines_text_edit.text = newLines, "\n".join(Util)
 		_on_LinesTextEdit_text_changed()
 	if(true):
 		var theText:String = condition_text_edit.text
@@ -387,11 +387,11 @@ func _on_CleanLinesButton_pressed():
 				newLine = newLine.trim_suffix("):")
 			newLines.append(newLine)
 		
-		condition_text_edit.text = Util.join(newLines, "\n")
+		condition_text_edit.text = newLines, "\n".join(Util)
 		_on_ConditionTextEdit_text_changed()
 
 func updatePrompt():
-	if(editReaction.empty() || editReactionID == "" || reaction_entries_list.get_selected_items().empty()):
+	if(editReaction.is_empty() || editReactionID == "" || reaction_entries_list.get_selected_items().is_empty()):
 		prompt_text_edit.text = ""
 		return
 	var thePrompt:String = "I'm making a lewd text-based game that has a sex engine. I need 20 dialogue lines that an npc might say as a reaction during one of the sex activities. Keep them short and snappy.\n"

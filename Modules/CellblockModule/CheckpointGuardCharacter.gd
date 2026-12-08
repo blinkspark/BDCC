@@ -7,12 +7,12 @@ func _init():
 	npcCharacterType = CharacterType.Guard
 	
 	pickedSkin="FerriSkin"
-	pickedSkinRColor=Color("ff4d3b39")
-	pickedSkinGColor=Color("ff58413e")
-	pickedSkinBColor=Color("ff2f2524")
+	pickedSkinRColor=Color("#4d3b39ff")
+	pickedSkinGColor=Color("#58413eff")
+	pickedSkinBColor=Color("#2f2524ff")
 	npcSkinData={
-	"hair": {"r": Color("ff191919"),"g": Color("ff171717"),"b": Color("ff0d0d0d"),},
-	"penis": {"g": Color("ff861818"),"b": Color("ff6c1c1c"),},
+	"hair": {"r": Color("#191919ff"),"g": Color("#171717ff"),"b": Color("#0d0d0dff"),},
+	"penis": {"g": Color("#861818ff"),"b": Color("#6c1c1cff"),},
 	}
 	
 	npcArmor = {

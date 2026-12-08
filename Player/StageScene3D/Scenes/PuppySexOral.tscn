@@ -2,36 +2,36 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes/PuppySexOral.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=177]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=178]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=179]
-animation = "PuppySexOralFast_1-loop"
+animation = "PuppySexOralFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=209]
-animation = "PuppySexOralGrindFast_1-loop"
+animation = "PuppySexOralGrindFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=210]
-animation = "PuppySexOralGrindInside_1-loop"
+animation = "PuppySexOralGrindInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=180]
-animation = "PuppySexOralGrind_1-loop"
+animation = "PuppySexOralGrind_1"
 
 [sub_resource type="AnimationNodeAnimation" id=211]
-animation = "PuppySexOralInside_1-loop"
+animation = "PuppySexOralInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=181]
-animation = "PuppySexOralTease_1-loop"
+animation = "PuppySexOralTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=182]
-animation = "PuppySexOral_1-loop"
+animation = "PuppySexOral_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=183]
 xfade_time = 0.5
@@ -120,8 +120,8 @@ states/PuppySexOralTease_1-loop/node = SubResource( 181 )
 states/PuppySexOralTease_1-loop/position = Vector2( 472, 61 )
 states/PuppySexOral_1-loop/node = SubResource( 182 )
 states/PuppySexOral_1-loop/position = Vector2( 259, 142 )
-transitions = [ "PuppySexOralTease_1-loop", "PuppySexOral_1-loop", SubResource( 183 ), "PuppySexOral_1-loop", "PuppySexOralTease_1-loop", SubResource( 184 ), "PuppySexOral_1-loop", "PuppySexOralFast_1-loop", SubResource( 185 ), "PuppySexOralFast_1-loop", "PuppySexOral_1-loop", SubResource( 186 ), "PuppySexOralTease_1-loop", "PuppySexOralGrind_1-loop", SubResource( 187 ), "PuppySexOralGrind_1-loop", "PuppySexOralTease_1-loop", SubResource( 188 ), "PuppySexOral_1-loop", "PuppySexOralInside_1-loop", SubResource( 212 ), "PuppySexOralInside_1-loop", "PuppySexOral_1-loop", SubResource( 213 ), "PuppySexOralFast_1-loop", "PuppySexOralInside_1-loop", SubResource( 214 ), "PuppySexOralInside_1-loop", "PuppySexOralFast_1-loop", SubResource( 215 ), "PuppySexOralTease_1-loop", "PuppySexOralInside_1-loop", SubResource( 216 ), "PuppySexOralInside_1-loop", "PuppySexOralTease_1-loop", SubResource( 217 ), "PuppySexOralTease_1-loop", "PuppySexOralFast_1-loop", SubResource( 218 ), "PuppySexOralFast_1-loop", "PuppySexOralTease_1-loop", SubResource( 219 ), "PuppySexOralGrindFast_1-loop", "PuppySexOralTease_1-loop", SubResource( 220 ), "PuppySexOralTease_1-loop", "PuppySexOralGrindFast_1-loop", SubResource( 221 ), "PuppySexOralTease_1-loop", "PuppySexOralGrindInside_1-loop", SubResource( 222 ), "PuppySexOralGrindInside_1-loop", "PuppySexOralTease_1-loop", SubResource( 223 ), "PuppySexOralGrindInside_1-loop", "PuppySexOralGrind_1-loop", SubResource( 224 ), "PuppySexOralGrind_1-loop", "PuppySexOralGrindInside_1-loop", SubResource( 225 ), "PuppySexOralGrind_1-loop", "PuppySexOralGrindFast_1-loop", SubResource( 226 ), "PuppySexOralGrindFast_1-loop", "PuppySexOralGrind_1-loop", SubResource( 227 ), "PuppySexOralGrindFast_1-loop", "PuppySexOralGrindInside_1-loop", SubResource( 228 ), "PuppySexOralGrindInside_1-loop", "PuppySexOralGrindFast_1-loop", SubResource( 229 ) ]
-start_node = "PuppySexOralTease_1-loop"
+transitions = [ "PuppySexOralTease_1", "PuppySexOral_1", SubResource( 183 ), "PuppySexOral_1", "PuppySexOralTease_1", SubResource( 184 ), "PuppySexOral_1", "PuppySexOralFast_1", SubResource( 185 ), "PuppySexOralFast_1", "PuppySexOral_1", SubResource( 186 ), "PuppySexOralTease_1", "PuppySexOralGrind_1", SubResource( 187 ), "PuppySexOralGrind_1", "PuppySexOralTease_1", SubResource( 188 ), "PuppySexOral_1", "PuppySexOralInside_1", SubResource( 212 ), "PuppySexOralInside_1", "PuppySexOral_1", SubResource( 213 ), "PuppySexOralFast_1", "PuppySexOralInside_1", SubResource( 214 ), "PuppySexOralInside_1", "PuppySexOralFast_1", SubResource( 215 ), "PuppySexOralTease_1", "PuppySexOralInside_1", SubResource( 216 ), "PuppySexOralInside_1", "PuppySexOralTease_1", SubResource( 217 ), "PuppySexOralTease_1", "PuppySexOralFast_1", SubResource( 218 ), "PuppySexOralFast_1", "PuppySexOralTease_1", SubResource( 219 ), "PuppySexOralGrindFast_1", "PuppySexOralTease_1", SubResource( 220 ), "PuppySexOralTease_1", "PuppySexOralGrindFast_1", SubResource( 221 ), "PuppySexOralTease_1", "PuppySexOralGrindInside_1", SubResource( 222 ), "PuppySexOralGrindInside_1", "PuppySexOralTease_1", SubResource( 223 ), "PuppySexOralGrindInside_1", "PuppySexOralGrind_1", SubResource( 224 ), "PuppySexOralGrind_1", "PuppySexOralGrindInside_1", SubResource( 225 ), "PuppySexOralGrind_1", "PuppySexOralGrindFast_1", SubResource( 226 ), "PuppySexOralGrindFast_1", "PuppySexOralGrind_1", SubResource( 227 ), "PuppySexOralGrindFast_1", "PuppySexOralGrindInside_1", SubResource( 228 ), "PuppySexOralGrindInside_1", "PuppySexOralGrindFast_1", SubResource( 229 ) ]
+start_node = "PuppySexOralTease_1"
 graph_offset = Vector2( 95, -50 )
 
 [sub_resource type="AnimationNodeBlendTree" id=190]
@@ -138,39 +138,39 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=191]
 
 [sub_resource type="AnimationNodeAnimation" id=192]
-animation = "PuppyLegs-loop"
+animation = "PuppyLegs"
 
 [sub_resource type="AnimationNodeAnimation" id=193]
-animation = "PuppyArms-loop"
+animation = "PuppyArms"
 
 [sub_resource type="AnimationNodeBlend2" id=194]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeBlend2" id=195]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Foot.L", "Doll3D/Skeleton:Foot.R", "Doll3D/Skeleton:LegDown.L", "Doll3D/Skeleton:LegDown.R" ]
+filters = [ "Doll3D/Skeleton3D:Foot.L", "Doll3D/Skeleton3D:Foot.R", "Doll3D/Skeleton3D:LegDown.L", "Doll3D/Skeleton3D:LegDown.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=197]
-animation = "PuppySexOralFast_2-loop"
+animation = "PuppySexOralFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=230]
-animation = "PuppySexOralGrindFast_2-loop"
+animation = "PuppySexOralGrindFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=231]
-animation = "PuppySexOralGrindInside_2-loop"
+animation = "PuppySexOralGrindInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=198]
-animation = "PuppySexOralGrind_2-loop"
+animation = "PuppySexOralGrind_2"
 
 [sub_resource type="AnimationNodeAnimation" id=232]
-animation = "PuppySexOralInside_2-loop"
+animation = "PuppySexOralInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=199]
-animation = "PuppySexOralTease_2-loop"
+animation = "PuppySexOralTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=200]
-animation = "PuppySexOral_2-loop"
+animation = "PuppySexOral_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=201]
 xfade_time = 0.5
@@ -259,8 +259,8 @@ states/PuppySexOralTease_2-loop/node = SubResource( 199 )
 states/PuppySexOralTease_2-loop/position = Vector2( 424, 91 )
 states/PuppySexOral_2-loop/node = SubResource( 200 )
 states/PuppySexOral_2-loop/position = Vector2( 115, 153 )
-transitions = [ "PuppySexOralTease_2-loop", "PuppySexOralGrind_2-loop", SubResource( 201 ), "PuppySexOralGrind_2-loop", "PuppySexOralTease_2-loop", SubResource( 202 ), "PuppySexOralTease_2-loop", "PuppySexOral_2-loop", SubResource( 203 ), "PuppySexOral_2-loop", "PuppySexOralTease_2-loop", SubResource( 204 ), "PuppySexOral_2-loop", "PuppySexOralFast_2-loop", SubResource( 205 ), "PuppySexOralFast_2-loop", "PuppySexOral_2-loop", SubResource( 206 ), "PuppySexOralTease_2-loop", "PuppySexOralInside_2-loop", SubResource( 233 ), "PuppySexOralInside_2-loop", "PuppySexOralTease_2-loop", SubResource( 234 ), "PuppySexOral_2-loop", "PuppySexOralInside_2-loop", SubResource( 235 ), "PuppySexOralInside_2-loop", "PuppySexOral_2-loop", SubResource( 236 ), "PuppySexOralInside_2-loop", "PuppySexOralFast_2-loop", SubResource( 237 ), "PuppySexOralFast_2-loop", "PuppySexOralInside_2-loop", SubResource( 238 ), "PuppySexOralFast_2-loop", "PuppySexOralTease_2-loop", SubResource( 239 ), "PuppySexOralTease_2-loop", "PuppySexOralFast_2-loop", SubResource( 240 ), "PuppySexOralTease_2-loop", "PuppySexOralGrindFast_2-loop", SubResource( 241 ), "PuppySexOralGrindFast_2-loop", "PuppySexOralTease_2-loop", SubResource( 242 ), "PuppySexOralGrind_2-loop", "PuppySexOralGrindFast_2-loop", SubResource( 243 ), "PuppySexOralGrindFast_2-loop", "PuppySexOralGrind_2-loop", SubResource( 244 ), "PuppySexOralGrindInside_2-loop", "PuppySexOralTease_2-loop", SubResource( 245 ), "PuppySexOralTease_2-loop", "PuppySexOralGrindInside_2-loop", SubResource( 246 ), "PuppySexOralGrind_2-loop", "PuppySexOralGrindInside_2-loop", SubResource( 247 ), "PuppySexOralGrindInside_2-loop", "PuppySexOralGrind_2-loop", SubResource( 248 ), "PuppySexOralGrindFast_2-loop", "PuppySexOralGrindInside_2-loop", SubResource( 249 ), "PuppySexOralGrindInside_2-loop", "PuppySexOralGrindFast_2-loop", SubResource( 250 ) ]
-start_node = "PuppySexOralTease_2-loop"
+transitions = [ "PuppySexOralTease_2", "PuppySexOralGrind_2", SubResource( 201 ), "PuppySexOralGrind_2", "PuppySexOralTease_2", SubResource( 202 ), "PuppySexOralTease_2", "PuppySexOral_2", SubResource( 203 ), "PuppySexOral_2", "PuppySexOralTease_2", SubResource( 204 ), "PuppySexOral_2", "PuppySexOralFast_2", SubResource( 205 ), "PuppySexOralFast_2", "PuppySexOral_2", SubResource( 206 ), "PuppySexOralTease_2", "PuppySexOralInside_2", SubResource( 233 ), "PuppySexOralInside_2", "PuppySexOralTease_2", SubResource( 234 ), "PuppySexOral_2", "PuppySexOralInside_2", SubResource( 235 ), "PuppySexOralInside_2", "PuppySexOral_2", SubResource( 236 ), "PuppySexOralInside_2", "PuppySexOralFast_2", SubResource( 237 ), "PuppySexOralFast_2", "PuppySexOralInside_2", SubResource( 238 ), "PuppySexOralFast_2", "PuppySexOralTease_2", SubResource( 239 ), "PuppySexOralTease_2", "PuppySexOralFast_2", SubResource( 240 ), "PuppySexOralTease_2", "PuppySexOralGrindFast_2", SubResource( 241 ), "PuppySexOralGrindFast_2", "PuppySexOralTease_2", SubResource( 242 ), "PuppySexOralGrind_2", "PuppySexOralGrindFast_2", SubResource( 243 ), "PuppySexOralGrindFast_2", "PuppySexOralGrind_2", SubResource( 244 ), "PuppySexOralGrindInside_2", "PuppySexOralTease_2", SubResource( 245 ), "PuppySexOralTease_2", "PuppySexOralGrindInside_2", SubResource( 246 ), "PuppySexOralGrind_2", "PuppySexOralGrindInside_2", SubResource( 247 ), "PuppySexOralGrindInside_2", "PuppySexOralGrind_2", SubResource( 248 ), "PuppySexOralGrindFast_2", "PuppySexOralGrindInside_2", SubResource( 249 ), "PuppySexOralGrindInside_2", "PuppySexOralGrindFast_2", SubResource( 250 ) ]
+start_node = "PuppySexOralTease_2"
 graph_offset = Vector2( 81, 18 )
 
 [sub_resource type="AnimationNodeBlendTree" id=196]
@@ -281,17 +281,17 @@ node_connections = [ "PuppyArms", 0, "StateMachine", "PuppyArms", 1, "Animation"
 [sub_resource type="AnimationNodeStateMachinePlayback" id=208]
 
 [node name="PuppySexOral" instance=ExtResource( 2 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16295, 0, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16295, 0, 0 )
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.292379, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.292379, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
 

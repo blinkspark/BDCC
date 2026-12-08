@@ -10,14 +10,14 @@ func updateSkinTypes():
 	Util.delete_children($VBoxContainer)
 
 	for skinType in SkinType.getAll():
-		var newNumber = numberVarScene.instance()
+		var newNumber = numberVarScene.instantiate()
 		$VBoxContainer.add_child(newNumber)
 		newNumber.id = skinType
 		newNumber.setData({
 			name = SkinType.getName(skinType),
 			value = (data[skinType] if data.has(skinType) else 0.0),
 		})
-		newNumber.connect("onValueChange", self, "onSkinTypeWeightChanged")
+		newNumber.connect("onValueChange", Callable(self, "onSkinTypeWeightChanged"))
 	
 func onSkinTypeWeightChanged(id, value):
 	if(value <= 0.0):

@@ -1,16 +1,16 @@
 extends BaseStageScene3D
 
-onready var combat_doll_instance = $CombatDollInstance
-onready var combat_doll_instance_2 = $CombatDollInstance2
+@onready var combat_doll_instance = $CombatDollInstance
+@onready var combat_doll_instance_2 = $CombatDollInstance2
 var animPlayer:CombatAnimPlayer = CombatAnimPlayer.new()
 
 func _init():
 	id = StageScene.Combat
 
 func _ready():
-	animPlayer.connect("playAnim", self, "onPlayAnim")
-	animPlayer.connect("queueCompleted", self, "onQueueCompleted")
-	animPlayer.connect("updateAppearance", self, "onUpdateAppearance")
+	animPlayer.connect("playAnim", Callable(self, "onPlayAnim"))
+	animPlayer.connect("queueCompleted", Callable(self, "onQueueCompleted"))
+	animPlayer.connect("updateAppearance", Callable(self, "onUpdateAppearance"))
 	
 #	animationTree.anim_player = animationTree.get_path_to(doll.getAnimPlayerCombat())
 #	animationTree.active = true
@@ -47,9 +47,9 @@ func updateDollIdleWeapons(_id:int, _doReprepare:bool = false, _updateAnyway:boo
 		var _weaponRight:String = theWep[2]
 		if(_fists):
 			_theDoll.setTemporaryState("hands", "fists")
-		if(!_weaponLeft.empty()):
+		if(!_weaponLeft.is_empty()):
 			_theDoll.attachTemporaryUnriggedPart("hand.L", _weaponLeft)
-		if(!_weaponRight.empty()):
+		if(!_weaponRight.is_empty()):
 			_theDoll.attachTemporaryUnriggedPart("hand.R", _weaponRight)
 	
 	if(hasStanceHard):
@@ -63,9 +63,9 @@ func onPlayAnim(_id:int, _anim:String, _fists:bool, _weaponLeft:String, _weaponR
 	theCombatDollInstance.playAnimRaw(_anim)
 	if(_fists):
 		_theDoll.setTemporaryState("hands", "fists")
-	if(!_weaponLeft.empty()):
+	if(!_weaponLeft.is_empty()):
 		_theDoll.attachTemporaryUnriggedPart("hand.L", _weaponLeft)
-	if(!_weaponRight.empty()):
+	if(!_weaponRight.is_empty()):
 		_theDoll.attachTemporaryUnriggedPart("hand.R", _weaponRight)
 	if(_hard):
 		_theDoll.setCockTemporaryHard()
@@ -98,11 +98,11 @@ func playSmart(_indx:int, animID):#, _animTree:AnimationTree):
 		animPlayer.playAnimRaw(_indx, animID, "", _args[1] if _args.size() > 1 else "")
 	elif(animID == "walk"):
 		if(!thedoll.getLegsCuffed()):
-			animPlayer.playAnimRaw(_indx, "Walk-loop")
+			animPlayer.playAnimRaw(_indx, "Walk")
 		else:
-			animPlayer.playAnimRaw(_indx, "ShacklesWalk-loop")
+			animPlayer.playAnimRaw(_indx, "ShacklesWalk")
 	elif(animID == "jog"):
-		animPlayer.playAnimRaw(_indx, "Jogging-loop")
+		animPlayer.playAnimRaw(_indx, "Jogging")
 	elif(animID == "stand"):
 		animPlayer.playAnimRaw(_indx, "IDLE")
 		#_animTree["parameters/StateMachine/IDLE/IDLE_PICK/current"] = 0
@@ -112,13 +112,13 @@ func playSmart(_indx:int, animID):#, _animTree:AnimationTree):
 		#if(_args.size() > 1): # Better way to do this?
 		#	thedoll.attachTemporaryUnriggedPart("hand.R", _args[1])
 	elif(animID == "kneel"):
-		animPlayer.playAnimRaw(_indx, "Kneeling-loop")
+		animPlayer.playAnimRaw(_indx, "Kneeling")
 	elif(animID == "defeat"):
 		animPlayer.playAnimRaw(_indx, "Defeat")
 	elif(animID == "knockedDownDefeat"):
 		animPlayer.playAnimRaw(_indx, "KnockedDownDefeat")
 	elif(animID == "sit"):
-		animPlayer.playAnimRaw(_indx, "Sitting-loop")
+		animPlayer.playAnimRaw(_indx, "Sitting")
 	elif(animID == "bite"):
 		animPlayer.playAnimRaw(_indx, "Bite")
 	elif(animID == "block"):
@@ -132,9 +132,9 @@ func playSmart(_indx:int, animID):#, _animTree:AnimationTree):
 	elif(animID == "punch"):
 		animPlayer.playAnimRaw(_indx, "punch", "", "", "", true)
 	elif(animID == "allfours"):
-		animPlayer.playAnimRaw(_indx, "AllFours-loop")
+		animPlayer.playAnimRaw(_indx, "AllFours")
 	elif(animID == "crawl"):
-		animPlayer.playAnimRaw(_indx, "AllFoursCrawl-loop")
+		animPlayer.playAnimRaw(_indx, "AllFoursCrawl")
 	elif(animID == "stunbaton"):
 		animPlayer.playAnimRaw(_indx, "stunbaton", "", "", "", true)
 		if(_args.size() > 1):
@@ -146,13 +146,13 @@ func playSmart(_indx:int, animID):#, _animTree:AnimationTree):
 		if(_args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.R", _args[1])
 	elif(animID == "holdpistol"):
-		animPlayer.playAnimRaw(_indx, "WeaponGunHold-loop", "", "", "", true)
+		animPlayer.playAnimRaw(_indx, "WeaponGunHold", "", "", "", true)
 		if(_args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", _args[1])
 		else:
 			thedoll.attachTemporaryUnriggedPart("hand.L", "res://Inventory/UnriggedModels/EnergyPistol/EnergyPistolBlue.tscn")
 	elif(animID == "aimpistol"):
-		animPlayer.playAnimRaw(_indx, "WeaponGunAim-loop", "", "", "", true)
+		animPlayer.playAnimRaw(_indx, "WeaponGunAim", "", "", "", true)
 		if(_args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", _args[1])
 		else:
@@ -172,13 +172,13 @@ func playSmart(_indx:int, animID):#, _animTree:AnimationTree):
 	elif(animID == "shove"):
 		animPlayer.playAnimRaw(_indx, "shove")
 	elif(animID == "struggle"):
-		animPlayer.playAnimRaw(_indx, "StruggleGeneric-loop")
+		animPlayer.playAnimRaw(_indx, "StruggleGeneric")
 	elif(animID == "struggle_gag"):
-		animPlayer.playAnimRaw(_indx, "StruggleGag-loop")
+		animPlayer.playAnimRaw(_indx, "StruggleGag")
 	elif(animID == "struggle_legs"):
-		animPlayer.playAnimRaw(_indx, "StruggleLegs-loop")
+		animPlayer.playAnimRaw(_indx, "StruggleLegs")
 	elif(animID == "hold_object"):
-		animPlayer.playAnimRaw(_indx, "HoldObject-loop")
+		animPlayer.playAnimRaw(_indx, "HoldObject")
 		if(_args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", _args[1])
 	else:
@@ -281,7 +281,7 @@ func getChainPoint(_pointID):
 		return $Above
 	if(_pointID == "floor"):
 		return $Floor
-	return .getChainPoint(_pointID)
+	return super.getChainPoint(_pointID)
 
 func getVarNpcs():
 	return ["pc", "npc"]
@@ -290,7 +290,7 @@ func getSupportedStatesCombat():
 	return ["stand", "standCombat", "walk", "jog", "kneel", "defeat", "sit", "bite", "block", "dodge", "hurt", "kick", "punch", "allfours", "crawl", "stunbaton", "throw", "holdpistol", "aimpistol", "firepistol", "shiv", "shove", "struggle", "struggle_gag", "struggle_legs"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 #	options["flipNPC"] = {
 #		type = "bool",

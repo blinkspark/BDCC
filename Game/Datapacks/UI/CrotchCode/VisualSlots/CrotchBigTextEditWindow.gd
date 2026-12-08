@@ -1,10 +1,10 @@
-extends WindowDialog
+extends Window
 
 signal onCancel(window)
 signal onSave(window, text)
-onready var text_edit = $MarginContainer/VBoxContainer/TextEdit
-onready var tag_fast_picker = $MarginContainer/VBoxContainer/HBoxContainer2/TagFastPicker
-onready var color_picker_button = $MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/HBoxContainer/ColorPickerButton
+@onready var text_edit = $MarginContainer/VBoxContainer/TextEdit
+@onready var tag_fast_picker = $MarginContainer/VBoxContainer/HBoxContainer2/TagFastPicker
+@onready var color_picker_button = $MarginContainer/VBoxContainer/HBoxContainer2/PanelContainer/HBoxContainer/ColorPickerButton
 
 const tags = [
 	"Add tag..",
@@ -49,13 +49,13 @@ func _on_SaveButton_pressed():
 var spellCheckerWindowScene = preload("res://Util/SpellChecker/SpellCheckerWindow.tscn")
 
 func _on_SpellCheckerButton_pressed():
-	var theWindow = spellCheckerWindowScene.instance()
+	var theWindow = spellCheckerWindowScene.instantiate()
 	add_child(theWindow)
 	
 	theWindow.popup_centered()
 	theWindow.setText(text_edit.text)
-	theWindow.connect("onCancel", self, "onSpellCheckerCancel")
-	theWindow.connect("onTextSubmit", self, "onSpellCheckerSubmit")
+	theWindow.connect("onCancel", Callable(self, "onSpellCheckerCancel"))
+	theWindow.connect("onTextSubmit", Callable(self, "onSpellCheckerSubmit"))
 
 func onSpellCheckerCancel(window):
 	window.queue_free()
@@ -71,21 +71,21 @@ var toline = 0
 func addTagsAroundText(leftTag:String, rightTag:String):
 	if(fromcol < 0):
 		text_edit.insert_text_at_cursor(leftTag)
-		var savedCol = text_edit.cursor_get_column()
+		var savedCol = text_edit.get_caret_column()
 		text_edit.insert_text_at_cursor(rightTag)
-		text_edit.cursor_set_column(savedCol)
+		text_edit.set_caret_column(savedCol)
 		text_edit.grab_focus()
 		return
 	#print(fromline, " ", fromcol, " ", toline, " ", tocol," ",text_edit.selecting_enabled)
 	#text_edit.select(toline, tocol, toline, tocol)
-	text_edit.cursor_set_column(0)
-	text_edit.cursor_set_line(toline)
-	text_edit.cursor_set_column(tocol)
+	text_edit.set_caret_column(0)
+	text_edit.set_caret_line(toline)
+	text_edit.set_caret_column(tocol)
 	text_edit.insert_text_at_cursor(rightTag)
 	
-	text_edit.cursor_set_column(0)
-	text_edit.cursor_set_line(fromline)
-	text_edit.cursor_set_column(fromcol)
+	text_edit.set_caret_column(0)
+	text_edit.set_caret_line(fromline)
+	text_edit.set_caret_column(fromcol)
 	text_edit.insert_text_at_cursor(leftTag)
 	text_edit.grab_focus()
 
@@ -111,28 +111,28 @@ func _on_TextEdit_cursor_changed():
 
 
 func _on_SayButton_pressed():
-	text_edit.cursor_set_column(0)
+	text_edit.set_caret_column(0)
 	text_edit.insert_text_at_cursor("=npcAlias: ")
-	text_edit.cursor_set_column(1)
-	text_edit.select(text_edit.cursor_get_line(), 1, text_edit.cursor_get_line(), 9)
+	text_edit.set_caret_column(1)
+	text_edit.select(text_edit.get_caret_line(), 1, text_edit.get_caret_line(), 9)
 	text_edit.grab_focus()
 
 
 func _on_VarButton_pressed():
 	text_edit.insert_text_at_cursor("{{")
-	var column = text_edit.cursor_get_column()
+	var column = text_edit.get_caret_column()
 	text_edit.insert_text_at_cursor("var}}")
-	text_edit.cursor_set_column(column)
-	text_edit.select(text_edit.cursor_get_line(), column, text_edit.cursor_get_line(), column+3)
+	text_edit.set_caret_column(column)
+	text_edit.select(text_edit.get_caret_line(), column, text_edit.get_caret_line(), column+3)
 	text_edit.grab_focus()
 
 
 func _on_IfVarButton_pressed():
 	text_edit.insert_text_at_cursor("{{\"text 1\" if ")
-	var column = text_edit.cursor_get_column()
+	var column = text_edit.get_caret_column()
 	text_edit.insert_text_at_cursor("var else \"text 2\"}}")
-	text_edit.cursor_set_column(column)
-	text_edit.select(text_edit.cursor_get_line(), column, text_edit.cursor_get_line(), column+3)
+	text_edit.set_caret_column(column)
+	text_edit.select(text_edit.get_caret_line(), column, text_edit.get_caret_line(), column+3)
 	text_edit.grab_focus()
 
 
@@ -143,7 +143,7 @@ func _on_TagFastPicker_item_selected(index):
 		return
 	
 	var theText:String = tags[index]
-	yield(get_tree(), "idle_frame")
+	await get_tree().idle_frame
 	#var column = text_edit.cursor_get_column()
 	text_edit.insert_text_at_cursor(theText)
 	#text_edit.cursor_set_column(column + 1)

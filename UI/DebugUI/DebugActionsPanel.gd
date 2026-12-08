@@ -1,7 +1,7 @@
 extends Control
 
 var debugActionScene = preload("res://UI/DebugUI/DebugActionButton.tscn")
-onready var debugActionArgsWindow = $DebugActionArgumentsWindow
+@onready var debugActionArgsWindow = $DebugActionArgumentsWindow
 
 func updateActions():
 	Util.delete_children($VBoxContainer/VBoxContainer)
@@ -19,9 +19,9 @@ func updateActions():
 		return
 	
 	for action in actions:
-		var debugActionObject = debugActionScene.instance()
+		var debugActionObject = debugActionScene.instantiate()
 		
-		var _ok = debugActionObject.connect("onActionPressed", self, "onDebugAction")
+		var _ok = debugActionObject.connect("onActionPressed", Callable(self, "onDebugAction"))
 		$VBoxContainer/VBoxContainer.add_child(debugActionObject)
 		debugActionObject.id = action["id"]
 		debugActionObject.setText(action["name"])
@@ -31,9 +31,9 @@ func updateActions():
 		debugActionObject.isMain = false
 		
 	for action in GM.main.getDebugActions():
-		var debugActionObject = debugActionScene.instance()
+		var debugActionObject = debugActionScene.instantiate()
 		
-		var _ok = debugActionObject.connect("onActionPressed", self, "onDebugAction")
+		var _ok = debugActionObject.connect("onActionPressed", Callable(self, "onDebugAction"))
 		$VBoxContainer/VBoxContainer2.add_child(debugActionObject)
 		debugActionObject.id = action["id"]
 		debugActionObject.setText(action["name"])

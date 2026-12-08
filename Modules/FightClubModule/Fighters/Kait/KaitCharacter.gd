@@ -5,12 +5,12 @@ func _init():
 	npcHasMenstrualCycle = true
 	
 	pickedSkin="LynxSkin"
-	pickedSkinRColor=Color("ff9ea3b5")
-	pickedSkinGColor=Color("ffcdcad5")
-	pickedSkinBColor=Color("ff494c54")
+	pickedSkinRColor=Color("#9ea3b5ff")
+	pickedSkinGColor=Color("#cdcad5ff")
+	pickedSkinBColor=Color("#494c54ff")
 	npcSkinData={
-	"hair": {"r": Color("ff555555"),"g": Color("ff3c3c3c"),"b": Color("ff3d3d3d"),},
-	"ears": {"b": Color("ffdcdcdc"),},
+	"hair": {"r": Color("#555555ff"),"g": Color("#3c3c3cff"),"b": Color("#3d3d3dff"),},
+	"ears": {"b": Color("#dcdcdcff"),},
 	"tail": {"skin": "LuxeSkin",},
 	}
 	
@@ -166,6 +166,6 @@ func getCombatStance() -> int:
 	return CombatStance.STANCE_COMBAT_RELAXED
 
 func onGivingBirth(_impregnatedEggCells: Array, _newkids: Array):
-	.onGivingBirth(_impregnatedEggCells, _newkids)
+	super.onGivingBirth(_impregnatedEggCells, _newkids)
 	GM.main.increaseModuleFlag("KaitModule", "kaitGaveBirths", 1)
 	GM.main.setFlag("KaitModule.kaitDidCuddle", false)

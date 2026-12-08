@@ -1,12 +1,12 @@
-extends Spatial
+extends Node3D
 class_name Doll3D
 
-onready var doll_skeleton = $"%DollSkeleton"
-onready var bone_attachments = $"%BoneAttachments"
-onready var doll_attachment_zones = $"%DollAttachmentZones"
+@onready var doll_skeleton = $"%DollSkeleton"
+@onready var bone_attachments = $"%BoneAttachments"
+@onready var doll_attachment_zones = $"%DollAttachmentZones"
 
 # Used to fake-hide the doll
-onready var hideNodes:Array = [
+@onready var hideNodes:Array = [
 	doll_skeleton,
 	bone_attachments,
 	doll_attachment_zones,
@@ -41,7 +41,7 @@ var breastsLeaking = false
 var pussyLeaking = false
 var anusLeaking = false
 var cumAmount = 0
-var cumColor = Color.white
+var cumColor = Color.WHITE
 var cummedInside = 0.0
 var isFacingRight:bool = false
 
@@ -59,21 +59,21 @@ var sceneChains = []
 var chainObjects = []
 var rememberedChains = []
 
-export(bool) var addTestBody = false
-export(bool) var isOnlyPenis = false
+@export var addTestBody: bool = false
+@export var isOnlyPenis: bool = false
 
 var dollAttachmentZoneScene = preload("res://Player/Player3D/Parts/DollAttachmentZone.tscn")
 
-onready var nipplesParticles = $BoneAttachments/NipplesBoneAttachment/NipplesParticles
-onready var pussyParticles = $BoneAttachments/VaginaBoneAttachment/PussyParticles
-onready var anusParticles = $BoneAttachments/VaginaBoneAttachment/AnusParticles
-onready var pussy_cum_inside_particles = $BoneAttachments/VaginaBoneAttachment/PussyCumInsideParticles
+@onready var nipplesParticles = $BoneAttachments/NipplesBoneAttachment/NipplesParticles
+@onready var pussyParticles = $BoneAttachments/VaginaBoneAttachment/PussyParticles
+@onready var anusParticles = $BoneAttachments/VaginaBoneAttachment/AnusParticles
+@onready var pussy_cum_inside_particles = $BoneAttachments/VaginaBoneAttachment/PussyCumInsideParticles
 
-onready var breastsJiggleBone = $DollSkeleton/BreastsJiggleBone
-onready var bellyJiggleBone = $DollSkeleton/BellyJiggleBone
-onready var buttJiggleBone = $DollSkeleton/ButtJiggleBone
+@onready var breastsJiggleBone = $DollSkeleton/BreastsJiggleBone
+@onready var bellyJiggleBone = $DollSkeleton/BellyJiggleBone
+@onready var buttJiggleBone = $DollSkeleton/ButtJiggleBone
 
-onready var random_leak_timer = $"%RandomLeakTimer"
+@onready var random_leak_timer = $"%RandomLeakTimer"
 
 
 func getDollSkeleton():
@@ -96,15 +96,15 @@ func _ready():
 		random_leak_timer.start(RNG.randf_range(3, 20))
 	
 	if(GM.main != null && is_instance_valid(GM.main)):
-		var _ok = GM.main.connect("saveLoadingFinished", self, "reconnect")
+		var _ok = GM.main.connect("saveLoadingFinished", Callable(self, "reconnect"))
 	setState("facing", ("right" if isFacingRight else "left"))
 
 func testBody():
-	addPartObject("body", load("res://Player/Player3D/Parts/Body/HumanBody/HumanBody.tscn").instance())
+	addPartObject("body", load("res://Player/Player3D/Parts/Body/HumanBody/HumanBody.tscn").instantiate())
 	#addPartObject("legs", load("res://Player/Player3D/Parts/Legs/HumanLegs/HumanLegs.tscn").instance())
-	addPartObject("legs", load("res://Player/Player3D/Parts/Legs/DigiLegs/DigiLegs.tscn").instance())
+	addPartObject("legs", load("res://Player/Player3D/Parts/Legs/DigiLegs/DigiLegs.tscn").instantiate())
 	#addPartObject("head", load("res://Player/Player3D/Parts/Head/HumanHead/HumanHead.tscn").instance())
-	addPartObject("head", load("res://Player/Player3D/Parts/Head/FelineHead/FelineHead.tscn").instance())
+	addPartObject("head", load("res://Player/Player3D/Parts/Head/FelineHead/FelineHead.tscn").instantiate())
 	#addPartObject("head", load("res://Player/Player3D/Parts/Head/CanineHead/CanineHead.tscn").instance())
 	#addPartObject("head", load("res://Player/Player3D/Parts/Head/FoxHead/FoxHead.tscn").instance())
 	#addPartObject("head", load("res://Player/Player3D/Parts/Head/WolfHead/WolfHead.tscn").instance())
@@ -114,16 +114,16 @@ func testBody():
 	#addPartObject("breasts", load("res://Player/Player3D/Parts/Breasts/BreastsMedium/BreastsMedium.tscn").instance())
 	#addPartObject("breasts", load("res://Player/Player3D/Parts/Breasts/BreastsCurvy/BreastsCurvy.tscn").instance())
 	#addPartObject("breasts", load("res://Player/Player3D/Parts/Breasts/BreastsBig/BreastsBig.tscn").instance())
-	addPartObject("hands", load("res://Player/Player3D/Parts/Arms/HumanArms/HumanArms.tscn").instance())
+	addPartObject("hands", load("res://Player/Player3D/Parts/Arms/HumanArms/HumanArms.tscn").instantiate())
 	#addPartObject("ears", load("res://Player/Player3D/Parts/Ears/HumanEars/HumanEars.tscn").instance())
 	#addPartObject("ears", load("res://Player/Player3D/Parts/Ears/DragonEars/DragonEars.tscn").instance())
 	#addPartObject("ears", load("res://Player/Player3D/Parts/Ears/CanineEars/CanineEars.tscn").instance())
 	#addPartObject("ears", load("res://Player/Player3D/Parts/Ears/CatEars/CatEars.tscn").instance())
 	#addPartObject("ears", load("res://Player/Player3D/Parts/Ears/LynxEars/LynxEars.tscn").instance())
 	#addPartObject("ears", load("res://Player/Player3D/Parts/Ears/LynxEars2/LynxEars2.tscn").instance())
-	addPartObject("ears", load("res://Player/Player3D/Parts/Ears/WolfEars/WolfEars.tscn").instance())
+	addPartObject("ears", load("res://Player/Player3D/Parts/Ears/WolfEars/WolfEars.tscn").instantiate())
 	#addPartObject("ears", load("res://Player/Player3D/Parts/Ears/DragonEars2/DragonEars2.tscn").instance())
-	addPartObject("tail", load("res://Player/Player3D/Parts/Tail/DragonTail/DragonTail.tscn").instance())
+	addPartObject("tail", load("res://Player/Player3D/Parts/Tail/DragonTail/DragonTail.tscn").instantiate())
 	#addPartObject("tail", load("res://Player/Player3D/Parts/Tail/FelineTail/FelineTail.tscn").instance())
 	#addPartObject("tail", load("res://Player/Player3D/Parts/Tail/CanineTail/CanineTail.tscn").instance())
 	#addPartObject("tail", load("res://Player/Player3D/Parts/Tail/ShortTail/ShortTail.tscn").instance())
@@ -131,9 +131,9 @@ func testBody():
 	#addPartObject("penis", load("res://Player/Player3D/Parts/Penis/DragonPenis/DragonPenis.tscn").instance())
 	#addPartObject("penis", load("res://Player/Player3D/Parts/Penis/HumanPenis/HumanPenis.tscn").instance())
 	#addPartObject("penis", load("res://Player/Player3D/Parts/Penis/CaninePenis/CaninePenis.tscn").instance())
-	addPartObject("penis", load("res://Player/Player3D/Parts/Penis/EquinePenis/EquinePenis.tscn").instance())
+	addPartObject("penis", load("res://Player/Player3D/Parts/Penis/EquinePenis/EquinePenis.tscn").instantiate())
 	#addPartObject("hair", load("res://Player/Player3D/Parts/Hair/FerriHair/FerriHair.tscn").instance())
-	addPartObject("hair", load("res://Player/Player3D/Parts/Hair/PonytailHair/PonytailHair.tscn").instance())
+	addPartObject("hair", load("res://Player/Player3D/Parts/Hair/PonytailHair/PonytailHair.tscn").instantiate())
 	#addPartObject("hair", load("res://Player/Player3D/Parts/Hair/CombedBackHair/CombedBackHair.tscn").instance())
 	#addPartObject("hair", load("res://Player/Player3D/Parts/Hair/LongHair/LongHair.tscn").instance())
 	#addPartObject("hair", load("res://Player/Player3D/Parts/Hair/MessyHair/MessyHair.tscn").instance())
@@ -141,7 +141,7 @@ func testBody():
 	#addPartObject("hair", load("res://Player/Player3D/Parts/Hair/ShortHair/ShortHair.tscn").instance())
 	#addPartObject("hair", load("res://Player/Player3D/Parts/Hair/SimpleHair/SimpleHair.tscn").instance())
 	#addPartObject("head", load("res://Player/Player3D/Parts/Head/DragonHead/DragonHead.tscn").instance())
-	addPartObject("horns", load("res://Player/Player3D/Parts/Horns/DragonHorns/DragonHorns.tscn").instance())
+	addPartObject("horns", load("res://Player/Player3D/Parts/Horns/DragonHorns/DragonHorns.tscn").instantiate())
 	#addPartObject("horns", load("res://Player/Player3D/Parts/Horns/DragonHorns2/DragonHorns2.tscn").instance())
 	
 	setState("gag", "gagged")
@@ -218,7 +218,7 @@ func addPartUnlessSame(slot, partPath):
 		partPath = partPath[0]
 	
 	if(parts.has(slot)):
-		var oldpart: Spatial = parts[slot]
+		var oldpart: Node3D = parts[slot]
 		if(oldpart.filename == partPath):
 			if(callbackObj != null):
 				if(callbackObj.has_method("onDollUpdate")):
@@ -229,7 +229,7 @@ func addPartUnlessSame(slot, partPath):
 	addPart(slot, partPath, callbackObj)
 		
 
-func addPartObject(slot, part: Spatial, callbackObj = null):
+func addPartObject(slot, part: Node3D, callbackObj = null):
 	if(parts.has(slot)):
 		parts[slot].onRemoved()
 		parts[slot].queue_free()
@@ -242,7 +242,7 @@ func addPartObject(slot, part: Spatial, callbackObj = null):
 	part.initPart(self)
 	
 	for attachmentProxy in part.getAttachProxies():
-		var dollAttachmentZone = dollAttachmentZoneScene.instance()
+		var dollAttachmentZone = dollAttachmentZoneScene.instantiate()
 		
 		$DollAttachmentZones.add_child(dollAttachmentZone)
 		dollAttachmentZone.setProxy(attachmentProxy)
@@ -301,8 +301,8 @@ func disconnectFromOld():
 		var ch = getCharFromID(savedCharacterID)
 		if(ch == null || !is_instance_valid(ch)):
 			return
-		if(ch.is_connected("bodypart_changed", self, "onCharacterBodypartChanged")):
-			ch.disconnect("bodypart_changed", self, "onCharacterBodypartChanged")
+		if(ch.is_connected("bodypart_changed", Callable(self, "onCharacterBodypartChanged"))):
+			ch.disconnect("bodypart_changed", Callable(self, "onCharacterBodypartChanged"))
 
 func getCharFromID(charID):
 	if(!(charID is String)):
@@ -323,7 +323,7 @@ func loadCharacter(charID):
 		disconnectFromOld()
 		savedCharacterID = charID
 		ch.updateDoll(self)
-		var _ok = ch.connect("bodypart_changed", self, "onCharacterBodypartChanged")
+		var _ok = ch.connect("bodypart_changed", Callable(self, "onCharacterBodypartChanged"))
 		
 func prepareCharacter(charID):
 	stopCumInside()
@@ -338,7 +338,7 @@ func prepareCharacter(charID):
 
 func checkDirection():
 	var theParent = get_parent()
-	if(!(theParent is Spatial)):
+	if(!(theParent is Node3D)):
 		return
 	var newIsFacingRight:bool = (get_scale().x*(get_parent().get_scale().x if get_parent() else 1.0) < 0)
 	
@@ -367,53 +367,53 @@ func isForcedExposed(slot):
 	return exposedBodyparts.has(slot)
 
 func setBoneScaleVector(boneName: String, boneScale: Vector3):
-	var skeleton:Skeleton = getDollSkeleton().getSkeleton()
+	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
 	var boneId = skeleton.find_bone(boneName)
 	if(boneId < 0):
 		return
-	var newTransform:Transform = Transform.IDENTITY
+	var newTransform:Transform3D = Transform3D.IDENTITY
 	newTransform = newTransform.scaled(boneScale)
 	
 	skeleton.set_bone_custom_pose(boneId, newTransform)
 
 func setBoneScale(boneName: String, boneScale: float):
-	var skeleton:Skeleton = getDollSkeleton().getSkeleton()
+	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
 	var boneId = skeleton.find_bone(boneName)
 	if(boneId < 0):
 		return
-	var newTransform:Transform = Transform.IDENTITY
+	var newTransform:Transform3D = Transform3D.IDENTITY
 	newTransform = newTransform.scaled(Vector3(boneScale,boneScale,boneScale))
 	
 	skeleton.set_bone_custom_pose(boneId, newTransform)
 
 func setBoneScaleAndOffset(boneName: String, boneScale: float, offset: Vector3, scaleOnZ:bool = false):
-	var skeleton:Skeleton = getDollSkeleton().getSkeleton()
+	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
 	var boneId = skeleton.find_bone(boneName)
 	if(boneId < 0):
 		return
-	var newTransform:Transform = Transform.IDENTITY
+	var newTransform:Transform3D = Transform3D.IDENTITY
 	newTransform = newTransform.scaled(Vector3(boneScale,boneScale,boneScale if scaleOnZ else 1.0))
 	newTransform = newTransform.translated(offset)
 	
 	skeleton.set_bone_custom_pose(boneId, newTransform)
 
 func setBoneScale3AndOffset(boneName: String, boneScale: Vector3, offset: Vector3):
-	var skeleton:Skeleton = getDollSkeleton().getSkeleton()
+	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
 	var boneId = skeleton.find_bone(boneName)
 	if(boneId < 0):
 		return
-	var newTransform:Transform = Transform.IDENTITY
+	var newTransform:Transform3D = Transform3D.IDENTITY
 	newTransform = newTransform.scaled(boneScale)
 	newTransform = newTransform.translated(offset)
 	
 	skeleton.set_bone_custom_pose(boneId, newTransform)
 
 func setBoneOffset(boneName: String, offset: Vector3):
-	var skeleton:Skeleton = getDollSkeleton().getSkeleton()
+	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
 	var boneId = skeleton.find_bone(boneName)
 	if(boneId < 0):
 		return
-	var newTransform:Transform = Transform.IDENTITY
+	var newTransform:Transform3D = Transform3D.IDENTITY
 	newTransform = newTransform.translated(offset)
 	
 	skeleton.set_bone_custom_pose(boneId, newTransform)
@@ -640,7 +640,7 @@ func setPussyLeaking(newPussyLeaking):
 func setAnusLeaking(newAnusLeaking):
 	anusLeaking = newAnusLeaking
 
-func setupCumParticles(particlesNode:CPUParticles, intensity:float, howoften:float = 3.0, velocityMod:float = 1.0, velocityRandom:float = 1.0):
+func setupCumParticles(particlesNode:CPUParticles3D, intensity:float, howoften:float = 3.0, velocityMod:float = 1.0, velocityRandom:float = 1.0):
 	howoften *= 2.0
 	var newAmount = Util.maxi(5, int(intensity * 10.0))
 	if(newAmount != particlesNode.amount):
@@ -654,9 +654,9 @@ func setupCumParticles(particlesNode:CPUParticles, intensity:float, howoften:flo
 	particlesNode.preprocess = howoften - RNG.randf_range(0.0, 1.0)
 	particlesNode.speed_scale = 2.0
 
-onready var penis_cum_particles = $BoneAttachments/PenisTipAttachment/PenisCumParticles
-onready var chastity_cum_particles = $BoneAttachments/PenisBoneAttachment/ChastityCumParticles
-onready var penis_cum_particles_2 = $BoneAttachments/PenisTipAttachment/PenisCumParticles2
+@onready var penis_cum_particles = $BoneAttachments/PenisTipAttachment/PenisCumParticles
+@onready var chastity_cum_particles = $BoneAttachments/PenisBoneAttachment/ChastityCumParticles
+@onready var penis_cum_particles_2 = $BoneAttachments/PenisTipAttachment/PenisCumParticles2
 
 func startCumPenis(intensity:float, howoften:float = 3.0, isChastity=false):
 	if(!OPTIONS.isVisibleCumShotsEnabled()):
@@ -678,7 +678,7 @@ func stopCumPenis():
 	penis_cum_particles.emitting = false
 	penis_cum_particles_2.emitting = false
 
-func setupCumParticlesInside(particlesNode:CPUParticles, intensity:float, howoften:float = 3.0, velocityMod:float = 1.0, velocityRandom:float = 0.5):
+func setupCumParticlesInside(particlesNode:CPUParticles3D, intensity:float, howoften:float = 3.0, velocityMod:float = 1.0, velocityRandom:float = 0.5):
 	howoften *= 1.0
 	var newAmount = Util.maxi(5, int(intensity * 10.0))
 	if(newAmount != particlesNode.amount):
@@ -863,21 +863,21 @@ var cableShortChainScene = preload("res://Player/Player3D/Chains/CableChainShort
 				
 func createChainScene(chainType:String):
 	if(chainType == "normal"):
-		return normalChainScene.instance()
+		return normalChainScene.instantiate()
 	if(chainType == "short"):
-		return shortChainScene.instance()
+		return shortChainScene.instantiate()
 	if(chainType == "hose"):
-		return hoseChainScene.instance()
+		return hoseChainScene.instantiate()
 	if(chainType == "hoseshort"):
-		return hoseShortChainScene.instance()
+		return hoseShortChainScene.instantiate()
 	if(chainType == "cable"):
-		return cableChainScene.instance()
+		return cableChainScene.instantiate()
 	if(chainType == "cableshort"):
-		return cableShortChainScene.instance()
+		return cableShortChainScene.instantiate()
 	if(chainType.ends_with(".tscn")):
 		return GlobalRegistry.instanceCached(chainType)
 	
-	return normalChainScene.instance()
+	return normalChainScene.instantiate()
 
 func updateChains():
 	for chainObject in chainObjects:
@@ -940,20 +940,20 @@ func updateChains():
 				chainObjects.append(newChain)
 
 func calculateDifferences():
-	var skeleton:Skeleton = getDollSkeleton().getSkeleton()
+	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
 	
 	var result = {}
-	var ini = Transform.IDENTITY
+	var ini = Transform3D.IDENTITY
 	
 	for boneID in range(skeleton.get_bone_count()):
 		var boneName = skeleton.get_bone_name(boneID)
 		
-		var pose:Transform = skeleton.get_bone_pose(boneID)
+		var pose:Transform3D = skeleton.get_bone_pose(boneID)
 		if(pose != ini):
 			var stuff = {}
 			if(pose.origin != ini.origin && pose.origin.length()>0.001):
 				stuff["p"] = [Util.roundF(pose.origin.x, 2), Util.roundF(pose.origin.y, 2), Util.roundF(pose.origin.z, 2)]
-			if(pose.basis.get_rotation_quat() != ini.basis.get_rotation_quat()):
+			if(pose.basis.get_rotation_quaternion() != ini.basis.get_rotation_quaternion()):
 				var euler = pose.basis.get_euler()
 				stuff["a"] = [Util.roundF(euler.x, 2), Util.roundF(euler.y, 2), Util.roundF(euler.z, 2)]
 			#print(pose)
@@ -962,9 +962,9 @@ func calculateDifferences():
 	return result
 
 func applyData(data):
-	var skeleton:Skeleton = getDollSkeleton().getSkeleton()
+	var skeleton:Skeleton3D = getDollSkeleton().getSkeleton()
 	
-	var ini:Transform = Transform.IDENTITY
+	var ini:Transform3D = Transform3D.IDENTITY
 	
 	for boneIndex in range(skeleton.get_bone_count()):
 		var theboneID = skeleton.get_bone_name(boneIndex)
@@ -981,7 +981,7 @@ func applyData(data):
 			else:
 				p = Vector3(0.0,0.0,0.0)
 			var b:Basis = Basis(Vector3(a[0], a[1], a[2]))
-			var t:Transform = Transform(b, Vector3(p[0], p[1], p[2]))
+			var t:Transform3D = Transform3D(b, Vector3(p[0], p[1], p[2]))
 			skeleton.set_bone_pose(boneIndex, t)
 		else:
 			skeleton.set_bone_pose(boneIndex, ini)

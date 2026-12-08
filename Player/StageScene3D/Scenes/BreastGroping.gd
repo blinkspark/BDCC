@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.BreastGroping
@@ -66,14 +66,14 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("BreastGropingTease_1-loop")
-		state_machine2.travel("BreastGropingTease_2-loop")
+		state_machine.travel("BreastGropingTease_1")
+		state_machine2.travel("BreastGropingTease_2")
 	if(animID == "grope"):
 		state_machine.travel("Groping")
 		state_machine2.travel("Groping")
 	if(animID == "stroke"):
-		state_machine.travel("BreastGropingStroke_1-loop")
-		state_machine2.travel("BreastGropingStroke_2-loop")
+		state_machine.travel("BreastGropingStroke_1")
+		state_machine2.travel("BreastGropingStroke_2")
 
 
 func canTransitionTo(_actionID, _args = []):
@@ -95,7 +95,7 @@ func getVarNpcs():
 	return ["pc", "npc"]
 
 func getVarOptions():
-	var options = .getVarOptions()
+	var options = super.getVarOptions()
 	
 	options["milkTank"] = {
 		type = "bool",

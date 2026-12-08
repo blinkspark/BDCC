@@ -2,28 +2,28 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/GeneratorOral.gd" type="Script" id=4]
-[ext_resource path="res://Player/Props/generator.png" type="Texture" id=5]
+[ext_resource path="res://Player/Props/generator.png" type="Texture2D" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=474]
-animation = "GeneratorLickFast_1-loop"
+animation = "GeneratorLickFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=475]
-animation = "GeneratorLickStroke_1-loop"
+animation = "GeneratorLickStroke_1"
 
 [sub_resource type="AnimationNodeAnimation" id=476]
-animation = "GeneratorLickTease_1-loop"
+animation = "GeneratorLickTease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=477]
-animation = "GeneratorLick_1-loop"
+animation = "GeneratorLick_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=478]
 xfade_time = 0.5
@@ -52,8 +52,8 @@ states/GeneratorLickTease_1-loop/node = SubResource( 476 )
 states/GeneratorLickTease_1-loop/position = Vector2( 456, 86 )
 states/GeneratorLick_1-loop/node = SubResource( 477 )
 states/GeneratorLick_1-loop/position = Vector2( 456, 270 )
-transitions = [ "GeneratorLickTease_1-loop", "GeneratorLickStroke_1-loop", SubResource( 478 ), "GeneratorLickStroke_1-loop", "GeneratorLickTease_1-loop", SubResource( 479 ), "GeneratorLickStroke_1-loop", "GeneratorLick_1-loop", SubResource( 480 ), "GeneratorLick_1-loop", "GeneratorLickStroke_1-loop", SubResource( 481 ), "GeneratorLick_1-loop", "GeneratorLickFast_1-loop", SubResource( 482 ), "GeneratorLickFast_1-loop", "GeneratorLick_1-loop", SubResource( 483 ) ]
-start_node = "GeneratorLickTease_1-loop"
+transitions = [ "GeneratorLickTease_1", "GeneratorLickStroke_1", SubResource( 478 ), "GeneratorLickStroke_1", "GeneratorLickTease_1", SubResource( 479 ), "GeneratorLickStroke_1", "GeneratorLick_1", SubResource( 480 ), "GeneratorLick_1", "GeneratorLickStroke_1", SubResource( 481 ), "GeneratorLick_1", "GeneratorLickFast_1", SubResource( 482 ), "GeneratorLickFast_1", "GeneratorLick_1", SubResource( 483 ) ]
+start_node = "GeneratorLickTease_1"
 graph_offset = Vector2( 21, -4 )
 
 [sub_resource type="AnimationNodeBlendTree" id=485]
@@ -70,16 +70,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=486]
-animation = "GeneratorLickFast_2-loop"
+animation = "GeneratorLickFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=487]
-animation = "GeneratorLickStroke_2-loop"
+animation = "GeneratorLickStroke_2"
 
 [sub_resource type="AnimationNodeAnimation" id=488]
-animation = "GeneratorLickTease_2-loop"
+animation = "GeneratorLickTease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=489]
-animation = "GeneratorLick_2-loop"
+animation = "GeneratorLick_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=490]
 xfade_time = 0.5
@@ -108,8 +108,8 @@ states/GeneratorLickTease_2-loop/node = SubResource( 488 )
 states/GeneratorLickTease_2-loop/position = Vector2( 477, 96 )
 states/GeneratorLick_2-loop/node = SubResource( 489 )
 states/GeneratorLick_2-loop/position = Vector2( 477, 278 )
-transitions = [ "GeneratorLickTease_2-loop", "GeneratorLickStroke_2-loop", SubResource( 490 ), "GeneratorLickStroke_2-loop", "GeneratorLickTease_2-loop", SubResource( 491 ), "GeneratorLickStroke_2-loop", "GeneratorLick_2-loop", SubResource( 492 ), "GeneratorLick_2-loop", "GeneratorLickStroke_2-loop", SubResource( 493 ), "GeneratorLick_2-loop", "GeneratorLickFast_2-loop", SubResource( 494 ), "GeneratorLickFast_2-loop", "GeneratorLick_2-loop", SubResource( 495 ) ]
-start_node = "GeneratorLickTease_2-loop"
+transitions = [ "GeneratorLickTease_2", "GeneratorLickStroke_2", SubResource( 490 ), "GeneratorLickStroke_2", "GeneratorLickTease_2", SubResource( 491 ), "GeneratorLickStroke_2", "GeneratorLick_2", SubResource( 492 ), "GeneratorLick_2", "GeneratorLickStroke_2", SubResource( 493 ), "GeneratorLick_2", "GeneratorLickFast_2", SubResource( 494 ), "GeneratorLickFast_2", "GeneratorLick_2", SubResource( 495 ) ]
+start_node = "GeneratorLickTease_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=497]
 graph_offset = Vector2( -322.532, 74.6842 )
@@ -128,16 +128,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.961196, -1.77462 )
+transform = Transform3D( 2, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.961196, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575944, -0.764555, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575944, -0.764555, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575944, -0.764555, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.575944, -0.764555, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 485 )
@@ -152,7 +152,7 @@ parameters/CuffsBlend/blend_amount = 0
 parameters/StateMachine/playback = SubResource( 473 )
 
 [node name="Sprite3D3" type="Sprite3D" parent="." index="5"]
-transform = Transform( 1.229, 0, 0, 0, 1.229, 0, 0, 0, 1, 3.14044, 0.785931, -0.325382 )
+transform = Transform3D( 1.229, 0, 0, 0, 1.229, 0, 0, 0, 1, 3.14044, 0.785931, -0.325382 )
 texture = ExtResource( 5 )
 
 [editable path="Doll3D"]

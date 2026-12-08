@@ -30,7 +30,7 @@ func _getName():
 	var theName:String = "Tentacles"
 	if(GM.main != null):
 		var newName:String = GM.main.getFlag("ElizaModule.tent_name", "")
-		if(!newName.empty()):
+		if(!newName.is_empty()):
 			theName = newName
 	return theName
 
@@ -76,7 +76,7 @@ func getCustomAttribute(id):
 	if(id == BuffAttribute.OverstimulationThresholdAll):
 		return 100.0
 	
-	return .getCustomAttribute(id)
+	return super.getCustomAttribute(id)
 
 func prepareForSex():
 	var theMood:String = GM.main.getFlag("ElizaModule.tent_mood", "") # "" mean kind lusty
@@ -134,5 +134,5 @@ func tentaclesProcessTalk(_text:String) -> String:
 	return _text
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	prepareForSex()

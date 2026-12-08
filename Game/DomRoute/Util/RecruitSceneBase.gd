@@ -19,7 +19,7 @@ func _initScene(_args = []):
 	perfect = RC.perfect
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["RC"] = RC.saveData()
 	data["recStrapons"] = recStrapons
@@ -28,7 +28,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	RC = RecruitContext.new()
 	RC.loadData(SAVE.loadVar(data, "RC", {}))

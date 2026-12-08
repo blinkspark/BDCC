@@ -19,7 +19,7 @@ func _run():
 		var pcRank = FightClubModule.getPCRank()
 		
 		var theUniqieLine:String = getFlag("KaitModule.avyApproach", "")
-		if (!theUniqieLine.empty()):
+		if (!theUniqieLine.is_empty()):
 			saynn("[say=avy]"+str(theUniqieLine)+"[/say]")
 
 			setFlag("KaitModule.avyApproach", "")
@@ -226,14 +226,14 @@ func _react(_action: String, _args):
 
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 	
 	data["savedFighterID"] = savedFighterID
 	
 	return data
 	
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 	
 	savedFighterID = SAVE.loadVar(data, "savedFighterID", "")
 

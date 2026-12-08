@@ -32,10 +32,10 @@ static func getColor(type) -> Color:
 	if(type == Physical):
 		return Color("#FF9A8E")
 	if(type == Lust):
-		return Color.violet
+		return Color.VIOLET
 	if(type == Stamina):
 		return Color.cornflower
-	return Color.floralwhite
+	return Color.FLORAL_WHITE
 
 static func getColorString(type) -> String:
 	return "#"+getColor(type).to_html(false)

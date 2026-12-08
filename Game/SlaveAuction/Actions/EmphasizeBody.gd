@@ -96,7 +96,7 @@ func getPositiveReaction(_char:BaseCharacter, _slaveTraits:Dictionary) -> String
 			'A true beauty.',
 		])
 	
-	return .getPositiveReaction(_char, _slaveTraits)
+	return super.getPositiveReaction(_char, _slaveTraits)
 	
 func getPassiveDesireGain() -> float:
 	return -1.0

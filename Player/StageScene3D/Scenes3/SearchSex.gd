@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SearchSex
@@ -68,17 +68,17 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("SearchSexTease_1-loop")
-		state_machine2.travel("SearchSexTease_2-loop")
+		state_machine.travel("SearchSexTease_1")
+		state_machine2.travel("SearchSexTease_2")
 	if(animID == "inside"):
-		state_machine.travel("SearchSexInside_1-loop")
-		state_machine2.travel("SearchSexInside_2-loop")
+		state_machine.travel("SearchSexInside_1")
+		state_machine2.travel("SearchSexInside_2")
 	if(animID == "sex"):
-		state_machine.travel("SearchSex_1-loop")
-		state_machine2.travel("SearchSex_2-loop")
+		state_machine.travel("SearchSex_1")
+		state_machine2.travel("SearchSex_2")
 	if(animID == "fast"):
-		state_machine.travel("SearchSexFast_1-loop")
-		state_machine2.travel("SearchSexFast_2-loop")
+		state_machine.travel("SearchSexFast_1")
+		state_machine2.travel("SearchSexFast_2")
 	
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

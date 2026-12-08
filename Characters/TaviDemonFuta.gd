@@ -4,13 +4,13 @@ func _init():
 	id = "taviDemonFuta"
 	
 	pickedSkin="TaviSkin"
-	pickedSkinRColor=Color("ff57197c")
-	pickedSkinGColor=Color("fffedaff")
-	pickedSkinBColor=Color("ff00ff1c")
+	pickedSkinRColor=Color("#57197cff")
+	pickedSkinGColor=Color("#fedaffff")
+	pickedSkinBColor=Color("#00ff1cff")
 	npcSkinData={
-	"hair": {"r": Color("ff7f1b9b"),"g": Color("ff00ff0f"),"b": Color("ff631c89"),},
-	"horns": {"r": Color("ff23142a"),"g": Color("ff0c2d16"),},
-	"penis": {"g": Color("ff44f45d"),"b": Color("ff0c6214"),},
+	"hair": {"r": Color("#7f1b9bff"),"g": Color("#00ff0fff"),"b": Color("#631c89ff"),},
+	"horns": {"r": Color("#23142aff"),"g": Color("#0c2d16ff"),},
+	"penis": {"g": Color("#44f45dff"),"b": Color("#0c6214ff"),},
 	}
 	
 func _getName():

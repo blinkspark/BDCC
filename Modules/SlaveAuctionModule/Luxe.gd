@@ -4,12 +4,12 @@ func _init():
 	id = "luxe"
 	
 	pickedSkin="LuxeSkin"
-	pickedSkinRColor=Color("ff171717")
-	pickedSkinGColor=Color("ff353535")
-	pickedSkinBColor=Color("fff8c610")
+	pickedSkinRColor=Color("#171717ff")
+	pickedSkinGColor=Color("#353535ff")
+	pickedSkinBColor=Color("#f8c610ff")
 	npcSkinData={
-	"hair": {"r": Color("ff171717"),"g": Color("ff353535"),"b": Color("fff8c610"),},
-	"penis": {"skin": "Weiny","g": Color("ff1e1900"),"b": Color("ffffb800"),},
+	"hair": {"r": Color("#171717ff"),"g": Color("#353535ff"),"b": Color("#f8c610ff"),},
+	"penis": {"skin": "Weiny","g": Color("#1e1900ff"),"b": Color("#ffb800ff"),},
 	}
 	
 	npcLevel = 75
@@ -114,7 +114,7 @@ func getDefaultEquipment():
 	return ["OfficialClothesRed", "plainBriefs"]
 
 func beforeFightStarted():
-	.beforeFightStarted()
+	super.beforeFightStarted()
 	
 	addEffect("LuxeRage")
 

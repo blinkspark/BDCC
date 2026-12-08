@@ -1,8 +1,8 @@
-extends WindowDialog
+extends Window
 
 signal onCancelPressed(window)
 signal onAnimSelected(window, animID, animData)
-onready var anim_picker_widget = $AnimPickerWidget
+@onready var anim_picker_widget = $AnimPickerWidget
 
 func getPicker():
 	return anim_picker_widget

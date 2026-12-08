@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.GeneratorOral
@@ -65,17 +65,17 @@ func playAnimation(animID, _args = {}):
 	var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 
 	if(animID == "tease"):
-		state_machine.travel("GeneratorLickTease_1-loop")
-		state_machine2.travel("GeneratorLickTease_2-loop")
+		state_machine.travel("GeneratorLickTease_1")
+		state_machine2.travel("GeneratorLickTease_2")
 	if(animID == "stroke"):
-		state_machine.travel("GeneratorLickStroke_1-loop")
-		state_machine2.travel("GeneratorLickStroke_2-loop")
+		state_machine.travel("GeneratorLickStroke_1")
+		state_machine2.travel("GeneratorLickStroke_2")
 	if(animID == "lick"):
-		state_machine.travel("GeneratorLick_1-loop")
-		state_machine2.travel("GeneratorLick_2-loop")
+		state_machine.travel("GeneratorLick_1")
+		state_machine2.travel("GeneratorLick_2")
 	if(animID == "fast"):
-		state_machine.travel("GeneratorLickFast_1-loop")
-		state_machine2.travel("GeneratorLickFast_2-loop")
+		state_machine.travel("GeneratorLickFast_1")
+		state_machine2.travel("GeneratorLickFast_2")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

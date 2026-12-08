@@ -13,7 +13,7 @@ func _run():
 		
 		saynn("[say=vion]Now where did I put that...[/say]")
 
-		saynn("{vion.name} looks around, searches under his pillow of his bed, then behind one of the sofa's cushions, before finally bending down and rooting under the sofa. He victoriously emerges with a small flashlight in his grasp. You recognize it as the type that comes with some of the mining gear.")
+		saynn("{vion.name} looks around, searches under his pillow of his bed, then behind one of the sofa's cushions, before finally bending down and rooting under the sofa. He victoriously emerges with a small flashlight in his grasp. You _recognize it as the type that comes with some of the mining gear.")
 
 		saynn("[say=vion]Sit down on the sofa, if you'd please.[/say]")
 		

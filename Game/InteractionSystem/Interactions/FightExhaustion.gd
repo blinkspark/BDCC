@@ -47,7 +47,7 @@ func getAnimData() -> Array:
 func getPreviewLineForRole(_role:String) -> String:
 	if(_role == role_main):
 		return "{main.name} is recovering.."
-	return .getPreviewLineForRole(_role)
+	return super.getPreviewLineForRole(_role)
 
 func getActivityIconForRole(_role:String):
 	return RoomStuff.PawnActivity.Down

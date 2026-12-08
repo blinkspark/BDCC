@@ -1,8 +1,8 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
+@onready var animationTree = $AnimationTree
 #onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var doll = $Doll3D
 #onready var dildo = $CanineDildo
 
 func _init():
@@ -78,9 +78,9 @@ func playAnimation(animID, _args = {}):
 	doll.setTemporaryState("ropeharness", "hanged")
 
 	if(animID == "idle"):
-		state_machine.travel("RopesIdle-loop")
+		state_machine.travel("RopesIdle")
 	if(animID == "struggle"):
-		state_machine.travel("RopesStruggle-loop")
+		state_machine.travel("RopesStruggle")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

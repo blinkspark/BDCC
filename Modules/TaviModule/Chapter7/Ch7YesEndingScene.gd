@@ -260,7 +260,7 @@ func _run():
 
 			saynn("[say=tavi]Hey. It's.. someone. Lots of time has passed, hasn't it? I don't know if you're looking for me. But in case you do.. I suggest you don't. Why? Well, I'm not the same me that I used to be. Old me is gone. And now I'm surrounded by some powerful people.. Just asking for me might get you in big trouble.[/say]")
 
-			saynn("[say=tavi]Sorry I had to make it somewhat cryptic. But I know you will recognize me.. It's funny, isn't it.. how the world works. Sometimes you become what you seek to destroy.. But I'm happy. I truly am. And that is all that matters I think. Hope you found happiness too. I gotta go now.[/say]")
+			saynn("[say=tavi]Sorry I had to make it somewhat cryptic. But I know you will _recognize me.. It's funny, isn't it.. how the world works. Sometimes you become what you seek to destroy.. But I'm happy. I truly am. And that is all that matters I think. Hope you found happiness too. I gotta go now.[/say]")
 
 			saynn("Jaxon sighs.. and deletes it.")
 
@@ -392,7 +392,7 @@ func _react(_action: String, _args):
 	setState(_action)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["isCorrupt"] = isCorrupt
 	data["isPure"] = isPure
@@ -403,7 +403,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	isCorrupt = SAVE.loadVar(data, "isCorrupt", false)
 	isPure = SAVE.loadVar(data, "isPure", false)

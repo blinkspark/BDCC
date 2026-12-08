@@ -13,7 +13,7 @@ static func getTallyMarksString(amount: int) -> String:
 		for _i in range(amount):
 			s += "|"
 		result.append(s)
-	return Util.join(result, " ")
+	return result, " ".join(Util)
 
 static func getWritingInfo(writingID):
 	if(!BodyWritingsDB.database.has(writingID)):

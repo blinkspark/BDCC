@@ -1,26 +1,26 @@
 extends "res://Player/Player3D/Parts/Part3D.gd"
 
-onready var bodywidepng = $"%bodywidepng"
-onready var bodywidepng_2 = $"%bodywidepng2"
-onready var armpng = $"%armpng"
-onready var armpng_001 = $"%armpng001"
-onready var legup_deformable = $"%legupDeformable"
-onready var legup_deformable_001 = $"%legupDeformable001"
-onready var breasts_scalable_001 = $"%breastsScalable001"
+@onready var bodywidepng = $"%bodywidepng"
+@onready var bodywidepng_2 = $"%bodywidepng2"
+@onready var armpng = $"%armpng"
+@onready var armpng_001 = $"%armpng001"
+@onready var legup_deformable = $"%legupDeformable"
+@onready var legup_deformable_001 = $"%legupDeformable001"
+@onready var breasts_scalable_001 = $"%breastsScalable001"
 
 func setUniformColor(_col:Color):
 	for theMesh in [bodywidepng, bodywidepng_2, armpng, armpng_001, legup_deformable, legup_deformable_001, breasts_scalable_001]:
 		var theMat:ShaderMaterial = getShaderMatUnique(theMesh)
 		if(!theMat):
 			continue
-		theMat.set_shader_param("color_r", _col)
+		theMat.set_shader_parameter("color_r", _col)
 
-func setDamageFloat(_obj:MeshInstance, _fl:float):
+func setDamageFloat(_obj:MeshInstance3D, _fl:float):
 	var theMat := getShaderMatUnique(_obj)
 	if(!theMat):
 		return
 	if(theMat is ShaderMaterial):
-		theMat.set_shader_param("damage", _fl)
+		theMat.set_shader_parameter("damage", _fl)
 
 func updateFromItem(_item):
 	if(!(_item.itemState is ShirtAndShortsState)):
@@ -42,10 +42,10 @@ func updateFromItem(_item):
 	#legup_deformable_001.visible = true#bodywidepng_2.visible
 	var theMat1:ShaderMaterial = getShaderMatUnique(legup_deformable)
 	if(theMat1):
-		theMat1.set_shader_param("uv1_offset", Vector2(0.0, -0.15 if _state.areShortsPulledDown() else 0.0))
+		theMat1.set_shader_parameter("uv1_offset", Vector2(0.0, -0.15 if _state.areShortsPulledDown() else 0.0))
 	var theMat2:ShaderMaterial = getShaderMatUnique(legup_deformable_001)
 	if(theMat2):
-		theMat2.set_shader_param("uv1_offset", Vector2(0.0, -0.15 if _state.areShortsPulledDown() else 0.0))
+		theMat2.set_shader_parameter("uv1_offset", Vector2(0.0, -0.15 if _state.areShortsPulledDown() else 0.0))
 
 	if(_inmateType == InmateType.General):
 		setUniformColor(Color("ff6600"))

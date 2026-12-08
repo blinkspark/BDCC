@@ -1,4 +1,4 @@
-extends Reference
+extends RefCounted
 class_name EggCell
 
 var lifeSpan: int # seconds
@@ -18,7 +18,7 @@ var bigEgg:bool = false # If true, this egg will turn into a big egg when impreg
 # Big egg stuff
 var bigEggType:int = BigEggType.Fertilized # Did this egg come from a tentacle monster
 var laidType:int = BigEggType.Fertilized # For big eggs, the type of the egg
-var laidColor:Color = Color.white # for big eggs
+var laidColor:Color = Color.WHITE # for big eggs
 
 var cycle = null
 
@@ -184,13 +184,13 @@ func impregnatedBy(fluidDNA):
 	print("EGGCELL IMPREGNATED BY "+str(fatherID)+", species: "+str(resultSpecies)+", gender: "+NpcGender.getVisibleName(resultGender), ", division: ", monozygotic, "" if causerID == "" else (" CAUSER: "+causerID))
 
 func tryGetMainSpeciesID() -> String:
-	if(resultSpecies.empty()):
+	if(resultSpecies.is_empty()):
 		return ""
 	return resultSpecies[0]
 
 func tryGetMainSpecies():
 	var theSpeciesID:String = tryGetMainSpeciesID()
-	if(theSpeciesID.empty()):
+	if(theSpeciesID.is_empty()):
 		return null
 	return GlobalRegistry.getSpecies(theSpeciesID)
 

@@ -20,7 +20,7 @@ func processTime(_secondsPassed: int):
 		stop()
 
 func getEffectName():
-	return "Light work out"
+	return "Light3D work out"
 
 func getEffectDesc():
 	return "Doing weights exercises made you more powerful for "+Util.getTimeStringHumanReadable(turns)

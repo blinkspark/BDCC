@@ -2,54 +2,54 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/Sex69.gd" type="Script" id=4]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=627]
-animation = "Sex69FFFast_1-loop"
+animation = "Sex69FFFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=628]
-animation = "Sex69FFInside_1-loop"
+animation = "Sex69FFInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=573]
-animation = "Sex69FF_1-loop"
+animation = "Sex69FF_1"
 
 [sub_resource type="AnimationNodeAnimation" id=629]
-animation = "Sex69Fast_1-loop"
+animation = "Sex69Fast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=630]
-animation = "Sex69Inside_1-loop"
+animation = "Sex69Inside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=631]
-animation = "Sex69MFFast_1-loop"
+animation = "Sex69MFFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=632]
-animation = "Sex69MFInside_1-loop"
+animation = "Sex69MFInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=574]
-animation = "Sex69MF_1-loop"
+animation = "Sex69MF_1"
 
 [sub_resource type="AnimationNodeAnimation" id=633]
-animation = "Sex69MMFast_1-loop"
+animation = "Sex69MMFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=634]
-animation = "Sex69MMInside_1-loop"
+animation = "Sex69MMInside_1"
 
 [sub_resource type="AnimationNodeAnimation" id=575]
-animation = "Sex69MM_1-loop"
+animation = "Sex69MM_1"
 
 [sub_resource type="AnimationNodeAnimation" id=576]
-animation = "Sex69Tease_1-loop"
+animation = "Sex69Tease_1"
 
 [sub_resource type="AnimationNodeAnimation" id=577]
-animation = "Sex69_1-loop"
+animation = "Sex69_1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=578]
 xfade_time = 0.5
@@ -210,8 +210,8 @@ states/Sex69Tease_1-loop/node = SubResource( 576 )
 states/Sex69Tease_1-loop/position = Vector2( 585, 98 )
 states/Sex69_1-loop/node = SubResource( 577 )
 states/Sex69_1-loop/position = Vector2( 436, 420 )
-transitions = [ "Sex69Tease_1-loop", "Sex69FF_1-loop", SubResource( 578 ), "Sex69FF_1-loop", "Sex69Tease_1-loop", SubResource( 579 ), "Sex69Tease_1-loop", "Sex69_1-loop", SubResource( 580 ), "Sex69_1-loop", "Sex69Tease_1-loop", SubResource( 581 ), "Sex69Tease_1-loop", "Sex69MF_1-loop", SubResource( 582 ), "Sex69MF_1-loop", "Sex69Tease_1-loop", SubResource( 583 ), "Sex69Tease_1-loop", "Sex69MM_1-loop", SubResource( 584 ), "Sex69MM_1-loop", "Sex69Tease_1-loop", SubResource( 585 ), "Sex69FF_1-loop", "Sex69_1-loop", SubResource( 603 ), "Sex69_1-loop", "Sex69FF_1-loop", SubResource( 604 ), "Sex69_1-loop", "Sex69MF_1-loop", SubResource( 605 ), "Sex69MF_1-loop", "Sex69_1-loop", SubResource( 606 ), "Sex69MF_1-loop", "Sex69MM_1-loop", SubResource( 607 ), "Sex69MM_1-loop", "Sex69MF_1-loop", SubResource( 608 ), "Sex69FF_1-loop", "Sex69MM_1-loop", SubResource( 609 ), "Sex69MM_1-loop", "Sex69FF_1-loop", SubResource( 610 ), "Sex69FF_1-loop", "Sex69MF_1-loop", SubResource( 611 ), "Sex69MF_1-loop", "Sex69FF_1-loop", SubResource( 612 ), "Sex69MM_1-loop", "Sex69_1-loop", SubResource( 613 ), "Sex69_1-loop", "Sex69MM_1-loop", SubResource( 614 ), "Sex69FF_1-loop", "Sex69FFFast_1-loop", SubResource( 635 ), "Sex69FFFast_1-loop", "Sex69FF_1-loop", SubResource( 636 ), "Sex69FFFast_1-loop", "Sex69FFInside_1-loop", SubResource( 637 ), "Sex69FFInside_1-loop", "Sex69FFFast_1-loop", SubResource( 638 ), "Sex69FFInside_1-loop", "Sex69FF_1-loop", SubResource( 639 ), "Sex69FF_1-loop", "Sex69FFInside_1-loop", SubResource( 640 ), "Sex69Fast_1-loop", "Sex69_1-loop", SubResource( 641 ), "Sex69_1-loop", "Sex69Fast_1-loop", SubResource( 642 ), "Sex69_1-loop", "Sex69Inside_1-loop", SubResource( 643 ), "Sex69Inside_1-loop", "Sex69_1-loop", SubResource( 644 ), "Sex69Fast_1-loop", "Sex69Inside_1-loop", SubResource( 645 ), "Sex69Inside_1-loop", "Sex69Fast_1-loop", SubResource( 646 ), "Sex69MF_1-loop", "Sex69MFFast_1-loop", SubResource( 647 ), "Sex69MFFast_1-loop", "Sex69MF_1-loop", SubResource( 648 ), "Sex69MF_1-loop", "Sex69MFInside_1-loop", SubResource( 649 ), "Sex69MFInside_1-loop", "Sex69MF_1-loop", SubResource( 650 ), "Sex69MFInside_1-loop", "Sex69MFFast_1-loop", SubResource( 651 ), "Sex69MFFast_1-loop", "Sex69MFInside_1-loop", SubResource( 652 ), "Sex69MM_1-loop", "Sex69MMInside_1-loop", SubResource( 653 ), "Sex69MMInside_1-loop", "Sex69MM_1-loop", SubResource( 654 ), "Sex69MM_1-loop", "Sex69MMFast_1-loop", SubResource( 655 ), "Sex69MMFast_1-loop", "Sex69MM_1-loop", SubResource( 656 ), "Sex69MMFast_1-loop", "Sex69MMInside_1-loop", SubResource( 657 ), "Sex69MMInside_1-loop", "Sex69MMFast_1-loop", SubResource( 658 ) ]
-start_node = "Sex69Tease_1-loop"
+transitions = [ "Sex69Tease_1", "Sex69FF_1", SubResource( 578 ), "Sex69FF_1", "Sex69Tease_1", SubResource( 579 ), "Sex69Tease_1", "Sex69_1", SubResource( 580 ), "Sex69_1", "Sex69Tease_1", SubResource( 581 ), "Sex69Tease_1", "Sex69MF_1", SubResource( 582 ), "Sex69MF_1", "Sex69Tease_1", SubResource( 583 ), "Sex69Tease_1", "Sex69MM_1", SubResource( 584 ), "Sex69MM_1", "Sex69Tease_1", SubResource( 585 ), "Sex69FF_1", "Sex69_1", SubResource( 603 ), "Sex69_1", "Sex69FF_1", SubResource( 604 ), "Sex69_1", "Sex69MF_1", SubResource( 605 ), "Sex69MF_1", "Sex69_1", SubResource( 606 ), "Sex69MF_1", "Sex69MM_1", SubResource( 607 ), "Sex69MM_1", "Sex69MF_1", SubResource( 608 ), "Sex69FF_1", "Sex69MM_1", SubResource( 609 ), "Sex69MM_1", "Sex69FF_1", SubResource( 610 ), "Sex69FF_1", "Sex69MF_1", SubResource( 611 ), "Sex69MF_1", "Sex69FF_1", SubResource( 612 ), "Sex69MM_1", "Sex69_1", SubResource( 613 ), "Sex69_1", "Sex69MM_1", SubResource( 614 ), "Sex69FF_1", "Sex69FFFast_1", SubResource( 635 ), "Sex69FFFast_1", "Sex69FF_1", SubResource( 636 ), "Sex69FFFast_1", "Sex69FFInside_1", SubResource( 637 ), "Sex69FFInside_1", "Sex69FFFast_1", SubResource( 638 ), "Sex69FFInside_1", "Sex69FF_1", SubResource( 639 ), "Sex69FF_1", "Sex69FFInside_1", SubResource( 640 ), "Sex69Fast_1", "Sex69_1", SubResource( 641 ), "Sex69_1", "Sex69Fast_1", SubResource( 642 ), "Sex69_1", "Sex69Inside_1", SubResource( 643 ), "Sex69Inside_1", "Sex69_1", SubResource( 644 ), "Sex69Fast_1", "Sex69Inside_1", SubResource( 645 ), "Sex69Inside_1", "Sex69Fast_1", SubResource( 646 ), "Sex69MF_1", "Sex69MFFast_1", SubResource( 647 ), "Sex69MFFast_1", "Sex69MF_1", SubResource( 648 ), "Sex69MF_1", "Sex69MFInside_1", SubResource( 649 ), "Sex69MFInside_1", "Sex69MF_1", SubResource( 650 ), "Sex69MFInside_1", "Sex69MFFast_1", SubResource( 651 ), "Sex69MFFast_1", "Sex69MFInside_1", SubResource( 652 ), "Sex69MM_1", "Sex69MMInside_1", SubResource( 653 ), "Sex69MMInside_1", "Sex69MM_1", SubResource( 654 ), "Sex69MM_1", "Sex69MMFast_1", SubResource( 655 ), "Sex69MMFast_1", "Sex69MM_1", SubResource( 656 ), "Sex69MMFast_1", "Sex69MMInside_1", SubResource( 657 ), "Sex69MMInside_1", "Sex69MMFast_1", SubResource( 658 ) ]
+start_node = "Sex69Tease_1"
 graph_offset = Vector2( 70, 95 )
 
 [sub_resource type="AnimationNodeBlendTree" id=659]
@@ -228,50 +228,50 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=660]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=661]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=662]
-animation = "Sex69FFFast_2-loop"
+animation = "Sex69FFFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=663]
-animation = "Sex69FFInside_2-loop"
+animation = "Sex69FFInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=664]
-animation = "Sex69FF_2-loop"
+animation = "Sex69FF_2"
 
 [sub_resource type="AnimationNodeAnimation" id=665]
-animation = "Sex69Fast_2-loop"
+animation = "Sex69Fast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=666]
-animation = "Sex69Inside_2-loop"
+animation = "Sex69Inside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=667]
-animation = "Sex69MFFast_2-loop"
+animation = "Sex69MFFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=668]
-animation = "Sex69MFInside_2-loop"
+animation = "Sex69MFInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=669]
-animation = "Sex69MF_2-loop"
+animation = "Sex69MF_2"
 
 [sub_resource type="AnimationNodeAnimation" id=670]
-animation = "Sex69MMFast_2-loop"
+animation = "Sex69MMFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=671]
-animation = "Sex69MMInside_2-loop"
+animation = "Sex69MMInside_2"
 
 [sub_resource type="AnimationNodeAnimation" id=672]
-animation = "Sex69MM_2-loop"
+animation = "Sex69MM_2"
 
 [sub_resource type="AnimationNodeAnimation" id=673]
-animation = "Sex69Tease_2-loop"
+animation = "Sex69Tease_2"
 
 [sub_resource type="AnimationNodeAnimation" id=674]
-animation = "Sex69_2-loop"
+animation = "Sex69_2"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=675]
 xfade_time = 0.5
@@ -432,8 +432,8 @@ states/Sex69Tease_2-loop/node = SubResource( 673 )
 states/Sex69Tease_2-loop/position = Vector2( 585, 98 )
 states/Sex69_2-loop/node = SubResource( 674 )
 states/Sex69_2-loop/position = Vector2( 436, 420 )
-transitions = [ "Sex69Tease_2-loop", "Sex69FF_2-loop", SubResource( 675 ), "Sex69FF_2-loop", "Sex69Tease_2-loop", SubResource( 676 ), "Sex69Tease_2-loop", "Sex69_2-loop", SubResource( 677 ), "Sex69_2-loop", "Sex69Tease_2-loop", SubResource( 678 ), "Sex69Tease_2-loop", "Sex69MF_2-loop", SubResource( 679 ), "Sex69MF_2-loop", "Sex69Tease_2-loop", SubResource( 680 ), "Sex69Tease_2-loop", "Sex69MM_2-loop", SubResource( 681 ), "Sex69MM_2-loop", "Sex69Tease_2-loop", SubResource( 682 ), "Sex69FF_2-loop", "Sex69_2-loop", SubResource( 683 ), "Sex69_2-loop", "Sex69FF_2-loop", SubResource( 684 ), "Sex69_2-loop", "Sex69MF_2-loop", SubResource( 685 ), "Sex69MF_2-loop", "Sex69_2-loop", SubResource( 686 ), "Sex69MF_2-loop", "Sex69MM_2-loop", SubResource( 687 ), "Sex69MM_2-loop", "Sex69MF_2-loop", SubResource( 688 ), "Sex69FF_2-loop", "Sex69MM_2-loop", SubResource( 689 ), "Sex69MM_2-loop", "Sex69FF_2-loop", SubResource( 690 ), "Sex69FF_2-loop", "Sex69MF_2-loop", SubResource( 691 ), "Sex69MF_2-loop", "Sex69FF_2-loop", SubResource( 692 ), "Sex69MM_2-loop", "Sex69_2-loop", SubResource( 693 ), "Sex69_2-loop", "Sex69MM_2-loop", SubResource( 694 ), "Sex69FF_2-loop", "Sex69FFFast_2-loop", SubResource( 695 ), "Sex69FFFast_2-loop", "Sex69FF_2-loop", SubResource( 696 ), "Sex69FFFast_2-loop", "Sex69FFInside_2-loop", SubResource( 697 ), "Sex69FFInside_2-loop", "Sex69FFFast_2-loop", SubResource( 698 ), "Sex69FFInside_2-loop", "Sex69FF_2-loop", SubResource( 699 ), "Sex69FF_2-loop", "Sex69FFInside_2-loop", SubResource( 700 ), "Sex69Fast_2-loop", "Sex69_2-loop", SubResource( 701 ), "Sex69_2-loop", "Sex69Fast_2-loop", SubResource( 702 ), "Sex69_2-loop", "Sex69Inside_2-loop", SubResource( 703 ), "Sex69Inside_2-loop", "Sex69_2-loop", SubResource( 704 ), "Sex69Fast_2-loop", "Sex69Inside_2-loop", SubResource( 705 ), "Sex69Inside_2-loop", "Sex69Fast_2-loop", SubResource( 706 ), "Sex69MF_2-loop", "Sex69MFFast_2-loop", SubResource( 707 ), "Sex69MFFast_2-loop", "Sex69MF_2-loop", SubResource( 708 ), "Sex69MF_2-loop", "Sex69MFInside_2-loop", SubResource( 709 ), "Sex69MFInside_2-loop", "Sex69MF_2-loop", SubResource( 710 ), "Sex69MFInside_2-loop", "Sex69MFFast_2-loop", SubResource( 711 ), "Sex69MFFast_2-loop", "Sex69MFInside_2-loop", SubResource( 712 ), "Sex69MM_2-loop", "Sex69MMInside_2-loop", SubResource( 713 ), "Sex69MMInside_2-loop", "Sex69MM_2-loop", SubResource( 714 ), "Sex69MM_2-loop", "Sex69MMFast_2-loop", SubResource( 715 ), "Sex69MMFast_2-loop", "Sex69MM_2-loop", SubResource( 716 ), "Sex69MMFast_2-loop", "Sex69MMInside_2-loop", SubResource( 717 ), "Sex69MMInside_2-loop", "Sex69MMFast_2-loop", SubResource( 718 ) ]
-start_node = "Sex69Tease_2-loop"
+transitions = [ "Sex69Tease_2", "Sex69FF_2", SubResource( 675 ), "Sex69FF_2", "Sex69Tease_2", SubResource( 676 ), "Sex69Tease_2", "Sex69_2", SubResource( 677 ), "Sex69_2", "Sex69Tease_2", SubResource( 678 ), "Sex69Tease_2", "Sex69MF_2", SubResource( 679 ), "Sex69MF_2", "Sex69Tease_2", SubResource( 680 ), "Sex69Tease_2", "Sex69MM_2", SubResource( 681 ), "Sex69MM_2", "Sex69Tease_2", SubResource( 682 ), "Sex69FF_2", "Sex69_2", SubResource( 683 ), "Sex69_2", "Sex69FF_2", SubResource( 684 ), "Sex69_2", "Sex69MF_2", SubResource( 685 ), "Sex69MF_2", "Sex69_2", SubResource( 686 ), "Sex69MF_2", "Sex69MM_2", SubResource( 687 ), "Sex69MM_2", "Sex69MF_2", SubResource( 688 ), "Sex69FF_2", "Sex69MM_2", SubResource( 689 ), "Sex69MM_2", "Sex69FF_2", SubResource( 690 ), "Sex69FF_2", "Sex69MF_2", SubResource( 691 ), "Sex69MF_2", "Sex69FF_2", SubResource( 692 ), "Sex69MM_2", "Sex69_2", SubResource( 693 ), "Sex69_2", "Sex69MM_2", SubResource( 694 ), "Sex69FF_2", "Sex69FFFast_2", SubResource( 695 ), "Sex69FFFast_2", "Sex69FF_2", SubResource( 696 ), "Sex69FFFast_2", "Sex69FFInside_2", SubResource( 697 ), "Sex69FFInside_2", "Sex69FFFast_2", SubResource( 698 ), "Sex69FFInside_2", "Sex69FF_2", SubResource( 699 ), "Sex69FF_2", "Sex69FFInside_2", SubResource( 700 ), "Sex69Fast_2", "Sex69_2", SubResource( 701 ), "Sex69_2", "Sex69Fast_2", SubResource( 702 ), "Sex69_2", "Sex69Inside_2", SubResource( 703 ), "Sex69Inside_2", "Sex69_2", SubResource( 704 ), "Sex69Fast_2", "Sex69Inside_2", SubResource( 705 ), "Sex69Inside_2", "Sex69Fast_2", SubResource( 706 ), "Sex69MF_2", "Sex69MFFast_2", SubResource( 707 ), "Sex69MFFast_2", "Sex69MF_2", SubResource( 708 ), "Sex69MF_2", "Sex69MFInside_2", SubResource( 709 ), "Sex69MFInside_2", "Sex69MF_2", SubResource( 710 ), "Sex69MFInside_2", "Sex69MFFast_2", SubResource( 711 ), "Sex69MFFast_2", "Sex69MFInside_2", SubResource( 712 ), "Sex69MM_2", "Sex69MMInside_2", SubResource( 713 ), "Sex69MMInside_2", "Sex69MM_2", SubResource( 714 ), "Sex69MM_2", "Sex69MMFast_2", SubResource( 715 ), "Sex69MMFast_2", "Sex69MM_2", SubResource( 716 ), "Sex69MMFast_2", "Sex69MMInside_2", SubResource( 717 ), "Sex69MMInside_2", "Sex69MMFast_2", SubResource( 718 ) ]
+start_node = "Sex69Tease_2"
 graph_offset = Vector2( -30, 76 )
 
 [sub_resource type="AnimationNodeBlendTree" id=720]
@@ -453,16 +453,16 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0615336, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0615336, -0.041567, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0615336, -0.041567, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0615336, -0.041567, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 659 )

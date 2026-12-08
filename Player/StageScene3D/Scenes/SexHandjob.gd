@@ -1,9 +1,9 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
-onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
-onready var doll2 = $Doll3D2
+@onready var animationTree = $AnimationTree
+@onready var animationTree2 = $AnimationTree2
+@onready var doll = $Doll3D
+@onready var doll2 = $Doll3D2
 
 func _init():
 	id = StageScene.SexHandjob
@@ -68,16 +68,16 @@ func playAnimation(animID, _args = {}):
 		#	doll2.setTemporaryState("mouth", "open")
 
 	if(animID == "tease"):
-		state_machine.travel("Sex_HandjobTease_1-loop")
-		state_machine2.travel("Sex_HandjobTease_2-loop")
+		state_machine.travel("Sex_HandjobTease_1")
+		state_machine2.travel("Sex_HandjobTease_2")
 		doll2.setTemporaryState("hands", "fists")
 	if(animID == "sex"):
-		state_machine.travel("Sex_Handjob_1-loop")
-		state_machine2.travel("Sex_Handjob_2-loop")
+		state_machine.travel("Sex_Handjob_1")
+		state_machine2.travel("Sex_Handjob_2")
 		doll2.setTemporaryState("hands", "fists")
 	if(animID == "fast"):
-		state_machine.travel("Sex_HandjobFast_1-loop")
-		state_machine2.travel("Sex_HandjobFast_2-loop")
+		state_machine.travel("Sex_HandjobFast_1")
+		state_machine2.travel("Sex_HandjobFast_2")
 		doll2.setTemporaryState("hands", "fists")
 
 func canTransitionTo(_actionID, _args = []):

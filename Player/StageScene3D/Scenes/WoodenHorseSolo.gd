@@ -1,8 +1,8 @@
 extends BaseStageScene3D
 
-onready var animationTree = $AnimationTree
+@onready var animationTree = $AnimationTree
 #onready var animationTree2 = $AnimationTree2
-onready var doll = $Doll3D
+@onready var doll = $Doll3D
 #onready var doll2 = $Doll3D2
 
 func _init():
@@ -40,13 +40,13 @@ func playAnimation(animID, _args = {}):
 	var state_machine = animationTree["parameters/StateMachine/playback"]
 
 	if(animID == "idle"):
-		state_machine.travel("WoodenHorseIdle-loop")
+		state_machine.travel("WoodenHorseIdle")
 	if(animID == "bent"):
-		state_machine.travel("WoodenHorseBentIdle-loop")
+		state_machine.travel("WoodenHorseBentIdle")
 	if(animID == "lightstruggle"):
-		state_machine.travel("WoodenHorseStruggleLight-loop")
+		state_machine.travel("WoodenHorseStruggleLight")
 	if(animID == "struggle"):
-		state_machine.travel("WoodenHorseStruggle-loop")
+		state_machine.travel("WoodenHorseStruggle")
 
 func canTransitionTo(_actionID, _args = []):
 	var firstDoll = "pc"

@@ -1,7 +1,7 @@
 extends Control
 
 var saveGameElemenetScene = preload("res://UI/MainMenu/SaveGameElement.tscn")
-onready var saves_container = $SavesContainer
+@onready var saves_container = $SavesContainer
 
 signal onSavePicked(path)
 signal onClosePressed
@@ -15,10 +15,10 @@ func updateSaves():
 	var savesPaths = SAVE.getSavesSortedByDate()
 	
 	for savePath in savesPaths:
-		var saveGameElementObject = saveGameElemenetScene.instance()
+		var saveGameElementObject = saveGameElemenetScene.instantiate()
 		saves_container.add_child(saveGameElementObject)
 		saveGameElementObject.setSaveFile(savePath)
-		saveGameElementObject.connect("onLoadButtonPressed", self, "onSaveLoadButtonClicked")
+		saveGameElementObject.connect("onLoadButtonPressed", Callable(self, "onSaveLoadButtonClicked"))
 		saveGameElementObject.setDeleteMode(false)
 		saveGameElementObject.setPickMode()
 

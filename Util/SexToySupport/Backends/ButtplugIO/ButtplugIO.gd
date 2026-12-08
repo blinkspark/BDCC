@@ -68,7 +68,7 @@ func getSettings() -> Dictionary:
 func applySetting(_varid:String, _value):
 	if(_varid == "websocketURL"):
 		websocketURL = _value
-		if(websocketURL.empty()):
+		if(websocketURL.is_empty()):
 			websocketURL = DEFAULT_WEBSOCKET_URL
 			return true
 	
@@ -77,13 +77,13 @@ func applySetting(_varid:String, _value):
 func _ready():
 	set_process(false)
 	# Connect base signals to get notified of connection open, close, and errors.
-	_client.connect("connection_closed", self, "onSocketClosed")
-	_client.connect("connection_error", self, "onSocketFailedToConnect")
-	_client.connect("connection_established", self, "onSocketConnected")
+	_client.connect("connection_closed", Callable(self, "onSocketClosed"))
+	_client.connect("connection_error", Callable(self, "onSocketFailedToConnect"))
+	_client.connect("connection_established", Callable(self, "onSocketConnected"))
 	# This signal is emitted when not using the Multiplayer API every time
 	# a full packet is received.
 	# Alternatively, you could check get_peer(1).get_available_packets() in a loop.
-	_client.connect("data_received", self, "onButtplugIOData")
+	_client.connect("data_received", Callable(self, "onButtplugIOData"))
 	
 	#connectToServer()
 
@@ -121,7 +121,9 @@ func disconnectFromServer():
 
 func onButtplugIOData():
 	var msg = _client.get_peer(1).get_packet().get_string_from_utf8()
-	var theJson := JSON.parse(msg)
+	var test_json_conv = JSON.new()
+	test_json_conv.parse(msg)
+	var theJson := test_json_conv.get_data()
 	if(theJson.error != OK):
 		onError(theJson.error_string)
 		return
@@ -203,7 +205,7 @@ func processButtplugIOMessage(_message:Dictionary):
 					var newToy := SexToyVibrator.new()
 					newToy.setBackend(id, _deviceName, _featureDesc, "vib"+featureStrIndx)
 					newToy.name = _deviceName
-					if(_featureDesc.empty()):
+					if(_featureDesc.is_empty()):
 						newToy.name += " ("+theFeatureName+" "+str(int(featureStrIndx)+1)+")"
 					else:
 						newToy.name += " ("+_featureDesc+")"
@@ -259,12 +261,12 @@ func onSocketClosed(_clean:bool):
 func sendToButtplugIO(command:String, body:Dictionary = {}):
 	body["Id"] = messageID
 	messageID += 1
-	var msg = JSON.print([{
+	var msg = JSON.stringify([{
 		command: body
 	}])
 	if(DEBUG_BUTTPLUGIO):
 		logDebug("SENDING   "+str(msg))
-	var buffer = msg.to_utf8()
+	var buffer = msg.to_utf8_buffer()
 	_client.get_peer(1).put_packet(buffer)
 
 func startScan():
@@ -290,7 +292,7 @@ func _process(_delta:float):
 	if(requestTimer > 0.0):
 		requestTimer -= _delta
 	
-	if(requestTimer <= 0.0 && !requestQueue.empty()):
+	if(requestTimer <= 0.0 && !requestQueue.is_empty()):
 		var theRequestID:String = requestQueue.keys().front()
 		var _data:Dictionary = requestQueue[theRequestID]
 		
@@ -358,11 +360,11 @@ func scanForToys():
 		sendToButtplugIO("RequestDeviceList")
 
 func saveData() -> Dictionary:
-	var theData := .saveData()
+	var theData := super.saveData()
 	theData["websocketURL"] = websocketURL
 	return theData
 
 func loadData(_data:Dictionary):
-	.loadData(_data)
+	super.loadData(_data)
 	
 	websocketURL = SAVE.loadVar(_data, "websocketURL", DEFAULT_WEBSOCKET_URL)

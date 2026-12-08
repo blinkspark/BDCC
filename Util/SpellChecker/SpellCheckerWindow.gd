@@ -1,6 +1,6 @@
-extends WindowDialog
+extends Window
 
-onready var spell_checker_test = $SpellCheckerTest
+@onready var spell_checker_test = $SpellCheckerTest
 
 signal onTextSubmit(window, newText)
 signal onCancel(window)

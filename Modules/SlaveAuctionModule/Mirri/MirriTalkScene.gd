@@ -1083,7 +1083,7 @@ func _run():
 
 		saynn("Mirri blocks the screen with her paw, blocking it for Nova. Mirri goes full out, her tail wagging.")
 
-		saynn("[say=mirri]I recognize that. That is Syndicate tech. Should I file a report on your ass? Makes you look like some kind of spy, you know.[/say]")
+		saynn("[say=mirri]I _recognize that. That is Syndicate tech. Should I file a report on your ass? Makes you look like some kind of spy, you know.[/say]")
 
 		saynn("Nova starts reaching for her stun baton.")
 
@@ -3171,7 +3171,7 @@ func _react_scene_end(_tag, _result):
 			addExperienceToPlayer(5)
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["canBreed"] = canBreed
 	data["usedCondom"] = usedCondom
@@ -3182,7 +3182,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	canBreed = SAVE.loadVar(data, "canBreed", false)
 	usedCondom = SAVE.loadVar(data, "usedCondom", false)

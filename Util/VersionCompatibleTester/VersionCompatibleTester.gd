@@ -1,8 +1,8 @@
 extends Control
 
-onready var our_line_edit = $VBoxContainer/OurLineEdit
-onready var input_line_edit = $VBoxContainer/InputLineEdit
-onready var label = $VBoxContainer/Label
+@onready var our_line_edit = $VBoxContainer/OurLineEdit
+@onready var input_line_edit = $VBoxContainer/InputLineEdit
+@onready var label = $VBoxContainer/Label
 
 func _ready():
 	our_line_edit.text = GlobalRegistry.getGameVersionStringNoSuffix()

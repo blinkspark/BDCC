@@ -15,7 +15,7 @@ func shouldShow(_lustState: LustCombatState, _args):
 	return true
 
 func canDo(_lustState: LustCombatState, _args):
-	return .canDo(_lustState, _args)
+	return super.canDo(_lustState, _args)
 
 func getVisibleName(_lustState: LustCombatState, _args):
 	var itemState: PantiesState = _args["itemState"]

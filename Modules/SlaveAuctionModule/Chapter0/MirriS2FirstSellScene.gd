@@ -106,7 +106,7 @@ func _run():
 		aimCameraAndSetLocName("market_market")
 		saynn("You step out into the corridor through a reinforced door that automatically closes behind you. Most materials have the same dark color.. but at least they didn't cheap out on the lighting here.")
 
-		saynn("Not a single window anywhere.. The walls are covered with paintings of faces that you don't recognize. Seeing the dates.. you doubt that anyone does.")
+		saynn("Not a single window anywhere.. The walls are covered with paintings of faces that you don't _recognize. Seeing the dates.. you doubt that anyone does.")
 
 		saynn("You follow a few smaller rooms and corridors until you join Mirri in a.. preparation room of sorts, a big hall with a very high ceiling. Huh, one of the walls is just a big curtain.. and the raised platform in the corner. Yes, it's that room.")
 
@@ -537,7 +537,7 @@ func _react_scene_end(_tag, _result):
 			setState("failed_to_sell")
 
 func saveData():
-	var data = .saveData()
+	var data = super.saveData()
 
 	data["slaveID"] = slaveID
 	data["creditsToGive"] = creditsToGive
@@ -545,7 +545,7 @@ func saveData():
 	return data
 
 func loadData(data):
-	.loadData(data)
+	super.loadData(data)
 
 	slaveID = SAVE.loadVar(data, "slaveID", "")
 	creditsToGive = SAVE.loadVar(data, "creditsToGive", 0)

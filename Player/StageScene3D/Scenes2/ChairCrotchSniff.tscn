@@ -2,25 +2,25 @@
 
 [ext_resource path="res://Player/Player3D/Doll3D.tscn" type="PackedScene" id=1]
 [ext_resource path="res://Player/StageScene3D/BaseStageScene3D.tscn" type="PackedScene" id=2]
-[ext_resource path="res://Player/Props/platform.png" type="Texture" id=3]
+[ext_resource path="res://Player/Props/platform.png" type="Texture2D" id=3]
 [ext_resource path="res://Player/StageScene3D/Scenes2/ChairCrotchSniff.gd" type="Script" id=4]
-[ext_resource path="res://Player/Props/chair.png" type="Texture" id=5]
+[ext_resource path="res://Player/Props/chair.png" type="Texture2D" id=5]
 
 [sub_resource type="AnimationNodeAnimation" id=446]
-animation = "CuffedArms-loop"
+animation = "CuffedArms"
 
 [sub_resource type="AnimationNodeBlend2" id=447]
 filter_enabled = true
-filters = [ "Doll3D/Skeleton:Arm.L", "Doll3D/Skeleton:Arm.R", "Doll3D/Skeleton:ForeArm.L", "Doll3D/Skeleton:ForeArm.R", "Doll3D/Skeleton:Hand.L", "Doll3D/Skeleton:Hand.R" ]
+filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skeleton3D:ForeArm.L", "Doll3D/Skeleton3D:ForeArm.R", "Doll3D/Skeleton3D:Hand.L", "Doll3D/Skeleton3D:Hand.R" ]
 
 [sub_resource type="AnimationNodeAnimation" id=474]
-animation = "CrotchSniffChairFast_1-loop"
+animation = "CrotchSniffChairFast_1"
 
 [sub_resource type="AnimationNodeAnimation" id=475]
-animation = "CrotchSniffChairPrepare_1-loop"
+animation = "CrotchSniffChairPrepare_1"
 
 [sub_resource type="AnimationNodeAnimation" id=476]
-animation = "CrotchSniffChair_1-loop"
+animation = "CrotchSniffChair_1"
 
 [sub_resource type="AnimationNodeAnimation" id=477]
 animation = "CrotchSniffStandToChair_1"
@@ -51,8 +51,8 @@ states/CrotchSniffChair_1-loop/node = SubResource( 476 )
 states/CrotchSniffChair_1-loop/position = Vector2( 406, 296 )
 states/CrotchSniffStandToChair_1/node = SubResource( 477 )
 states/CrotchSniffStandToChair_1/position = Vector2( 556, 185 )
-transitions = [ "CrotchSniffChairPrepare_1-loop", "CrotchSniffStandToChair_1", SubResource( 478 ), "CrotchSniffStandToChair_1", "CrotchSniffChair_1-loop", SubResource( 479 ), "CrotchSniffChair_1-loop", "CrotchSniffChairPrepare_1-loop", SubResource( 480 ), "CrotchSniffChair_1-loop", "CrotchSniffChairFast_1-loop", SubResource( 481 ), "CrotchSniffChairFast_1-loop", "CrotchSniffChair_1-loop", SubResource( 482 ) ]
-start_node = "CrotchSniffChairPrepare_1-loop"
+transitions = [ "CrotchSniffChairPrepare_1", "CrotchSniffStandToChair_1", SubResource( 478 ), "CrotchSniffStandToChair_1", "CrotchSniffChair_1", SubResource( 479 ), "CrotchSniffChair_1", "CrotchSniffChairPrepare_1", SubResource( 480 ), "CrotchSniffChair_1", "CrotchSniffChairFast_1", SubResource( 481 ), "CrotchSniffChairFast_1", "CrotchSniffChair_1", SubResource( 482 ) ]
+start_node = "CrotchSniffChairPrepare_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=484]
 graph_offset = Vector2( -348.69, 38.9555 )
@@ -68,13 +68,13 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="AnimationNodeAnimation" id=485]
-animation = "CrotchSniffChairFast_2-loop"
+animation = "CrotchSniffChairFast_2"
 
 [sub_resource type="AnimationNodeAnimation" id=486]
-animation = "CrotchSniffChairPrepare_2-loop"
+animation = "CrotchSniffChairPrepare_2"
 
 [sub_resource type="AnimationNodeAnimation" id=487]
-animation = "CrotchSniffChair_2-loop"
+animation = "CrotchSniffChair_2"
 
 [sub_resource type="AnimationNodeAnimation" id=488]
 animation = "CrotchSniffStandToChair_2"
@@ -105,8 +105,8 @@ states/CrotchSniffChair_2-loop/node = SubResource( 487 )
 states/CrotchSniffChair_2-loop/position = Vector2( 527, 188 )
 states/CrotchSniffStandToChair_2/node = SubResource( 488 )
 states/CrotchSniffStandToChair_2/position = Vector2( 714, 129 )
-transitions = [ "CrotchSniffChairPrepare_2-loop", "CrotchSniffStandToChair_2", SubResource( 489 ), "CrotchSniffStandToChair_2", "CrotchSniffChair_2-loop", SubResource( 490 ), "CrotchSniffChair_2-loop", "CrotchSniffChairPrepare_2-loop", SubResource( 491 ), "CrotchSniffChair_2-loop", "CrotchSniffChairFast_2-loop", SubResource( 492 ), "CrotchSniffChairFast_2-loop", "CrotchSniffChair_2-loop", SubResource( 493 ) ]
-start_node = "CrotchSniffChairPrepare_2-loop"
+transitions = [ "CrotchSniffChairPrepare_2", "CrotchSniffStandToChair_2", SubResource( 489 ), "CrotchSniffStandToChair_2", "CrotchSniffChair_2", SubResource( 490 ), "CrotchSniffChair_2", "CrotchSniffChairPrepare_2", SubResource( 491 ), "CrotchSniffChair_2", "CrotchSniffChairFast_2", SubResource( 492 ), "CrotchSniffChairFast_2", "CrotchSniffChair_2", SubResource( 493 ) ]
+start_node = "CrotchSniffChairPrepare_2"
 graph_offset = Vector2( 10, -47 )
 
 [sub_resource type="AnimationNodeBlendTree" id=495]
@@ -126,16 +126,16 @@ node_connections = [ "output", 0, "CuffsBlend", "CuffsBlend", 0, "StateMachine",
 script = ExtResource( 4 )
 
 [node name="Sprite3D" type="Sprite3D" parent="." index="0"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.317465, -1.77462 )
 texture = ExtResource( 3 )
 region_enabled = true
 region_rect = Rect2( 1, 1, 1022, 62 )
 
 [node name="Doll3D" parent="." index="1" instance=ExtResource( 1 )]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.910454, -0.0533649, 0 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.910454, -0.0533649, 0 )
 
 [node name="Doll3D2" parent="." index="2" instance=ExtResource( 1 )]
-transform = Transform( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.910454, -0.0533649, 0 )
+transform = Transform3D( -1, 0, 0, 0, 1, 0, 0, 0, 1, 0.910454, -0.0533649, 0 )
 
 [node name="AnimationTree" type="AnimationTree" parent="." index="3"]
 tree_root = SubResource( 484 )
@@ -150,7 +150,7 @@ parameters/CuffsBlend/blend_amount = 0
 parameters/StateMachine/playback = SubResource( 473 )
 
 [node name="Chair" type="Sprite3D" parent="." index="5"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96845, 1.69609, 0.069 )
+transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 1.96845, 1.69609, 0.069 )
 texture = ExtResource( 5 )
 
 [editable path="Doll3D"]

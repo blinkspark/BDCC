@@ -1,9 +1,9 @@
 extends Node
 class_name WritingsHandler
 
-onready var viewport = $"%Viewport"
-onready var update_timer = $"%UpdateTimer"
-onready var layers = $"%Layers"
+@onready var viewport = $"%SubViewport"
+@onready var update_timer = $"%UpdateTimer"
+@onready var layers = $"%Layers"
 
 const WritingsFont = preload("res://Fonts/BodyWritingsFont.tres")
 const WritingsFontThin = preload("res://Fonts/BodyWritingsFontThin.tres")
@@ -49,7 +49,7 @@ func doUpdate():
 	var shouldRender:bool = false
 	var newCache:Array = [_isLookingLeft]
 	
-	if(!_theData.empty() && mesh.is_visible_in_tree()):
+	if(!_theData.is_empty() && mesh.is_visible_in_tree()):
 		for zone in _zones:
 			var dataZone:int = zone
 			if(!_isLookingLeft):
@@ -68,19 +68,19 @@ func doUpdate():
 			
 			var vbox:VBoxContainer = VBoxContainer.new()
 			layers.add_child(vbox)
-			vbox.rect_position = zoneInfo.pos#(zoneInfo.pos + Vector2(RNG.randf_range(-zoneInfo.posSpread, zoneInfo.posSpread), RNG.randf_range(-zoneInfo.posSpread, zoneInfo.posSpread)))/meshTextureSizeDiv
-			vbox.rect_rotation = zoneInfo.rot + random.randf_range(-zoneInfo.rotSpread, zoneInfo.rotSpread)
-			vbox["custom_constants/separation"] = -5.0
-			vbox.rect_scale = Vector2(zoneInfo.scale, zoneInfo.scale)
+			vbox.position = zoneInfo.pos#(zoneInfo.pos + Vector2(RNG.randf_range(-zoneInfo.posSpread, zoneInfo.posSpread), RNG.randf_range(-zoneInfo.posSpread, zoneInfo.posSpread)))/meshTextureSizeDiv
+			vbox.rotation = zoneInfo.rot + random.randf_range(-zoneInfo.rotSpread, zoneInfo.rotSpread)
+			vbox["theme_override_constants/separation"] = -5.0
+			vbox.scale = Vector2(zoneInfo.scale, zoneInfo.scale)
 			
 			var _i:int = 0
 			for writingInfo in dataInfo:
 				if(_i >= maxWritings):
 					break
 				var newLabel:Label = Label.new()
-				newLabel.align = Label.ALIGN_CENTER
-				newLabel["custom_fonts/font"] = WritingsFont if !GlobalRegistry.gles2Mode else WritingsFontThin
-				newLabel["custom_colors/font_color"] = Color.black
+				newLabel.align = Label.ALIGNMENT_CENTER
+				newLabel["theme_override_fonts/font"] = WritingsFont if !GlobalRegistry.gles2Mode else WritingsFontThin
+				newLabel["theme_override_colors/font_color"] = Color.BLACK
 				newLabel.text = writingInfo[0]
 				vbox.add_child(newLabel)
 				shouldRender = true
@@ -92,26 +92,26 @@ func doUpdate():
 		if(newCache != cacheArray):
 			cacheArray = newCache
 			viewport.size = meshTextureSize
-			viewport.render_target_update_mode = Viewport.UPDATE_ONCE
+			viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 			var theTexture:ViewportTexture= viewport.get_texture()
 			theTexture.flags = theTexture.FLAG_FILTER
-			mesh.fancyMaterial.set_shader_param("texture_writings", theTexture)
+			mesh.fancyMaterial.set_shader_parameter("texture_writings", theTexture)
 	else:
 		#viewport.size = Vector2(0, 0)
-		mesh.fancyMaterial.set_shader_param("texture_writings", EmptyTexture)
+		mesh.fancyMaterial.set_shader_parameter("texture_writings", EmptyTexture)
 
 func fixVbox(vbox:VBoxContainer, scaleRightMod:float, squish:Vector2):
-	vbox.rect_pivot_offset = vbox.get_rect().size / 2.0
-	vbox.rect_position -= vbox.rect_pivot_offset
-	vbox.rect_scale.x = abs(vbox.rect_scale.x) * scaleRightMod
-	vbox.rect_scale *= squish
+	vbox.pivot_offset = vbox.get_rect().size / 2.0
+	vbox.position -= vbox.pivot_offset
+	vbox.scale.x = abs(vbox.scale.x) * scaleRightMod
+	vbox.scale *= squish
 	call_deferred("randomizeLabels", vbox)
 
 func randomizeLabels(vbox:VBoxContainer):
 	for labelA in vbox.get_children():
 		var newLabel:Label = labelA
-		newLabel.rect_rotation = random.randf_range(-3.0, 3.0)
-		newLabel.rect_position.x = random.randf_range(-10.0, 10.0)
+		newLabel.rotation = random.randf_range(-3.0, 3.0)
+		newLabel.position.x = random.randf_range(-10.0, 10.0)
 
 func _on_UpdateTimer_timeout():
 	doUpdate()
