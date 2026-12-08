@@ -163,9 +163,17 @@ EXPORTTEST registry init=true ms=21993 quests=21
 EXPORTTEST main main=true pc=true ui=true qs=true
 EXPORTTEST quests=["EscapeQuest", "TestQuest", "WorkInMinesQuest", ...]
 EXPORTTEST quest escape_active=true mines_done_before=false mines_done_after=true
+EXPORTTEST quest_chain_all_completed=true
+EXPORTTEST multi_save_created i=0 day=1 path=user://saves/ci_long_0.save
+EXPORTTEST multi_save_created i=1 day=2 path=user://saves/ci_long_1.save
+EXPORTTEST multi_save_created i=2 day=3 path=user://saves/ci_long_2.save
+EXPORTTEST multi_save_loaded i=0 day=1 expected_day=1 quests_ok=true
+EXPORTTEST multi_save_loaded i=1 day=2 expected_day=2 quests_ok=true
+EXPORTTEST multi_save_loaded i=2 day=3 expected_day=3 quests_ok=true
+EXPORTTEST multi_save_all_ok=true
 EXPORTTEST save_loaded source=legacy name=Neal loc=cellblock_pink_playercell day=1 version=2.0
 EXPORTTEST fight scene=true state= battle=
-EXPORTTEST fight_after_attack state=playerMustDodge battle= enemy_pain=14 enemy_lust=0 pc_stamina=100
+EXPORTTEST fight_after_attack state=playerMustDodge battle= enemy_pain=15 enemy_lust=0 pc_stamina=100
 EXPORTTEST fight_after_instantwin state=win battle=win ended=lust
 EXPORTTEST display_modes skipped headless
 EXPORTTEST PASS=true
@@ -179,8 +187,21 @@ The test uses `user://saves/quicksave.save` when present (Godot 3-era, version 2
 Otherwise it creates `user://saves/ci_e2e.save` and loads that. Display-mode
 switching is skipped when `DisplayServer.get_name()` is `headless`.
 
-During this export run the following Godot 4-specific UI issues were found and
+The scripted quest chain sets each of the 21 registered quests' completion
+predicate and verifies `isCompleted()` for all of them. It then creates three
+saves on days 1-3, reloads each and checks the day plus the completed quest
+chain. Daily morning events are not exercised here: `IntroScene` is not a full
+day-cycle scene, and calling `startNewDay()` from it spawns the morning pawn
+wave from an invalid state.
+
+During this export run the following Godot 4-specific issues were found and
 fixed:
+
+- Godot 4 does not automatically call a base `_init()` when an item subclass
+  overrides `_init()`. All 129 item constructors now call `super._init()`, so
+  `ItemBase` generates `itemState`, `restraintData` and `fluids`. Loading the
+  Godot 3-era save exposed this on the inmate uniform/collar; before the fix
+  the uniform doll rig and collar `canStruggle` checks received null state.
 
 - `RichTextLabel.fit_content_height` is a Godot 3 property. Godot 4 uses
   `fit_content`; without it the label height stayed at 0 and all dialogue text
@@ -254,8 +275,8 @@ The updated workflow runs the four exports plus headless runtime smoke tests:
   deployment is gated to the upstream `dev` branch, so fork runs only upload the
   Web artifact.
 
-Run `48129101296` (commit `1de7e3bab`) completed successfully with all five
-jobs green. The fork cannot use the arm64 macOS runner configuration, so the
+Run `48140721056` (commit `174364383`) completed successfully with all five
+jobs green, including the full quest chain and three-day multi-save E2E. The fork cannot use the arm64 macOS runner configuration, so the
 Intel `macos-15-intel` label is used for the runtime smoke job.
 
 ## Notes and remaining work
