@@ -46,7 +46,7 @@ offset_top = 24.0
 offset_right = 1280.0
 offset_bottom = 38.0
 text = "asd"
-autowrap = true
+autowrap_mode = 3
 
 [node name="ConsoleRichLabel" type="RichTextLabel" parent="PanelContainer"]
 offset_top = 42.0

@@ -62,12 +62,12 @@ func playAnimation(animID, _args = {}):
 	if(_args.has("skipToHover") && _args["skipToHover"]): # Don't ask me
 		state_machine.stop()
 		state_machine2.stop()
-		await get_tree().idle_frame
-		await get_tree().idle_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
 		state_machine.start("CanineDildoRideHover_1")
 		state_machine2.start("CanineDildoRideHover_2")
-		await get_tree().idle_frame
-		await get_tree().idle_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
 		#return
 	
 	if(_args.has("cum") && _args["cum"] && !(animID in ["tease"])):
@@ -100,7 +100,7 @@ func playAnimation(animID, _args = {}):
 		state_machine.travel("CanineDildoRideKnotFast_1")
 		state_machine2.travel("CanineDildoRideKnotFast_2")
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

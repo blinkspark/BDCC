@@ -17,11 +17,11 @@ func _init():
 		saveThread = Thread.new()
 
 func onDestroy():
-	if(usesThread && saveThread.is_active()):
+	if(usesThread && saveThread.is_alive()):
 		saveThread.wait_to_finish()
 
 func notifyMadeChoice():
-	if(usesThread && saveThread.is_active()):
+	if(usesThread && saveThread.is_alive()):
 		saveThread.wait_to_finish()
 	
 	if(OPTIONS.isRollbackEnabled() && needsExtraRollback):
@@ -29,7 +29,7 @@ func notifyMadeChoice():
 		pushRollbackState_THREAD()
 
 func waitRollbackerThread():
-	if(usesThread && saveThread.is_active()):
+	if(usesThread && saveThread.is_alive()):
 		saveThread.wait_to_finish()
 
 func pushRollbackState():
@@ -44,7 +44,7 @@ func pushRollbackState():
 	currentChoice = 0
 		
 	if(usesThread):
-		if(saveThread.is_active()):
+		if(saveThread.is_alive()):
 			saveThread.wait_to_finish()
 		saveThread = Thread.new()
 		saveThread.start(Callable(self, "pushRollbackState_THREAD"))
@@ -72,7 +72,7 @@ func clear():
 	rollbackStates.clear()
 	
 func rollback():
-	if(usesThread && saveThread.is_active()):
+	if(usesThread && saveThread.is_alive()):
 		saveThread.wait_to_finish()
 	if(!canRollback()):
 		return

@@ -76,7 +76,7 @@ func doStart():
 	else:
 		build_pck_button.visible = false
 	
-	if(OS.get_name() in ["Android", "HTML5"]):
+	if(OS.get_name() in ["Android", "Web"]):
 		open_mods_folder.visible = false
 	
 	if(!SHOW_THIS_SCREEN_ANYWAY && !OPTIONS.shouldShowModdedLauncher()):
@@ -419,10 +419,10 @@ func doesBDCCpckFileExist() -> bool:
 func generateBDCCpckFile():
 	building_pck_panel_dark.visible = true
 	building_pck_panel.visible = true
-	await get_tree().idle_frame
-	await get_tree().idle_frame
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	var packer = PCKPacker.new()
 	
 	packer.pck_start(androidBDCCPCKPath)

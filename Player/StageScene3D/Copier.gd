@@ -10,7 +10,7 @@ func doCopy(a):
 	var doll = $"../Doll3D"
 	
 	var text = 'playAnimation(StageScene.Solo, "custom", {anim='+JSON.new().stringify(calculateDifferences(doll))+'  })'
-	OS.clipboard = text
+	DisplayServer.clipboard_set(text)
 	
 
 func calculateDifferences(doll):

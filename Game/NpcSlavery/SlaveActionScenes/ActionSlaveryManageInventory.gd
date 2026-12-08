@@ -44,7 +44,7 @@ func _run():
 		for item in items:
 			itemNames.append(item.getStackName())
 		say("{npc.name}'s stored items:\n")
-		itemNames, ", ".join(say(Util))
+		say(Util.join(itemNames, ", "))
 		
 		addButton("Give", "Give your slave something", "hideitemmenu")
 		addButton("Take/Equip", "Take something from your slave or make them equip/unequip something", "takeitemmenu")

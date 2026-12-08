@@ -136,7 +136,7 @@ theme_override_styles/fg = SubResource( 1 )
 theme_override_styles/bg = SubResource( 2 )
 max_value = 1.0
 value = 0.37
-percent_visible = false
+show_percentage = false
 
 [node name="Label" type="Label" parent="GameScreen/ProgressBar"]
 anchor_right = 1.0

@@ -13,7 +13,7 @@ offset_bottom = 20.0
 size_flags_horizontal = 3
 size_flags_vertical = 7
 text = "Test datapack"
-autowrap = true
+autowrap_mode = 3
 
 [node name="ContainsLabel" type="Label" parent="."]
 offset_left = 502.0
@@ -22,7 +22,7 @@ offset_bottom = 20.0
 size_flags_horizontal = 3
 size_flags_vertical = 7
 text = "Contains a beatiful catwife"
-autowrap = true
+autowrap_mode = 3
 
 [node name="LoadButton" type="Button" parent="."]
 offset_left = 1004.0

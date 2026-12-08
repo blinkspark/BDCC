@@ -86,7 +86,7 @@ func playAnimation(animID, _args = {}):
 		state_machine3.travel("ThreesomeStartDSS_3")
 
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

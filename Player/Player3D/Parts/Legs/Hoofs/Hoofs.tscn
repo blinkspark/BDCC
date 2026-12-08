@@ -9,11 +9,11 @@
 
 [sub_resource type="StandardMaterial3D" id=42]
 resource_name = "legup.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 4 )
 
 [sub_resource type="ArrayMesh" id=43]
@@ -136,7 +136,7 @@ surfaces/0 = {
 [node name="legupDeformable" type="MeshInstance3D" parent="." index="0"]
 mesh = SubResource( 43 )
 skin = SubResource( 44 )
-material/0 = SubResource( 42 )
+surface_material_override/0 = SubResource( 42 )
 script = ExtResource( 5 )
 pattern_start = Vector2( 0, 4 )
 pattern_size = Vector2( 0.5, 1 )
@@ -165,7 +165,7 @@ squish = Vector2( 0.8, 1 )
 [node name="legupDeformable001" type="MeshInstance3D" parent="." index="1"]
 mesh = SubResource( 45 )
 skin = SubResource( 44 )
-material/0 = SubResource( 42 )
+surface_material_override/0 = SubResource( 42 )
 script = ExtResource( 5 )
 pattern_start = Vector2( 0, 4 )
 pattern_size = Vector2( 0.5, 1 )

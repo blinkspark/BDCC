@@ -254,7 +254,7 @@ offset_right = 851.0
 offset_bottom = 668.0
 text = "If the game crashes on start, test without mods or press the TROUBLESHOOTING button"
 align = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="ConfirmationDialog" type="ConfirmationDialog" parent="."]
 anchor_left = 0.5

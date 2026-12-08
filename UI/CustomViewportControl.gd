@@ -23,6 +23,7 @@ func init_texture():
 	#texture = renderTexture
 	
 	
+	texture = viewport.get_texture()
 	viewport.size = getPixelSize()
 	#var camera:Camera2D = viewport.get_node("Camera2D")
 	#camera.custom_viewport = viewport
@@ -38,12 +39,8 @@ func getPixelSize():
 			return Vector2(32, 32)
 		return viewport.size
 	
-	if(get_viewport().is_size_override_enabled()):
-		newSize = globalRect.size / get_viewport().get_size_2d_override() * get_viewport().size
-	else:
-		newSize = globalRect.size
-	
-	return Vector2(round(newSize.x), round(newSize.y))
+	newSize = globalRect.size
+	return Vector2i(roundi(newSize.x), roundi(newSize.y))
 	#return Vector2(round(currentWindowSize.x/2), round(currentWindowSize.y))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -70,10 +67,10 @@ func _input(event):
 		#var newevent = event.xformed_by(globalTrans.affine_inverse())
 		
 		var scale_xf:Transform2D = Transform2D.IDENTITY
-		scale_xf = globalTrans.scaled(Vector2(1.0,1.0) / get_viewport().get_size_2d_override() * get_viewport().size)
+		scale_xf = globalTrans
 		#scale_xf = scale_xf.translated(camera.get_camera_screen_center())
 		
 		var newevent = event.xformed_by(scale_xf)
 		
-		viewport.input(newevent)
+		viewport.push_input(newevent)
 

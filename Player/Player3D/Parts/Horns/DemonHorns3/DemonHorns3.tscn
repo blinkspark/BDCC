@@ -7,10 +7,10 @@
 
 [sub_resource type="StandardMaterial3D" id=1]
 resource_name = "hornsDragon2.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=2]
@@ -121,11 +121,11 @@ bind/28/pose = Transform3D( 1, 8.97935e-08, -2.38419e-07, -6.70552e-08, -1, -1.5
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "dragonhorns.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [node name="DemonHorns3" instance=ExtResource( 1 )]
@@ -134,7 +134,7 @@ albedo_texture = ExtResource( 2 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02 )
 mesh = SubResource( 2 )
 skin = SubResource( 3 )
-material/0 = SubResource( 4 )
+surface_material_override/0 = SubResource( 4 )
 script = ExtResource( 4 )
 bodypartSlot = "horns"
 customSkinPattern = ExtResource( 3 )

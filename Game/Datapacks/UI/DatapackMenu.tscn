@@ -167,7 +167,7 @@ offset_right = 529.0
 offset_bottom = 66.0
 text = "Enter an id for your new datapack
 Make sure that it's unique, id collisions will lead to only one pack being loaded"
-autowrap = true
+autowrap_mode = 3
 
 [node name="NewPackIDLineEdit" type="LineEdit" parent="DatapackViewer/NewPackConfirmationDialog/VBoxContainer"]
 offset_top = 70.0
@@ -190,7 +190,7 @@ offset_left = 8.0
 offset_top = 8.0
 offset_right = 616.0
 offset_bottom = 141.0
-autowrap = true
+autowrap_mode = 3
 
 [node name="ConfirmDeleteDatapack" type="ConfirmationDialog" parent="."]
 anchor_left = 0.5
@@ -210,7 +210,7 @@ offset_bottom = 95.0
 size_flags_horizontal = 3
 size_flags_vertical = 7
 text = "Are you sure?"
-autowrap = true
+autowrap_mode = 3
 
 [connection signal="item_selected" from="DatapackViewer/VBoxContainer/HBoxContainer/DatapackItemList" to="." method="_on_DatapackItemList_item_selected"]
 [connection signal="pressed" from="DatapackViewer/VBoxContainer/HBoxContainer/VBoxContainer/NewDatapackButton" to="." method="_on_NewDatapackButton_pressed"]

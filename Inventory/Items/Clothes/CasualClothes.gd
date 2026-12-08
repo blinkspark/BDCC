@@ -34,6 +34,8 @@ func generateItemState():
 	itemState.canActuallyBeDamaged = true
 
 func getRiggedParts(_character):
+	if(itemState == null):
+		generateItemState()
 	if(itemState.isRemoved()):
 		return null
 	return {

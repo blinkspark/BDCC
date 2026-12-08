@@ -118,11 +118,11 @@ bind/30/pose = Transform3D( 0.31345, 0.949604, -8.4791e-07, 0.949605, -0.31345, 
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "headwolf.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="ArrayMesh" id=6]
@@ -145,7 +145,7 @@ surfaces/0 = {
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.012 )
 mesh = SubResource( 5 )
 skin = SubResource( 2 )
-material/0 = SubResource( 4 )
+surface_material_override/0 = SubResource( 4 )
 script = ExtResource( 10 )
 bodypartSlot = "hair"
 customSkinPattern = ExtResource( 4 )
@@ -153,7 +153,7 @@ customSkinPattern = ExtResource( 4 )
 [node name="kidlathair2" type="MeshInstance3D" parent="." index="1"]
 mesh = SubResource( 6 )
 skin = SubResource( 2 )
-material/0 = SubResource( 4 )
+surface_material_override/0 = SubResource( 4 )
 script = ExtResource( 10 )
 bodypartSlot = "hair"
 customSkinPattern = ExtResource( 4 )

@@ -12,10 +12,10 @@
 
 [sub_resource type="StandardMaterial3D" id=15]
 resource_name = "bodywide.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=16]
@@ -123,21 +123,21 @@ bind/27/pose = Transform3D( 0.31345, 0.949604, -8.4791e-07, 0.949605, -0.31345, 
 
 [sub_resource type="StandardMaterial3D" id=18]
 resource_name = "bodywide.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 1, 0, 0, 1 )
 albedo_texture = ExtResource( 1 )
 
 [sub_resource type="StandardMaterial3D" id=61]
 resource_name = "forearm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 6 )
 
 [sub_resource type="ArrayMesh" id=67]
@@ -227,11 +227,11 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=75]
 resource_name = "forearm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 7 )
 
 [sub_resource type="ArrayMesh" id=70]
@@ -251,11 +251,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=66]
 resource_name = "digileg.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 9 )
 
 [sub_resource type="ArrayMesh" id=71]
@@ -344,19 +344,19 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=76]
 resource_name = "digileg.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 8 )
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "digileg.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 9 )
 metallic = 1.0
 
@@ -382,7 +382,7 @@ script = ExtResource( 3 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
-material/0 = SubResource( 18 )
+surface_material_override/0 = SubResource( 18 )
 
 [node name="PartStatePicker" parent="." index="1" instance=ExtResource( 4 )]
 state = "ropeharness"
@@ -394,24 +394,24 @@ stateValue = "hanged"
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04 )
 mesh = SubResource( 67 )
 skin = SubResource( 68 )
-material/0 = SubResource( 75 )
+surface_material_override/0 = SubResource( 75 )
 
 [node name="forearmpng001" type="MeshInstance3D" parent="PartStatePicker/PartState" index="1"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04 )
 mesh = SubResource( 70 )
 skin = SubResource( 68 )
-material/0 = SubResource( 75 )
+surface_material_override/0 = SubResource( 75 )
 
 [node name="digilegpng" type="MeshInstance3D" parent="PartStatePicker/PartState" index="2"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04 )
 mesh = SubResource( 71 )
 skin = SubResource( 72 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 76 )
+surface_material_override/0 = SubResource( 76 )
 
 [node name="digilegpng001" type="MeshInstance3D" parent="PartStatePicker/PartState" index="3"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04 )
 mesh = SubResource( 74 )
 skin = SubResource( 72 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 76 )
+surface_material_override/0 = SubResource( 76 )

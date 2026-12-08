@@ -9,7 +9,7 @@ func _init():
 	priorityDuringChecking = 92
 	
 func shouldApplyTo(_npc):
-	if(_npc.hasBodypart(BodypartSlot.Anus) && !_npc.getBodypart(BodypartSlot.Anus).isOrificeEmpty()):
+	if(_npc.hasBodypart(BodypartSlot.Anus) && _npc.getBodypart(BodypartSlot.Anus).getOrifice() != null && !_npc.getBodypart(BodypartSlot.Anus).isOrificeEmpty()):
 		return true
 	return false
 	
@@ -30,6 +30,8 @@ func getEffectDesc():
 		return "Something is wrong"
 	var bodypart = character.getBodypart(BodypartSlot.Anus)
 	var orifice: Orifice = bodypart.getOrifice()
+	if(orifice == null):
+		return "Something is wrong"
 	var stuffLevel = orifice.getStuffedLevel()
 	var fluidAmount = orifice.getFluidAmount()
 	var fluidAmountRounded = ceil(fluidAmount)

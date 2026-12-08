@@ -111,7 +111,7 @@ offset_top = 8.0
 offset_right = -8.0
 offset_bottom = -36.0
 text = "Are you sure you want to delete this object?"
-autowrap = true
+autowrap_mode = 3
 
 [connection signal="pressed" from="VBoxContainer2/HBoxContainer/VBoxContainer/NewButton" to="." method="_on_NewButton_pressed"]
 [connection signal="pressed" from="VBoxContainer2/HBoxContainer/VBoxContainer/EditButton" to="." method="_on_EditButton_pressed"]

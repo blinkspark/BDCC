@@ -9,11 +9,11 @@
 
 [sub_resource type="StandardMaterial3D" id=59]
 resource_name = "digileg.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 
 [sub_resource type="ArrayMesh" id=38]
@@ -103,10 +103,10 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "digileg.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 metallic = 1.0
 
@@ -127,11 +127,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=94]
 resource_name = "legup.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 4 )
 
 [sub_resource type="ArrayMesh" id=43]
@@ -254,7 +254,7 @@ surfaces/0 = {
 [node name="digilegpng" type="MeshInstance3D" parent="." index="0"]
 mesh = SubResource( 38 )
 skin = SubResource( 39 )
-material/0 = SubResource( 59 )
+surface_material_override/0 = SubResource( 59 )
 script = ExtResource( 3 )
 pattern_start = Vector2( 0.5, 4 )
 pattern_size = Vector2( 0.5, 1 )
@@ -273,7 +273,7 @@ scale = 0.8
 [node name="digilegpng001" type="MeshInstance3D" parent="." index="1"]
 mesh = SubResource( 40 )
 skin = SubResource( 39 )
-material/0 = SubResource( 59 )
+surface_material_override/0 = SubResource( 59 )
 script = ExtResource( 3 )
 pattern_start = Vector2( 0.5, 4 )
 pattern_size = Vector2( 0.5, 1 )
@@ -292,7 +292,7 @@ scale = 0.8
 [node name="legupDeformable" type="MeshInstance3D" parent="." index="2"]
 mesh = SubResource( 43 )
 skin = SubResource( 44 )
-material/0 = SubResource( 94 )
+surface_material_override/0 = SubResource( 94 )
 script = ExtResource( 3 )
 pattern_start = Vector2( 0, 4 )
 pattern_size = Vector2( 0.5, 1 )
@@ -321,7 +321,7 @@ squish = Vector2( 0.8, 1 )
 [node name="legupDeformable001" type="MeshInstance3D" parent="." index="3"]
 mesh = SubResource( 45 )
 skin = SubResource( 44 )
-material/0 = SubResource( 94 )
+surface_material_override/0 = SubResource( 94 )
 script = ExtResource( 3 )
 pattern_start = Vector2( 0, 4 )
 pattern_size = Vector2( 0.5, 1 )

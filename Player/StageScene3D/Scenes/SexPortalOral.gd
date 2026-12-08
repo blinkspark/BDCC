@@ -139,7 +139,7 @@ func playAnimation(animID, _args = {}):
 		if(doll.getState("mouth") in ["", null]):
 			doll.setTemporaryState("mouth", "open")
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

@@ -20,6 +20,6 @@ offset_right = 1272.0
 offset_bottom = 684.0
 size_flags_horizontal = 3
 size_flags_vertical = 7
-autowrap = true
+autowrap_mode = 3
 
 [connection signal="visibility_changed" from="." to="." method="_on_WHS_visibility_changed"]

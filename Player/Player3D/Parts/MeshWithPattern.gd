@@ -42,7 +42,8 @@ func _ready():
 		albedoTexture = customAlbedo
 	else:
 		var current_material = get_surface_override_material(0)
-		albedoTexture = current_material.albedo_texture
+		if(current_material != null):
+			albedoTexture = current_material.albedo_texture
 	if(albedoTexture):
 		albedoTextureSize = albedoTexture.get_size()
 	

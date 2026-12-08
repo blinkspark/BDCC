@@ -27,7 +27,7 @@ func start():
 		var theChance:float = 100.0 if pickedSexLimits.size() == 1 else NpcOwnerSexLimits.getAgreeChance(theLimitID, theOwner)
 		var theLimitEntry:Dictionary = NpcOwnerSexLimits.LIMITS[theLimitID]
 		theList.append(theLimitEntry["name"]+": "+theLimitEntry["desc"]+" (Agree chance: "+str(Util.roundF(theChance, 1))+"%)")
-	theList, "\n".join(saynn(Util))
+	saynn(Util.join(theList, "\n"))
 	
 	addButton("CONFIRM", "Confirm your list of limits", "confirm")
 	
@@ -85,7 +85,7 @@ func ownerAgreeLimits():
 			theList.append("[color=#00CC00]"+theLimitEntry["name"]+": "+theLimitEntry["desc"]+"[/color] (Agrees)")
 		else:
 			theList.append("[color=red]"+theLimitEntry["name"]+": "+theLimitEntry["desc"]+"[/color] (Nope)")
-	theList, "\n".join(saynn(Util))
+	saynn(Util.join(theList, "\n"))
 	
 	addContinue("endEvent")
 	

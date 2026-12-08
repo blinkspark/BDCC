@@ -16,8 +16,8 @@ func _notification(p_what):
 			var col_expanded: Array = [] # Columns which have the SIZE_EXPAND flag set.
 			var row_expanded: Array = [] # Rows which have the SIZE_EXPAND flag set.
 
-			var hsep = get_constant("h_separation", "GridContainer")
-			var vsep = get_constant("v_separation", "GridContainer")
+			var hsep = get_theme_constant("h_separation", "GridContainer")
+			var vsep = get_theme_constant("v_separation", "GridContainer")
 			
 			var min_columns = 1
 			
@@ -147,13 +147,13 @@ func _notification(p_what):
 				col_ofs += s.x + hsep
 				
 		NOTIFICATION_THEME_CHANGED:
-			minimum_size_changed()
+			update_minimum_size()
 
 func _get_minimum_size():
 #	Only worry about max height, not width (since it does width automatically)
 	var row_minh: Dictionary = {}
 
-	var vsep = get_constant("v_separation", "GridContainer")
+	var vsep = get_theme_constant("v_separation", "GridContainer")
 
 	var max_row = 0
 
@@ -186,4 +186,4 @@ func _get_minimum_size():
 
 func set_columns(p_columns: int):
 	columns = p_columns
-	minimum_size_changed()
+	update_minimum_size()

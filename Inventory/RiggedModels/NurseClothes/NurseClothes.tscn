@@ -20,10 +20,10 @@
 
 [sub_resource type="StandardMaterial3D" id=15]
 resource_name = "bodywide.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=16]
@@ -159,10 +159,10 @@ shader_param/texture_damage = ExtResource( 11 )
 
 [sub_resource type="StandardMaterial3D" id=1]
 resource_name = "arm.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 metallic = 1.0
 
@@ -296,10 +296,10 @@ shader_param/texture_damage = ExtResource( 12 )
 
 [sub_resource type="StandardMaterial3D" id=42]
 resource_name = "legup.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 metallic = 1.0
 
@@ -448,10 +448,10 @@ shader_param/texture_damage = ExtResource( 15 )
 
 [sub_resource type="StandardMaterial3D" id=47]
 resource_name = "breasts4.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 7 )
 metallic = 1.0
 
@@ -580,42 +580,42 @@ unique_name_in_owner = true
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
-material/0 = SubResource( 54 )
+surface_material_override/0 = SubResource( 54 )
 
 [node name="bodywidepng2" type="MeshInstance3D" parent="." index="1"]
 unique_name_in_owner = true
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
-material/0 = SubResource( 55 )
+surface_material_override/0 = SubResource( 55 )
 
 [node name="armpng" type="MeshInstance3D" parent="." index="2"]
 unique_name_in_owner = true
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01 )
 mesh = SubResource( 19 )
 skin = SubResource( 20 )
-material/0 = SubResource( 56 )
+surface_material_override/0 = SubResource( 56 )
 
 [node name="armpng001" type="MeshInstance3D" parent="." index="3"]
 unique_name_in_owner = true
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01 )
 mesh = SubResource( 22 )
 skin = SubResource( 20 )
-material/0 = SubResource( 57 )
+surface_material_override/0 = SubResource( 57 )
 
 [node name="legupDeformable" type="MeshInstance3D" parent="." index="4"]
 unique_name_in_owner = true
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01 )
 mesh = SubResource( 43 )
 skin = SubResource( 44 )
-material/0 = SubResource( 58 )
+surface_material_override/0 = SubResource( 58 )
 
 [node name="legupDeformable001" type="MeshInstance3D" parent="." index="5"]
 unique_name_in_owner = true
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01 )
 mesh = SubResource( 46 )
 skin = SubResource( 44 )
-material/0 = SubResource( 59 )
+surface_material_override/0 = SubResource( 59 )
 
 [node name="PartStatePicker" parent="." index="6" instance=ExtResource( 9 )]
 state = "breasts"
@@ -629,4 +629,4 @@ transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.07 )
 mesh = SubResource( 48 )
 skin = SubResource( 49 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 60 )
+surface_material_override/0 = SubResource( 60 )

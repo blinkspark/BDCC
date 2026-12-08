@@ -70,7 +70,7 @@ size_flags_vertical = 3
 theme_override_styles/normal = SubResource( 1 )
 text = "Name:"
 valign = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="RelationshipName" type="Label" parent="HBoxContainer/VBoxContainer"]
 offset_top = 27.0
@@ -81,7 +81,7 @@ size_flags_vertical = 3
 theme_override_styles/normal = SubResource( 1 )
 text = "(Nemesis)"
 valign = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer"]
 offset_left = 248.0
@@ -121,7 +121,7 @@ size_flags_horizontal = 11
 size_flags_vertical = 0
 text = "Somewhat dominant:"
 valign = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="VSeparator3" type="VSeparator" parent="HBoxContainer"]
 offset_left = 761.0

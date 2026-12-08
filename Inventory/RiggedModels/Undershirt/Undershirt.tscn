@@ -14,10 +14,10 @@
 
 [sub_resource type="StandardMaterial3D" id=15]
 resource_name = "bodywide.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=16]
@@ -139,10 +139,10 @@ shader_param/texture_damage = ExtResource( 6 )
 
 [sub_resource type="StandardMaterial3D" id=47]
 resource_name = "breasts4.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 7 )
 metallic = 1.0
 
@@ -270,7 +270,7 @@ script = ExtResource( 3 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
-material/0 = SubResource( 50 )
+surface_material_override/0 = SubResource( 50 )
 
 [node name="PartStatePicker" parent="." index="1" instance=ExtResource( 9 )]
 state = "breasts"
@@ -283,4 +283,4 @@ transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03 )
 mesh = SubResource( 48 )
 skin = SubResource( 49 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 51 )
+surface_material_override/0 = SubResource( 51 )

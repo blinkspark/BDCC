@@ -555,7 +555,7 @@ offset_top = 3.0
 offset_right = 830.0
 offset_bottom = 17.0
 size_flags_horizontal = 3
-autowrap = true
+autowrap_mode = 3
 
 [node name="PackVarsCollapsableRegion" parent="VBoxContainer/MarginContainer/TabContainer/Triggers/HBoxContainer/HSplitContainer/ScrollContainer/TriggerSettingsFullList" instance=ExtResource( 8 )]
 anchor_right = 0.0
@@ -598,7 +598,7 @@ offset_right = 830.0
 offset_bottom = 17.0
 size_flags_horizontal = 3
 text = "Meow meow meow"
-autowrap = true
+autowrap_mode = 3
 
 [node name="TriggerPriority" parent="VBoxContainer/MarginContainer/TabContainer/Triggers/HBoxContainer/HSplitContainer/ScrollContainer/TriggerSettingsFullList" instance=ExtResource( 10 )]
 anchor_right = 0.0

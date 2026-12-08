@@ -7,7 +7,7 @@ var skillID = null
 @onready var descLabel = $VBoxContainer/DescLabel
 @onready var learnedPerksLabel = $VBoxContainer/LearnedPerksLabel
 @onready var freePerksLabel = $VBoxContainer/FreePerksLabel
-@onready var perksButton = $VBoxContainer/HBoxContainer/PerksButton
+@onready var perks_button = $VBoxContainer/HBoxContainer/PerksButton
 
 signal perksButton(skillID)
 
@@ -42,8 +42,8 @@ func updateInfo():
 	#freePerksLabel.text = "Free perk points: "+str(GM.pc.getSkillsHolder().getFreePerkPoints(skillID))
 
 	#learnedPerksLabel.text = "Learned perks: "+str(learnedPerkCount)+"/"+str(totalPerkCount)
-	#perksButton.text = "Free perk points: "+str(GM.pc.getSkillsHolder().getFreePerkPoints(skillID))
-	perksButton.text = "Perks ("+str(learnedPerkCount)+"/"+str(totalPerkCount)+")"
+	#perks_button.text = "Free perk points: "+str(GM.pc.getSkillsHolder().getFreePerkPoints(skillID))
+	perks_button.text = "Perks ("+str(learnedPerkCount)+"/"+str(totalPerkCount)+")"
 
 func _on_PerksButton_pressed():
 	emit_signal("perksButton", skillID)

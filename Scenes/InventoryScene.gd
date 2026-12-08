@@ -45,7 +45,7 @@ func _run():
 			for item in items:
 				itemNames.append(item.getStackName())
 			say("Your items:\n")
-			itemNames, ", ".join(say(Util))
+			say(Util.join(itemNames, ", "))
 		
 			addButton("Take off", "Take off an item", "takeoffmenu")
 			addButton("Put on", "Put on an item", "putonmenu")

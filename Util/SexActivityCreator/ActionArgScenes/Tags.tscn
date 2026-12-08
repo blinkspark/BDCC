@@ -46,6 +46,6 @@ text = "Add/Remove Tag"
 offset_top = 66.0
 offset_right = 1280.0
 offset_bottom = 80.0
-autowrap = true
+autowrap_mode = 3
 
 [connection signal="pressed" from="VBoxContainer/HBoxContainer3/AddFetishButton" to="." method="_on_AddFetishButton_pressed"]

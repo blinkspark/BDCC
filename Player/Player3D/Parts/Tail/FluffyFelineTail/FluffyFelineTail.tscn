@@ -7,10 +7,10 @@
 
 [sub_resource type="StandardMaterial3D" id=1]
 resource_name = "tail.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.906332, 0.906332, 0.906332, 1 )
 roughness = 0.0
 
@@ -128,11 +128,11 @@ bind/30/pose = Transform3D( 0.31345, 0.949604, -8.4791e-07, 0.949605, -0.31345, 
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "tail.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [node name="FluffyFelineTail" instance=ExtResource( 1 )]
@@ -140,7 +140,7 @@ albedo_texture = ExtResource( 2 )
 [node name="fluffytail" type="MeshInstance3D" parent="." index="0"]
 mesh = SubResource( 2 )
 skin = SubResource( 3 )
-material/0 = SubResource( 4 )
+surface_material_override/0 = SubResource( 4 )
 script = ExtResource( 3 )
 bodypartSlot = "tail"
 customSkinPattern = ExtResource( 4 )

@@ -89,7 +89,7 @@ func init_processTurn():
 		if(damageText != ""):
 			text.append(damageText)
 			
-	text, " ".join(addText(Util))
+	addText(Util.join(text, " "))
 	react(SexReaction.BeatingUp, [30.0, 30.0])
 
 func getActions(_indx:int):

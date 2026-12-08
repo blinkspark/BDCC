@@ -82,7 +82,7 @@ func _run():
 	GM.ES.triggerRun(Trigger.EnteringRoom, [GM.pc.location])
 	
 	if(GM.main.DrugDenRun != null):
-		GM.main.DrugDenRun.getRunInfo(.join(saynn(Util), "\n"))
+		saynn(Util.join(GM.main.DrugDenRun.getRunInfo(), "\n"))
 
 func _react(_action: String, _args):
 	# RoomAction support
@@ -273,7 +273,7 @@ func runInteraction():
 	
 	if(GM.main.isDebuggingIS):
 		sayn("[b]Debug info[/b]:")
-		pawn.getDebugInfo(.join(saynn(Util), "\n"))
+		saynn(Util.join(pawn.getDebugInfo(), "\n"))
 	
 	if(interaction.getCurrentPawn() == pawn):
 		for action in textAndActions[1]:

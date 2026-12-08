@@ -63,9 +63,9 @@ node_connections = [ "output", 0, "StateMachine" ]
 size = Vector2( 11, 11 )
 
 [sub_resource type="StandardMaterial3D" id=15]
-flags_transparent = true
-flags_unshaded = true
-params_cull_mode = 2
+transparency = 1
+shading_mode = 0
+cull_mode = 2
 albedo_texture = ExtResource( 2 )
 
 [node name="WoodenHorseSolo" instance=ExtResource( 1 )]
@@ -107,7 +107,7 @@ parameters/StateMachine/playback = SubResource( 13 )
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="6"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.170876, 5.13041, -0.100623 )
 mesh = SubResource( 14 )
-material/0 = SubResource( 15 )
+surface_material_override/0 = SubResource( 15 )
 
 [editable path="Doll3D"]
 [editable path="Doll3D/DollSkeleton"]

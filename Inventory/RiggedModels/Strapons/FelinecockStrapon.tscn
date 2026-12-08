@@ -6,10 +6,10 @@
 
 [sub_resource type="StandardMaterial3D" id=15]
 resource_name = "bodywide.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=16]
@@ -117,20 +117,20 @@ bind/27/pose = Transform3D( 0.31345, 0.949604, -8.4791e-07, 0.949605, -0.31345, 
 
 [sub_resource type="StandardMaterial3D" id=18]
 resource_name = "bodywide.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.192157, 0.192157, 0.192157, 1 )
 albedo_texture = ExtResource( 1 )
 
 [sub_resource type="StandardMaterial3D" id=14]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=19]
@@ -247,11 +247,11 @@ bind/30/pose = Transform3D( 0.127554, -0.991832, 5.86852e-07, -0.991832, -0.1275
 
 [sub_resource type="StandardMaterial3D" id=21]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.192157, 0.192157, 0.192157, 1 )
 albedo_texture = ExtResource( 3 )
 
@@ -261,9 +261,9 @@ albedo_texture = ExtResource( 3 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.02 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
-material/0 = SubResource( 18 )
+surface_material_override/0 = SubResource( 18 )
 
 [node name="PenisRigged" type="MeshInstance3D" parent="." index="1"]
 mesh = SubResource( 19 )
 skin = SubResource( 20 )
-material/0 = SubResource( 21 )
+surface_material_override/0 = SubResource( 21 )

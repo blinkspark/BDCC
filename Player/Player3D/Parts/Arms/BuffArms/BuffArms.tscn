@@ -15,11 +15,11 @@ load_path = "res://.import/strongarm.png-484cc8e63a59c022e7a8f5f408621852.stex"
 
 [sub_resource type="StandardMaterial3D" id=36]
 resource_name = "arm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = SubResource( 35 )
 
 [sub_resource type="ArrayMesh" id=37]
@@ -113,10 +113,10 @@ load_path = "res://.import/strongarm.png-484cc8e63a59c022e7a8f5f408621852.stex"
 
 [sub_resource type="StandardMaterial3D" id=39]
 resource_name = "arm.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = SubResource( 38 )
 metallic = 1.0
 
@@ -141,11 +141,11 @@ load_path = "res://.import/strongforearm.png-d42ac519ab7faa24c5641125e166609d.st
 
 [sub_resource type="StandardMaterial3D" id=42]
 resource_name = "forearm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = SubResource( 41 )
 
 [sub_resource type="ArrayMesh" id=43]
@@ -169,10 +169,10 @@ load_path = "res://.import/strongforearm.png-d42ac519ab7faa24c5641125e166609d.st
 
 [sub_resource type="StandardMaterial3D" id=45]
 resource_name = "forearm.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = SubResource( 44 )
 metallic = 1.0
 
@@ -193,11 +193,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=26]
 resource_name = "hand.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 8 )
 
 [sub_resource type="ArrayMesh" id=27]
@@ -217,11 +217,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=28]
 resource_name = "hand.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 8 )
 
 [sub_resource type="ArrayMesh" id=29]
@@ -250,7 +250,7 @@ state = "armalpha"
 mesh = SubResource( 37 )
 skin = SubResource( 20 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 36 )
+surface_material_override/0 = SubResource( 36 )
 script = ExtResource( 3 )
 pattern_start = Vector2( 0.125, 3 )
 pattern_size = Vector2( 0.25, 1 )
@@ -270,7 +270,7 @@ squish = Vector2( 1, 0.9 )
 mesh = SubResource( 40 )
 skin = SubResource( 20 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 36 )
+surface_material_override/0 = SubResource( 36 )
 script = ExtResource( 3 )
 pattern_start = Vector2( 0.125, 3 )
 pattern_size = Vector2( 0.25, 1 )
@@ -290,7 +290,7 @@ squish = Vector2( 1, 0.9 )
 mesh = SubResource( 43 )
 skin = SubResource( 20 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 42 )
+surface_material_override/0 = SubResource( 42 )
 script = ExtResource( 3 )
 pattern_start = Vector2( 0.5, 3 )
 pattern_size = Vector2( 0.5, 1 )
@@ -310,7 +310,7 @@ squish = Vector2( 1, 0.7 )
 mesh = SubResource( 46 )
 skin = SubResource( 20 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 42 )
+surface_material_override/0 = SubResource( 42 )
 script = ExtResource( 3 )
 pattern_start = Vector2( 0.5, 3 )
 pattern_size = Vector2( 0.5, 1 )
@@ -363,11 +363,11 @@ transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0264019 )
 mesh = SubResource( 27 )
 skin = SubResource( 20 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 26 )
+surface_material_override/0 = SubResource( 26 )
 
 [node name="handpng002" type="MeshInstance3D" parent="PartStatePicker/PartState" index="1"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.026 )
 mesh = SubResource( 29 )
 skin = SubResource( 20 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 26 )
+surface_material_override/0 = SubResource( 26 )

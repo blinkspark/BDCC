@@ -38,7 +38,7 @@ func _run():
 		
 		if(GM.main.isDebuggingIS):
 			sayn("[b]Debug info[/b]:")
-			pawn.getDebugInfo(.join(saynn(Util), "\n"))
+			saynn(Util.join(pawn.getDebugInfo(), "\n"))
 		
 		addButtonAt(14, "End", "Enough spying", "endthescene")
 		

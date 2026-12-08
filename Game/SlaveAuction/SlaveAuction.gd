@@ -533,7 +533,7 @@ func getBidderInfo() -> String:
 	var resultAr:Array = []
 	
 	for bidder in bidders:
-		resultAr.bidder.getBidderInfo(.join(append(Util), "\n"))
+		resultAr.append(Util.join(bidder.getBidderInfo(), "\n"))
 	
 	return Util.join(resultAr, "\n\n")
 

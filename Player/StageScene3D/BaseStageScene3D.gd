@@ -21,7 +21,7 @@ func playAnimation(animID, _args = {}):
 func updateSubAnims():
 	pass
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	return true
 
 
@@ -37,23 +37,23 @@ func stateMachineTravel(thedoll, state_machine, animID):
 		pass
 	elif(animID == "walk"):
 		if(!thedoll.getLegsCuffed()):
-			state_machine.travel("Walk")
+			state_machine.travel("Walk-loop")
 		else:
-			state_machine.travel("ShacklesWalk")
+			state_machine.travel("ShacklesWalk-loop")
 	elif(animID == "jog"):
-		state_machine.travel("Jogging")
+		state_machine.travel("Jogging-loop")
 	elif(animID == "stand"):
-		state_machine.travel("Standing")
+		state_machine.travel("Standing-loop")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.R", args[1])
 	elif(animID == "kneel"):
-		state_machine.travel("Kneeling")
+		state_machine.travel("Kneeling-loop")
 	elif(animID == "defeat"):
 		state_machine.travel("Defeat")
 	elif(animID == "knockedDownDefeat"):
 		state_machine.travel("KnockedDownDefeat")
 	elif(animID == "sit"):
-		state_machine.travel("Sitting")
+		state_machine.travel("Sitting-loop")
 	elif(animID == "bite"):
 		state_machine.travel("Bite")
 	elif(animID == "block"):
@@ -69,9 +69,9 @@ func stateMachineTravel(thedoll, state_machine, animID):
 		state_machine.travel("Punch")
 		thedoll.setTemporaryState("hands", "fists")
 	elif(animID == "allfours"):
-		state_machine.travel("AllFours")
+		state_machine.travel("AllFours-loop")
 	elif(animID == "crawl"):
-		state_machine.travel("AllFoursCrawl")
+		state_machine.travel("AllFoursCrawl-loop")
 	elif(animID == "stunbaton"):
 		state_machine.travel("WeaponSwing")
 		if(args.size() > 1):
@@ -115,13 +115,13 @@ func stateMachineTravel(thedoll, state_machine, animID):
 	elif(animID == "shove"):
 		state_machine.travel("Shove")
 	elif(animID == "struggle"):
-		state_machine.travel("StruggleGeneric")
+		state_machine.travel("StruggleGeneric-loop")
 	elif(animID == "struggle_gag"):
-		state_machine.travel("StruggleGag")
+		state_machine.travel("StruggleGag-loop")
 	elif(animID == "struggle_legs"):
-		state_machine.travel("StruggleLegs")
+		state_machine.travel("StruggleLegs-loop")
 	elif(animID == "hold_object"):
-		state_machine.travel("HoldObject")
+		state_machine.travel("HoldObject-loop")
 		if(args.size() > 1):
 			thedoll.attachTemporaryUnriggedPart("hand.L", args[1])
 	else:

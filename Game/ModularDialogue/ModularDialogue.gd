@@ -178,6 +178,8 @@ func registerAllFormBanks():
 	var bankPaths:Array = Util.getFilesInFolder("res://Game/ModularDialogue/FormBanks/")
 	
 	for filePath in bankPaths:
+		if(filePath.get_extension() != "gd"):
+			continue
 		var theBank = load(filePath).new()
 		if(theBank is DialogueFormBank):
 			registerFormBank(theBank)
@@ -187,6 +189,8 @@ func registerAllFillers():
 	var fillerPaths:Array = Util.getFilesInFolder("res://Game/ModularDialogue/Fillers/")
 	
 	for filePath in fillerPaths:
+		if(filePath.get_extension() != "gd"):
+			continue
 		var theFiller = load(filePath).new()
 		if(theFiller is DialogueFiller):
 			registerFiller(theFiller)
@@ -195,6 +199,8 @@ func registerAllAdders():
 	var fillerPaths:Array = Util.getFilesInFolder("res://Game/ModularDialogue/Adders/")
 	
 	for filePath in fillerPaths:
+		if(filePath.get_extension() != "gd"):
+			continue
 		var theFiller = load(filePath).new()
 		if(theFiller is DialogueFillerAdder):
 			registerAdder(theFiller)

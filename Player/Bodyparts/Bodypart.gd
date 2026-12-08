@@ -190,11 +190,13 @@ func getCharCreatorData():
 	return null
 
 func addFluidOrifice(fluidType, amount: float, fluidDNA = null):
-	assert(orifice != null)
+	if(orifice == null):
+		return
 	orifice.addFluid(fluidType, amount, fluidDNA)
 
 func isOrificeEmpty():
-	assert(orifice != null)
+	if(orifice == null):
+		return true
 	return orifice.isEmpty()
 
 func isOrificeStuffed():

@@ -9,10 +9,10 @@
 
 [sub_resource type="StandardMaterial3D" id=14]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=15]
@@ -129,33 +129,33 @@ bind/30/pose = Transform3D( 0.127554, -0.991832, 5.86852e-07, -0.991832, -0.1275
 
 [sub_resource type="StandardMaterial3D" id=19]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_blend_mode = 1
-params_cull_mode = 2
-params_depth_draw_mode = 3
-params_use_alpha_scissor = true
-params_alpha_scissor_threshold = 0.43
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 3
+transparency = 2
+alpha_scissor_threshold = 0.43
 albedo_color = Color( 1, 0, 0, 1 )
 albedo_texture = ExtResource( 4 )
 
 [sub_resource type="StandardMaterial3D" id=17]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 1 )
 
 [sub_resource type="StandardMaterial3D" id=18]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 6 )
 
 [sub_resource type="Animation" id=20]
@@ -196,18 +196,18 @@ tracks/0/keys = {
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.008 )
 mesh = SubResource( 15 )
 skin = SubResource( 16 )
-material/0 = SubResource( 19 )
+surface_material_override/0 = SubResource( 19 )
 
 [node name="PenisRigged" type="MeshInstance3D" parent="." index="1"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004 )
 mesh = SubResource( 15 )
 skin = SubResource( 16 )
-material/0 = SubResource( 17 )
+surface_material_override/0 = SubResource( 17 )
 
 [node name="PenisRigged2" type="MeshInstance3D" parent="." index="2"]
 mesh = SubResource( 15 )
 skin = SubResource( 16 )
-material/0 = SubResource( 18 )
+surface_material_override/0 = SubResource( 18 )
 script = ExtResource( 5 )
 bodypartSlot = "penis"
 customSkinPattern = ExtResource( 3 )

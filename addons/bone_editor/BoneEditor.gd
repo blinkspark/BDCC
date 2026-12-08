@@ -188,5 +188,5 @@ func copy_stuff():
 			#print(pose)
 			result[boneName] = stuff
 	
-	OS.clipboard = JSON.new().stringify(result)
+	DisplayServer.clipboard_set(JSON.new().stringify(result))
 	#return result

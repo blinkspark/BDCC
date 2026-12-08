@@ -7,14 +7,14 @@ enum Axis {
 	X_Plus, Y_Plus, Z_Plus, X_Minus, Y_Minus, Z_Minus
 }
 
-@export							var enabled: bool = true
-@export (String) 				var bone_name: String
-@export (float, 0.01, 100, 0.01) 	var stiffness: float = 1
-@export (float, 0, 100, 0.01) 	var damping: float = 0
-@export 							var use_gravity: bool = false
-@export 							var gravity := Vector3(0, -9.81, 0)
-@export (Axis) 					var forward_axis: int = Axis.Z_Minus
-@export (NodePath) 				var collision_shape: NodePath: set = set_collision_shape
+@export var enabled: bool = true
+@export var bone_name: String
+@export_range(0.01, 100, 0.01) var stiffness: float = 1
+@export_range(0, 100, 0.01) var damping: float = 0
+@export var use_gravity: bool = false
+@export var gravity: Vector3 = Vector3(0, -9.81, 0)
+@export var forward_axis: Axis = Axis.Z_Minus
+@export var collision_shape: NodePath: set = set_collision_shape
 @export var directionVector: Vector3 = Vector3(0, 1, 0)
 
 var skeleton: Skeleton3D
@@ -38,11 +38,11 @@ func _ready() -> void:
 		set_physics_process(false)
 		return
 
-	set_as_top_level(true)  # Ignore parent transformation
+	top_level = true  # Ignore parent transformation
 	#skeleton = get_parent() # Parent must be a Skeleton node
 	skeleton = get_node(skeletonPath)
 	#skeleton.clear_bones_global_pose_override()
-	prev_pos = global_transform.origin
+	prev_pos = global_position
 	set_collision_shape(collision_shape)
 
 
@@ -81,10 +81,10 @@ func _physics_process(delta) -> void:
 		easingIn -= 1
 		var gravt: Vector3 = bone_transf_rest_world.basis * (directionVector).normalized() * 9.81
 		prev_pos = (skeleton.global_transform * skeleton.get_bone_global_pose(bone_id)).origin + gravt *0.1
-		global_transform.origin = skeleton.to_global(skeleton.get_bone_global_pose(bone_id).origin) + gravt * 0.1
+		global_position = skeleton.to_global(skeleton.get_bone_global_pose(bone_id).origin) + gravt * 0.1
 	#global_transform = (skeleton.global_transform * skeleton.get_bone_global_pose(bone_id))
 	#var gravt: Vector3 = bone_transf_rest_world.basis.xform(Vector3(0, 1, 0)).normalized() * 9.81
-	#global_transform.origin = skeleton.to_global(skeleton.get_bone_global_pose(bone_id).origin) + gravt * stiffness
+	#global_position = skeleton.to_global(skeleton.get_bone_global_pose(bone_id).origin) + gravt * stiffness
 	#if(true):
 	#	return
 
@@ -94,7 +94,7 @@ func _physics_process(delta) -> void:
 
 	# If not using gravity, apply force in the direction of the bone (so it always wants to point "forward")
 	var grav: Vector3 = bone_transf_rest_world.basis * (directionVector).normalized() * 9.81
-	var vel: Vector3 = (global_transform.origin - prev_pos) / delta
+	var vel: Vector3 = (global_position - prev_pos) / delta
 
 	if use_gravity:
 		grav = gravity
@@ -110,24 +110,24 @@ func _physics_process(delta) -> void:
 	#vel.y *= 3000
 	
 	#print(vel)
-	prev_pos = global_transform.origin
-	global_transform.origin += vel * delta
+	prev_pos = global_position
+	global_position += vel * delta
 
 	############### Solve distance constraint ##############
 
 	var goal_pos: Vector3 = skeleton.to_global(skeleton.get_bone_global_pose(bone_id).origin)
-	global_transform.origin = goal_pos + (global_transform.origin - goal_pos).normalized()
+	global_position = goal_pos + (global_position - goal_pos).normalized()
 
 	if collision_sphere:
 		# If bone is inside the collision sphere, push it out
-		var test_vec: Vector3 = global_transform.origin - collision_sphere.global_transform.origin
+		var test_vec: Vector3 = global_position - collision_sphere.global_position
 		var distance: float = test_vec.length() - collision_sphere.shape.radius
 		if distance < 0:
-			global_transform.origin -= test_vec.normalized() * distance
+			global_position -= test_vec.normalized() * distance
 
 	############## Rotate the bone to point to this object #############
 
-	var diff_vec_local: Vector3 = bone_transf_world.affine_inverse() * (global_transform.origin).normalized()
+	var diff_vec_local: Vector3 = bone_transf_world.affine_inverse() * (global_position).normalized()
 
 	var bone_forward_local: Vector3 = get_bone_forward_local()
 

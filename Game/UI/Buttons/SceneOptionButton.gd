@@ -20,8 +20,8 @@ func setShortcutPhysicalScancode(code, reqControl:bool = false):
 	var newShortcut = Shortcut.new()
 	var inputKey = InputEventKey.new()
 	inputKey.physical_keycode = code
-	inputKey.control = reqControl
-	newShortcut.shortcut = inputKey
+	inputKey.ctrl_pressed = reqControl
+	newShortcut.events = [inputKey]
 	shortcut = newShortcut
 
 	$KeyLabel.text = ("ctrl+" if reqControl else "")+OS.get_keycode_string(code)

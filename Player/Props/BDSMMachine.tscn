@@ -9,8 +9,7 @@
 script = ExtResource( 3 )
 
 [node name="Plane" parent="BDSMMachine/Skeleton3D" index="0"]
-software_skinning_transform_normals = false
-material/0 = ExtResource( 2 )
+surface_material_override/0 = ExtResource( 2 )
 
 [node name="BDSMMachine2" parent="." index="2" instance=ExtResource( 4 )]
 

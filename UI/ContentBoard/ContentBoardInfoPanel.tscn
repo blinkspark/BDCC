@@ -125,7 +125,7 @@ theme_override_fonts/font = SubResource( 7 )
 text = "CONTENT NAME"
 align = 1
 valign = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer"]
 offset_top = 52.0

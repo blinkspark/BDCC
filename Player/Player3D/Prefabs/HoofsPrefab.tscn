@@ -8,10 +8,10 @@
 
 [sub_resource type="StandardMaterial3D" id=1]
 resource_name = "hoofs.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=46]
@@ -119,11 +119,11 @@ bind/27/pose = Transform3D( 0.486087, -0.873909, 4.58786e-07, -0.8739, -0.48609,
 
 [sub_resource type="StandardMaterial3D" id=48]
 resource_name = "digileg.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 1 )
 
 [sub_resource type="ArrayMesh" id=49]
@@ -151,7 +151,7 @@ script = ExtResource( 3 )
 mesh = SubResource( 46 )
 skin = SubResource( 47 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 48 )
+surface_material_override/0 = SubResource( 48 )
 script = ExtResource( 2 )
 pattern_start = Vector2( 0.5, 5 )
 pattern_size = Vector2( 0.5, 1 )
@@ -171,7 +171,7 @@ scale = 0.8
 mesh = SubResource( 49 )
 skin = SubResource( 47 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 48 )
+surface_material_override/0 = SubResource( 48 )
 script = ExtResource( 2 )
 pattern_start = Vector2( 0.5, 5 )
 pattern_size = Vector2( 0.5, 1 )

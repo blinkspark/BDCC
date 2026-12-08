@@ -14,7 +14,7 @@ var fading:bool = false
 func play(sceneID, actionID, args = {}, skipFade = false, forceReset = false):
 	if(fading):
 		while(fading):
-			await get_tree().idle_frame
+			await get_tree().process_frame
 	
 	if(currentScene != null && currentScene.id == sceneID && !forceReset && currentScene.canTransitionTo(actionID, args)):
 		currentScene.playAnimationFinal(actionID, args)

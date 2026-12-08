@@ -183,6 +183,8 @@ func getFlags():
 	return {}
 	
 func getFlagsCache():
+	if(flagsCache == null):
+		flagsCache = getFlags()
 	return flagsCache
 
 func flag(type):

@@ -65,7 +65,7 @@ func playAnimation(animID, _args = {}):
 		$Doll3D.transform.origin.x = 1.36
 
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

@@ -31,7 +31,7 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 			var statValue = PersonalityStat.getVisibleDesc(statID, value)
 			
 			persTexts.append(statName+": "+statValue)
-	theTexts.persTexts, "\n".join(append(Util))
+	theTexts.append(Util.join(persTexts, "\n"))
 
 	var likesTexts = []
 	likesTexts.append("[b]Likes/dislikes:[/b] (That you have discovered)")
@@ -47,7 +47,7 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 				likesTexts.append("- {npc.name} [color="+Interest.getColorString(whatPlayerKnows[topicID])+"]" + Interest.getVisibleName(whatPlayerKnows[topicID])+"[/color] seeing "+str(topic.getVisibleName(topicID)))
 		else:
 			likesTexts.append("- Nothing yet")
-	theTexts.likesTexts, "\n".join(append(Util))
+	theTexts.append(Util.join(likesTexts, "\n"))
 
 	var fetishTexts = []
 	var texts = []
@@ -63,7 +63,7 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 		
 		texts.append("[cell]"+fetish.getVisibleName()+": "+"[color="+fetishColor+"]"+fetishInterestText+"[/color][/cell]")
 	fetishTexts.append("[table=2]"+Util.join(texts, "")+"[/table]")
-	theTexts.fetishTexts, "\n".join(append(Util))
+	theTexts.append(Util.join(fetishTexts, "\n"))
 
 	return {
 		text = Util.join(theTexts, "\n\n"),

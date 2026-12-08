@@ -85,7 +85,7 @@ func _ready():
 		loadedModsLabel.text = text
 		verticalModsStr = str(loadedMods.size())+" mod"+("s" if loadedMods.size() != 1 else "")
 	
-	if(OS.get_name() == "HTML5"):
+	if(OS.get_name() == "Web"):
 		auto_translator_button.disabled = true
 	
 	OPTIONS.connect("onScreenOrientationChange", Callable(self, "updateSidePanelsVisibility"))
@@ -149,7 +149,7 @@ func updateModuleButtons():
 			moduleButtons.append(theButton)
 			grid_container.add_child(theButton)
 			
-			theButton.connect("pressedActually", Callable(self, "onModuleButtonPressed").bind(theModuleID, theButtonEntry[0))
+			theButton.connect("pressedActually", Callable(self, "onModuleButtonPressed").bind(theModuleID, theButtonEntry[0]))
 
 func onModuleButtonPressed(_moduleID:String, _buttonID:String):
 	var theModule:Module = GlobalRegistry.getModule(_moduleID)

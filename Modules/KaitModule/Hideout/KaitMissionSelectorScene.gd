@@ -14,7 +14,7 @@ func sayMissionInfo(theMission:MissionBase, _isHistory:bool = false):
 		var theChoices:Array = GM.main.MS.getDecisionsStrings(theMission.id)
 		if(!theChoices.is_empty()):
 			sayn("Decisions:")
-			theChoices, "\n".join(sayn(Util))
+			sayn(Util.join(theChoices, "\n"))
 	sayn("")
 
 func _run():
@@ -50,7 +50,7 @@ func _run():
 		
 		sayn("[b]Stats[/b]")
 		var theStats:Array = GM.main.MS.getMissionStats()
-		theStats, "\n".join(saynn(Util))
+		saynn(Util.join(theStats, "\n"))
 	
 	if(state == "history_menu" || state == "replay_menu"):
 		var _isReplay:bool = (state == "replay_menu")

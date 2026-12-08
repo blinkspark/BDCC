@@ -80,7 +80,7 @@ func playAnimation(animID, _args = {}):
 		state_machine.travel("SpankingFast_1-loop 2")
 		state_machine2.travel("SpankingFast_2-loop 2")
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

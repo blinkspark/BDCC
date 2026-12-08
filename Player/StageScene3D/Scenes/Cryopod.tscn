@@ -31,21 +31,21 @@ tracks/0/keys = {
 size = Vector2( 5.12, 12.81 )
 
 [sub_resource type="StandardMaterial3D" id=3]
-flags_transparent = true
-flags_unshaded = true
-params_cull_mode = 2
+transparency = 1
+shading_mode = 0
+cull_mode = 2
 albedo_texture = ExtResource( 6 )
 
 [sub_resource type="StandardMaterial3D" id=4]
-flags_transparent = true
-flags_unshaded = true
-params_cull_mode = 2
+transparency = 1
+shading_mode = 0
+cull_mode = 2
 albedo_color = Color( 0.54902, 0.917647, 1, 0.176471 )
 albedo_texture = ExtResource( 9 )
 
 [sub_resource type="StandardMaterial3D" id=5]
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 albedo_texture = ExtResource( 7 )
 
 [sub_resource type="QuadMesh" id=6]
@@ -70,12 +70,12 @@ anims/Idle = SubResource( 1 )
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="3"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.05561, -1.657 )
 mesh = SubResource( 2 )
-material/0 = SubResource( 3 )
+surface_material_override/0 = SubResource( 3 )
 
 [node name="MeshInstance2" type="MeshInstance3D" parent="." index="4"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.05561, 2.16063 )
 mesh = SubResource( 2 )
-material/0 = SubResource( 4 )
+surface_material_override/0 = SubResource( 4 )
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." index="5"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12165, -2.93472 )

@@ -7,10 +7,10 @@
 
 [sub_resource type="StandardMaterial3D" id=1]
 resource_name = "hornsDragon2.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=9]
@@ -127,11 +127,11 @@ bind/30/pose = Transform3D( 1.08032e-07, 1, 7.54979e-08, 0.99999, -1.45657e-06, 
 
 [sub_resource type="StandardMaterial3D" id=11]
 resource_name = "earsCat.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 
 [node name="LynxEars" instance=ExtResource( 1 )]
@@ -139,7 +139,7 @@ albedo_texture = ExtResource( 3 )
 [node name="EarsLayer" type="MeshInstance3D" parent="." index="0"]
 mesh = SubResource( 9 )
 skin = SubResource( 10 )
-material/0 = SubResource( 11 )
+surface_material_override/0 = SubResource( 11 )
 script = ExtResource( 2 )
 bodypartSlot = "ears"
 customSkinPattern = ExtResource( 4 )

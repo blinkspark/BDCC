@@ -14,10 +14,10 @@
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "penisEquine.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=16]
@@ -134,37 +134,37 @@ bind/30/pose = Transform3D( 0.127554, -0.991832, 5.86852e-07, -0.991832, -0.1275
 
 [sub_resource type="StandardMaterial3D" id=9]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 
 [sub_resource type="StandardMaterial3D" id=20]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 7 )
 
 [sub_resource type="StandardMaterial3D" id=12]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="StandardMaterial3D" id=6]
 resource_name = "HorseCage.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=18]
@@ -281,11 +281,11 @@ bind/30/pose = Transform3D( 0.127554, -0.991832, 5.86852e-07, -0.991832, -0.1275
 
 [sub_resource type="StandardMaterial3D" id=15]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 4 )
 
 [node name="EquinePenis" instance=ExtResource( 1 )]
@@ -298,7 +298,7 @@ state = "cock"
 [node name="penisEquinepng2" type="MeshInstance3D" parent="PartStatePicker/PartState" index="0"]
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
-material/0 = SubResource( 9 )
+surface_material_override/0 = SubResource( 9 )
 script = ExtResource( 8 )
 bodypartSlot = "penis"
 customSkinPattern = ExtResource( 9 )
@@ -310,7 +310,7 @@ stateValue = "condom"
 [node name="penisEquinepng2" type="MeshInstance3D" parent="PartStatePicker/PartState4" index="0"]
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
-material/0 = SubResource( 20 )
+surface_material_override/0 = SubResource( 20 )
 script = ExtResource( 8 )
 bodypartSlot = "penis"
 customOverlay = ExtResource( 11 )
@@ -325,7 +325,7 @@ stateValue = "limp"
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
 skeleton = NodePath("../../PartState")
-material/0 = SubResource( 12 )
+surface_material_override/0 = SubResource( 12 )
 script = ExtResource( 8 )
 bodypartSlot = "penis"
 customSkinPattern = ExtResource( 10 )
@@ -339,7 +339,7 @@ stateValue = "caged"
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
 skeleton = NodePath("../../PartState")
-material/0 = SubResource( 12 )
+surface_material_override/0 = SubResource( 12 )
 script = ExtResource( 8 )
 bodypartSlot = "penis"
 customSkinPattern = ExtResource( 10 )
@@ -349,4 +349,4 @@ custonSkinVariant = "limp"
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01 )
 mesh = SubResource( 18 )
 skin = SubResource( 19 )
-material/0 = SubResource( 15 )
+surface_material_override/0 = SubResource( 15 )

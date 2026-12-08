@@ -100,7 +100,7 @@ func playAnimation(animID, _args = {}):
 		var state_machine2 = animationTree2["parameters/StateMachine/playback"]
 		stateMachineTravelPuppy(doll2, state_machine2, "stand")
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

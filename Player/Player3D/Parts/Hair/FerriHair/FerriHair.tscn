@@ -9,11 +9,11 @@
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "ferrihair1.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 
 [sub_resource type="ArrayMesh" id=7]
@@ -103,11 +103,11 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=6]
 resource_name = "ferrihair2.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="ArrayMesh" id=9]
@@ -130,7 +130,7 @@ surfaces/0 = {
 [node name="ferrihair1png" type="MeshInstance3D" parent="." index="0"]
 mesh = SubResource( 7 )
 skin = SubResource( 8 )
-material/0 = SubResource( 4 )
+surface_material_override/0 = SubResource( 4 )
 script = ExtResource( 4 )
 bodypartSlot = "hair"
 customSkinPattern = ExtResource( 6 )
@@ -139,7 +139,7 @@ customSkinPattern = ExtResource( 6 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0905542 )
 mesh = SubResource( 9 )
 skin = SubResource( 8 )
-material/0 = SubResource( 6 )
+surface_material_override/0 = SubResource( 6 )
 script = ExtResource( 4 )
 bodypartSlot = "hair"
 customSkinPattern = ExtResource( 5 )

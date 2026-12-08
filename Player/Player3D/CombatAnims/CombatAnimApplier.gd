@@ -30,14 +30,14 @@ func applyCombatAnims():
 				
 				theCombatAnimTree.add_node(theAnim.animNameKnockedDown, newAnimNode)
 				
-				addTransition("KnockedDown", theAnim.animNameKnockedDown, theAnim.fadeIn)
-				addTransition(theAnim.animNameKnockedDown, "KnockedDown", theAnim.fadeOut, !theAnim.isLooped)
+				addTransition("KnockedDown-loop", theAnim.animNameKnockedDown, theAnim.fadeIn)
+				addTransition(theAnim.animNameKnockedDown, "KnockedDown-loop", theAnim.fadeOut, !theAnim.isLooped)
 				
 
 func addTransition(_from:String, _to:String, _time:float, _autoAdvance:bool = false):
 	var theTrans := AnimationNodeStateMachineTransition.new()
 	theTrans.xfade_time = _time
-	theTrans.auto_advance = _autoAdvance
+	theTrans.advance_mode = AnimationNodeStateMachineTransition.ADVANCE_MODE_AUTO if _autoAdvance else AnimationNodeStateMachineTransition.ADVANCE_MODE_DISABLED
 	if(_autoAdvance):
 		theTrans.switch_mode = AnimationNodeStateMachineTransition.SWITCH_MODE_AT_END
 	theCombatAnimTree.add_transition(_from, _to, theTrans)

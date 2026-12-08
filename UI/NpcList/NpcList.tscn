@@ -323,7 +323,7 @@ offset_right = -15.0
 offset_bottom = 106.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-autowrap = true
+autowrap_mode = 3
 
 [connection signal="pressed" from="PanelContainer/VBoxC/UpperPanel/HBoxContainer/Name" to="." method="_on_Name_pressed"]
 [connection signal="pressed" from="PanelContainer/VBoxC/UpperPanel/HBoxContainer/Gender" to="." method="_on_Gender_pressed"]

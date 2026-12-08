@@ -462,7 +462,7 @@ func getBidderInfo() -> String:
 	var resultAr:Array = []
 	
 	for bidder in GM.main.SAB.peekBidders():
-		resultAr.bidder.getBidderInfoNoAuction(.join(append(Util), "\n"))
+		resultAr.append(Util.join(bidder.getBidderInfoNoAuction(), "\n"))
 	
 	return Util.join(resultAr, "\n\n")
 

@@ -22,10 +22,10 @@
 
 [sub_resource type="StandardMaterial3D" id=1]
 resource_name = "arm.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 metallic = 1.0
 
@@ -116,11 +116,11 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=51]
 resource_name = "arm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 8 )
 
 [sub_resource type="ArrayMesh" id=22]
@@ -140,10 +140,10 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=47]
 resource_name = "breasts4.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 7 )
 metallic = 1.0
 
@@ -252,11 +252,11 @@ bind/27/pose = Transform3D( 0.127554, -0.991832, 5.86852e-07, -0.991832, -0.1275
 
 [sub_resource type="StandardMaterial3D" id=104]
 resource_name = "breasts4.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.952941, 0.666667, 0.741176, 1 )
 albedo_texture = ExtResource( 16 )
 
@@ -373,11 +373,11 @@ bind/30/pose = Transform3D( 0.31345, 0.949604, -8.4791e-07, 0.949605, -0.31345, 
 
 [sub_resource type="StandardMaterial3D" id=105]
 resource_name = "bodywide.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 12 )
 
 [sub_resource type="ArrayMesh" id=6]
@@ -507,19 +507,19 @@ bind/30/pose = Transform3D( 0.31345, 0.949604, -8.4791e-07, 0.949605, -0.31345, 
 
 [sub_resource type="StandardMaterial3D" id=106]
 resource_name = "bodywide.png"
-flags_unshaded = true
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.454902, 0.227451, 0.435294, 1 )
 
 [sub_resource type="StandardMaterial3D" id=77]
 resource_name = "arm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 
 [sub_resource type="ArrayMesh" id=78]
@@ -609,11 +609,11 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=80]
 resource_name = "arm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 
 [sub_resource type="ArrayMesh" id=81]
@@ -633,11 +633,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=82]
 resource_name = "forearm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 15 )
 
 [sub_resource type="ArrayMesh" id=83]
@@ -657,11 +657,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=84]
 resource_name = "forearm.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 15 )
 
 [sub_resource type="ArrayMesh" id=85]
@@ -681,10 +681,10 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=42]
 resource_name = "legup.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 metallic = 1.0
 
@@ -790,11 +790,11 @@ bind/26/pose = Transform3D( 1.08032e-07, 1, 7.54979e-08, 0.99999, -1.45657e-06, 
 
 [sub_resource type="StandardMaterial3D" id=90]
 resource_name = "legup.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.298039, 0.25098, 0.243137, 1 )
 albedo_texture = ExtResource( 19 )
 
@@ -815,11 +815,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=92]
 resource_name = "digileg.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 13 )
 
 [sub_resource type="ArrayMesh" id=93]
@@ -909,20 +909,20 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=95]
 resource_name = "digileg.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.298039, 0.25098, 0.243137, 1 )
 albedo_texture = ExtResource( 20 )
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "digileg.png.001"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 13 )
 metallic = 1.0
 
@@ -942,11 +942,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=11]
 resource_name = "foot.png.003"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 4 )
 
 [sub_resource type="ArrayMesh" id=97]
@@ -1036,20 +1036,20 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=99]
 resource_name = "foot.png.003"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.298039, 0.25098, 0.243137, 1 )
 albedo_texture = ExtResource( 18 )
 
 [sub_resource type="StandardMaterial3D" id=13]
 resource_name = "foot.png.002"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 4 )
 metallic = 1.0
 
@@ -1070,11 +1070,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=23]
 resource_name = "legdown.png.003"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 11 )
 
 [sub_resource type="ArrayMesh" id=101]
@@ -1093,20 +1093,20 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=102]
 resource_name = "legdown.png.003"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 0.298039, 0.25098, 0.243137, 1 )
 albedo_texture = ExtResource( 17 )
 
 [sub_resource type="StandardMaterial3D" id=25]
 resource_name = "legdown.png.002"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 11 )
 metallic = 1.0
 
@@ -1131,13 +1131,13 @@ surfaces/0 = {
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01 )
 mesh = SubResource( 19 )
 skin = SubResource( 20 )
-material/0 = SubResource( 51 )
+surface_material_override/0 = SubResource( 51 )
 
 [node name="armpng001" type="MeshInstance3D" parent="." index="1"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01 )
 mesh = SubResource( 22 )
 skin = SubResource( 20 )
-material/0 = SubResource( 51 )
+surface_material_override/0 = SubResource( 51 )
 
 [node name="PartStatePicker" parent="." index="2" instance=ExtResource( 9 )]
 state = "breasts"
@@ -1150,31 +1150,31 @@ transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.096 )
 mesh = SubResource( 60 )
 skin = SubResource( 61 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 104 )
+surface_material_override/0 = SubResource( 104 )
 
 [node name="Labcoat" type="MeshInstance3D" parent="." index="3"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.019 )
 mesh = SubResource( 87 )
 skin = SubResource( 56 )
-material/0 = SubResource( 105 )
+surface_material_override/0 = SubResource( 105 )
 
 [node name="Labcoat2" type="MeshInstance3D" parent="." index="4"]
 mesh = SubResource( 6 )
 skin = SubResource( 56 )
-material/0 = SubResource( 105 )
+surface_material_override/0 = SubResource( 105 )
 
 [node name="HandsPrefab" parent="." index="5" instance=ExtResource( 14 )]
 
 [node name="CylinderSkirt" type="MeshInstance3D" parent="." index="6"]
 mesh = SubResource( 5 )
 skin = SubResource( 74 )
-material/0 = SubResource( 106 )
+surface_material_override/0 = SubResource( 106 )
 
 [node name="armpng2" type="MeshInstance3D" parent="." index="7"]
 mesh = SubResource( 78 )
 skin = SubResource( 79 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 80 )
+surface_material_override/0 = SubResource( 80 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0.125, 3 )
 pattern_size = Vector2( 0.25, 1 )
@@ -1184,7 +1184,7 @@ bodypartSlot = "arms"
 mesh = SubResource( 81 )
 skin = SubResource( 79 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 80 )
+surface_material_override/0 = SubResource( 80 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0.125, 3 )
 pattern_size = Vector2( 0.25, 1 )
@@ -1194,7 +1194,7 @@ bodypartSlot = "arms"
 mesh = SubResource( 83 )
 skin = SubResource( 79 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 84 )
+surface_material_override/0 = SubResource( 84 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0.5, 3 )
 pattern_size = Vector2( 0.5, 1 )
@@ -1204,7 +1204,7 @@ bodypartSlot = "arms"
 mesh = SubResource( 85 )
 skin = SubResource( 79 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 84 )
+surface_material_override/0 = SubResource( 84 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0.5, 3 )
 pattern_size = Vector2( 0.5, 1 )
@@ -1214,12 +1214,12 @@ bodypartSlot = "arms"
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.025 )
 mesh = SubResource( 88 )
 skin = SubResource( 89 )
-material/0 = SubResource( 90 )
+surface_material_override/0 = SubResource( 90 )
 
 [node name="legupDeformable001" type="MeshInstance3D" parent="." index="12"]
 mesh = SubResource( 91 )
 skin = SubResource( 89 )
-material/0 = SubResource( 90 )
+surface_material_override/0 = SubResource( 90 )
 
 [node name="PartStatePicker2" parent="." index="13" instance=ExtResource( 9 )]
 state = "legstype"
@@ -1231,13 +1231,13 @@ transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02 )
 mesh = SubResource( 93 )
 skin = SubResource( 94 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 95 )
+surface_material_override/0 = SubResource( 95 )
 
 [node name="digilegpng001" type="MeshInstance3D" parent="PartStatePicker2/PartState" index="1"]
 mesh = SubResource( 96 )
 skin = SubResource( 94 )
 skeleton = NodePath("../../..")
-material/0 = SubResource( 95 )
+surface_material_override/0 = SubResource( 95 )
 
 [node name="PartState2" parent="PartStatePicker2" index="1" instance=ExtResource( 10 )]
 visible = false
@@ -1247,20 +1247,20 @@ stateValue = "planti"
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02 )
 mesh = SubResource( 97 )
 skin = SubResource( 98 )
-material/0 = SubResource( 99 )
+surface_material_override/0 = SubResource( 99 )
 
 [node name="footpng001" type="MeshInstance3D" parent="PartStatePicker2/PartState2" index="1"]
 mesh = SubResource( 100 )
 skin = SubResource( 98 )
-material/0 = SubResource( 99 )
+surface_material_override/0 = SubResource( 99 )
 
 [node name="legdownpng" type="MeshInstance3D" parent="PartStatePicker2/PartState2" index="2"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02 )
 mesh = SubResource( 101 )
 skin = SubResource( 98 )
-material/0 = SubResource( 102 )
+surface_material_override/0 = SubResource( 102 )
 
 [node name="legdownpng001" type="MeshInstance3D" parent="PartStatePicker2/PartState2" index="3"]
 mesh = SubResource( 103 )
 skin = SubResource( 98 )
-material/0 = SubResource( 102 )
+surface_material_override/0 = SubResource( 102 )

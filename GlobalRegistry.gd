@@ -458,7 +458,7 @@ func fillBaseCacheFields():
 var cacheEnabled:bool = false
 var cacheEnabledForEditor:bool = true
 func checkCacheEnabled():
-	if(OS.get_name() == "HTML5"): # To save on userstorage
+	if(OS.get_name() == "Web"): # To save on userstorage
 		cacheEnabled = false
 	
 	if(Util.hasCommandLineArgument("-noRegistryCache")):
@@ -695,16 +695,16 @@ func registerEverything():
 	startLoadingDonationData()
 	
 	emit_signal("loadingUpdate", 0.0/totalStages, "Modules pre-init")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	preinitModulesHooks("res://Modules/")
 	await preinitModulesFolder("res://Modules/") # 1.0 & 2.0
 	
 	ModularDialogue.registerEverything()
 	
 	emit_signal("loadingUpdate", 3.0/totalStages, "Bodyparts")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	if(true):
 		var start2 = Time.get_ticks_usec()
@@ -725,8 +725,8 @@ func registerEverything():
 		Log.print("BODYPARTS initialized in: %s seconds" % [worker_time2])
 	
 	emit_signal("loadingUpdate", 4.0/totalStages, "Inventory")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	registerItemFolder("res://Inventory/Items/")
 	registerItemFolder("res://Inventory/Items/Underwear/")
@@ -743,8 +743,8 @@ func registerEverything():
 	registerLootListFolder("res://Inventory/LootLists/")
 	
 	emit_signal("loadingUpdate", 5.0/totalStages, "Skills")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	registerRepStatFolder("res://Game/Reputation/RepStats/")
 	
@@ -758,8 +758,8 @@ func registerEverything():
 	registerPerkFolder("res://Skills/Perk/")
 	
 	emit_signal("loadingUpdate", 6.0/totalStages, "Events")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	registerEventFolder("res://Events/Event/")
 	registerEventFolder("res://Game/NpcSlavery/SlaveActivitiesEvents/")
@@ -767,8 +767,8 @@ func registerEverything():
 	registerDrugDenEventFolder("res://Game/DrugDen/Events/")
 	
 	emit_signal("loadingUpdate", 7.0/totalStages, "Scenes")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	if(true):
 		var start2 = Time.get_ticks_usec()
@@ -789,15 +789,15 @@ func registerEverything():
 	registerFluidsFolder("res://Player/Fluids/Fluids/")
 	
 	emit_signal("loadingUpdate", 8.0/totalStages, "Characters")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	registerCharacterFolder("res://Characters/")
 	registerCharacterFolder("res://Characters/Generic/")
 	
 	emit_signal("loadingUpdate", 9.0/totalStages, "Attacks")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	registerAttackFolder("res://Attacks/", true)
 	
@@ -810,8 +810,8 @@ func registerEverything():
 	registerAuctionActionFolder("res://Game/SlaveAuction/Actions/")
 	
 	emit_signal("loadingUpdate", 10.0/totalStages, "Sex")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	registerSexActivitiesFolder("res://Game/SexEngine/SexActivity/")
 	registerSexActivitiesFolder("res://Game/SexEngine/SexActivity/Tentacles/")
@@ -853,8 +853,8 @@ func registerEverything():
 	registerContentBoardEntryFolder("res://UI/ContentBoard/Entries/")
 	
 	emit_signal("loadingUpdate", 11.0/totalStages, "Sex scenes")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	if(true):
 		var start2 = Time.get_ticks_usec()
@@ -868,8 +868,8 @@ func registerEverything():
 	registerMapFloorFolder("res://Game/World/Floors/")
 	
 	emit_signal("loadingUpdate", 12.0/totalStages, "Image packs")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	registerImagePackFolder("res://Images/ImagePacks/")
 	OPTIONS.checkImagePackOrder(imagePacks)
@@ -879,8 +879,8 @@ func registerEverything():
 	registerComputerFolder("res://Game/Computer/")
 	
 	emit_signal("loadingUpdate", 13.0/totalStages, "Skins")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	registerSkinsFolder("res://Player/Player3D/Skins/")
 	registerSkinsFolder("res://Player/Player3D/SkinsByAuthor/AverageAce/", "AverageAce")
@@ -888,8 +888,8 @@ func registerEverything():
 	registerPartSkinsFolder("res://Player/Player3D/SkinsPartsByAuthor/AverageAce/", "AverageAce")
 	
 	emit_signal("loadingUpdate", 14.0/totalStages, "Modules")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	
 	await registerModules() # 15.0 & 16.0
 	
@@ -919,14 +919,14 @@ func registerEverything():
 	GM.GES.registerAll()
 	
 	emit_signal("loadingUpdate", 17.0/totalStages, "Datapacks")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	loadDatapacksFromFolder(getDatapacksFolder())
 	loadDatapacksFromFolder("res://StaticDatapacks")
 	
 	emit_signal("loadingUpdate", 18.0/totalStages, "Modules late initialization")
-	await get_tree().idle_frame
-	await get_tree().idle_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
 	postInitModules()
 	
 	saveRegistryCacheToFile()
@@ -1566,8 +1566,8 @@ func registerModules():
 		var moduleObject = modules[moduleID]
 		var progressValue = progressBase + (progressStep * loadedModuleCount / moduleCount)
 		emit_signal("loadingUpdate", progressValue, moduleObject.getRegisterName())
-		await get_tree().idle_frame
-		await get_tree().idle_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
 		
 		moduleObject.register()
 		print("Module "+moduleObject.id+" by "+moduleObject.author+" was registered")
@@ -1966,8 +1966,8 @@ func preinitModulesFolder(folder: String):
 		for moduleFile in moduleFiles:
 			var progressValue = progressBase + (progressStep * loadedModuleCount / moduleCount)
 			emit_signal("loadingUpdate", progressValue, "Loading " + moduleFile[0])
-			await get_tree().idle_frame
-			await get_tree().idle_frame
+			await get_tree().process_frame
+			await get_tree().process_frame
 			preinitModule(moduleFile[1])
 			loadedModuleCount += 1
 	else:
@@ -3226,7 +3226,7 @@ func getCombatAnim(_id:String):
 func calculateCombatAnimLens():
 	var theAnimsScene:Node3D = load("res://Player/Player3D/DollSkeletonCombat.glb").instantiate()
 	add_child(theAnimsScene)
-	var theAnimPlayer:AnimationPlayer = theAnimsScene.get_child(0)
+	var theAnimPlayer:AnimationPlayer = theAnimsScene.find_child("AnimationPlayer", true, false)
 	
 	for theAnimName in theAnimPlayer.get_animation_list():
 		combatAnimLen[theAnimName] = theAnimPlayer.get_animation(theAnimName).length

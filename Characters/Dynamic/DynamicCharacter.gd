@@ -29,6 +29,7 @@ func _init():
 	npcHasMenstrualCycle = true
 
 func _ready():
+	super._ready()
 	tfHolder = TFHolder.new()
 	tfHolder.setCharacter(self)
 

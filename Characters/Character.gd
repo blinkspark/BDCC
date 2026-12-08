@@ -27,6 +27,7 @@ var pregnancyWaitTimer:int = 0
 var npcSkinData = {}
 
 func _ready():
+	super._ready()
 	name = id
 	createBodyparts()
 	paintBodyparts()

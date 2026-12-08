@@ -17,7 +17,7 @@ func _run():
 		for item in items:
 			itemNames.append(item.getVisibleName())
 		say("Items in the stash:\n")
-		itemNames, ", ".join(say(Util))
+		say(Util.join(itemNames, ", "))
 		say("\n\n")
 		
 		items = GM.pc.getInventory().getAllItems()
@@ -25,7 +25,7 @@ func _run():
 		for item in items:
 			itemNames.append(item.getVisibleName())
 		say("Your items:\n")
-		itemNames, ", ".join(say(Util))
+		say(Util.join(itemNames, ", "))
 		
 		addButton("Stash item", "Hide an item", "hideitemmenu")
 		addButton("Take item", "Take an item", "takeitemmenu")

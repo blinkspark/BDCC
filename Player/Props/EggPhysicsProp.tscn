@@ -31,6 +31,6 @@ shape = SubResource( 6 )
 transform = Transform3D( 0.266, 0, 0, 0, 0.266, 0, 0, 0, 0.266, 0, 0, 0 )
 
 [node name="TentacleEgg" parent="TentacleEgg" index="0"]
-material/0 = ExtResource( 4 )
+surface_material_override/0 = ExtResource( 4 )
 
 [editable path="TentacleEgg"]

@@ -52,7 +52,7 @@ offset_right = 1280.0
 offset_bottom = 28.0
 theme_override_fonts/font = SubResource( 7 )
 text = "Character name"
-autowrap = true
+autowrap_mode = 3
 
 [node name="LevelBar" parent="." instance=ExtResource( 4 )]
 anchor_right = 0.0

@@ -57,15 +57,15 @@ func onInventoryItemGroupInteracted(theItem: ItemBase):
 	var theItemID:String = theItem.id
 	
 	var toTransfer:Array = []
-	for theItem in GM.pc.getInventory().getItems():
-		if(theItem == theItemID):
-			toTransfer.append(theItem)
+	for theInvItem in GM.pc.getInventory().getItems():
+		if(theInvItem == theItemID):
+			toTransfer.append(theInvItem)
 	
-	for theItem in toTransfer:
+	for theTransferItem in toTransfer:
 		if(!canGiveEggs()):
 			break
-		GM.pc.getInventory().removeItem(theItem)
-		item.eggInv.addItem(theItem)
+		GM.pc.getInventory().removeItem(theTransferItem)
+		item.eggInv.addItem(theTransferItem)
 	
 	var inv = GM.ui.getCustomControl("inventory")
 	#if(shouldResetSelection):
@@ -112,9 +112,9 @@ func _react(_action: String, _args):
 		
 		var theAm:int = getCurrentAmount()
 		
-		for theItem in theItems:
-			item.eggInv.removeItem(theItem)
-			GM.pc.getInventory().addItem(theItem)
+		for theInvItem in theItems:
+			item.eggInv.removeItem(theInvItem)
+			GM.pc.getInventory().addItem(theInvItem)
 		
 		reportText = "You took back "+str(theAm)+" egg"+("s" if theAm != 1 else "")+"!"
 	

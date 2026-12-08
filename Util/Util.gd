@@ -249,7 +249,7 @@ static func numberToPercentString(value: float):
 
 static func getFileModifiedTime(_path:String, correctTimezone:bool = true) -> int:
 	var file = File.new()
-	var fileModifTime:int = file.get_modified_time(_path)
+	var fileModifTime:int = FileAccess.get_modified_time(_path)
 	if(fileModifTime > 100000000000): # Android returns milliseconds I think so we have to use this hack
 		fileModifTime = fileModifTime / 1000
 	

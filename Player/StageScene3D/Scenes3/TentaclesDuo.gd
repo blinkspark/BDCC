@@ -83,11 +83,11 @@ func playAnimation(animID, _args = {}):
 
 	#_args["instantSleep"] = true
 	if(_args.has("instantSleep") && _args["instantSleep"]):
-		await get_tree().idle_frame
-		await get_tree().idle_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
 		state_machine2.start("TentSleep")
-		await get_tree().idle_frame
-		await get_tree().idle_frame
+		await get_tree().process_frame
+		await get_tree().process_frame
 
 	if(animID == "idle"):
 		state_machine2.travel("TentIdle")
@@ -128,7 +128,7 @@ func playAnimation(animID, _args = {}):
 	else:
 		stateMachineTravel(doll, state_machine, "stand")
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

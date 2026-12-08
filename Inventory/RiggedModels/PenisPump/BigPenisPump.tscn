@@ -9,10 +9,10 @@
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "penisEquine.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=16]
@@ -129,62 +129,62 @@ bind/30/pose = Transform3D( 0.127554, -0.991832, 5.86852e-07, -0.991832, -0.1275
 
 [sub_resource type="StandardMaterial3D" id=18]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="StandardMaterial3D" id=25]
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_color = Color( 1, 1, 1, 0.0901961 )
 albedo_texture = ExtResource( 6 )
 
 [sub_resource type="StandardMaterial3D" id=19]
 resource_local_to_scene = true
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 
 [sub_resource type="StandardMaterial3D" id=22]
 resource_local_to_scene = true
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 
 [sub_resource type="StandardMaterial3D" id=23]
 resource_local_to_scene = true
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 uv1_offset = Vector3( -0.373, 0, 0 )
 
 [sub_resource type="StandardMaterial3D" id=24]
 resource_local_to_scene = true
 resource_name = "penisDragon.png.002"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 uv1_offset = Vector3( 0.0477867, 0, 0 )
 
@@ -192,7 +192,7 @@ uv1_offset = Vector3( 0.0477867, 0, 0 )
 resource_name = "Pump"
 loop = true
 tracks/0/type = "value"
-tracks/0/path = NodePath("penisEquinepng3:material/0:uv1_offset")
+tracks/0/path = NodePath("penisEquinepng3:surface_material_override/0:uv1_offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
@@ -204,7 +204,7 @@ tracks/0/keys = {
 "values": [ Vector3( -0.073, 0, 0 ), Vector3( 0.105, 0, 0 ), Vector3( -0.073, 0, 0 ) ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("penisEquinepng4:material/0:uv1_offset")
+tracks/1/path = NodePath("penisEquinepng4:surface_material_override/0:uv1_offset")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
@@ -216,7 +216,7 @@ tracks/1/keys = {
 "values": [ Vector3( -0.073, 0, 0 ), Vector3( 0.105, 0, 0 ), Vector3( -0.073, 0, 0 ) ]
 }
 tracks/2/type = "value"
-tracks/2/path = NodePath("penisEquinepng5:material/0:uv1_offset")
+tracks/2/path = NodePath("penisEquinepng5:surface_material_override/0:uv1_offset")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/imported = false
@@ -228,7 +228,7 @@ tracks/2/keys = {
 "values": [ Vector3( -0.16, 0, 0 ), Vector3( -0.373, 0, 0 ), Vector3( -0.16, 0, 0 ) ]
 }
 tracks/3/type = "value"
-tracks/3/path = NodePath("penisEquinepng6:material/0:uv1_offset")
+tracks/3/path = NodePath("penisEquinepng6:surface_material_override/0:uv1_offset")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/imported = false
@@ -243,7 +243,7 @@ tracks/3/keys = {
 [sub_resource type="Animation" id=21]
 length = 0.001
 tracks/0/type = "value"
-tracks/0/path = NodePath("penisEquinepng3:material/0:uv1_offset")
+tracks/0/path = NodePath("penisEquinepng3:surface_material_override/0:uv1_offset")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
@@ -255,7 +255,7 @@ tracks/0/keys = {
 "values": [ Vector3( 0, 0, 0 ) ]
 }
 tracks/1/type = "value"
-tracks/1/path = NodePath("penisEquinepng4:material/0:uv1_offset")
+tracks/1/path = NodePath("penisEquinepng4:surface_material_override/0:uv1_offset")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/imported = false
@@ -267,7 +267,7 @@ tracks/1/keys = {
 "values": [ Vector3( 0, 0, 0 ) ]
 }
 tracks/2/type = "value"
-tracks/2/path = NodePath("penisEquinepng5:material/0:uv1_offset")
+tracks/2/path = NodePath("penisEquinepng5:surface_material_override/0:uv1_offset")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/imported = false
@@ -279,7 +279,7 @@ tracks/2/keys = {
 "values": [ Vector3( -0.373, 0, 0 ) ]
 }
 tracks/3/type = "value"
-tracks/3/path = NodePath("penisEquinepng6:material/0:uv1_offset")
+tracks/3/path = NodePath("penisEquinepng6:surface_material_override/0:uv1_offset")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/imported = false
@@ -298,42 +298,42 @@ transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0206107 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
 skeleton = NodePath("")
-material/0 = SubResource( 18 )
+surface_material_override/0 = SubResource( 18 )
 
 [node name="penisEquinepng7" type="MeshInstance3D" parent="." index="1"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.019 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
 skeleton = NodePath("")
-material/0 = SubResource( 25 )
+surface_material_override/0 = SubResource( 25 )
 
 [node name="penisEquinepng3" type="MeshInstance3D" parent="." index="2"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0124998 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
 skeleton = NodePath("")
-material/0 = SubResource( 19 )
+surface_material_override/0 = SubResource( 19 )
 
 [node name="penisEquinepng4" type="MeshInstance3D" parent="." index="3"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
 skeleton = NodePath("")
-material/0 = SubResource( 22 )
+surface_material_override/0 = SubResource( 22 )
 
 [node name="penisEquinepng5" type="MeshInstance3D" parent="." index="4"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0124998 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
 skeleton = NodePath("")
-material/0 = SubResource( 23 )
+surface_material_override/0 = SubResource( 23 )
 
 [node name="penisEquinepng6" type="MeshInstance3D" parent="." index="5"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05 )
 mesh = SubResource( 16 )
 skin = SubResource( 17 )
 skeleton = NodePath("")
-material/0 = SubResource( 24 )
+surface_material_override/0 = SubResource( 24 )
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="6"]
 autoplay = "Pump"

@@ -666,7 +666,7 @@ func _react(_action: String, _args):
 						if(valueEntry[0] == pickedArgs[optionID]):
 							currentOptionName = valueEntry[1]
 					configDescAr.append(option["name"]+": "+currentOptionName)
-			newPill.configDescAr, "\n".join(setConfigDesc(Util))
+			newPill.setConfigDesc(Util.join(configDescAr, "\n"))
 			
 			addMessage("You have created a "+tf.getPillName()+" pill!")
 			GM.pc.getInventory().addItem(newPill)

@@ -80,7 +80,7 @@ func playAnimation(animID, _args = {}):
 		state_machine2.travel("Sex_HandjobFast_2")
 		doll2.setTemporaryState("hands", "fists")
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

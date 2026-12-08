@@ -67,11 +67,11 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 		pass
 	elif(animID == "walk"):
 		if(!thedoll.getLegsCuffed()):
-			state_machine.travel("Walk")
+			state_machine.travel("Walk-loop")
 		else:
-			state_machine.travel("ShacklesWalk")
+			state_machine.travel("ShacklesWalk-loop")
 	elif(animID == "jog"):
-		state_machine.travel("Jogging")
+		state_machine.travel("Jogging-loop")
 	elif(animID == "stand"):
 		state_machine.travel("IDLE")
 		_animTree["parameters/StateMachine/IDLE/IDLE_PICK/current"] = 0
@@ -81,11 +81,11 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 		#if(args.size() > 1): # Better way to do this?
 		#	thedoll.attachTemporaryUnriggedPart("hand.R", args[1])
 	elif(animID == "kneel"):
-		state_machine.travel("Kneeling")
+		state_machine.travel("Kneeling-loop")
 	elif(animID == "defeat"):
 		state_machine.travel("Defeat")
 	elif(animID == "sit"):
-		state_machine.travel("Sitting")
+		state_machine.travel("Sitting-loop")
 	elif(animID == "bite"):
 		state_machine.travel("Bite")
 	elif(animID == "block"):
@@ -101,9 +101,9 @@ func stateMachineTravelCombat(thedoll, state_machine:AnimationNodeStateMachinePl
 		state_machine.travel("Punch")
 		thedoll.setTemporaryState("hands", "fists")
 	elif(animID == "allfours"):
-		state_machine.travel("AllFours")
+		state_machine.travel("AllFours-loop")
 	elif(animID == "crawl"):
-		state_machine.travel("AllFoursCrawl")
+		state_machine.travel("AllFoursCrawl-loop")
 	elif(animID == "stunbaton"):
 		state_machine.travel("WeaponSwing")
 		if(args.size() > 1):

@@ -62,7 +62,7 @@ func playAnimation(animID, _args = {}):
 		state_machine.travel("HorsecockRideFast")
 		state_machine2.travel("TheHorseCockRideFast")
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

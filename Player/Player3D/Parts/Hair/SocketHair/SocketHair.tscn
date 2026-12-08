@@ -9,11 +9,11 @@
 
 [sub_resource type="StandardMaterial3D" id=14]
 resource_name = "hairsimple.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="ArrayMesh" id=15]
@@ -103,20 +103,20 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=17]
 resource_name = "hairsimple.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 
 [sub_resource type="StandardMaterial3D" id=18]
 resource_name = "hairsimple.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 6 )
 
 [node name="SocketHair" instance=ExtResource( 1 )]
@@ -125,7 +125,7 @@ albedo_texture = ExtResource( 6 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.044 )
 mesh = SubResource( 15 )
 skin = SubResource( 16 )
-material/0 = SubResource( 17 )
+surface_material_override/0 = SubResource( 17 )
 script = ExtResource( 3 )
 bodypartSlot = "hair"
 customSkinPattern = ExtResource( 4 )
@@ -134,7 +134,7 @@ customSkinPattern = ExtResource( 4 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.091 )
 mesh = SubResource( 15 )
 skin = SubResource( 16 )
-material/0 = SubResource( 18 )
+surface_material_override/0 = SubResource( 18 )
 script = ExtResource( 3 )
 bodypartSlot = "hair"
 customSkinPattern = ExtResource( 4 )

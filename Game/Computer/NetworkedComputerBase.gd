@@ -112,7 +112,7 @@ class ComputerFileSorting:
 	
 	static func findFileIdxWithId(server:NetworkedComputerServer,id:int,private:bool=false) -> int: # returns current idx or insertion idx
 		var array = server.privateFiles if private else server.files
-		var idx = array.bsearch_custom(id,ComputerFileSorting,"sortComputerFileIds")
+		var idx = array.bsearch_custom(id, Callable(ComputerFileSorting, "sortComputerFileIds"))
 		return idx
 	
 	static func findFileIdxWithIdStrict(server:NetworkedComputerServer,id:int,private:bool=false) -> int: # returns current idx or -1 if file doesn't exist
@@ -127,7 +127,7 @@ class ComputerFileSorting:
 	
 	static func findFileIdxWithObj(server:NetworkedComputerServer,obj:ComputerFile,private:bool=false) -> int: # returns current idx or insertion idx
 		var array = server.privateFiles if private else server.files
-		var idx = array.bsearch_custom(obj,ComputerFileSorting,"sortComputerFileObjects")
+		var idx = array.bsearch_custom(obj, Callable(ComputerFileSorting, "sortComputerFileObjects"))
 		return idx
 	
 	static func findFileIdxWithObjStrict(server:NetworkedComputerServer,obj:ComputerFile,private:bool=false) -> int: # returns current idx or -1 if file doesn't exist

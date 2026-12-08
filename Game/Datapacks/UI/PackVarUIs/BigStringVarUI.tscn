@@ -28,6 +28,6 @@ size_flags_horizontal = 3
 size_flags_vertical = 7
 text = "asdf"
 valign = 1
-autowrap = true
+autowrap_mode = 3
 
 [connection signal="pressed" from="Button" to="." method="_on_Button_pressed"]

@@ -7,10 +7,10 @@
 
 [sub_resource type="StandardMaterial3D" id=4]
 resource_name = "tailcanine.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 metallic = 1.0
 
@@ -101,11 +101,11 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=7]
 resource_name = "tailcanine.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 
 [node name="HorseTail" instance=ExtResource( 1 )]
@@ -113,7 +113,7 @@ albedo_texture = ExtResource( 3 )
 [node name="tailcaninepng" type="MeshInstance3D" parent="." index="0"]
 mesh = SubResource( 5 )
 skin = SubResource( 6 )
-material/0 = SubResource( 7 )
+surface_material_override/0 = SubResource( 7 )
 script = ExtResource( 4 )
 pattern_start = Vector2( 6, 4 )
 pattern_size = Vector2( 2, 2 )

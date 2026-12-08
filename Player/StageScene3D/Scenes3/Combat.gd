@@ -254,7 +254,7 @@ func playAnimation(animID, _args = {}):
 #	if(_args.has("npcCum") && _args["npcCum"]):
 #		startCumPenis(doll2)
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

@@ -39,6 +39,7 @@ func _init():
 	initialDodgeChance = 0.05 # Player has a small chance to dodge anything
 
 func _ready():
+	super._ready()
 	#GM.pc = self
 	name = "Player"
 	menstrualCycle = MenstrualCycle.new()

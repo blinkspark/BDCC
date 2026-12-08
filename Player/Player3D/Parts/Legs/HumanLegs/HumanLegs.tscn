@@ -10,11 +10,11 @@
 
 [sub_resource type="StandardMaterial3D" id=11]
 resource_name = "foot.png.003"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="ArrayMesh" id=30]
@@ -104,10 +104,10 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=13]
 resource_name = "foot.png.002"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 metallic = 1.0
 
@@ -128,11 +128,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=23]
 resource_name = "legdown.png.003"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 
 [sub_resource type="ArrayMesh" id=33]
@@ -152,10 +152,10 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=25]
 resource_name = "legdown.png.002"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 3 )
 metallic = 1.0
 
@@ -176,11 +176,11 @@ surfaces/0 = {
 
 [sub_resource type="StandardMaterial3D" id=42]
 resource_name = "legup.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 4 )
 
 [sub_resource type="ArrayMesh" id=37]
@@ -303,7 +303,7 @@ surfaces/0 = {
 [node name="footpng" type="MeshInstance3D" parent="." index="0"]
 mesh = SubResource( 30 )
 skin = SubResource( 31 )
-material/0 = SubResource( 11 )
+surface_material_override/0 = SubResource( 11 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0, 6 )
 pattern_size = Vector2( 0.5, 0.25 )
@@ -312,7 +312,7 @@ bodypartSlot = "legs"
 [node name="footpng001" type="MeshInstance3D" parent="." index="1"]
 mesh = SubResource( 32 )
 skin = SubResource( 31 )
-material/0 = SubResource( 11 )
+surface_material_override/0 = SubResource( 11 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0, 6 )
 pattern_size = Vector2( 0.5, 0.25 )
@@ -321,7 +321,7 @@ bodypartSlot = "legs"
 [node name="legdownpng" type="MeshInstance3D" parent="." index="2"]
 mesh = SubResource( 33 )
 skin = SubResource( 31 )
-material/0 = SubResource( 23 )
+surface_material_override/0 = SubResource( 23 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0.125, 5 )
 pattern_size = Vector2( 0.25, 1 )
@@ -340,7 +340,7 @@ scale = 0.8
 [node name="legdownpng001" type="MeshInstance3D" parent="." index="3"]
 mesh = SubResource( 34 )
 skin = SubResource( 31 )
-material/0 = SubResource( 23 )
+surface_material_override/0 = SubResource( 23 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0.125, 5 )
 pattern_size = Vector2( 0.25, 1 )
@@ -359,7 +359,7 @@ scale = 0.8
 [node name="legupDeformable" type="MeshInstance3D" parent="." index="4"]
 mesh = SubResource( 37 )
 skin = SubResource( 38 )
-material/0 = SubResource( 42 )
+surface_material_override/0 = SubResource( 42 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0, 4 )
 pattern_size = Vector2( 0.5, 1 )
@@ -388,7 +388,7 @@ squish = Vector2( 0.8, 1 )
 [node name="legupDeformable001" type="MeshInstance3D" parent="." index="5"]
 mesh = SubResource( 39 )
 skin = SubResource( 38 )
-material/0 = SubResource( 42 )
+surface_material_override/0 = SubResource( 42 )
 script = ExtResource( 6 )
 pattern_start = Vector2( 0, 4 )
 pattern_size = Vector2( 0.5, 1 )

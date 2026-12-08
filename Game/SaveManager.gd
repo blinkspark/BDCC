@@ -167,7 +167,7 @@ func loadGame(_path):
 
 func switchToGameAndLoad(_path):
 	var _ok = get_tree().change_scene_to_file("res://Game/MainScene.tscn")
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	call_deferred("loadGame", _path)
 
 func switchToGameAndResumeLatestSave():
@@ -175,7 +175,7 @@ func switchToGameAndResumeLatestSave():
 	if(saves.size() == 0):
 		return
 	var _ok = get_tree().change_scene_to_file("res://Game/MainScene.tscn")
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	call_deferred("loadGame", saves[0])
 
 func getLoadedSavefileVersion():

@@ -5,7 +5,7 @@ func _init():
 	priority = 1000
 	
 func appliesTo(_speaker: BaseCharacter) -> bool:
-	return _speaker.isGagged()
+	return _speaker.isGagged() == true
 	
 func modify(_text: String, _speaker: BaseCharacter) -> String:
 	if(GM.pc.hasPerk(Perk.BDSMGagTalk)):

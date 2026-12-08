@@ -93,7 +93,7 @@ offset_right = 422.0
 offset_bottom = 28.0
 theme_override_fonts/font = SubResource( 1 )
 text = "Pick an item"
-autowrap = true
+autowrap_mode = 3
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/HBoxContainer/VBoxContainer"]
 offset_top = 32.0

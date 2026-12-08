@@ -275,7 +275,7 @@ func isRollbackEnabled():
 	return rollbackEnabled
 
 func isRollbackThreadEnabled() -> bool:
-	if(OS.get_name() == "HTML5"): # Doesn't work on web, no thread support?
+	if(OS.get_name() == "Web"): # Doesn't work on web, no thread support?
 		return false
 	return rollbackThread
 
@@ -621,10 +621,11 @@ func getChangeableOptions():
 					"description": "GLES3 = Fancy, GLES2 = More support",
 					"id": "renderer",
 					"type": "list",
-					"value": ProjectSettings.get_setting("rendering/quality/driver/driver_name"),
+					"value": ProjectSettings.get_setting("rendering/renderer/rendering_method", "forward_plus"),
 					"values": [
-						["GLES3", "GLES3"],
-						["GLES2", "GLES2"],
+						["forward_plus", "Forward+"],
+						["mobile", "Mobile"],
+						["gl_compatibility", "Compatibility"],
 					],
 					"tab": TAB_DISPLAY,
 				},
@@ -646,22 +647,6 @@ func getChangeableOptions():
 						[0, "V-Sync"],
 						[9999, "Uncapped"],
 					],
-					"tab": TAB_DISPLAY,
-				},
-				{
-					"name": "Force Software Skinning",
-					"description": "Turn this on if the player doll is displayed incorrectly. Might lower performance.",
-					"id": "softwareSkinning",
-					"type": "checkbox",
-					"value": ProjectSettings.get_setting("rendering/quality/skinning/force_software_skinning"),
-					"tab": TAB_DISPLAY,
-				},
-				{
-					"name": "Depth Prepass",
-					"description": "Turn this off if the dolls have weird transparency issues. Disabling this will introduce z-fighting in some animations.",
-					"id": "depthPrepass",
-					"type": "checkbox",
-					"value": ProjectSettings.get_setting("rendering/driver/depth_prepass/enable"),
 					"tab": TAB_DISPLAY,
 				},
 				{
@@ -1244,12 +1229,6 @@ func applyOption(categoryID, optionID, value):
 	if(categoryID == "render"):
 		if(optionID == "renderer"):
 			myProjectSettings.setDriverName(value)
-			myProjectSettings.save()
-		if(optionID == "softwareSkinning"):
-			myProjectSettings.setForceSoftwareSkinning(value)
-			myProjectSettings.save()
-		if(optionID == "depthPrepass"):
-			myProjectSettings.depthPrepass = value
 			myProjectSettings.save()
 		if(optionID == "advancedShadersEnabled"):
 			advancedShadersEnabled = value

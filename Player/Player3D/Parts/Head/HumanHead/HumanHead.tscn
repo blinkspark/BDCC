@@ -17,11 +17,11 @@
 [sub_resource type="StandardMaterial3D" id=28]
 resource_local_to_scene = true
 resource_name = "head.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="ArrayMesh" id=22]
@@ -112,49 +112,49 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 [sub_resource type="StandardMaterial3D" id=29]
 resource_local_to_scene = true
 resource_name = "head.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="StandardMaterial3D" id=30]
 resource_local_to_scene = true
 resource_name = "head.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 6 )
 
 [sub_resource type="StandardMaterial3D" id=31]
 resource_local_to_scene = true
 resource_name = "head.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 7 )
 
 [sub_resource type="StandardMaterial3D" id=32]
 resource_local_to_scene = true
 resource_name = "head.png.001"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 8 )
 
 [sub_resource type="StandardMaterial3D" id=26]
 resource_name = "headcanine.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 metallic = 1.0
 
@@ -248,7 +248,7 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 visible = false
 mesh = SubResource( 22 )
 skin = SubResource( 23 )
-material/0 = SubResource( 28 )
+surface_material_override/0 = SubResource( 28 )
 
 [node name="PartStatePicker2" parent="." index="1" instance=ExtResource( 3 )]
 state = "mouth"
@@ -258,7 +258,7 @@ state = "mouth"
 [node name="headpng" type="MeshInstance3D" parent="PartStatePicker2/PartState" index="0"]
 mesh = SubResource( 22 )
 skin = SubResource( 23 )
-material/0 = SubResource( 29 )
+surface_material_override/0 = SubResource( 29 )
 script = ExtResource( 10 )
 pattern_start = Vector2( 1, 0 )
 bodypartSlot = "head"
@@ -297,7 +297,7 @@ stateValue = "ballgag"
 [node name="headpng" type="MeshInstance3D" parent="PartStatePicker2/PartState2" index="0"]
 mesh = SubResource( 22 )
 skin = SubResource( 23 )
-material/0 = SubResource( 30 )
+surface_material_override/0 = SubResource( 30 )
 script = ExtResource( 10 )
 pattern_start = Vector2( 1, 0 )
 bodypartSlot = "head"
@@ -337,7 +337,7 @@ stateValue = "ringgag"
 [node name="headpng" type="MeshInstance3D" parent="PartStatePicker2/PartState3" index="0"]
 mesh = SubResource( 22 )
 skin = SubResource( 23 )
-material/0 = SubResource( 31 )
+surface_material_override/0 = SubResource( 31 )
 script = ExtResource( 10 )
 pattern_start = Vector2( 1, 0 )
 bodypartSlot = "head"
@@ -377,7 +377,7 @@ stateValue = "open"
 [node name="headpng" type="MeshInstance3D" parent="PartStatePicker2/PartState4" index="0"]
 mesh = SubResource( 22 )
 skin = SubResource( 23 )
-material/0 = SubResource( 32 )
+surface_material_override/0 = SubResource( 32 )
 script = ExtResource( 10 )
 pattern_start = Vector2( 1, 0 )
 bodypartSlot = "head"

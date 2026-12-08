@@ -143,7 +143,7 @@ func _on_TagFastPicker_item_selected(index):
 		return
 	
 	var theText:String = tags[index]
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	#var column = text_edit.cursor_get_column()
 	text_edit.insert_text_at_cursor(theText)
 	#text_edit.cursor_set_column(column + 1)

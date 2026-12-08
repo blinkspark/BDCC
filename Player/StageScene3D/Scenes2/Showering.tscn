@@ -116,8 +116,8 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 [sub_resource type="AnimationNodeStateMachinePlayback" id=460]
 
 [sub_resource type="StandardMaterial3D" id=488]
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 albedo_color = Color( 1, 1, 1, 0.196078 )
 albedo_texture = ExtResource( 6 )
 

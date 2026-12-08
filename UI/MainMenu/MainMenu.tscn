@@ -212,7 +212,7 @@ offset_bottom = 199.0
 theme_override_fonts/font = SubResource( 3 )
 text = "Broken Dreams Correctional Center"
 align = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="Label3" type="RichTextLabel" parent="MainHBox/CenterAreaVBox/MainVBox/ScrollContainer/VBoxContainer"]
 offset_top = 209.0
@@ -300,7 +300,7 @@ offset_right = 200.0
 offset_bottom = 43.0
 text = "Latest github release: loading"
 align = 2
-autowrap = true
+autowrap_mode = 3
 
 [node name="GithubReleasesButton" type="Button" parent="MainHBox/CenterAreaVBox/MainVBox/ScrollContainer/VBoxContainer/Spacer2/VerticalGithubReleaseBox"]
 offset_top = 47.0
@@ -669,7 +669,7 @@ unique_name_in_owner = true
 offset_right = 216.0
 offset_bottom = 43.0
 text = "Latest github release: loading"
-autowrap = true
+autowrap_mode = 3
 
 [node name="GithubReleasesButton" type="Button" parent="MainHBox/Panel/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true

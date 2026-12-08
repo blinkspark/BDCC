@@ -17,10 +17,10 @@ func _ready():
 	if(OS.get_name() == "Android"):
 		$VBoxContainer/GridContainer/SavesButton.visible = false
 	
-	if(OS.get_name() == "HTML5"):
+	if(OS.get_name() == "Web"):
 		$VBoxContainer/GridContainer/SavesButton.visible = false
 	
-	if OS.get_name() == "HTML5" and OS.has_feature("JavaScript"):
+	if OS.get_name() == "Web" and OS.has_feature("web"):
 		_define_js()
 
 func updateSaves():
@@ -73,7 +73,7 @@ func onExportButtonClicked(savePath: String):
 func onExportButtonClickedActually():
 	var savePath:String = selectedFilePathForExport
 	print("EXPORT: "+savePath)
-	if(OS.get_name() == "HTML5"):
+	if(OS.get_name() == "Web"):
 		var save_game = File.new()
 		if not save_game.file_exists(savePath):
 			return # Error! We don't have a save to load.
@@ -81,7 +81,7 @@ func onExportButtonClickedActually():
 		save_game.open(savePath, File.READ)
 		#var saveData = parse_json(save_game.get_as_text())
 		
-		JavaScript.download_buffer(save_game.get_as_text().to_utf8_buffer(), savePath.get_file(), "text/plain")
+		JavaScriptBridge.download_buffer(save_game.get_as_text().to_utf8_buffer(), savePath.get_file(), "text/plain")
 		save_game.close()
 		return
 	
@@ -128,7 +128,7 @@ func _notification(notification: int) -> void:
 # Thanks to Pixelorama devs
 func _define_js():
 	# Define JS script
-	JavaScript.eval(
+	JavaScriptBridge.eval(
 		"""
 	var fileData;
 	var fileType;
@@ -160,29 +160,29 @@ func _define_js():
 	)
 	
 func readSaveFileHTML5():
-	if OS.get_name() != "HTML5" or !OS.has_feature("JavaScript"):
+	if OS.get_name() != "Web" or !OS.has_feature("web"):
 		return
 
 	# Execute JS function
-	JavaScript.eval("upload_save();", true)  # Opens prompt for choosing file
+	JavaScriptBridge.eval("upload_save();", true)  # Opens prompt for choosing file
 
 	await self.in_focus  # Wait until JS prompt is closed
 
 	await get_tree().create_timer(0.5).timeout  # Give some time for async JS data load
 
-	if JavaScript.eval("canceled;", true):  # If File Dialog closed w/o file
+	if JavaScriptBridge.eval("canceled;", true):  # If File Dialog closed w/o file
 		return
 
 	# Use data from png data
 	var file_data
 	while true:
-		file_data = JavaScript.eval("fileData;", true)
+		file_data = JavaScriptBridge.eval("fileData;", true)
 		if file_data != null:
 			break
 		await get_tree().create_timer(1.0).timeout  # Need more time to load data
 
-#	var file_type = JavaScript.eval("fileType;", true)
-	var file_name = JavaScript.eval("fileName;", true)
+#	var file_type = JavaScriptBridge.eval("fileType;", true)
+	var file_name = JavaScriptBridge.eval("fileName;", true)
 	
 	return [file_name, file_data]
 
@@ -192,7 +192,7 @@ func _on_ImportButton_pressed():
 	import_label.text = "Save import"
 
 func doActuallyImportFromFile():
-	if OS.get_name() == "HTML5":
+	if OS.get_name() == "Web":
 		var saveDataAndFileName = await readSaveFileHTML5()
 		if(saveDataAndFileName == null || saveDataAndFileName.size() != 2):
 			return
@@ -252,7 +252,7 @@ func _on_DoExportToClipboardButton_pressed():
 	#print("BYTES AMOUNT: "+str(theBytes.size()))
 	#export_save_as_text_text_edit.text = Marshalls.raw_to_base64(theBytes)
 	#export_text_panel_container.visible = true
-	OS.clipboard = selectedFilePathForExport.get_file().get_basename()+ "|" + Marshalls.raw_to_base64(theBytes)
+	DisplayServer.clipboard_set(selectedFilePathForExport.get_file().get_basename()+ "|" + Marshalls.raw_to_base64(theBytes))
 
 
 func _on_DoImportFromFileButton_pressed():
@@ -260,7 +260,7 @@ func _on_DoImportFromFileButton_pressed():
 	doActuallyImportFromFile()
 
 func _on_DoImportFromClipboardButton_pressed():
-	var theText:String = OS.clipboard
+	var theText:String = DisplayServer.clipboard_get()
 	if(theText.is_empty()):
 		import_label.text = "Clipboard is empty"
 		return

@@ -54,7 +54,7 @@ size_flags_vertical = 7
 text = "Drag-and-drop your image onto this window"
 align = 1
 valign = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="CancelButton" type="Button" parent="Control/DragDropWindowDialog/VBoxContainer" index="1"]
 offset_top = 700.0

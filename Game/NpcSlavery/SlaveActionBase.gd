@@ -154,7 +154,7 @@ func getAnimationInfo(_slaveID, _extraSlavesIDs = {}):
 	return null
 
 func playAnimation(_slaveID, _extraSlavesIDs = {}):
-	var animInfo = getAnimationInfo(_slaveID, _extraSlavesIDs)
+	var animInfo: Variant = getAnimationInfo(_slaveID, _extraSlavesIDs)
 	if(animInfo == null):
 		return
 	

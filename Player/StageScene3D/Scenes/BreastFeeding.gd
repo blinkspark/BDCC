@@ -82,7 +82,7 @@ func playAnimation(animID, _args = {}):
 		altState = "alt"
 
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

@@ -139,7 +139,7 @@ offset_left = 7.0
 offset_top = 7.0
 offset_right = 969.0
 offset_bottom = 27.0
-autowrap = true
+autowrap_mode = 3
 
 [node name="BackendActionsList" type="HFlowContainer" parent="TabContainer/Toy Settings/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer2/BackendPanel"]
 unique_name_in_owner = true

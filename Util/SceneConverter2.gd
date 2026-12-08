@@ -329,7 +329,7 @@ func _on_Button_pressed():
 			result.append('\tif(state == "'+runID+'"):')
 			
 			#var toAdd = []
-			result.runs[runID], "\n".join(append(Util))
+			result.append(Util.join(runs[runID], "\n"))
 	
 	if(!functions.is_empty()):
 		result.append_array(functions)

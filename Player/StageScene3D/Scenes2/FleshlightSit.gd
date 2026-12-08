@@ -79,7 +79,7 @@ func playAnimation(animID, _args = {}):
 	if(animID == "standfast"):
 		state_machine.travel("FleshlightSitStandFast")
 
-func canTransitionTo(_actionID, _args = []):
+func canTransitionTo(_actionID, _args = {}):
 	var firstDoll = "pc"
 	if(_args.has("pc")):
 		firstDoll = _args["pc"]

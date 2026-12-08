@@ -31,27 +31,26 @@ func onRemoved():
 func setSkeletonRecursive(childnode, skeleton):
 	if(childnode is MeshInstance3D):
 		childnode.skeleton = childnode.get_path_to(skeleton)
-		childnode.software_skinning_transform_normals = false # Removing this will make Software Skinning break so don't
 		childnode.sorting_offset = 0.001 # IF REMOVED WILL LEAD TO FLICKERING. FOR WHATEVER REASON THIS LINE FIXES IT
 		
 		if(childnode.mesh != null && !childnode.name.begins_with("NoTouch")):
 			for _i in range(childnode.mesh.get_surface_count()):
 				var material = childnode.mesh.surface_get_material(_i)
 				if(material is StandardMaterial3D):
-					material.flags_unshaded = true
-					material.params_depth_draw_mode = StandardMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
-					material.params_cull_mode = StandardMaterial3D.CULL_DISABLED
+					material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					material.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
+					material.cull_mode = BaseMaterial3D.CULL_DISABLED
 					# Fixes wrong colors on HTML5/Android builds, I dunno, something about Srgb and linear colors
-					if(OS.get_name() in ["Android", "HTML5"] && ProjectSettings.get_setting("rendering/quality/driver/driver_name") == "GLES3"):
-						material.flags_albedo_tex_force_srgb = true
+					if(OS.get_name() in ["Android", "Web"] && RenderingServer.get_current_rendering_method() != "gl_compatibility"):
+						material.albedo_texture_force_srgb = true
 			for _i in range(childnode.get_surface_override_material_count()):
 				var material = childnode.get_surface_override_material(_i)
 				if(material is StandardMaterial3D):
-					material.flags_unshaded = true
-					material.params_depth_draw_mode = StandardMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
-					material.params_cull_mode = StandardMaterial3D.CULL_DISABLED
-					if(OS.get_name() in ["Android", "HTML5"] && ProjectSettings.get_setting("rendering/quality/driver/driver_name") == "GLES3"):
-						material.flags_albedo_tex_force_srgb = true
+					material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					material.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
+					material.cull_mode = BaseMaterial3D.CULL_DISABLED
+					if(OS.get_name() in ["Android", "Web"] && RenderingServer.get_current_rendering_method() != "gl_compatibility"):
+						material.albedo_texture_force_srgb = true
 				
 	if(childnode is MyBoneAttachment):
 		childnode.setSkeletonPath(childnode.get_path_to(skeleton))

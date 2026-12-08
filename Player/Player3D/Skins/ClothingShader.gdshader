@@ -1,7 +1,7 @@
 // NOTE: Shader automatically converted from Godot Engine 3.6.2.stable's SpatialMaterial.
 
 shader_type spatial;
-render_mode async_visible,blend_mix,depth_prepass_alpha,cull_disabled,diffuse_burley,specular_schlick_ggx,unshaded;
+render_mode blend_mix,depth_prepass_alpha,cull_disabled,diffuse_burley,specular_schlick_ggx,unshaded;
 uniform vec4 albedo : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform sampler2D texture_albedo : source_color;
 uniform vec2 uv1_scale = vec2(1.0, 1.0);

@@ -93,7 +93,7 @@ offset_bottom = 16.0
 theme_override_fonts/font = ExtResource( 3 )
 text = "Some content"
 align = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
 offset_top = 16.0
@@ -107,7 +107,7 @@ offset_right = 124.0
 offset_bottom = 47.0
 theme_override_fonts/font = ExtResource( 4 )
 text = "Some content meow meow"
-autowrap = true
+autowrap_mode = 3
 
 [node name="CenterContainer" type="CenterContainer" parent="VBoxContainer"]
 offset_top = 47.0

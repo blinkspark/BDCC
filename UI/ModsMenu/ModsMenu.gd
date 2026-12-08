@@ -6,7 +6,7 @@ signal in_focus
 var showedModDialog = false
 
 func _ready():
-	if(OS.get_name() in ["Android", "iOS", "HTML5"]):
+	if(OS.get_name() in ["Android", "iOS", "Web"]):
 		$VBoxContainer/GridContainer/ModsFolderButton.setIsDisabled(true)
 	else:
 		$VBoxContainer/GridContainer/RemoveModsButton.setIsDisabled(true)
@@ -15,7 +15,7 @@ func _ready():
 		$VBoxContainer/GridContainer/ModsFolderButton.setIsDisabled(true)
 		$VBoxContainer/GridContainer/RemoveModsButton.setIsDisabled(true)
 
-	if OS.get_name() == "HTML5" and OS.has_feature("JavaScript"):
+	if OS.get_name() == "Web" and OS.has_feature("web"):
 		_define_js()
 
 	var text = "[b][url=https://github.com/Alexofp/BDCC/wiki/How-to-install-BDCC-mods]How to install mods (click me)[/url][/b]\n\nTo install a mod drag it into the mods folder and restart the game. Mods are loaded in alphabetical order.\n\n"
@@ -65,7 +65,7 @@ func _on_ImportModDialog_file_selected(path:String):
 # Thanks to Pixelorama devs
 func _define_js():
 	# Define JS script
-	JavaScript.eval(
+	JavaScriptBridge.eval(
 		"""
 	var fileData;
 	var fileType;
@@ -101,35 +101,35 @@ func _notification(notification: int) -> void:
 		emit_signal("in_focus")
 	
 func readModHTML5():
-	if OS.get_name() != "HTML5" or !OS.has_feature("JavaScript"):
+	if OS.get_name() != "Web" or !OS.has_feature("web"):
 		return
 
 	# Execute JS function
-	JavaScript.eval("upload_mod();", true)  # Opens prompt for choosing file
+	JavaScriptBridge.eval("upload_mod();", true)  # Opens prompt for choosing file
 
 	await self.in_focus  # Wait until JS prompt is closed
 
 	await get_tree().create_timer(0.5).timeout  # Give some time for async JS data load
 
-	if JavaScript.eval("canceled;", true):  # If File Dialog closed w/o file
+	if JavaScriptBridge.eval("canceled;", true):  # If File Dialog closed w/o file
 		return
 
 	# Use data from png data
 	var file_data
 	while true:
-		file_data = JavaScript.eval("fileData;", true)
+		file_data = JavaScriptBridge.eval("fileData;", true)
 		if file_data != null:
 			break
 		await get_tree().create_timer(1.0).timeout  # Need more time to load data
 
-#	var file_type = JavaScript.eval("fileType;", true)
-	var file_name = JavaScript.eval("fileName;", true)
+#	var file_type = JavaScriptBridge.eval("fileType;", true)
+	var file_name = JavaScriptBridge.eval("fileName;", true)
 	
 	return [file_name, file_data]
 
 
 func _on_AddModButton_pressed():
-	if OS.get_name() == "HTML5":
+	if OS.get_name() == "Web":
 		var modDataAndFileName = await readModHTML5()
 		if(modDataAndFileName == null || modDataAndFileName.size() != 2):
 			return

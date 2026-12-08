@@ -12,9 +12,9 @@
 [ext_resource path="res://Player/Player3D/DollSkeletonCombat.glb" type="PackedScene" id=10]
 
 [sub_resource type="StandardMaterial3D" id=6]
-flags_transparent = true
-flags_unshaded = true
-params_cull_mode = 2
+transparency = 1
+shading_mode = 0
+cull_mode = 2
 albedo_texture = ExtResource( 8 )
 
 [sub_resource type="QuadMesh" id=5]
@@ -23,10 +23,10 @@ albedo_texture = ExtResource( 8 )
 _data = [ Vector2( 0, 0 ), 0.0, -0.0950416, 0, 0, Vector2( 0.0456853, 1 ), 0.0, 0.0, 0, 0, Vector2( 0.765217, 0.990909 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
 
 [sub_resource type="StandardMaterial3D" id=4]
-flags_transparent = true
-flags_unshaded = true
-params_cull_mode = 2
-params_billboard_mode = 3
+transparency = 1
+shading_mode = 0
+cull_mode = 2
+billboard_mode = 3
 particles_anim_h_frames = 4
 particles_anim_v_frames = 1
 particles_anim_loop = false

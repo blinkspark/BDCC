@@ -35,7 +35,7 @@ asd
 asd
 asd"
 align = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="ChangeButton" type="Button" parent="HBoxContainer"]
 offset_left = 1222.0

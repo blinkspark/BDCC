@@ -52,12 +52,12 @@ xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=208]
 switch_mode = 2
-auto_advance = true
+advance_mode = 2
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=209]
 switch_mode = 2
-auto_advance = true
+advance_mode = 2
 xfade_time = 0.05
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=210]
@@ -65,7 +65,7 @@ xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=211]
 switch_mode = 2
-auto_advance = true
+advance_mode = 2
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=212]
@@ -73,7 +73,7 @@ xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=213]
 switch_mode = 2
-auto_advance = true
+advance_mode = 2
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=214]
@@ -87,7 +87,7 @@ xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=217]
 switch_mode = 2
-auto_advance = true
+advance_mode = 2
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=218]
@@ -95,7 +95,7 @@ xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=219]
 switch_mode = 2
-auto_advance = true
+advance_mode = 2
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id=220]

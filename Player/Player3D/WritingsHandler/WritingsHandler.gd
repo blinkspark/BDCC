@@ -78,7 +78,7 @@ func doUpdate():
 				if(_i >= maxWritings):
 					break
 				var newLabel:Label = Label.new()
-				newLabel.align = Label.ALIGNMENT_CENTER
+				newLabel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 				newLabel["theme_override_fonts/font"] = WritingsFont if !GlobalRegistry.gles2Mode else WritingsFontThin
 				newLabel["theme_override_colors/font_color"] = Color.BLACK
 				newLabel.text = writingInfo[0]

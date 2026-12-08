@@ -8,10 +8,10 @@
 
 [sub_resource type="StandardMaterial3D" id=7]
 resource_name = "breasts4.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 metallic = 1.0
 
@@ -117,11 +117,11 @@ bind/26/pose = Transform3D( 1.08032e-07, 1, 7.54979e-08, 0.99999, -1.45657e-06, 
 
 [sub_resource type="StandardMaterial3D" id=103]
 resource_name = "breasts4.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 2 )
 
 [sub_resource type="ArrayMesh" id=10]
@@ -238,12 +238,12 @@ skin = SubResource( 9 )
 visible = false
 mesh = SubResource( 10 )
 skin = SubResource( 11 )
-material/0 = SubResource( 103 )
+surface_material_override/0 = SubResource( 103 )
 
 [node name="breastsScalable002" type="MeshInstance3D" parent="." index="2"]
 mesh = SubResource( 10 )
 skin = SubResource( 11 )
-material/0 = SubResource( 103 )
+surface_material_override/0 = SubResource( 103 )
 script = ExtResource( 4 )
 pattern_start = Vector2( 0, 2 )
 pattern_size = Vector2( 0.5, 0.5 )

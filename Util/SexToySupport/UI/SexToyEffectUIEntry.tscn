@@ -117,7 +117,7 @@ offset_bottom = 118.0
 offset_right = 972.0
 offset_bottom = 14.0
 text = "Sequence is definied in this format: [intensity, seconds, intensity, seconds, ...]"
-autowrap = true
+autowrap_mode = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="SexToyEffectVBox/SequenceEffect"]
 offset_top = 18.0
@@ -209,7 +209,7 @@ offset_bottom = 172.0
 offset_right = 972.0
 offset_bottom = 14.0
 text = "Curve sequence"
-autowrap = true
+autowrap_mode = 3
 
 [node name="CurveEditor" type="Control" parent="SexToyEffectVBox/CurveEffect"]
 unique_name_in_owner = true

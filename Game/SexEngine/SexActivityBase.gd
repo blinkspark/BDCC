@@ -1227,7 +1227,7 @@ func isAnimOptional() -> bool:
 	return false
 
 func getAnimationFinal():
-	var theAnim = getAnimation()
+	var theAnim: Variant = getAnimation()
 	if(theAnim == null):
 		return null
 	if(theAnim.size() <= 2):

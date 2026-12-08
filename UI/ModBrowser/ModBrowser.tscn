@@ -163,7 +163,7 @@ offset_bottom = 32.0
 size_flags_horizontal = 3
 text = "Page 1/10"
 align = 1
-autowrap = true
+autowrap_mode = 3
 
 [node name="PageSelectorOptionButton" type="OptionButton" parent="VBoxContainer/HBoxContainer/PanelContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true

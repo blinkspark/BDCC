@@ -38,7 +38,7 @@ offset_bottom = 40.0
 mouse_filter = 1
 text = " Drag blocks here to delete them
  (or double right-click)"
-autowrap = true
+autowrap_mode = 3
 
 [node name="PackVarsCollapsableRegion" parent="." instance=ExtResource( 2 )]
 anchor_right = 0.0
@@ -69,7 +69,7 @@ offset_right = 1266.0
 offset_bottom = 32.0
 mouse_filter = 1
 text = "Drag blocks here to save them"
-autowrap = true
+autowrap_mode = 3
 
 [node name="FavList" type="VBoxContainer" parent="PackVarsCollapsableRegion/VBoxContainer/VBoxContainer" index="1"]
 offset_top = 54.0

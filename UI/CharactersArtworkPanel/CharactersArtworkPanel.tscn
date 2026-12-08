@@ -107,7 +107,7 @@ theme_override_fonts/font = SubResource( 1 )
 text = "asd asd asd asd a asdasd sad"
 align = 2
 valign = 2
-autowrap = true
+autowrap_mode = 3
 clip_text = true
 
 [node name="CharacterStatusGrid" parent="VBoxContainer2" instance=ExtResource( 5 )]

@@ -123,7 +123,7 @@ func _run():
 		
 		var theTexts:Array = GM.main.PS.getTextsForLocFinal(roomID)
 		if(!theTexts.is_empty()):
-			theTexts, "".join(say(Util))
+			say(Util.join(theTexts, ""))
 		
 	if(state == "hire1_menu"):
 		playAnimation(StageScene.Duo, "stand", {npc=npc1ID})

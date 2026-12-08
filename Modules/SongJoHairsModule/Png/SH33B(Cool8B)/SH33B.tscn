@@ -9,10 +9,10 @@
 
 [sub_resource type="StandardMaterial3D" id=1]
 resource_name = "ponytail.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 metallic = 1.0
 
@@ -103,19 +103,19 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=8]
 resource_name = "ponytail.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 4 )
 
 [sub_resource type="StandardMaterial3D" id=5]
 resource_name = "ponytail.png"
-flags_transparent = true
+transparency = 1
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 5 )
 metallic = 1.0
 
@@ -206,11 +206,11 @@ bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.4860
 
 [sub_resource type="StandardMaterial3D" id=9]
 resource_name = "ponytail.png"
-flags_transparent = true
-flags_unshaded = true
+transparency = 1
+shading_mode = 0
 vertex_color_use_as_albedo = true
-params_cull_mode = 2
-params_depth_draw_mode = 3
+cull_mode = 2
+depth_draw_mode = 3
 albedo_texture = ExtResource( 6 )
 
 [node name="sh34" instance=ExtResource( 1 )]
@@ -219,7 +219,7 @@ albedo_texture = ExtResource( 6 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.028 )
 mesh = SubResource( 2 )
 skin = SubResource( 3 )
-material/0 = SubResource( 8 )
+surface_material_override/0 = SubResource( 8 )
 script = ExtResource( 2 )
 bodypartSlot = "hair"
 customSkinPattern = ExtResource( 3 )
@@ -228,7 +228,7 @@ customSkinPattern = ExtResource( 3 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.091 )
 mesh = SubResource( 6 )
 skin = SubResource( 7 )
-material/0 = SubResource( 9 )
+surface_material_override/0 = SubResource( 9 )
 script = ExtResource( 2 )
 bodypartSlot = "hair"
 customSkinPattern = ExtResource( 3 )

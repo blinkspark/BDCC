@@ -9,7 +9,7 @@ func _init():
 	priorityDuringChecking = 92
 	
 func shouldApplyTo(_npc):
-	if(_npc.hasBodypart(BodypartSlot.Vagina) && !_npc.getBodypart(BodypartSlot.Vagina).isOrificeEmpty()):
+	if(_npc.hasBodypart(BodypartSlot.Vagina) && _npc.getBodypart(BodypartSlot.Vagina).getOrifice() != null && !_npc.getBodypart(BodypartSlot.Vagina).isOrificeEmpty()):
 		return true
 	return false
 	
@@ -30,6 +30,8 @@ func getEffectDesc():
 		return "Something is wrong"
 	var vagina = character.getBodypart(BodypartSlot.Vagina)
 	var womb: Orifice = vagina.getOrifice()
+	if(womb == null):
+		return "Something is wrong"
 	var stuffLevel = womb.getStuffedLevel()
 	var fluidAmount = womb.getFluidAmount()
 	var fluidAmountRounded = ceil(fluidAmount)
@@ -55,6 +57,8 @@ func getEffectImage():
 		return null
 	var vagina = character.getBodypart(BodypartSlot.Vagina)
 	var womb: Orifice = vagina.getOrifice()
+	if(womb == null):
+		return "Something is wrong"
 	var stuffLevel = womb.getStuffedLevel()
 	
 	if(stuffLevel < 0.3):

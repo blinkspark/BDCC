@@ -1,16 +1,16 @@
 extends RefCounted
 class_name MyProjectSettings
 
-# Reason for this class is that default ProjectSettings.save_custom() saves literally every setting while we only need these 2
+# Persists only the renderer choice in user://override.cfg.
 
 const settingsPath = "user://override.cfg"
 
-var driverName:String = "GLES3"
+var driverName:String = "forward_plus"
 var forceSoftwareSkinning:bool = false
 var depthPrepass:bool = true
 
 func setDriverName(newDriverName:String):
-	if(!(newDriverName in ["GLES2", "GLES3"])):
+	if(!(newDriverName in ["forward_plus", "mobile", "gl_compatibility"])):
 		return false
 	driverName = newDriverName
 	return true
@@ -19,22 +19,15 @@ func setForceSoftwareSkinning(newForce:bool):
 	forceSoftwareSkinning = newForce
 
 func _init():
-	driverName = ProjectSettings.get_setting("rendering/quality/driver/driver_name")
-	forceSoftwareSkinning = ProjectSettings.get_setting("rendering/quality/skinning/force_software_skinning")
-	depthPrepass = ProjectSettings.get_setting("rendering/driver/depth_prepass/enable")
-	
+	driverName = ProjectSettings.get_setting("rendering/renderer/rendering_method", "forward_plus")
+
 func save():
-	var text = "config_version=4\n"
-	text += "[rendering]\n"
-	text += "quality/driver/driver_name=\""+driverName+"\"\n"
-	if(forceSoftwareSkinning):
-		text += "quality/skinning/force_software_skinning=true\n"
-	else:
-		text += "quality/skinning/force_software_skinning=false\n"
-	if(depthPrepass):
-		text += "quality/depth_prepass/enable=true\n"
-	else:
-		text += "quality/depth_prepass/enable=false\n"
+	var text = "config_version=5
+"
+	text += "[rendering]
+"
+	text += "renderer/rendering_method=\""+driverName+"\"
+"
 	
 	var file = File.new()
 	file.open(settingsPath, file.WRITE_READ)

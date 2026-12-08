@@ -162,7 +162,7 @@ func queueUpdate():
 	if(buttonsNeedUpdating):
 		return
 	buttonsNeedUpdating = true
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	buttonsNeedUpdating = false
 	updateButtons()
 	updateExtraButtons()
@@ -185,7 +185,7 @@ func queueExtraUpdate():
 	if(extraButtonsNeedUpdating):
 		return
 	extraButtonsNeedUpdating = true
-	await get_tree().idle_frame
+	await get_tree().process_frame
 	extraButtonsNeedUpdating = false
 	updateExtraButtons()
 

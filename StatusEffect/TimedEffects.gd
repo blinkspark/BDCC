@@ -35,7 +35,7 @@ func getEffectDesc():
 		var theBuffNames:Array = []
 		for theBuff in theBuffs:
 			theBuffNames.append(theBuff.getVisibleDescription())
-		theTexts.theBuffNames, ", ".join(append(Util)+" expire in "+str(Util.getTimeStringHumanReadable(theTime)))
+		theTexts.append(Util.join(theBuffNames, ", ")+" expire in "+str(Util.getTimeStringHumanReadable(theTime)))
 	
 #	var time = character.timedBuffsDurationSeconds
 #
@@ -54,7 +54,7 @@ func getVisisbleDescription():
 		var theBuffNames:Array = []
 		for theBuff in theBuffs:
 			theBuffNames.append("[color=#"+theBuff.getBuffColor().to_html(false)+"]" + theBuff.getVisibleDescription() + "[/color]")
-		theTexts.theBuffNames, "\n".join(append(Util))
+		theTexts.append(Util.join(theBuffNames, "\n"))
 	
 	return Util.join(theTexts, "\n")
 

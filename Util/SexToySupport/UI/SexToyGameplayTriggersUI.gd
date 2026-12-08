@@ -154,10 +154,10 @@ func _on_ExportConfigButton_pressed():
 	export_text_edit.text = JSON.stringify(SexToyManager.gameplay.saveData(), "", true)
 
 func _on_CopyExportTextButton_pressed():
-	OS.clipboard = export_text_edit.text
+	DisplayServer.clipboard_set(export_text_edit.text)
 
 func _on_PasteTextButton_pressed():
-	import_text_edit.text = OS.clipboard
+	import_text_edit.text = DisplayServer.clipboard_get()
 
 func _on_LoadConfigButton_pressed():
 	config_import_dialog.popup_centered()
