@@ -35,8 +35,27 @@ jobs:
           screencapture -x /tmp/mac-gl-menu.png || true
           echo "MENU_BYTES=$(stat -f%z /tmp/mac-gl-menu.png 2>/dev/null || echo 0)"
 
-          osascript -e 'tell application "System Events" to keystroke "2"' > /tmp/mac-key.log 2>&1 || true
-          echo "KEY_OUTPUT:"; cat /tmp/mac-key.log
+          cat > /tmp/mac_click.swift <<'SWIFT'
+          import CoreGraphics
+          import Foundation
+          let src = CGEventSource(stateID: .hidSystemState)
+          let point = CGPoint(x: 852, y: 745)
+          let move = CGEvent(mouseEventSource: src, mouseType: .mouseMoved, mouseCursorPosition: point, mouseButton: .left)
+          move?.post(tap: .cghidEventTap)
+          usleep(200000)
+          let down = CGEvent(mouseEventSource: src, mouseType: .leftMouseDown, mouseCursorPosition: point, mouseButton: .left)
+          down?.post(tap: .cghidEventTap)
+          usleep(80000)
+          let up = CGEvent(mouseEventSource: src, mouseType: .leftMouseUp, mouseCursorPosition: point, mouseButton: .left)
+          up?.post(tap: .cghidEventTap)
+          usleep(200000)
+          let kdown = CGEvent(keyboardEventSource: src, virtualKey: 19, keyDown: true)
+          kdown?.post(tap: .cghidEventTap)
+          let kup = CGEvent(keyboardEventSource: src, virtualKey: 19, keyDown: false)
+          kup?.post(tap: .cghidEventTap)
+          SWIFT
+          swift /tmp/mac_click.swift > /tmp/mac-click.log 2>&1 || true
+          echo "CLICK_OUTPUT:"; cat /tmp/mac-click.log
           sleep 25
 
           screencapture -x /tmp/mac-gl-intro.png || true
