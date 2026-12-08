@@ -42,7 +42,7 @@ This is a very experimental feature, expect things not to work properly."
 text = "Automatic text translator. Requires access to internet.
 
 This is a very experimental feature, expect things not to work properly."
-fit_content_height = true
+fit_content = true
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/VBoxContainer"]
 offset_top = 73.0

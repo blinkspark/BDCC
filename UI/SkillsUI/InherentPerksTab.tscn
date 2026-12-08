@@ -124,7 +124,7 @@ mouse_filter = 1
 bbcode_enabled = true
 text = "Description will be shown here"
 text = "Description will be shown here"
-fit_content_height = true
+fit_content = true
 
 [node name="MarginContainer2" type="MarginContainer" parent="ScrollContainer/VBoxContainer/HBoxContainer/PanelContainer2/VBoxContainer"]
 offset_top = 46.0

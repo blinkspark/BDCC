@@ -82,7 +82,7 @@ func doStart():
 	if(!SHOW_THIS_SCREEN_ANYWAY && !OPTIONS.shouldShowModdedLauncher()):
 		if(!GlobalRegistry.hasModSupport() || rawModList.size() == 0):
 			#GlobalRegistry.registerEverything()
-			var _ok = get_tree().change_scene_to_file("res://UI/LoadingScreen.tscn")#"res://UI/MainMenu/MainMenu.tscn"
+			var _ok = get_tree().call_deferred("change_scene_to_file", "res://UI/LoadingScreen.tscn")#"res://UI/MainMenu/MainMenu.tscn"
 
 	checkModOrderAndFillData(rawModList)
 

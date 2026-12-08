@@ -4,6 +4,7 @@
 [ext_resource path="res://Game/Datapacks/UI/CrotchCode/UI/MapLocPickerWindow.gd" type="Script" id=2]
 
 [node name="MapLocPickerWindow" type="Window"]
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 54.0

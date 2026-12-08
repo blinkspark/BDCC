@@ -306,7 +306,7 @@ theme_override_fonts/italics_font = ExtResource( 13 )
 theme_override_fonts/bold_font = ExtResource( 10 )
 theme_override_fonts/normal_font = ExtResource( 11 )
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 selection_enabled = true
 custom_effects = [ ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ), ExtResource( 2 ), ExtResource( 1 ), ExtResource( 3 ) ]
 
@@ -418,7 +418,7 @@ theme_override_fonts/italics_font = ExtResource( 13 )
 theme_override_fonts/bold_font = ExtResource( 10 )
 theme_override_fonts/normal_font = ExtResource( 11 )
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="GridContainer" type="GridContainer" parent="MainLayout/DevCommentary"]
 offset_top = 620.0

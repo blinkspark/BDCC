@@ -30,6 +30,6 @@ offset_bottom = 15.0
 size_flags_horizontal = 3
 theme_override_fonts/bold_font = SubResource( 1 )
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [connection signal="visibility_changed" from="." to="." method="_on_BuffsScreen_visibility_changed"]

@@ -120,12 +120,46 @@ pose is visible rather than just stored in a dictionary.
 Export templates 4.7.2 were installed and this command was run:
 
 ```bash
-godot --headless --path . --export-debug "Windows Desktop" \
+godot --headless --path . --export-release "Windows Desktop" \
   build/windows/BDCC.exe
 ```
 
-Result: `build/windows/BDCC.exe` (99 MB) + `BDCC.pck` (101 MB) were produced,
-and the exported build ran headless for 1200 frames without errors.
+Result: `build/windows/BDCC.exe` (105 MB) + `BDCC.pck` (101 MB).
+
+The exported build was then launched as a real window and driven through the
+main menu into `IntroScene`. Verified visually and via an in-game debug probe:
+
+- Main menu title, warning banner, patron list and all button labels render.
+- `New game` creates the player and starts `IntroScene`.
+- The intro dialogue renders with bold/italic BBCode and the actor name.
+- The map, stat panel, status effects and action buttons render.
+- The 3D doll viewport renders the standing player and, after `Take a seat`,
+  switches to the sitting animation in the interrogation room.
+- No script errors and no `stage scene ... wasn't found` messages in the export
+  log; stage scene registration completed in ~1.5 s from the packed build.
+
+The same flow was verified with both the default Vulkan Forward+ renderer and
+`--rendering-method gl_compatibility`.
+
+During this export run the following Godot 4-specific UI issues were found and
+fixed:
+
+- `RichTextLabel.fit_content_height` is a Godot 3 property. Godot 4 uses
+  `fit_content`; without it the label height stayed at 0 and all dialogue text
+  was invisible. Replaced in all 22 affected scenes.
+- Godot 4 `Window` nodes default to `visible = true`. Popup windows inherited
+  from Godot 3 therefore appeared at startup (e.g. `FlagEditWindow`, the
+  troubleshooting alert and the CrotchCode editors). They now start hidden.
+- `BetterButton` decided between plain button text and its internal `Label`
+  based on `size.y` during `_ready`. In exported builds the initial size was the
+  unlaid-out scene rect, so the label mode was chosen and then clipped to 8 px.
+  The button now re-evaluates after layout via the `resized` signal.
+- Binary scene export loses the inherited anchors of instanced `Control` roots
+  (the `CustomViewportControl` in `PlayerPanel` became 0×0, collapsing the doll
+  SubViewport to 2×2). `CustomViewportControl` now fills a non-container parent
+  and keeps the SubViewport size in sync in code, which survives export.
+- `LaunchScreen` called `change_scene_to_file()` directly from `_ready`, which
+  produced `remove_child()` "parent node is busy" errors. It is now deferred.
 
 Linux, Web and macOS exports were also verified:
 
@@ -137,7 +171,9 @@ godot --headless --path . --export-release "macOS" build/mac/BDCC.zip
 
 All three produced complete build outputs. The macOS preset required
 `application/bundle_identifier` and ETC2/ASTC import enabled; both are now set.
-Android export was not validated because the local Android SDK is not installed.
+An Android release APK also builds, signs and launches on an x86_64 emulator;
+the dialogue/layout fixes above were made after that run, so a final Android
+gameplay pass is still pending.
 
 ## Notes and remaining work
 
@@ -147,7 +183,9 @@ Android export was not validated because the local Android SDK is not installed.
   asset-import pass. This can be replaced by a CI import step later.
 - `File`/`Directory` compatibility shims live in `Util/Compat/`; they are
   deliberately temporary and can be replaced with native `FileAccess`/`DirAccess`
-  calls incrementally.
+  calls incrementally. Exported packs list converted resources as
+  `Name.tscn.remap`; `Directory.get_next()` strips the suffix so the original
+  folder scans (stage scenes, map floors, datapacks) keep working.
 - The 3D doll's 3.x `set_bone_custom_pose` behavior is now implemented as a
   persistent `SkeletonModifier3D` layer. It applies
   `rest * custom * (rest^-1 * animation_pose)` after the animation mixer, so the

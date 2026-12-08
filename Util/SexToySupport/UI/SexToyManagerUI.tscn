@@ -126,7 +126,7 @@ size_flags_stretch_ratio = 0.2
 bbcode_enabled = true
 text = "Asd"
 text = "Asd"
-fit_content_height = true
+fit_content = true
 
 [node name="PanelContainer" type="PanelContainer" parent="TabContainer/Toy Settings/VBoxContainer/HBoxContainer/ScrollContainer/VBoxContainer2/BackendPanel"]
 offset_top = 87.0

@@ -43,6 +43,11 @@ func _ready():
 	if(!myShortcutKey.is_empty()):
 		setShortcutPhysicalScancode(OS.find_keycode_from_string(myShortcutKey), myShortcutCtrl)
 	checkDisabled()
+
+	# The initial Control size is not reliable inside containers (it can be the
+	# unlaid-out scene rect). Re-evaluate the text/label mode after layout.
+	resized.connect(updateButtonText)
+	updateButtonText.call_deferred()
 	
 	OPTIONS.connect("onLayoutChange", Callable(self, "updateButtonSize"))
 

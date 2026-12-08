@@ -50,7 +50,7 @@ offset_bottom = 45.0
 bbcode_enabled = true
 text = "Credits"
 text = "Credits"
-fit_content_height = true
+fit_content = true
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/ScrollVBox"]
 offset_top = 49.0
@@ -117,7 +117,7 @@ Thank you Mekyro! I'm sorry for being such a silly cat.
 
 Thanks to Godot team for creating the engine that this game is running on
 "
-fit_content_height = true
+fit_content = true
 
 [node name="ContributorsLabel" type="RichTextLabel" parent="VBoxContainer/ScrollContainer/ScrollVBox/ContentContainer"]
 unique_name_in_owner = true
@@ -126,7 +126,7 @@ offset_right = 1268.0
 offset_bottom = 535.0
 theme_override_fonts/bold_font = SubResource( 1 )
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="VBoxContainer/ScrollContainer/ScrollVBox/ContentContainer"]
 offset_top = 545.0
@@ -144,7 +144,7 @@ The game uses some icons from game-icons.net and flaticon.com
 
 Thanks to everyone else who I probably forgot..
 "
-fit_content_height = true
+fit_content = true
 
 [node name="DonationsLabel" type="RichTextLabel" parent="VBoxContainer/ScrollContainer/ScrollVBox/ContentContainer"]
 offset_top = 660.0
@@ -152,7 +152,7 @@ offset_right = 1268.0
 offset_bottom = 681.0
 theme_override_fonts/bold_font = SubResource( 1 )
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer"]
 offset_top = 620.0

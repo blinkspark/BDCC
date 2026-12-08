@@ -43,7 +43,7 @@ offset_bottom = 39.0
 bbcode_enabled = true
 text = "Mods"
 text = "Mods"
-fit_content_height = true
+fit_content = true
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer/ScrollContainer/VBoxContainer"]
 offset_top = 43.0
@@ -57,7 +57,7 @@ offset_bottom = 66.0
 focus_mode = 2
 theme_override_fonts/bold_font = SubResource( 1 )
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 selection_enabled = true
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer"]

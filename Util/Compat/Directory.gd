@@ -20,7 +20,13 @@ func list_dir_end() -> void:
 		_dir.list_dir_end()
 
 func get_next() -> String:
-	return _dir.get_next() if _dir != null else ""
+	var entry := _dir.get_next() if _dir != null else ""
+	# In exported packs, Godot 4 lists converted resources as "<name>.<ext>.remap"
+	# (the original path still loads through ResourceLoader). Godot 3's Directory
+	# exposed the source name, so strip the suffix to keep folder scans working.
+	if entry.ends_with(".remap"):
+		entry = entry.trim_suffix(".remap")
+	return entry
 
 func current_is_dir() -> bool:
 	return _dir.current_is_dir() if _dir != null else false

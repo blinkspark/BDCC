@@ -300,7 +300,7 @@ theme_override_fonts/italics_font = ExtResource( 7 )
 theme_override_fonts/bold_font = ExtResource( 6 )
 theme_override_fonts/normal_font = ExtResource( 5 )
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="DownloadingContrainer" type="PanelContainer" parent="."]
 visible = false

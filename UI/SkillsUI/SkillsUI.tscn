@@ -109,7 +109,7 @@ mouse_filter = 1
 bbcode_enabled = true
 text = "Test data"
 text = "Test data"
-fit_content_height = true
+fit_content = true
 
 [node name="Vbox" type="VBoxContainer" parent="VBoxContainer/TabContainer/Stats/ScrollContainer/HBoxContainer"]
 offset_left = 638.0
@@ -198,7 +198,7 @@ asd"
 text = "asd
 asd
 asd"
-fit_content_height = true
+fit_content = true
 
 [node name="Buffs" parent="VBoxContainer/TabContainer" instance=ExtResource( 7 )]
 visible = false

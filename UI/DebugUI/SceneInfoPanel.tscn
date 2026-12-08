@@ -24,7 +24,7 @@ offset_right = 1280.0
 offset_bottom = 15.0
 focus_mode = 2
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 selection_enabled = true
 
 [connection signal="visibility_changed" from="." to="." method="_on_SceneInfoPanel_visibility_changed"]

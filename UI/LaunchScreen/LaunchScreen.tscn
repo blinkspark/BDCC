@@ -151,7 +151,7 @@ visible = false
 offset_right = 837.0
 offset_bottom = 21.0
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/VBoxContainer/PanelContainer2/VBoxContainer"]
 offset_right = 837.0
@@ -336,7 +336,7 @@ offset_bottom = 21.0
 bbcode_enabled = true
 text = "[center]Checking mods..[/center]"
 text = "Checking mods.."
-fit_content_height = true
+fit_content = true
 
 [node name="BusyCloseButton" type="Button" parent="BusyPanel/CenterContainer/PanelContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -381,7 +381,7 @@ text = "Choose which folder to use to save/load mods and other files.
 
 If you're using an Android 16+ device, you should probably pick the last option
 "
-fit_content_height = true
+fit_content = true
 
 [node name="AndroidLoadDocuments" type="Button" parent="AndroidChooseFolderPanel/CenterContainer/PanelContainer/VBoxContainer"]
 offset_top = 151.0

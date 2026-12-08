@@ -6,7 +6,7 @@
 bg_color = Color( 0, 0, 0, 1 )
 
 [node name="CrotchBigTextEditWindow" type="Window"]
-visible = true
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 8.0

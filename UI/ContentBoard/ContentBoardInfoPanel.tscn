@@ -151,7 +151,7 @@ offset_top = 24.0
 offset_right = 350.0
 offset_bottom = 45.0
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="KinksPanel" type="PanelContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -178,7 +178,7 @@ offset_top = 24.0
 offset_right = 350.0
 offset_bottom = 45.0
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="ConditionsContainer" type="PanelContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -205,7 +205,7 @@ offset_top = 24.0
 offset_right = 350.0
 offset_bottom = 45.0
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="HowToProgressContainer" type="PanelContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer"]
 unique_name_in_owner = true
@@ -232,7 +232,7 @@ offset_top = 24.0
 offset_right = 350.0
 offset_bottom = 45.0
 bbcode_enabled = true
-fit_content_height = true
+fit_content = true
 
 [node name="PanelContainer3" type="PanelContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer"]
 offset_top = 312.0
