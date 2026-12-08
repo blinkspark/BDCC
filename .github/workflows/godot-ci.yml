@@ -25,7 +25,7 @@ jobs:
       - name: Windows Build
         run: |
           mkdir -v -p build/windows
-          godot -v --export-release "Windows Desktop" ./build/windows/$EXPORT_NAME.exe
+          godot --headless -v --export-release "Windows Desktop" ./build/windows/$EXPORT_NAME.exe
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -56,7 +56,7 @@ jobs:
       - name: Linux Build
         run: |
           mkdir -v -p build/linux
-          godot -v --export-release "Linux/X11" ./build/linux/$EXPORT_NAME.x86_64
+          godot --headless -v --export-release "Linux/X11" ./build/linux/$EXPORT_NAME.x86_64
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -67,7 +67,7 @@ jobs:
         run: |
           sed -i 's|run/main_scene=.*|run/main_scene="res://tests/SmokeTest.tscn"|' project.godot
           mkdir -p build/smoke-linux
-          godot -v --export-release "Linux/X11" ./build/smoke-linux/BDCC-smoke.x86_64
+          godot --headless -v --export-release "Linux/X11" ./build/smoke-linux/BDCC-smoke.x86_64
           chmod +x ./build/smoke-linux/BDCC-smoke.x86_64
           timeout 300 ./build/smoke-linux/BDCC-smoke.x86_64 --headless 2>&1 | tee /tmp/linux-smoke.log
           grep -q "SMOKE: done" /tmp/linux-smoke.log
@@ -76,7 +76,7 @@ jobs:
         run: |
           sed -i 's|run/main_scene=.*|run/main_scene="res://tests/GameplaySmokeTest.tscn"|' project.godot
           mkdir -p build/smoke-linux-gameplay
-          godot -v --export-release "Linux/X11" ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64
+          godot --headless -v --export-release "Linux/X11" ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64
           chmod +x ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64
           timeout 300 ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64 --headless 2>&1 | tee /tmp/linux-gameplay.log
           grep -q "GAMEPLAY: done" /tmp/linux-gameplay.log
@@ -100,7 +100,7 @@ jobs:
       - name: Web Build
         run: |
           mkdir -v -p build/web
-          godot -v --export-release "Web" ./build/web/index.html
+          godot --headless -v --export-release "Web" ./build/web/index.html
 
       # ------------------------------------------------------------
       # NEW STEPS: create .zip pack, patch index.html, remove .pck
@@ -108,7 +108,7 @@ jobs:
       - name: Create ZIP pack and patch index.html
         run: |
           # Export the game as a .zip archive (much smaller)
-          godot -v --export-pack "Web" ./build/web/index.zip
+          godot --headless -v --export-pack "Web" ./build/web/index.zip
 
           # Get the actual size of index.zip in bytes
           ZIP_SIZE=$(stat -c%s ./build/web/index.zip)
@@ -157,7 +157,7 @@ jobs:
       - name: Mac Build
         run: |
           mkdir -v -p build/mac
-          godot -v --export-release "macOS" ./build/mac/$EXPORT_NAME.zip
+          godot --headless -v --export-release "macOS" ./build/mac/$EXPORT_NAME.zip
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -168,7 +168,7 @@ jobs:
         run: |
           sed -i 's|run/main_scene=.*|run/main_scene="res://tests/SmokeTest.tscn"|' project.godot
           mkdir -p build/smoke-mac
-          godot -v --export-release "macOS" ./build/smoke-mac/BDCC-smoke.zip
+          godot --headless -v --export-release "macOS" ./build/smoke-mac/BDCC-smoke.zip
 
       - name: Upload macOS smoke artifact
         uses: actions/upload-artifact@v4
