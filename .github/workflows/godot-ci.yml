@@ -284,6 +284,63 @@ jobs:
           grep -q "LaunchScreen: No mod order is found" /tmp/mac-normal.log || exit 1
           grep -q "GlobalRegistry fully initialized" /tmp/mac-normal.log || exit 1
 
+      - name: Run normal GUI smoke
+        run: |
+          cd build/mac-normal
+          APP="$PWD/app/BDCC.app/Contents/MacOS/BDCC"
+          mkdir -p build/mac-interactive
+          echo "GUI_APP=$APP"
+          "$APP" --rendering-method gl_compatibility > /tmp/mac-gui.log 2>&1 &
+          PID=$!
+          sleep 75
+          if ! kill -0 "$PID" 2>/dev/null; then
+            echo "GUI app exited"
+            cat /tmp/mac-gui.log
+            exit 1
+          fi
+          screencapture -x /tmp/mac-gui-menu.png || true
+
+          cat > /tmp/mac_click.swift <<'SWIFT'
+          import CoreGraphics
+          import Foundation
+          let src = CGEventSource(stateID: .hidSystemState)
+          let point = CGPoint(x: 852, y: 745)
+          let move = CGEvent(mouseEventSource: src, mouseType: .mouseMoved, mouseCursorPosition: point, mouseButton: .left)
+          move?.post(tap: .cghidEventTap)
+          usleep(200000)
+          let down = CGEvent(mouseEventSource: src, mouseType: .leftMouseDown, mouseCursorPosition: point, mouseButton: .left)
+          down?.post(tap: .cghidEventTap)
+          usleep(80000)
+          let up = CGEvent(mouseEventSource: src, mouseType: .leftMouseUp, mouseCursorPosition: point, mouseButton: .left)
+          up?.post(tap: .cghidEventTap)
+          usleep(200000)
+          let kdown = CGEvent(keyboardEventSource: src, virtualKey: 19, keyDown: true)
+          kdown?.post(tap: .cghidEventTap)
+          let kup = CGEvent(keyboardEventSource: src, virtualKey: 19, keyDown: false)
+          kup?.post(tap: .cghidEventTap)
+          SWIFT
+          swift /tmp/mac_click.swift > /tmp/mac-click.log 2>&1 || true
+          cat /tmp/mac-click.log
+          sleep 25
+          screencapture -x /tmp/mac-gui-intro.png || true
+
+          grep -q "Starting scene id=IntroScene" /tmp/mac-gui.log || {
+            tail -80 /tmp/mac-gui.log
+            exit 1
+          }
+          cp /tmp/mac-gui.log /tmp/mac-gui-menu.png /tmp/mac-gui-intro.png build/mac-interactive/
+          kill "$PID" 2>/dev/null || true
+          killall BDCC 2>/dev/null || true
+          ls -lh build/mac-interactive
+
+      - name: Upload macOS interactive artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bdcc-macos-interactive
+          path: build/mac-normal/build/mac-interactive/
+          if-no-files-found: warn
+
       - name: Run smoke test
         run: |
           cd build/smoke-mac
