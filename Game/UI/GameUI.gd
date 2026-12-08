@@ -99,7 +99,7 @@ func _ready():
 	updateButtons()
 	#setBigAnswersMode(true)
 	
-	if(OS.has_touchscreen_ui_hint()):
+	if(DisplayServer.is_touchscreen_available()):
 		textOutput.selection_enabled = false
 	setIsRightHandedLayout(OPTIONS.isUILayoutRightHanded())
 	
@@ -624,10 +624,8 @@ func translateText(manualButton = false):
 		
 		toTranslateFinal["text"] = toTranslate
 		
-		var result = AutoTranslation.translateDict(toTranslateFinal)
+		var result = await AutoTranslation.translateDict(toTranslateFinal)
 	
-		if(result is GDScriptFunctionState):
-			result = await result.completed
 		
 		if(rememberedTask != currentTranslationTask):
 			return

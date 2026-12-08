@@ -53,9 +53,9 @@ func start(_args:Dictionary = {}):
 static func calculateSlaveTraitsStatic(theChar:BaseCharacter) -> Dictionary:
 	var theTraits:Dictionary = {}
 	for traitID in GlobalRegistry.getAuctionTraits():
-		var trait:AuctionTrait = GlobalRegistry.getAuctionTrait(traitID)
+		var theTrait:AuctionTrait = GlobalRegistry.getAuctionTrait(traitID)
 		
-		var score:float = trait.calculateScore(traitID, theChar)
+		var score:float = theTrait.calculateScore(traitID, theChar)
 		theTraits[traitID] = score
 	return theTraits
 
@@ -80,10 +80,10 @@ func getText() -> String:
 	var slavesTraitsTexts:Array = []
 	for traitID in slaveTraits:
 		var score:float = slaveTraits[traitID]
-		var trait:AuctionTrait = GlobalRegistry.getAuctionTrait(traitID)
+		var theTrait:AuctionTrait = GlobalRegistry.getAuctionTrait(traitID)
 		
 		if(score > 0.0):
-			var theName:String = trait.getName(traitID)
+			var theName:String = theTrait.getName(traitID)
 			if(usedTraits.has(traitID)):
 				theName = "[color=#FF63E7]"+theName+"[/color]"
 			
@@ -96,20 +96,20 @@ func getText() -> String:
 		theTexts.append("The auction will end in 3 rounds (soft end) unless you manage to keep the bid war going. If you get at least 2 new bids after an action, you get an ability to do another action.")
 		theTexts.append("")
 		theTexts.append("Starting Bid: "+str(getStartingBid())+" credits. Minimum Bid Increment: "+str(getBidIncrease())+" credits.")
-		theTexts.append("{slave.name}'s traits: "+slavesTraitsTexts, ", ".join(Util))
+		theTexts.append("{slave.name}'s traits: "+Util.join(slavesTraitsTexts, ", "))
 		theTexts.append("")
 		theTexts.append(getBidderInfo())
 		theTexts.append("")
 		theTexts.append("How do you want to introduce your slave?")
 	else:
 		theTexts.append("Round №"+str(roundNumber)+((". Soft end at round "+str(bettingBeginsRound)+".") if roundNumber < bettingBeginsRound else ". Soft end is reached. Auction will end if you get less than 2 new bids."))
-		theTexts.append("{slave.name}'s traits: "+slavesTraitsTexts, ", ".join(Util))
+		theTexts.append("{slave.name}'s traits: "+Util.join(slavesTraitsTexts, ", "))
 		theTexts.append("")
 		theTexts.append(getBidderInfo())
 		theTexts.append("")
 		theTexts.append("How do you want to present your slave?")
 	
-	return theTexts, "\n".join(Util)
+	return Util.join(theTexts, "\n")
 
 func doRandomAction():
 	var theActions:Array = getActions()
@@ -222,7 +222,7 @@ func canDoAction(_auctionAction:AuctionAction) -> Array:
 #	if(!traitsToCheck.empty()):
 #		for traitID in traitsToCheck:
 #			if(usedTraits.has(traitID)):
-#				return [false, "You already showed this trait"]
+#				return [false, "You already showed this theTrait"]
 	
 	return [true]
 
@@ -294,11 +294,11 @@ func doAction(_auctionAction:AuctionAction):
 					
 					saynn("The slave wasn't sold to anyone..")
 				
-				actionText = extraActionTexts, "".join(Util)
+				actionText = Util.join(extraActionTexts, "")
 				return
 			
 			doRoundOfBiddingWithChecks()
-			actionText = extraActionTexts, "".join(Util)
+			actionText = Util.join(extraActionTexts, "")
 			state = "react"
 			#if(!canPresent):
 			#	state = "react"
@@ -381,11 +381,11 @@ func doAction(_auctionAction:AuctionAction):
 			disDisLikesTexts.append("[color=#"+bidder.getTraitColor(traitID).to_html(false)+"]"+traitObj.getName(traitID)+"[/color]")
 		
 		if(disLikesTexts.size() > 0):
-			disTexts.append("prefers slaves with "+Util.humanReadableList(disLikesTexts)+" trait"+("s" if disLikesTexts.size() > 1 else ""))
+			disTexts.append("prefers slaves with "+Util.humanReadableList(disLikesTexts)+" theTrait"+("s" if disLikesTexts.size() > 1 else ""))
 		if(disDisLikesTexts.size() > 0):
-			disTexts.append("dislikes slaves with "+Util.humanReadableList(disDisLikesTexts)+" trait"+("s" if disDisLikesTexts.size() > 1 else ""))
+			disTexts.append("dislikes slaves with "+Util.humanReadableList(disDisLikesTexts)+" theTrait"+("s" if disDisLikesTexts.size() > 1 else ""))
 
-		sayn("[i]"+getSlaverName()+" learned that "+bidder.name+" "+disTexts, " and ".join(Util)+".[/i]")
+		sayn("[i]"+getSlaverName()+" learned that "+bidder.name+" "+Util.join(disTexts, " and ")+".[/i]")
 		hadAnyLearns = true
 	if(hadAnyLearns):
 		sayn("")
@@ -402,7 +402,7 @@ func doAction(_auctionAction:AuctionAction):
 	#if(!extraTexts.empty()):
 	#	actionText += "\n\n"+Util.join(extraTexts, "\n")
 		
-	actionText = extraActionTexts, "".join(Util)
+	actionText = Util.join(extraActionTexts, "")
 
 func getSlaverName() -> String:
 	if(isPCBeingSold):
@@ -535,7 +535,7 @@ func getBidderInfo() -> String:
 	for bidder in bidders:
 		resultAr.bidder.getBidderInfo(.join(append(Util), "\n"))
 	
-	return resultAr, "\n\n".join(Util)
+	return Util.join(resultAr, "\n\n")
 
 func getSoftEndRound() -> int:
 	return 3

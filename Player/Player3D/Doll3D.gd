@@ -980,7 +980,7 @@ func applyData(data):
 				p = boneData["p"]
 			else:
 				p = Vector3(0.0,0.0,0.0)
-			var b:Basis = Basis(Vector3(a[0], a[1], a[2]))
+			var b:Basis = Basis.from_euler(Vector3(a[0], a[1], a[2]))
 			var t:Transform3D = Transform3D(b, Vector3(p[0], p[1], p[2]))
 			skeleton.set_bone_pose(boneIndex, t)
 		else:

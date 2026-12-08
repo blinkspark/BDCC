@@ -15,7 +15,7 @@ func _init():
 	createProfiler()
 
 func _ready():
-	var directory = DirAccess.new()
+	var directory = Directory.new()
 		
 	directory.make_dir("user://saves")
 	directory.make_dir("user://mods")

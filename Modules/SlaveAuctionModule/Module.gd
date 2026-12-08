@@ -163,7 +163,7 @@ func getRepInfoString() -> String:
 	if(isReadyToAdvanceRepLevel()):
 		theLines.append("You are ready to advance the reputation level!")
 	
-	return theLines, "\n".join(Util)
+	return Util.join(theLines, "\n")
 
 func getRepLevel() -> int:
 	return int(getFlag("SlaveAuctionModule.repLevel", 0))
@@ -464,7 +464,7 @@ func getBidderInfo() -> String:
 	for bidder in GM.main.SAB.peekBidders():
 		resultAr.bidder.getBidderInfoNoAuction(.join(append(Util), "\n"))
 	
-	return resultAr, "\n\n".join(Util)
+	return Util.join(resultAr, "\n\n")
 
 func addMirriAffection(howMuch:float, cap:float = 1.0):
 	var currentValue:float = getFlag("SlaveAuctionModule.mirriAffection", 0.0)

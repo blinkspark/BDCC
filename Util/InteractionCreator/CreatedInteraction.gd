@@ -106,10 +106,10 @@ func loadVar(_data, thekey, defaultValue = null):
 
 func saveToFile():
 	var folder:String = "user://createdInteractions"
-	var dir:DirAccess = DirAccess.new()
+	var dir:Directory = Directory.new()
 	var _ok = dir.make_dir(folder)
 	
-	var finalFilePath:String = folder.plus_file(id+".json")
+	var finalFilePath:String = folder.path_join(id+".json")
 	var file:File = File.new()
 	var _ok2 = file.open(finalFilePath, File.WRITE)
 	
@@ -128,13 +128,12 @@ func loadFromFile(filePath:String):
 	file.close()
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(text)
-	var json = test_json_conv.get_data()
-	
-	if(json.error != OK):
+	var json_error_130 = test_json_conv.parse(text)
+	var json = test_json_conv.get_data()	
+	if(json_error_130 != OK):
 		return
 	
-	var data = json.result
+	var data = json
 	loadData(data)
 
 func generateCode() -> String:
@@ -186,7 +185,7 @@ func generateCode() -> String:
 		if(textCodeLines.size() <= 0):
 			text += "\tsaynn(\"\")"
 		else:
-			text += textCodeLines, "\n".join(Util)
+			text += Util.join(textCodeLines, "\n")
 		text += "\n\n"
 		for actionID in state.actions:
 			var action:CreatedInteractionAction = state.actions[actionID]
@@ -215,7 +214,7 @@ func generateCode() -> String:
 		text += "\n"
 		
 		if(afterButtonLines.size() > 0):
-			text += afterButtonLines, "\n".join(Util)
+			text += Util.join(afterButtonLines, "\n")
 			text += "\n\n"
 		
 		if(!state.actions.is_empty()):

@@ -35,7 +35,7 @@ func _on_TextEdit_text_changed():
 	emitChanged()
 
 func updateFetishList():
-	$Label2.text = fetishes.keys(.join(Util), ", ")
+	$Label2.text = Util.join(fetishes.keys(), ", ")
 
 func _on_AddFetishButton_pressed():
 	var currentFetish = fetishList[$VBoxContainer/HBoxContainer/OptionButton.selected]

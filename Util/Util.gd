@@ -80,7 +80,7 @@ static func multipleOrSingularEnding(value, word, wordMultiple = null):
 
 static func getFilesInFolder(folder):
 	var result = []
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -88,7 +88,7 @@ static func getFilesInFolder(folder):
 			if dir.current_is_dir():
 				pass
 			else:
-				var full_path = folder.plus_file(file_name)
+				var full_path = folder.path_join(file_name)
 				result.append(full_path)
 			file_name = dir.get_next()
 	else:
@@ -98,18 +98,18 @@ static func getFilesInFolder(folder):
 static func getFilesInFoldersRecursive(folder: String, ignoreBaseDir = false):
 	var result = []
 	
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
-				var full_path = folder.plus_file(file_name)
+				var full_path = folder.path_join(file_name)
 				result.append_array(getFilesInFoldersRecursive(full_path, false))
 				#print("Found directory: " + file_name)
 			else:
 				if(!ignoreBaseDir):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					result.append(full_path)
 				pass
 			file_name = dir.get_next()
@@ -200,8 +200,8 @@ static func ISO8601DateToDatetime(t):
 		minute = time[1],
 		second = time[2],
 	}
-	var timeUnix = Time.get_unix_time_from_system_from_datetime(dict)
-	return Time.get_datetime_dict_from_system_from_unix_time(timeUnix)
+	var timeUnix = Time.get_unix_time_from_datetime_dict(dict)
+	return Time.get_datetime_dict_from_unix_time(timeUnix)
 
 static func roundF(number: float, digitsAmount: int = 0):
 	var mult = 1.0
@@ -623,7 +623,7 @@ static func cmToString(cm):
 	return str(roundF(cm, 2))+" cm"
 
 static func removeDirectory(path):
-	var directory = DirAccess.new()
+	var directory = Directory.new()
 	
 	# Open directory
 	var error = directory.open(path)
@@ -644,7 +644,7 @@ static func removeDirectory(path):
 		print("Error removing " + path)
 
 static func removeFile(path):
-	var directory = DirAccess.new()
+	var directory = Directory.new()
 	return directory.remove(path)
 
 # input splitOnFirst("Test.Meow.Woof", ".")
@@ -656,7 +656,7 @@ static func splitOnFirst(text: String, separator: String):
 		return stuff
 	
 	var firstEntry = stuff[0]
-	stuff.remove(0)
+	stuff.remove_at(0)
 	
 	return [firstEntry, join(stuff, separator)]
 
@@ -689,7 +689,7 @@ static func writeFile(path:String, content:String):
 
 static func moveValueUp(theArray, theIndex):
 	var thingie = theArray[theIndex]
-	theArray.remove(theIndex)
+	theArray.remove_at(theIndex)
 	theIndex -= 1
 	if(theIndex < 0):
 		theIndex = 0
@@ -697,7 +697,7 @@ static func moveValueUp(theArray, theIndex):
 
 static func moveValueDown(theArray, theIndex):
 	var thingie = theArray[theIndex]
-	theArray.remove(theIndex)
+	theArray.remove_at(theIndex)
 	theIndex += 1
 	if(theIndex > theArray.size()):
 		theIndex = theArray.size()
@@ -800,7 +800,7 @@ static func distanceToHalfWithIntervalEased(value: float, halfpoint: float = 0.5
 		return 0.0
 
 static func folderExists(path:String) -> bool:
-	var dir := DirAccess.new()
+	var dir := Directory.new()
 	
 	if dir.open(path) == OK:
 		return true
@@ -903,7 +903,7 @@ static func getAndroidSaveFolder() -> String:
 	if(OS.get_name() != "Android"):
 		Log.error("Calling getAndroidSaveFolder() when not on android!")
 		return "user://"
-	var theDir := DirAccess.new()
+	var theDir := Directory.new()
 	
 	var theFold:String = ANDROID_SAVE_PATH
 	if(OPTIONS.androidSaveFolder == OPTIONS.ANDROID_SAVE_FOLDER_DOCUMENTS):

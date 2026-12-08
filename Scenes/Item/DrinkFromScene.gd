@@ -35,7 +35,7 @@ func _reactInit():
 			extraMessages.append(swallowData["text"])
 	
 	fluids.transferTo(GM.pc.getBodypart(BodypartSlot.Head), 1.0)
-	savedEffects = extraMessages, " ".join(Util)
+	savedEffects = Util.join(extraMessages, " ")
 
 func _run():
 	if(state == ""):

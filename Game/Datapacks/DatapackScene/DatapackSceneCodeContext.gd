@@ -101,7 +101,7 @@ func run():
 		scene.addButton("End scene", "Force-end this scene", "endthescene")
 		
 	if(storedErrors.size() > 0):
-		saynn("[color=red]"+storedErrors, "\n".join(Util)+"[/color]")
+		saynn("[color=red]"+Util.join(storedErrors, "\n")+"[/color]")
 		storedErrors = []
 	runMode = false
 	
@@ -233,7 +233,7 @@ func processSayStatements(text:String):
 				result.append("[say="+str(splitData[0]).strip_edges()+"]"+str(splitData[1]).strip_edges()+"[/say]")
 		else:
 			result.append(line)
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 var simpleStringInterpolator:SimpleStringInterpolator = SimpleStringInterpolator.new()
 

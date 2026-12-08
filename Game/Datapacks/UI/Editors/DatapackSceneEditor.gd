@@ -84,7 +84,7 @@ func doOutput(theText):
 	
 	outputLines.append(theText)
 	
-	output_label.text = outputLines, "\n".join(Util)
+	output_label.text = Util.join(outputLines, "\n")
 	output_label.scroll_to_line(output_label.get_line_count()-1)
 
 func clearOutput():
@@ -104,7 +104,7 @@ func doTriggerOutput(theText):
 	
 	triggerOutputLines.append(theText)
 	
-	trigger_output_label.text = triggerOutputLines, "\n".join(Util)
+	trigger_output_label.text = Util.join(triggerOutputLines, "\n")
 	trigger_output_label.scroll_to_line(trigger_output_label.get_line_count()-1)
 
 func clearTriggerOutput():
@@ -484,7 +484,7 @@ func _on_RemoveTriggerButton_pressed():
 		return
 	
 	selectedTrigger = null
-	scene.triggers.remove(selectedTriggerIndex)
+	scene.triggers.remove_at(selectedTriggerIndex)
 	updateTriggerList()
 	updateSelectedTrigger()
 

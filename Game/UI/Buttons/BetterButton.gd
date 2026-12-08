@@ -102,7 +102,7 @@ func setTooltipText(_name:String, _desc:String):
 
 
 func _on_BetterButton_pressed():
-	if(OS.has_touchscreen_ui_hint() && OPTIONS.shouldRequireDoubleTapOnMobile() && allowDoubleTabSetting):
+	if(DisplayServer.is_touchscreen_available() && OPTIONS.shouldRequireDoubleTapOnMobile() && allowDoubleTabSetting):
 		if(!showingDescription):
 			showingDescription = true
 			emit_signal("mouse_entered")

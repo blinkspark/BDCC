@@ -34,12 +34,12 @@ func _ready():
 
 func _http_request_completed(_result, _response_code, _headers, _body):
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(_body.get_string_from_utf8()))
-	var jsonResult = (test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	var json_error_36 = test_json_conv.parse(_body.get_string_from_utf8())
+	var jsonResult = test_json_conv.get_data()
+	if(json_error_36 != OK):
 		printerr(jsonResult)
 	else:
-		print(jsonResult.result)
+		print(jsonResult)
 	pass
 
 func fixLang(theLang):
@@ -100,7 +100,7 @@ func translate(_targetLanguage, _inputText):
 		jsonString = jsonString.replace("\"method\":\"", "\"method\": \"")
 		
 	#print(jsonString)
-	var reqerror = newreq.request("https://www2.deepl.com/jsonrpc", headers, true, HTTPClient.METHOD_POST, jsonString)
+	var reqerror = newreq.request("https://www2.deepl.com/jsonrpc", headers, HTTPClient.METHOD_POST, jsonString)
 
 	if(reqerror != OK):
 		theResult["error"] = true
@@ -127,14 +127,14 @@ func translate(_targetLanguage, _inputText):
 	newreq.queue_free()
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(resultText)
+	var json_error_129 = test_json_conv.parse(resultText)
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_129 != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"
 		return theResult
 	
-	var translateData = jsonResult.result
+	var translateData = jsonResult
 	
 	if(!translateData.has("result") || !translateData["result"].has("texts")):
 		theResult["success"] = false

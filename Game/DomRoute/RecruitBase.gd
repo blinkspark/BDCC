@@ -201,7 +201,7 @@ func getColorStringForChoices(_choices:Array) -> String:
 		var theColor:Color = RecruitChoiceResult.getColor(theEntry[0])
 		result.append("[color=#"+theColor.to_html(false)+"]"+theEntry[1]+"[/color]")
 	
-	return result, " - ".join(Util)
+	return Util.join(result, " - ")
 
 func getStringForChoices(_choices:Array) -> String:
 	var theStuff := getResultsAndNamesForChoices(_choices)
@@ -209,7 +209,7 @@ func getStringForChoices(_choices:Array) -> String:
 	for theEntry in theStuff:
 		result.append(theEntry[1])
 	
-	return result, " - ".join(Util)
+	return Util.join(result, " - ")
 
 func onContext(_context:RecruitContext):
 	history.erase(_context.choices)
@@ -227,7 +227,7 @@ func getHistoryString() -> String:
 	for theEntry in history:
 		result.append(getColorStringForChoices(theEntry))
 	
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func getStraponOptions() -> Array:
 	var result:Array = [

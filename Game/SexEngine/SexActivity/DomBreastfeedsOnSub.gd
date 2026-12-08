@@ -98,7 +98,7 @@ func getExtraSubText(hasMilk:bool) -> String:
 		]))
 	
 	if(result.size() > 0):
-		return " "+result, " ".join(Util)
+		return " "+Util.join(result, " ")
 	return ""
 
 func processTurn():
@@ -205,7 +205,7 @@ func feeding_processTurn():
 				"{dom.You} {dom.youVerb('breastfeed')} on {sub.your} {sub.breasts}, consuming "+howMuchCollectedStr+".",
 			])
 		if(extraMessages.size() > 0):
-			text += " "+extraMessages.join(Util)
+			text += " "+Util.join(extraMessages)
 		text += getExtraSubText(true)
 		
 		if(getSub().hasEffect(StatusEffect.SoreNipplesAfterMilking)):

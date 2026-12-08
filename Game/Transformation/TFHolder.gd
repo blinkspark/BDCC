@@ -124,7 +124,7 @@ func undoTransformation(tf):
 	for _i in range(effectsSize):
 		var effect = effects[effectsSize - _i - 1]
 		if(effect.tfID == _tfID):
-			effects.remove(effectsSize - _i - 1)
+			effects.remove_at(effectsSize - _i - 1)
 			
 	applyAllTransformationEffects()
 	if(transformations.is_empty()):
@@ -289,7 +289,7 @@ func applyEffects(savedEffectObjs:Dictionary={}, applyResults:Dictionary={}):
 	for bodypartSlot in bodypartModifiedData:
 		theChar.applyTFBodypart(bodypartSlot, bodypartModifiedData[bodypartSlot])
 	
-	 # Removes any effects from bodyparts that weren't touched by effects
+		# Removes any effects from bodyparts that weren't touched by effects
 	for bodypartSlot in affectedParts:
 		if(newEffectedParts.has(bodypartSlot)):
 			continue
@@ -309,7 +309,7 @@ func tryCombineEffect(effect, theEffects:Array):
 			continue
 		if(effect.canReplace(theEffects[_i])):
 			var oldEffect = theEffects[_i]
-			theEffects.remove(_i)
+			theEffects.remove_at(_i)
 			effect.onReplace(oldEffect)
 			return
 

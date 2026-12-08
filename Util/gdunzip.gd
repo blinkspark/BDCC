@@ -199,7 +199,7 @@ func _get_files():
 		)
 
 		header['file_header_offset'] = (
-			 raw[45] << 24
+				raw[45] << 24
 			| raw[44] << 16
 			| raw[43] << 8
 			| raw[42]
@@ -316,9 +316,9 @@ class Tinf:
 	}
 
 	var clcidx = PackedByteArray([
-	   16, 17, 18, 0, 8, 7, 9, 6,
-	   10, 5, 11, 4, 12, 3, 13, 2,
-	   14, 1, 15])
+		16, 17, 18, 0, 8, 7, 9, 6,
+		10, 5, 11, 4, 12, 3, 13, 2,
+		14, 1, 15])
 
 	# -----------------------
 	# -- utility functions --
@@ -499,9 +499,9 @@ class Tinf:
 				17:
 					length = tinf_read_bits(d, 3, 3)
 					while length != 0:
-					   lengths[num] = 0
-					   num += 1
-					   length -= 1
+						lengths[num] = 0
+						num += 1
+						length -= 1
 				18:
 					length = tinf_read_bits(d, 7, 11)
 					while length != 0:
@@ -615,16 +615,16 @@ class Tinf:
 	# ----------------------
 
 	func _init():
-	   # build fixed huffman trees
-	   tinf_build_fixed_trees(sltree, sdtree)
+		# build fixed huffman trees
+		tinf_build_fixed_trees(sltree, sdtree)
 
-	   # build extra bits and base tables
-	   tinf_build_bits_base('length', 4, 3)
-	   tinf_build_bits_base('dist', 2, 1)
+		# build extra bits and base tables
+		tinf_build_bits_base('length', 4, 3)
+		tinf_build_bits_base('dist', 2, 1)
 
-	   # fix a special case
-	   base_tables['length_bits'][28] = 0
-	   base_tables['length_base'][28] = 258
+		# fix a special case
+		base_tables['length_bits'][28] = 0
+		base_tables['length_base'][28] = 258
 
 
 	# inflate stream from source to dest

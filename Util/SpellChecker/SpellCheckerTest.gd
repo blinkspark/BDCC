@@ -32,7 +32,7 @@ func startSpellCheck(theText:String):
 		text = theText,
 	}
 	
-	http_request.request(SPELLCHECK_URL, ["Content-Type: application/json"], true, HTTPClient.METHOD_POST, JSON.stringify(data))
+	http_request.request(SPELLCHECK_URL, ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(data))
 	
 
 func _ready():
@@ -75,15 +75,15 @@ func updateSelectedSpellError():
 func _on_HTTPRequest_request_completed(_result, _response_code, _headers, _body):
 	spellErrors = []
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(_body.get_string_from_utf8()))
-	var jsonResult = (test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	var json_error_77 = test_json_conv.parse(_body.get_string_from_utf8())
+	var jsonResult = test_json_conv.get_data()
+	if(json_error_77 != OK):
 		Log.printerr(jsonResult)
 		updateSpellErrorsList()
 		rich_text_label.text = "Error.. "+str(_response_code)
 		return
 	#print(_body.get_string_from_utf8())
-	var resultData:Dictionary = jsonResult.result
+	var resultData:Dictionary = jsonResult
 	
 	if(!resultData.has("corrections")):
 		Log.printerr("No corrections found")

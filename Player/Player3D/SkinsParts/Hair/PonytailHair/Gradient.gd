@@ -10,4 +10,4 @@ func getName():
 func getPatternTexture():
 	return preload("res://Player/Player3D/SkinsParts/Hair/PonytailHair/Gradient.png")
 	
-	 
+		

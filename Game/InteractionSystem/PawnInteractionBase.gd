@@ -49,12 +49,12 @@ func getOutputTextFinal() -> String:
 	if(has_method(methodName)):
 		var theText = call(methodName)
 		if(textBuffer.size() > 0):
-			return textBuffer, "\n\n".join(Util)
+			return Util.join(textBuffer, "\n\n")
 		return str(theText)
 	
 	var theText = getOutputText()
 	if(textBuffer.size() > 0):
-		return textBuffer, "\n\n".join(Util)
+		return Util.join(textBuffer, "\n\n")
 	return str(theText)
 
 func saynn(theText:String):
@@ -963,7 +963,7 @@ func goTowards(theTarget:String, tpOnNoPath:bool = false):
 	if(cachedTarget == theTarget):
 		if(cachedPath.size() > 1 && getLocation() == cachedPath[0]):
 			setLocation(cachedPath[1])
-			cachedPath.remove(0)
+			cachedPath.remove_at(0)
 		else:
 			cachedPath = GM.world.calculatePath(getLocation(), cachedTarget)
 	
@@ -1415,7 +1415,7 @@ func showKnownLikesDislikesFor(role:String):
 				likesTexts.append(npcName+" [color="+Interest.getColorString(whatPlayerKnows[topicID])+"]" + Interest.getVisibleName(whatPlayerKnows[topicID])+"[/color] seeing "+str(topic.getVisibleName(topicID)))
 		else:
 			likesTexts.append("- Nothing yet")
-	var finalText = likesTexts, "\n".join((Util))
+	var finalText = Util.join(likesTexts, "\n")
 	saynn(finalText)
 	
 func getAffectionString(role1:String, role2:String) -> String:
@@ -1553,7 +1553,7 @@ func reactToLustFocus(args:Dictionary, lustEntry:Dictionary):
 		if(shouldRevealWhatWasLiked == true):
 			var suffixesOrdered:Array = ["Presence", "Absence"]
 			if(RNG.chance(20)):
-				suffixesOrdered.invert()
+				suffixesOrdered.reverse()
 			for summaryKeySuffix in suffixesOrdered:
 				var summaryKey:String = "topicsLiked" + summaryKeySuffix
 				if( focusedLikenessSummary[summaryKey].size() > 0 ):
@@ -1574,7 +1574,7 @@ func reactToLustFocus(args:Dictionary, lustEntry:Dictionary):
 		if(shouldRevealWhatWasDisliked == true):
 			var suffixesOrdered:Array = ["Presence", "Absence"]
 			if(RNG.chance(20)):
-				suffixesOrdered.invert()
+				suffixesOrdered.reverse()
 			for summaryKeySuffix in suffixesOrdered:
 				var summaryKey:String = "topicsDisliked" + summaryKeySuffix
 				if( focusedLikenessSummary[summaryKey].size() > 0 ):

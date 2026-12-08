@@ -45,7 +45,7 @@ func getAllTFTexts(connectorStr:String = "\n\n", addMiddleParts:bool = true) -> 
 		results.append(theTFText)
 	
 	if(!addMiddleParts):
-		return results, connectorStr.join(Util)
+		return Util.join(results, connectorStr)
 	var actualResults:Array = []
 	var resLen:int = results.size()
 	for resultText in results:
@@ -68,7 +68,7 @@ func getAllTFTexts(connectorStr:String = "\n\n", addMiddleParts:bool = true) -> 
 			]))
 		resLen -=1
 	
-	return actualResults, connectorStr.join(Util)
+	return Util.join(actualResults, connectorStr)
 
 func getAllTFTextsArray() -> Array:
 	var results:Array = []

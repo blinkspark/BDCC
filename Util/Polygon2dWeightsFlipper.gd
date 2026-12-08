@@ -44,7 +44,7 @@ func setFlipWeights(_new_value):
 			if(!found):
 				newSplitted.append(subWord)
 		
-		var newBoneString = newSplitted, "/".join(Util)
+		var newBoneString = Util.join(newSplitted, "/")
 		print("Old:"+oldString +" new:"+newBoneString)
 		bones[i] = newBoneString
 				

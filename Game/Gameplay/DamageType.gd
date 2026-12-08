@@ -34,7 +34,7 @@ static func getColor(type) -> Color:
 	if(type == Lust):
 		return Color.VIOLET
 	if(type == Stamina):
-		return Color.cornflower
+		return Color("#6495ED")
 	return Color.FLORAL_WHITE
 
 static func getColorString(type) -> String:

@@ -51,7 +51,7 @@ static func grab(ar):
 	
 	var elementI = randi() % ar.size()
 	var value = ar[elementI]
-	ar.remove(elementI)
+	ar.remove_at(elementI)
 	return value
 
 # RNG.pickWeighted(["a", "b", "c"], [10, 100, 10]) # 'b' will show up 10 times more
@@ -129,13 +129,13 @@ static func grabWeighted(ar, weights: Array):
 		r -= max(weights[i], 0.0)
 		if r <= 0.0:
 			var result = ar[i]
-			ar.remove(i)
-			weights.remove(i)
+			ar.remove_at(i)
+			weights.remove_at(i)
 			return result
 			
 	var result = ar[0]
-	ar.remove(0)
-	weights.remove(0)
+	ar.remove_at(0)
+	weights.remove_at(0)
 	return result
 
 # Same as RNG.pickWeightedPairs() but it also removes the picked entry from the array
@@ -152,11 +152,11 @@ static func grabWeightedPairs(ar: Array):
 		r -= max(ar[i][1], 0.0)
 		if r <= 0.0:
 			var result = ar[i][0]
-			ar.remove(i)
+			ar.remove_at(i)
 			return result
 			
 	var result = ar[0][0]
-	ar.remove(0)
+	ar.remove_at(0)
 	return result
 	
 static func randomMaleName():

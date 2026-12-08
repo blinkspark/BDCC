@@ -88,5 +88,5 @@ const traitNames = [
 	"Ovipositor",
 ]
 
-static func textToTrait(trait):
-	return traitNames.find(trait)
+static func textToTrait(_trait):
+	return traitNames.find(_trait)

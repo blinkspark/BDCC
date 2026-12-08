@@ -420,7 +420,7 @@ func getBlockingReqs():
 		if(!canStart):
 			allblockingreqs.append(theSceneInfo["hint"])
 		
-	return allblockingreqs, "\n".join(Util)
+	return Util.join(allblockingreqs, "\n")
 
 #		"eventTentacles": flag(FlagType.Number),
 #		"eventSelfsuck": flag(FlagType.Number),

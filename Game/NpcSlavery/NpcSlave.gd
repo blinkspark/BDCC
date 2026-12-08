@@ -342,7 +342,7 @@ func getDebugInfo():
 		"lastDayOrgasmed: "+str(lastDayOrgasmed),
 		"neediness: "+str(Util.roundF(neediness, 2)),
 	]
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func slaveStatToString(theStat, theStrings:Array = ["Very low", "Low", "Below medium", "Medium", "Above medium", "High", "Very high"]):
 	theStat = clamp(theStat, 0.0, 1.0)
@@ -363,7 +363,7 @@ func getMindreaderInfo():
 		"Unhappiness: "+str(Util.roundF(unhappiness/40.0*100.0, 2))+"%",
 		"Neediness: "+str(Util.roundF(neediness/1.0, 2))+"%",
 	]
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func onNewDay():
 	if(hasRandomEvent && randomEventWillHappenID != ""):
@@ -857,7 +857,7 @@ func getLevelupTaskProgressText():
 		else:
 			result.append("[color=red]"+str(taskString)+"[/color]")
 	
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func fetishScore(fetishes = {}, addscore = 0.0):
 	var fetishHolder: FetishHolder = getChar().getFetishHolder()
@@ -1156,7 +1156,7 @@ func getLevelUpHintText():
 		if(hintString != null && hintString != ""):
 			result.append(" - "+hintString)
 	
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func checkIfTasksGotCompleted():
 	var theChar = getChar()

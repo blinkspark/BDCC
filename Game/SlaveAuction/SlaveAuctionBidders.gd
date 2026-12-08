@@ -13,9 +13,9 @@ func generateBidders():
 		#newBidder.setAuction(self)
 		
 		for traitID in GlobalRegistry.getAuctionTraits():
-			var trait:AuctionTrait = GlobalRegistry.getAuctionTrait(traitID)
-			if(RNG.chance(trait.getBidderChance(traitID))):
-				if(RNG.chance(trait.getBidderPositiveChance(traitID))):
+			var theTrait:AuctionTrait = GlobalRegistry.getAuctionTrait(traitID)
+			if(RNG.chance(theTrait.getBidderChance(traitID))):
+				if(RNG.chance(theTrait.getBidderPositiveChance(traitID))):
 					newBidder.likes[traitID] = AuctionBidder.TRAIT_UNDISCOVERED
 				else:
 					newBidder.dislikes[traitID] = AuctionBidder.TRAIT_UNDISCOVERED

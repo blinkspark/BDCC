@@ -26,7 +26,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
+				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
 			else:
 				saynn("Contents: Empty")
 			
@@ -86,7 +86,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
+				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
 			else:
 				saynn("Contents: Empty")
 		
@@ -98,7 +98,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
+				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
 			else:
 				saynn("Contents: Empty")
 		
@@ -151,7 +151,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
+				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
 			else:
 				saynn("Contents: Empty")
 		
@@ -163,7 +163,7 @@ func _run():
 			if(fluids.isCapacityLimited()):
 				sayn("Max volume: "+str(Util.roundF(fluids.getFluidAmount()))+"/"+str(Util.roundF(fluids.getCapacity(), 1))+" ml")
 			if(!fluids.isEmpty()):
-				saynn("Contents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n"))
+				saynn("Contents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n"))
 			else:
 				saynn("Contents: Empty")
 		

@@ -15,7 +15,7 @@ func translate(_targetLanguage, _inputText, _sourceLanguage = "en"):
 		resultText = "No text provided",
 	}
 	
-	var raw_result = await requestTranslate(_inputText, _sourceLanguage, _targetLanguage).completed
+	var raw_result = await requestTranslate(_inputText, _sourceLanguage, _targetLanguage)
 	
 	if typeof(raw_result) != TYPE_DICTIONARY and typeof(raw_result) != TYPE_ARRAY:
 		theResult["error"] = true
@@ -62,7 +62,7 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 	var headers = [
 		"Content-Type: application/x-www-form-urlencoded;charset=UTF-8",
 	]
-	var error = http.request(url, headers, true, HTTPClient.METHOD_GET)
+	var error = http.request(url, headers, HTTPClient.METHOD_GET)
 	if error != OK:
 		http.queue_free()
 		return null
@@ -78,11 +78,11 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 		return null
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(body_response)
+	var json_error_80 = test_json_conv.parse(body_response)
 	var json_parse = test_json_conv.get_data()
-	if json_parse.error != OK:
+	if json_error_80 != OK:
 		return null
-	return json_parse.result
+	return json_parse
 
 func wrapResponse(_res):
 	if typeof(_res) != TYPE_ARRAY:
@@ -104,7 +104,7 @@ func _buildQueryString(params: Dictionary) -> String:
 	for key in params:
 		var value = str(params[key])
 		parts.append(key + "=" + value.uri_encode())
-	return parts, "&".join(Util)
+	return Util.join(parts, "&")
 
 func ipow(base: int, eexp: int) -> int:
 	var result = 1

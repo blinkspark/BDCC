@@ -181,8 +181,7 @@ func _send_local_command(payload:Dictionary) -> bool:
 	if DEBUG_LOVENSE:
 		logDebug("SENDING   " + str(body))
 
-	var validate_domain := useHttps
-	var err := req.request(getCommandUrl(), headers, validate_domain, HTTPClient.METHOD_POST, body)
+	var err := req.request(getCommandUrl(), headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
 		req.queue_free()
 		connectionStatus = STATUS_DISCONNECTED
@@ -203,14 +202,14 @@ func _on_local_request_completed(result:int, response_code:int, _headers:Array, 
 	var text := body.get_string_from_utf8()
 
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(text)
-	var parsed := test_json_conv.get_data()
-	if(parsed.error != OK):
+	var json_error_204 = test_json_conv.parse(text)
+	var parsed = test_json_conv.get_data()
+	if(json_error_204 != OK):
 		connectionStatus = STATUS_DISCONNECTED
-		logError("Invalid JSON response: "+str(parsed.error_string))
+		logError("Invalid JSON response: "+str(test_json_conv.get_error_message()))
 		return
 
-	var response = parsed.result
+	var response = parsed
 	if(DEBUG_LOVENSE):
 		logDebug("GOT   " + str(response))
 	
@@ -248,13 +247,13 @@ func _handle_get_toys_response(response:Dictionary):
 		toys_dict = toys_field
 	else:
 		var test_json_conv = JSON.new()
-		test_json_conv.parse(str(toys_field))
-		var parsed_toys := test_json_conv.get_data()
-		if parsed_toys.error != OK or not (parsed_toys.result is Dictionary):
+		var json_error_249 = test_json_conv.parse(str(toys_field))
+		var parsed_toys = test_json_conv.get_data()
+		if json_error_249 != OK or not (parsed_toys is Dictionary):
 			logError("Could not parse toys payload: " + str(toys_field))
 			setToys([])
 			return
-		toys_dict = parsed_toys.result
+		toys_dict = parsed_toys
 
 	var theNewToys:Array = []
 

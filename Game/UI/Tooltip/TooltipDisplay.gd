@@ -1,9 +1,9 @@
 extends MarginContainer
 
-var is_active := false: set = set_is_active
+var is_active := false
 @export var showBelow = false
 
-@onready var _tween := $Tween
+var _tween: Tween = null
 @onready var _title := $VBoxContainer/Title
 @onready var _body := $VBoxContainer/Body
 
@@ -35,18 +35,17 @@ func set_is_active(value: bool, delayShow = false):
 	is_active = value
 	set_process(is_active)
 
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
 	if is_active:
 		if(delayShow):
-			_tween.remove_all()
-			_tween.interpolate_property(self, "modulate", Color(0.0, 0.0, 0.0, -6.0), Color.WHITE, 0.6)
-			_tween.start()
+			_tween = create_tween()
+			_tween.tween_property(self, "modulate", Color.WHITE, 0.6).from(Color(0.0, 0.0, 0.0, -6.0))
 		else:
 			modulate = Color.WHITE
-			_tween.remove_all()
 	else:
-		_tween.remove_all()
-		_tween.interpolate_property(self, "modulate", modulate, Color.TRANSPARENT, 0.2)
-		_tween.start()
+		_tween = create_tween()
+		_tween.tween_property(self, "modulate", Color.TRANSPARENT, 0.2)
 
 func is_tooltip_active():
 	return is_active

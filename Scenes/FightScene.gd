@@ -196,7 +196,7 @@ func _run():
 					
 				var chanceToForce = pcAccuracy
 				if(enemyCharacter.getStamina() > 0):
-					 chanceToForce *= restraintData.getFinalChanceToForceARestraint(enemyCharacter)
+						chanceToForce *= restraintData.getFinalChanceToForceARestraint(enemyCharacter)
 
 				var buttonName = item.getVisibleName()
 				if(isInCategory):

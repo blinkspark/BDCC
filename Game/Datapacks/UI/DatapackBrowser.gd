@@ -44,7 +44,7 @@ func showAlert(theText:String):
 func _on_ModBrowser_visibility_changed():
 	if(visible && !downloadedMods):
 		downloadedMods = true
-		var error = http_request.request(baseUrl.plus_file("datapacks.json"))
+		var error = http_request.request(baseUrl.path_join("datapacks.json"))
 		if error != OK:
 			showAlert("[DatapackBrowser] An error occurred in the HTTP request.")
 
@@ -75,13 +75,13 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		return
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(body.get_string_from_utf8())
+	var json_error_77 = test_json_conv.parse(body.get_string_from_utf8())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_77 != OK):
 		showAlert("[DatapackBrowser] Couldn't parse json data from github.")
 		return
 	
-	var modsData = jsonResult.result
+	var modsData = jsonResult
 	
 	resetMods()
 	
@@ -194,7 +194,7 @@ func onModEntrySelected(theModEntry):
 		else:
 			preview_texture_rect.texture = null
 			preview_texture_rect.visible = false
-			startDownloadingPreview(selectedDatapackIndex, baseUrl.plus_file(theModEntry["preview"]))
+			startDownloadingPreview(selectedDatapackIndex, baseUrl.path_join(theModEntry["preview"]))
 			preview_downloading_image.visible = true
 	else:
 		preview_texture_rect.texture = null
@@ -214,8 +214,8 @@ func _on_DownloadModButton_pressed():
 	var fileName = pickedModEntry["download"].get_file()
 	
 	downloadingContainer.visible = true
-	http_request_mod.download_file = GlobalRegistry.getDatapacksFolder().plus_file(fileName)
-	var error = http_request_mod.request(baseUrl.plus_file(pickedModEntry["download"]))
+	http_request_mod.download_file = GlobalRegistry.getDatapacksFolder().path_join(fileName)
+	var error = http_request_mod.request(baseUrl.path_join(pickedModEntry["download"]))
 	if error != OK:
 		showAlert("[DatapackBrowser] An error occurred in the HTTP request.")
 	else:

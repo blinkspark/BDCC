@@ -92,13 +92,13 @@ func loadSaveInfoCacheFromFile():
 	
 	save_game.open(saveInfoCachePath, File.READ)
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(save_game.get_as_text())
+	var json_error_94 = test_json_conv.parse(save_game.get_as_text())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_94 != OK):
 		Log.printerr("Save info cache is not a valid json file")
 		return
 	
-	var saveData:Dictionary = jsonResult.result
+	var saveData:Dictionary = jsonResult
 	if(!saveData.has("version") || !saveData.has("saves")):
 		Log.printerr("Save info cache is not valid")
 		return
@@ -155,13 +155,13 @@ func loadGame(_path):
 	save_game.open(_path, File.READ)
 	#var saveData = parse_json(save_game.get_as_text())
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(save_game.get_as_text())
+	var json_error_157 = test_json_conv.parse(save_game.get_as_text())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_157 != OK):
 		assert(false, "Trying to load a bad save file "+str(_path))
 		return
 	
-	var saveData = jsonResult.result
+	var saveData = jsonResult
 	loadData(saveData)
 	save_game.close()
 
@@ -225,7 +225,7 @@ func recursiveQuickSaveMakeBackup(currentI = 1):
 		quickSaveName += " backup" + str(currentI)
 	var quickSaveFullname = "user://saves/"+quickSaveName+".save"
 	
-	var d = DirAccess.new()
+	var d = Directory.new()
 	if(d.file_exists(quickSaveFullname)):
 		recursiveQuickSaveMakeBackup(currentI + 1)
 		
@@ -277,7 +277,7 @@ func triggerAutosave():
 func getAllSavePathsInFolder(path = "user://saves/"):
 	var saves = []
 	
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	var hasHolder = dir.open(path)
 	if(hasHolder != OK):
 		return []
@@ -290,7 +290,7 @@ func getAllSavePathsInFolder(path = "user://saves/"):
 			continue
 			
 		if(subpath.get_extension() == "save"):
-			saves.append(path.plus_file(subpath))
+			saves.append(path.path_join(subpath))
 		subpath = dir.get_next()
 	dir.list_dir_end()
 	return saves
@@ -299,7 +299,7 @@ func getAllSavePaths():
 	var saves = getAllSavePathsInFolder("user://saves/")
 	if(OS.get_name() == "Android"):
 		var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-		var androidSavesDir = externalDir.plus_file("BDCCSaves")
+		var androidSavesDir = externalDir.path_join("BDCCSaves")
 		saves.append_array(getAllSavePathsInFolder(androidSavesDir))
 	return saves
 
@@ -345,12 +345,12 @@ func loadGameInformationFromSaveRaw(_path):
 	
 	save_game.open(_path, File.READ)
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(save_game.get_as_text())
+	var json_error_347 = test_json_conv.parse(save_game.get_as_text())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_347 != OK):
 		return null
 
-	var data = jsonResult.result
+	var data = jsonResult
 	
 	if(!data.has("savefile_version")):
 		Log.printerr("Error: Save file doesn't have a version in it. It might not be a savefile")
@@ -376,6 +376,6 @@ func loadGameInformationFromSaveRaw(_path):
 	}
 
 func deleteSave(path):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	dir.remove(path)
 	invalidateCachedSaveInfoByPath(path)

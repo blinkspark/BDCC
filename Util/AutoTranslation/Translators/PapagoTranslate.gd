@@ -35,7 +35,7 @@ func _ready():
 	
 	var stuffToSend = "source=en&target=de&text="+("Hello world").uri_encode()
 	
-	req.request("https://openapi.naver.com/v1/papago/n2mt", theheaders, true, HTTPClient.METHOD_POST, stuffToSend)
+	req.request("https://openapi.naver.com/v1/papago/n2mt", theheaders, HTTPClient.METHOD_POST, stuffToSend)
 
 func _http_request_completed(_result, _response_code, _headers, _body):
 	print(_body.get_string_from_utf8())
@@ -60,7 +60,7 @@ func translate(_targetLanguage, _inputText):
 	
 	var stuffToSend = "source=en&target="+_targetLanguage+"&text="+_inputText.uri_encode()
 	
-	var reqerror = newreq.request("https://openapi.naver.com/v1/papago/n2mt", theheaders, true, HTTPClient.METHOD_POST, stuffToSend)
+	var reqerror = newreq.request("https://openapi.naver.com/v1/papago/n2mt", theheaders, HTTPClient.METHOD_POST, stuffToSend)
 
 	if(reqerror != OK):
 		theResult["error"] = true
@@ -94,14 +94,14 @@ func translate(_targetLanguage, _inputText):
 		theResult["errorMessage"] = "Empty response"
 		return theResult
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(theResultText)
+	var json_error_96 = test_json_conv.parse(theResultText)
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_96 != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"
 		return theResult
 	
-	var translateData = jsonResult.result
+	var translateData = jsonResult
 	#print(translateData)
 	
 	#var translatedInputArray = []

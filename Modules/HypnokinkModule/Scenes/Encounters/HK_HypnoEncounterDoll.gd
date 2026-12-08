@@ -483,24 +483,24 @@ func _run():
 		if(GM.pc.hasPenis() and GM.pc.hasVagina()):
 			cumDesc = "your "+(RNG.pick(["caged", "locked"]) if GM.pc.isWearingChastityCage() else "")+RNG.pick(["dick", "cock", "member"])
 			if(not GM.pc.getInventory().hasSlotEquipped(InventorySlot.UnderwearBottom) and not GM.pc.getInventory().hasSlotEquipped(InventorySlot.Body)):
-				 cumDesc += " dribbles out its load onto the ground"
+					cumDesc += " dribbles out its load onto the ground"
 			else:
 				cumDesc += ""
 			cumDesc += " and your spasming "+RNG.pick(["pussy", "pussy", "slit", "kitty"])
 			if(not GM.pc.getInventory().hasSlotEquipped(InventorySlot.UnderwearBottom) and not GM.pc.getInventory().hasSlotEquipped(InventorySlot.Body)):
-				 cumDesc += " drips your juices down your thighs"
+					cumDesc += " drips your juices down your thighs"
 			else:
 				cumDesc += " make your "+undiesDesc+" all sticky and wet"
 		elif(GM.pc.hasPenis()):
 			cumDesc = "your "+(RNG.pick(["caged", "locked"]) if GM.pc.isWearingChastityCage() else "")+RNG.pick(["dick", "cock", "member"])+" dribbles out its load"
 			if(not GM.pc.getInventory().hasSlotEquipped(InventorySlot.UnderwearBottom) and not GM.pc.getInventory().hasSlotEquipped(InventorySlot.Body)):
-				 cumDesc += " onto the ground"
+					cumDesc += " onto the ground"
 			else:
 				cumDesc += " into your "+undiesDesc
 		elif(GM.pc.hasVagina()):
 			cumDesc = "your spasming "+RNG.pick(["pussy", "pussy", "slit", "kitty"])
 			if(not GM.pc.getInventory().hasSlotEquipped(InventorySlot.UnderwearBottom) and not GM.pc.getInventory().hasSlotEquipped(InventorySlot.Body)):
-				 cumDesc += " drips your juices down your thighs."
+					cumDesc += " drips your juices down your thighs."
 			else:
 				cumDesc += " makes your "+undiesDesc+" all wet"
 		

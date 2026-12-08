@@ -12,4 +12,4 @@ func getPatternTexture():
 		"": preload("res://Player/Player3D/SkinsPartsByAuthor/AverageAce/Penis/DragonPenis/DragonTribal.png"),
 	}
 	
-	 
+		

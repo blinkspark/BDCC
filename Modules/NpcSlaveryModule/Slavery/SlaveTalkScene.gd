@@ -589,7 +589,7 @@ func _react(_action: String, _args):
 		processTime(30*60)
 		var npcSlavery:NpcSlave = npc.getNpcSlavery()
 		var result = npcSlavery.doTrain()
-		resultText = result["texts"], "\n\n".join(Util)
+		resultText = Util.join(result["texts"], "\n\n")
 		
 		setState("do_train")
 		return

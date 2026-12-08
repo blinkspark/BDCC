@@ -22,7 +22,7 @@ func _run():
 		outputText.append("Success: "+str(RC.success))
 		outputText.append("Perfect: "+str(RC.perfect))
 		
-		textEdit.setText("\t"+outputText, "\n\t".join(Util))
+		textEdit.setText("\t"+Util.join(outputText, "\n\t"))
 		
 		addButton("Continue", "See what happens next", "endthescene")
 

@@ -51,7 +51,7 @@ func setEntry(_id:String):
 		
 		theReqTexts.append("- [color=#"+ContentBoardCondition.getColor(theReqStatus).to_html(false)+"]"+theText+"[/color]")
 		
-	cond_label.text = theReqTexts, "\n".join(Util)
+	cond_label.text = Util.join(theReqTexts, "\n")
 		
 	var _didStart:bool = theBoardEntry.isStarted()
 	#how_to_progress_container.visible = _didStart
@@ -62,7 +62,7 @@ func setEntry(_id:String):
 	
 	var theKinks:Array = theBoardEntry.getKinks()
 	kinks_panel.visible = !theKinks.is_empty()
-	kinks_label.text = theKinks, "\n".join(Util)
+	kinks_label.text = Util.join(theKinks, "\n")
 
 
 func _on_DescLabel_meta_clicked(meta):

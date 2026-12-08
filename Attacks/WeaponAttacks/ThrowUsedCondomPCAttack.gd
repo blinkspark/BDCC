@@ -56,7 +56,7 @@ func _doAttack(_attacker, _receiver, _context = {}):
 				howMuchStaminaToAdd += int(resultMessage["stamina"])
 				
 	
-	var extraText = extraMessages, "\n\n".join(Util)
+	var extraText = Util.join(extraMessages, "\n\n")
 	#_receiver.addEffect(StatusEffect.Stunned, [2])
 	item.getFluids().transferTo(_receiver, RNG.randf_range(0.5, 1.0))
 	

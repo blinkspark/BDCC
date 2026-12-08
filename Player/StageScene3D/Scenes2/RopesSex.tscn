@@ -242,35 +242,35 @@ parameters/StateMachine/playback = SubResource( 473 )
 [node name="Ropes" type="Node3D" parent="." index="5"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.272787, 9.8828, 0.206437 )
 
-[node name="CurveRenderer" type="ImmediateMesh" parent="Ropes" index="0"]
+[node name="CurveRenderer" type="MeshInstance3D" parent="Ropes" index="0"]
 material_override = ExtResource( 6 )
 script = ExtResource( 5 )
 anchorPath = NodePath("../../Doll3D/HandR")
 width = 0.2
 sag_static = 0.1
 
-[node name="CurveRenderer2" type="ImmediateMesh" parent="Ropes" index="1"]
+[node name="CurveRenderer2" type="MeshInstance3D" parent="Ropes" index="1"]
 material_override = ExtResource( 6 )
 script = ExtResource( 5 )
 anchorPath = NodePath("../../Doll3D/HandL")
 width = 0.2
 sag_static = 0.1
 
-[node name="CurveRenderer3" type="ImmediateMesh" parent="Ropes" index="2"]
+[node name="CurveRenderer3" type="MeshInstance3D" parent="Ropes" index="2"]
 material_override = ExtResource( 6 )
 script = ExtResource( 5 )
 anchorPath = NodePath("../../Doll3D/Neck")
 width = 0.2
 sag_static = 0.1
 
-[node name="CurveRenderer4" type="ImmediateMesh" parent="Ropes" index="3"]
+[node name="CurveRenderer4" type="MeshInstance3D" parent="Ropes" index="3"]
 material_override = ExtResource( 6 )
 script = ExtResource( 5 )
 anchorPath = NodePath("../../Doll3D/AnkleR")
 width = 0.2
 sag_static = 0.1
 
-[node name="CurveRenderer5" type="ImmediateMesh" parent="Ropes" index="4"]
+[node name="CurveRenderer5" type="MeshInstance3D" parent="Ropes" index="4"]
 material_override = ExtResource( 6 )
 script = ExtResource( 5 )
 anchorPath = NodePath("../../Doll3D/AnkleL")

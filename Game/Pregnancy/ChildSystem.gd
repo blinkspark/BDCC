@@ -158,7 +158,7 @@ func getChildBigReportString(_childs:Array) -> String:
 		resultTable += "[cell]"+ageStr+"[/cell]"
 		resultTable += "[cell]"+child.getMotherName()+"[/cell]"
 		resultTable += "[cell]"+child.getFatherName()+"[/cell]"
-		resultTable += "[cell]"+theExtras, ", ".join(Util)+"[/cell]"
+		resultTable += "[cell]"+Util.join(theExtras, ", ")+"[/cell]"
 		
 	resultTable += "[/table][/font]"
 	return resultTable
@@ -209,7 +209,7 @@ func optimize():
 		
 		if(shouldRemove):
 			addArchiveChild(motherID, fatherID)
-			children.remove(_i)
+			children.remove_at(_i)
 		else:
 			_i += 1
 		

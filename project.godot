@@ -2534,7 +2534,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray( "res://addons/godot-notes/plugin.cfg" )
+enabled=PackedStringArray()
 
 [gui]
 

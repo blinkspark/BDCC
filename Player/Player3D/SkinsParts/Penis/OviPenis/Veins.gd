@@ -13,4 +13,4 @@ func getPatternTexture():
 		"limp": load("res://Player/Player3D/SkinsParts/Penis/OviPenis/Veins_limp.png"),
 	}
 	
-	 
+		

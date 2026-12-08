@@ -394,7 +394,7 @@ func addDisabledAction(_name:String, _desc:String):
 	actions.append([false, -1, _name, _desc])
 
 func getFinalText() -> String:
-	return texts.join(Util)
+	return Util.join(texts)
 
 func getFinalActions() -> Array:
 	var result:Array = []

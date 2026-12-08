@@ -47,7 +47,7 @@ func _run():
 			if(theRelativeActionsInfo.size() > 1):
 				var curPawn := interaction.getCurrentPawn()
 				if(curPawn):
-					saynn(curPawn.getChar().getName()+"'s actions:\n"+theRelativeActionsInfo, "\n".join(Util))
+					saynn(curPawn.getChar().getName()+"'s actions:\n"+Util.join(theRelativeActionsInfo, "\n"))
 
 		addButton("Continue", "See what happens next", "progress_interaction")
 	

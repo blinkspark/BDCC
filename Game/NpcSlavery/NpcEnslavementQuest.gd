@@ -76,7 +76,7 @@ func getQuestProgressText():
 		else:
 			result.append("[color=red]"+str(taskString)+"[/color]")
 	
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func getQuestStartText():
 	var result = []
@@ -89,7 +89,7 @@ func getQuestStartText():
 		if(hintString != null && hintString != ""):
 			result.append(" - "+hintString)
 	
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func isEverythingCompleted():
 	if(forceCompleted):

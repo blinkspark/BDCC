@@ -52,7 +52,7 @@ transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -7.18997, 5.39323, 1.77914 )
 [node name="FarRight" type="Marker3D" parent="." index="8"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 7.19, 5.393, 1.779 )
 
-[node name="ImaginaryChain1" type="ImmediateMesh" parent="." index="9"]
+[node name="ImaginaryChain1" type="MeshInstance3D" parent="." index="9"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -1.5 )
 material_override = ExtResource( 8 )
 cast_shadow = 0
@@ -61,7 +61,7 @@ anchorPath = NodePath("../Doll3D2/BoneAttachments/HeadBoneAttachment")
 anchorOffset = Vector3( -0.2, -0.55, 0 )
 sag_static = 2.75
 
-[node name="ImaginaryChain2" type="ImmediateMesh" parent="." index="10"]
+[node name="ImaginaryChain2" type="MeshInstance3D" parent="." index="10"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1.5 )
 material_override = ExtResource( 8 )
 cast_shadow = 0
@@ -70,7 +70,7 @@ anchorPath = NodePath("../Doll3D2/BoneAttachments/HeadBoneAttachment")
 anchorOffset = Vector3( 0.5, -0.4, 0 )
 sag_static = 2.75
 
-[node name="ImaginaryChain3" type="ImmediateMesh" parent="." index="11"]
+[node name="ImaginaryChain3" type="MeshInstance3D" parent="." index="11"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 3 )
 material_override = ExtResource( 8 )
 cast_shadow = 0

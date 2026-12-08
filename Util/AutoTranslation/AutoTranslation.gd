@@ -128,7 +128,7 @@ func translateDict(_textsByID:Dictionary) -> Dictionary:
 			theBigText += "\n\n"
 		theBigText += _theGenID + "\n" + theIDText + "\n" + "[[]]"
 	
-	var theTranslatedText:String = await translate(theBigText).completed
+	var theTranslatedText:String = await translate(theBigText)
 	if(theTranslatedText.is_empty()):
 		Log.printerr("Translator failed to translate")
 		return _textsByID
@@ -144,7 +144,7 @@ func translateDict(_textsByID:Dictionary) -> Dictionary:
 				if(currentID.is_empty()):
 					currentID = _idRemap[theLine]
 			elif(theLine == "[[]]"):
-				result[currentID] = savedLines, "\n".join(Util)
+				result[currentID] = Util.join(savedLines, "\n")
 				currentID = ""
 				savedLines.clear()
 		elif(!currentID.is_empty()):
@@ -183,9 +183,7 @@ func translate(inputText:String) -> String:
 				continue
 			if(!usedTranslators.has(translator)):
 				usedTranslators.append(translator)
-			var theResult = translator.translateFinal(targetLanguage, theText)
-			if(theResult is GDScriptFunctionState):
-				theResult = await theResult.completed
+			var theResult = await translator.translateFinal(targetLanguage, theText)
 			if(theResult == null || !(theResult is Dictionary) || !(theResult.has("success")) || !theResult["success"]):
 				if(DEBUG_TRANSLATION):
 					printerr(translator.id+" RETURNED BAD RESULT: "+str(theResult))
@@ -225,7 +223,7 @@ func translate(inputText:String) -> String:
 			print(theLine)
 		print(" == END ==")
 	
-	statusText = usedTranslatorsNames, ",".join(Util)
+	statusText = Util.join(usedTranslatorsNames, ",")
 	return join(theResultedArray, "\n")
 
 func splitBySize(inputText:String, maxSize):
@@ -322,12 +320,12 @@ func loadFromFile():
 	save_game.open(configFilePath, File.READ)
 	#var saveData = parse_json(save_game.get_as_text())
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(save_game.get_as_text())
+	var json_error_322 = test_json_conv.parse(save_game.get_as_text())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_322 != OK):
 		Log.printerr("AutoTranslation: Error while loading the options file, the file is not a valid json")
 		return
 	
-	var saveData = jsonResult.result
+	var saveData = jsonResult
 	loadData(saveData)
 	save_game.close()

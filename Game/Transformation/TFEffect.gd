@@ -54,12 +54,12 @@ func generateShortTransformText(_result:Dictionary):
 func generateTransformTextFinal(_result:Dictionary) -> String:
 	tfTexts.clear()
 	generateTransformText(_result)
-	return tfTexts, "\n\n".join(Util)
+	return Util.join(tfTexts, "\n\n")
 
 func generateShortTransformTextFinal(_result:Dictionary) -> String:
 	tfTexts.clear()
 	generateShortTransformText(_result)
-	return tfTexts, " ".join(Util)
+	return Util.join(tfTexts, " ")
 
 func canReplace(otherEffect) -> bool:
 	if(id == otherEffect.id && tfID == otherEffect.tfID && slot == otherEffect.slot):

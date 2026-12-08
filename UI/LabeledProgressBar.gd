@@ -20,8 +20,8 @@ func setProgressBarValue(value):
 		return
 	
 	currentValue = value
-	$Tween.interpolate_method(self, "updateBarValue", currentBarValue, currentValue, 1.5, Tween.TRANS_CUBIC, Tween.EASE_OUT)
-	$Tween.start()
+	var tween = create_tween()
+	tween.tween_method(Callable(self, "updateBarValue"), currentBarValue, currentValue, 1.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 func updateBarValue(value):
 	$ProgressBar.value = value

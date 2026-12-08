@@ -17,7 +17,7 @@ const DEBUG_BUTTPLUGIO := false
 const DEFAULT_WEBSOCKET_URL := "127.0.0.1:12345"
 
 var websocketURL:String = DEFAULT_WEBSOCKET_URL
-var _client = WebSocketClient.new()
+var _client = WebSocketPeer.new()
 var connectionStatus:int = STATUS_DISCONNECTED
 var messageID:int = 1
 
@@ -76,16 +76,6 @@ func applySetting(_varid:String, _value):
 
 func _ready():
 	set_process(false)
-	# Connect base signals to get notified of connection open, close, and errors.
-	_client.connect("connection_closed", Callable(self, "onSocketClosed"))
-	_client.connect("connection_error", Callable(self, "onSocketFailedToConnect"))
-	_client.connect("connection_established", Callable(self, "onSocketConnected"))
-	# This signal is emitted when not using the Multiplayer API every time
-	# a full packet is received.
-	# Alternatively, you could check get_peer(1).get_available_packets() in a loop.
-	_client.connect("data_received", Callable(self, "onButtplugIOData"))
-	
-	#connectToServer()
 
 func onEnabled():
 	connectToServer()
@@ -98,7 +88,7 @@ func onDisabled():
 func connectToServer() -> bool:
 	lastErrors = []
 	if(connectionStatus != STATUS_DISCONNECTED):
-		#_client.disconnect_from_host()
+		#_client.close()
 		return true # Already connected or connecting
 	set_process(true)
 	connectionStatus = STATUS_CONNECTING
@@ -110,24 +100,24 @@ func connectToServer() -> bool:
 		set_process(false)
 		return false
 	# buttplug uses text frames
-	_client.get_peer(1).set_write_mode(WebSocketPeer.WRITE_MODE_TEXT)
+	_client.set_write_mode(WebSocketPeer.WRITE_MODE_TEXT)
 	return true
 
 func disconnectFromServer():
 	if(connectionStatus == STATUS_DISCONNECTED):
 		return
-	_client.disconnect_from_host()
+	_client.close()
 	connectionStatus = STATUS_DISCONNECTED
 
 func onButtplugIOData():
-	var msg = _client.get_peer(1).get_packet().get_string_from_utf8()
+	var msg = _client.get_packet().get_string_from_utf8()
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(msg)
-	var theJson := test_json_conv.get_data()
-	if(theJson.error != OK):
-		onError(theJson.error_string)
+	var json_error_124 = test_json_conv.parse(msg)
+	var theJson = test_json_conv.get_data()
+	if(json_error_124 != OK):
+		onError(test_json_conv.get_error_message())
 		return
-	var _content = theJson.result
+	var _content = theJson
 	#print_debug(msg)
 	if(DEBUG_BUTTPLUGIO):
 		logDebug("GOT   "+str(_content))
@@ -234,7 +224,7 @@ func processButtplugIOMessage(_message:Dictionary):
 		setToys(theNewToys)
 				
 	
-func onSocketConnected(_protocol):
+func onSocketConnected(_protocol = null):
 	if(DEBUG_BUTTPLUGIO):
 		logDebug("Connected to server!")
 	
@@ -249,12 +239,12 @@ func onSocketFailedToConnect():
 	connectionStatus = STATUS_DISCONNECTED
 	if(DEBUG_BUTTPLUGIO):
 		logError("Failed to connect")
-	_client.disconnect_from_host()
+	_client.close()
 
 
 func onSocketClosed(_clean:bool):
 	connectionStatus = STATUS_DISCONNECTED
-	_client.disconnect_from_host()
+	_client.close()
 	if(DEBUG_BUTTPLUGIO):
 		logDebug("Socket closed. Clean="+str(_clean))
 
@@ -267,7 +257,7 @@ func sendToButtplugIO(command:String, body:Dictionary = {}):
 	if(DEBUG_BUTTPLUGIO):
 		logDebug("SENDING   "+str(msg))
 	var buffer = msg.to_utf8_buffer()
-	_client.get_peer(1).put_packet(buffer)
+	_client.put_packet(buffer)
 
 func startScan():
 	sendToButtplugIO("StartScanning", {})
@@ -283,6 +273,17 @@ func scanForDevices():
 
 func _process(_delta:float):
 	_client.poll() # Must be called every frame for a WebSocket
+
+	var state = _client.get_ready_state()
+	if(state == WebSocketPeer.STATE_OPEN):
+		if(connectionStatus != STATUS_CONNECTED):
+			connectionStatus = STATUS_CONNECTED
+			onSocketConnected()
+		while(_client.get_available_packet_count() > 0):
+			onButtplugIOData()
+	elif(state == WebSocketPeer.STATE_CLOSED):
+		if(connectionStatus != STATUS_DISCONNECTED):
+			onSocketClosed(true)
 	
 	if(scanTimer > 0.0):
 		scanTimer -= _delta

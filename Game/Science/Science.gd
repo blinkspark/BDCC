@@ -597,7 +597,7 @@ func processTime(_seconds:int):
 			continue
 		
 		if(task.shouldBeCancelled()):
-			nurseryTasks.remove(taskAmount-1-_i)
+			nurseryTasks.remove_at(taskAmount-1-_i)
 			continue
 
 func addPoints(howMuch:int, showMessage:bool = true):
@@ -781,7 +781,7 @@ func canMakePillResult(tfID:String) -> Array:
 	
 	if(badResult.is_empty()):
 		return [true, ""]
-	return [false, badResult, "\n".join(Util)]
+	return [false, Util.join(badResult, "\n")]
 
 func canMakeHasFluids(fluidsNeed:Dictionary) -> Array:
 	var badResult:Array = []
@@ -797,7 +797,7 @@ func canMakeHasFluids(fluidsNeed:Dictionary) -> Array:
 	
 	if(badResult.is_empty()):
 		return [true, ""]
-	return [false, badResult, "\n".join(Util)]
+	return [false, Util.join(badResult, "\n")]
 
 func canMakeGetFluidsDescription(fluidsNeed:Dictionary) -> String:
 	var costMod:float = getFluidsCostMod()

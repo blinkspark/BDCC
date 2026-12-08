@@ -249,7 +249,7 @@ func getTooltipInfo():
 	if(!isEmpty()):
 		result.append("Contents:")
 		result.append_array(getContentsHumanReadableArray())
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func generateDataFor(_dynamicCharacter):
 	if(bodypart == null || bodypart.get_ref().character == null):

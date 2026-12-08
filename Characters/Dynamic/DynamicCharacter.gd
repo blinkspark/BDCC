@@ -449,7 +449,7 @@ func loadData(data):
 		for _i in range(npcSpecies.size()):
 			var _irev:int = specAm - _i - 1
 			if(!GlobalRegistry.getSpecies(npcSpecies[_irev])):
-				npcSpecies.remove(_irev)
+				npcSpecies.remove_at(_irev)
 		if(npcSpecies.is_empty()):
 			npcSpecies = ["canine"]
 	if(data.has("npcCustomSpeciesName")):

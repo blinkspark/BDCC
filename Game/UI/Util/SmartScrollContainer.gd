@@ -13,7 +13,7 @@ var swipe_mouse_times = []
 var swipe_mouse_positions = []
 
 func _gui_input(ev):
-	if(!OS.has_touchscreen_ui_hint()):
+	if(!DisplayServer.is_touchscreen_available()):
 		return
 	
 	if ev is InputEventMouseButton:
@@ -36,14 +36,12 @@ func _gui_input(ev):
 			var flick_start = swipe_mouse_positions[idx]
 			var flick_dur = min(0.3, (ev.position - flick_start).length() / 1000)
 			if flick_dur > 0.0:
-				var tween = Tween.new()
-				add_child(tween)
+				var tween = create_tween()
+				tween.set_parallel(true)
 				var delta = ev.position - flick_start
 				var target = source - delta * flick_dur * 1.0
-				tween.interpolate_method(self, 'set_h_scroll', source.x, target.x, flick_dur, Tween.TRANS_LINEAR, Tween.EASE_OUT)
-				tween.interpolate_method(self, 'set_v_scroll', source.y, target.y, flick_dur, Tween.TRANS_LINEAR, Tween.EASE_OUT)
-				tween.interpolate_callback(tween, flick_dur, 'queue_free')
-				tween.start()
+				tween.tween_method(Callable(self, "set_h_scroll"), source.x, target.x, flick_dur).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
+				tween.tween_method(Callable(self, "set_v_scroll"), source.y, target.y, flick_dur).set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
 			swiping = false
 	elif swiping and ev is InputEventMouseMotion:
 		var delta = ev.position - swipe_mouse_start

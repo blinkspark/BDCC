@@ -47,7 +47,7 @@ func translate(_targetLanguage, _inputText):
 		resultText = "No text provided",
 	}
 	
-	var theStuff = await requestTranslate(_inputText.replace("\"", "'"), "EN", deeplLangCode.get(_targetLanguage, _targetLanguage)).completed
+	var theStuff = await requestTranslate(_inputText.replace("\"", "'"), "EN", deeplLangCode.get(_targetLanguage, _targetLanguage))
 	
 	if(!(theStuff is String)):
 		theResult["error"] = true
@@ -73,7 +73,7 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 	
 	var headers = ["Content-Type: application/json"]
 	#var body = post_str.to_utf8()
-	var error = http.request(deeplBaseUrl, headers, true, HTTPClient.METHOD_POST, post_str)
+	var error = http.request(deeplBaseUrl, headers, HTTPClient.METHOD_POST, post_str)
 	if error != OK:
 		http.queue_free()
 		return null
@@ -88,11 +88,11 @@ func requestTranslate(text: String, sourceLang: String, targetLang: String):
 		return null
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(body_response)
+	var json_error_90 = test_json_conv.parse(body_response)
 	var json_parse = test_json_conv.get_data()
-	if json_parse.error != OK:
+	if json_error_90 != OK:
 		return null
-	var theRes = json_parse.result
+	var theRes = json_parse
 	return wrapResponse(theRes)
 
 func wrapResponse(_res: Dictionary):

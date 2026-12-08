@@ -13,4 +13,4 @@ func getPatternTexture():
 		"limp": load("res://Player/Player3D/SkinsPartsByAuthor/AverageAce/Penis/EquinePenis/EquineBalls_limp.png"),
 	}
 	
-	 
+		

@@ -61,7 +61,7 @@ func _on_CloseDebugButton_pressed():
 
 func _on_SaveDebugToFileButton_pressed():
 	var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-	var finalDir = externalDir.plus_file("BDCCDebug.txt")
+	var finalDir = externalDir.path_join("BDCCDebug.txt")
 	Util.writeFile(finalDir, debugText)
 	
 	debug_text_edit.text = "FILE IS SAVED TO: "+str(finalDir)+"\nPlease send this file to Rahi"
@@ -151,7 +151,7 @@ func _on_ManageFileList_item_selected(index:int):
 func _on_DeleteFileButton_pressed():
 	if(selectedManageFile == ""):
 		return
-	var d:DirAccess = DirAccess.new()
+	var d:Directory = Directory.new()
 	if(!d.file_exists(selectedManageFile)):
 		showMessage("Error: File doesn't exist")
 		return
@@ -164,8 +164,8 @@ func _on_ExportFileButton_pressed():
 	if(selectedManageFile == ""):
 		return
 	var externalDir:String = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS) if OS.get_name() != "Android" else Util.getAndroidSaveFolder()
-	var finalDir:String = externalDir.plus_file(selectedManageFile.get_file())
-	var d:DirAccess = DirAccess.new()
+	var finalDir:String = externalDir.path_join(selectedManageFile.get_file())
+	var d:Directory = Directory.new()
 	if(!d.file_exists(selectedManageFile)):
 		showMessage("Error: File doesn't exist")
 		return
@@ -178,7 +178,7 @@ func showMessage(mes:String):
 func _on_EditFileContentsButton_pressed():
 	if(selectedManageFile == ""):
 		return
-	var d:DirAccess = DirAccess.new()
+	var d:Directory = Directory.new()
 	if(!d.file_exists(selectedManageFile)):
 		showMessage("Error: File doesn't exist")
 		return

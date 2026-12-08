@@ -134,7 +134,7 @@ func addDisabledButtonAt(_event, _indx:int, _name:String, _desc:String):
 	buttons.append([_name, _desc, _indx])
 
 func getFinalText() -> String:
-	return texts, "\n\n".join(Util)
+	return Util.join(texts, "\n\n")
 
 func getFinalActions() -> Array:
 	return buttons

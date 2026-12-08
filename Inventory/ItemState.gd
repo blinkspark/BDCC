@@ -87,7 +87,7 @@ func getExtraDescription():
 	if(damageDescription != null && damageDescription != ""):
 		text.append("[i]"+damageDescription+"[/i]")
 	
-	return text, "\n".join(Util)
+	return Util.join(text, "\n")
 
 func getHidesParts(_character):
 	return null

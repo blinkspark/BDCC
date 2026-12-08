@@ -436,7 +436,7 @@ func getText(_loc:String) -> String:
 		var timeLeft:int = getEndOfDayTime() - GM.main.getTime()
 		Ar.append(""+Util.getTimeStringHumanReadable(timeLeft)+" left until the scientists return.")
 	
-	return Ar, "\n".join(Util)
+	return Util.join(Ar, "\n")
 
 func action(_name:String, _desc:String, _sceneID:String, _args:Array = []):
 	return [_name, _desc, _sceneID, _args]
@@ -672,8 +672,8 @@ func getPossibleEvents() -> Array:
 	for _i in range(thePS):
 		var _indx:int = thePS - 1 - _i
 		if(possible[_indx][0] == lastEventType && RNG.chance(150.0 - weights[_indx]*50.0)):
-			possible.remove(_indx)
-			weights.remove(_indx)
+			possible.remove_at(_indx)
+			weights.remove_at(_indx)
 	return [possible, weights]
 
 func processTurn():

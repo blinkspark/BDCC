@@ -55,7 +55,7 @@ func addBackend(_backend):
 	backends[_backend.id] = _backend
 
 func loadBackendByFolderName(_folder:String):
-	var _theScenePath:String = BackendsFolder.plus_file(_folder).plus_file(_folder+".tscn")
+	var _theScenePath:String = BackendsFolder.path_join(_folder).path_join(_folder+".tscn")
 	
 	var theScene:PackedScene = load(_theScenePath)
 	if(!theScene):
@@ -202,12 +202,12 @@ func loadFromFile():
 		return
 		
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(theStr)
-	var jsonResult := test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	var json_error_204 = test_json_conv.parse(theStr)
+	var jsonResult = test_json_conv.get_data()
+	if(json_error_204 != OK):
 		Log.printerr("SexToyManager: Error while loading the options file, the file is not a valid json")
 		return
-	var saveData = jsonResult.result
+	var saveData = jsonResult
 	loadData(saveData)
 
 func saveData() -> Dictionary:

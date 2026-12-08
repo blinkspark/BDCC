@@ -854,7 +854,7 @@ func removeNugget(_id:String):
 	for nuggetEntry in nuggets:
 		if(nuggetEntry[0] == _id):
 			GM.world.deleteEntity("ps_nugget"+nuggetEntry[0])
-			nuggets.remove(_i)
+			nuggets.remove_at(_i)
 			return
 		_i += 1
 
@@ -863,7 +863,7 @@ func removeNuggetIn(_loc:String):
 	for nuggetEntry in nuggets:
 		if(nuggetEntry[1] == _loc):
 			GM.world.deleteEntity("ps_nugget"+nuggetEntry[0])
-			nuggets.remove(_i)
+			nuggets.remove_at(_i)
 			return
 		_i += 1
 

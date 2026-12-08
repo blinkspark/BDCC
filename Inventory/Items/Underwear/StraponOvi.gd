@@ -32,7 +32,7 @@ func getDescription():
 	if(contentsList.is_empty()):
 		text += "\n- Empty\n"
 	else:
-		text += "\n" + contentsList, "\n".join(Util) + "\n"
+		text += "\n" + Util.join(contentsList, "\n") + "\n"
 	
 	return text
 

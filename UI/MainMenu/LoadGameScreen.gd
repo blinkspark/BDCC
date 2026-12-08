@@ -99,11 +99,11 @@ func onExportButtonClickedActually():
 #			else:
 #				has_permissions = true
 		
-		var d = DirAccess.new()
+		var d = Directory.new()
 		var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-		var finalDir = externalDir.plus_file("BDCCSaves/")
+		var finalDir = externalDir.path_join("BDCCSaves/")
 		d.make_dir_recursive(finalDir)
-		var finalPath = finalDir.plus_file(savePath.get_file())
+		var finalPath = finalDir.path_join(savePath.get_file())
 		d.copy(savePath, finalPath)
 		$SaveExportedAlert.dialog_text = "Your save was exported to:\n"+str(finalPath)
 		$SaveExportedAlert.popup_centered()
@@ -117,7 +117,7 @@ func onExportButtonClickedActually():
 func _on_ExportSaveDialog_file_selected(path):
 	if(currentExportedPath == null || currentExportedPath == ""):
 		return
-	var d = DirAccess.new()
+	var d = Directory.new()
 	d.copy(currentExportedPath, path)
 
 func _notification(notification: int) -> void:
@@ -193,7 +193,7 @@ func _on_ImportButton_pressed():
 
 func doActuallyImportFromFile():
 	if OS.get_name() == "HTML5":
-		var saveDataAndFileName = await readSaveFileHTML5().completed
+		var saveDataAndFileName = await readSaveFileHTML5()
 		if(saveDataAndFileName == null || saveDataAndFileName.size() != 2):
 			return
 		SAVE.saveGameFromText(saveDataAndFileName[0], saveDataAndFileName[1])
@@ -214,16 +214,16 @@ func doActuallyImportFromFile():
 #				else:
 #					has_permissions = true
 		
-			var d = DirAccess.new()
+			var d = Directory.new()
 			var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-			var finalDir = externalDir.plus_file("BDCCSaves")
+			var finalDir = externalDir.path_join("BDCCSaves")
 			d.make_dir_recursive(finalDir)
 			$ImportSaveDialog.current_dir = finalDir
 		$ImportSaveDialog.popup_centered()
 
 func _on_ImportSaveDialog_file_selected(path: String):
 	print(path.get_file().get_basename())
-	var d = DirAccess.new()
+	var d = Directory.new()
 	d.copy(path, "user://saves/"+path.get_file().get_basename()+".save")
 	updateSaves()
 

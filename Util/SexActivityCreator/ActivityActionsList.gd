@@ -85,6 +85,6 @@ func onActionDownPressed(id, _data):
 	emit_signal("onDownPressed", id)
 func onActionDeletePressed(id, _data):
 	if(actionObjects != null):
-		actionObjects.remove(id)
+		actionObjects.remove_at(id)
 		updateActions()
 	emit_signal("onDeletePressed", id)

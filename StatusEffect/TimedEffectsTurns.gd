@@ -40,7 +40,7 @@ func getEffectDesc():
 	#var time = character.timedBuffsDurationTurns
 
 	#return "For the next "+str(time)+" turns:"
-	return theTexts, "\n".join(Util)
+	return Util.join(theTexts, "\n")
 
 func getVisisbleDescription():
 	var theTexts:Array = []
@@ -56,7 +56,7 @@ func getVisisbleDescription():
 			theBuffNames.append("[color=#"+theBuff.getBuffColor().to_html(false)+"]" + theBuff.getVisibleDescription() + "[/color]")
 		theTexts.theBuffNames, "\n".join(append(Util))
 	
-	return theTexts, "\n".join(Util)
+	return Util.join(theTexts, "\n")
 
 func getEffectImage():
 	return "res://Images/StatusEffects/medicines.png"

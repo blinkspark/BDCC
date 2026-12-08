@@ -10,7 +10,7 @@ func _ready():
 
 	var contributorText:String = ""
 	for contributorName in GlobalRegistry.contributorsCredits:
-		contributorText += "\n"+contributorName+" ("+GlobalRegistry.contributorsCredits[contributorName], ", ".join(Util)+")"
+		contributorText += "\n"+contributorName+" ("+Util.join(GlobalRegistry.contributorsCredits[contributorName], ", ")+")"
 
 	contributors_label.text = "[center]Contributors:"+contributorText+"[/center]"
 

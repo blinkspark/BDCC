@@ -774,7 +774,7 @@ func giveEggItems(_laidEggs:Array, _isAtNursery:bool = false):
 		GM.pc.getInventory().addItem(theItem)
 
 func generateLayEggsReport(_eggs:Array, _isAtNursery:bool = false) -> String:
-	return EggLaid.generateEggReport(_eggs.join(Util), "\n")
+	return Util.join(EggLaid.generateEggReport(_eggs), "\n")
 
 func resetNotifications():
 	noticedVisiblyPregnant = isVisiblyPregnant()
@@ -880,7 +880,7 @@ func turnImpregnatedEggsIntoBigEggs():
 		theEggCell.bigEggType = BigEggType.Fertilized
 		theEggCell.generateEggTypeAndColor()
 		
-		impregnatedEggCells.remove(_indx)
+		impregnatedEggCells.remove_at(_indx)
 		bigEggs.append(theEggCell)
 		
 func getDebugInfo() -> String:
@@ -889,4 +889,4 @@ func getDebugInfo() -> String:
 	result.append("Cycle: "+str(Util.roundF(cycleProgress*100.0, 1))+"%")
 	result.append("Should ovulate: "+str(shouldOvulate()))
 	
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")

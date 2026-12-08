@@ -42,6 +42,6 @@ func save():
 	file.close()
 
 func resetToDefault():
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if(dir.file_exists(settingsPath)):
 		dir.remove(settingsPath)

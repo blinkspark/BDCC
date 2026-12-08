@@ -43,9 +43,9 @@ func getEffectDesc():
 		if(messDesc != null && messDesc != ""):
 			resultMessage.append(messDesc)
 	
-	resultMessage.append("On your body:\n"+fluids.getContentsHumanReadableArray(.join(Util), "\n"))
+	resultMessage.append("On your body:\n"+Util.join(fluids.getContentsHumanReadableArray(), "\n"))
 
-	return resultMessage, "\n\n".join(Util)
+	return Util.join(resultMessage, "\n\n")
 
 func getBuffs():
 	var fluids = character.getFluids()

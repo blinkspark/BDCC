@@ -150,13 +150,13 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		return
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(body.get_string_from_utf8())
+	var json_error_152 = test_json_conv.parse(body.get_string_from_utf8())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_152 != OK):
 		Log.printerr("[ModBrowser] Couldn't parse json data from github.")
 		return
 	
-	var modsData = jsonResult.result
+	var modsData = jsonResult
 	
 	resetMods()
 	
@@ -291,9 +291,9 @@ func updatePickedModEntry():
 				text += "Game version: " + str(pickedModEntry.gameversion)+"\n"
 		if(!pickedModEntry.categories.is_empty()):
 			if(pickedModEntry.categories.size() == 1):
-				text += "Category: "+pickedModEntry.categories, ", ".join(str(Util)+"\n")
+				text += "Category: "+Util.join(pickedModEntry.categories, ", ")+"\n"
 			else:
-				text += "Categories: "+pickedModEntry.categories, ", ".join(str(Util)+"\n")
+				text += "Categories: "+Util.join(pickedModEntry.categories, ", ")+"\n"
 		text += "Filename: "+str(pickedModEntry.download.get_file())+"\n"
 		if(!pickedModEntry.reqs.is_empty()):
 			var _i:int = 1
@@ -392,7 +392,7 @@ func _on_DownloadModAndReqsButton_pressed():
 				continue
 			toCheck.append(theReqMod)
 	
-	theMods.invert() # Download the reqs first
+	theMods.reverse() # Download the reqs first
 	if(prepareDownloadQueue(theMods)):
 		startDownloadQueue()
 
@@ -465,7 +465,7 @@ func doDownloadModActually():
 	
 	download_mods_warning_panel_container.visible = false
 	downloadingContainer.visible = true
-	http_request_mod.download_file = GlobalRegistry.getModsFolder().plus_file(fileName)
+	http_request_mod.download_file = GlobalRegistry.getModsFolder().path_join(fileName)
 	var error = http_request_mod.request(theModEntry.download)
 	if error != OK:
 		Log.printerr("[ModBrowser] An error occurred in the HTTP request.")
@@ -794,11 +794,11 @@ func loadFavMods():
 		return
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(theText)
-	var theJson:JSON = test_json_conv.get_data()
-	if(!theJson || theJson.error != OK):
+	var json_error_796 = test_json_conv.parse(theText)
+	var theJson = test_json_conv.get_data()
+	if(!theJson || json_error_796 != OK):
 		return
-	var theRes = theJson.result
+	var theRes = theJson
 	
 	if(!(theRes is Array)):
 		return

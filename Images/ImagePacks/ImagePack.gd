@@ -18,7 +18,7 @@ func addCharacter(characterID:String, variant:Array, path):
 	var subIndex = "default"
 	if(variant.size() > 0):
 		variant.sort()
-		subIndex = variant, "-".join(Util)
+		subIndex = Util.join(variant, "-")
 	
 	characters[characterID][subIndex] = path
 
@@ -83,7 +83,7 @@ func getCharacterImage(characterID: String, variant: Array):
 	var subIndex = "default"
 	if(variant.size() > 0):
 		variant.sort()
-		subIndex = variant, "-".join(Util)
+		subIndex = Util.join(variant, "-")
 		
 	if(!characters[characterID].has(subIndex)):
 		if(!characters[characterID].has("default")):

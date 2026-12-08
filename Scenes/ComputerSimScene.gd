@@ -108,7 +108,7 @@ func getCurrentCommandString():
 		else:
 			result.append(currentCommand[_i][0])
 	
-	return result, " ".join(Util)
+	return Util.join(result, " ")
 
 func onTextBoxEnterPressed(_new_text:String):
 	GM.main.pickOption("sendkeyboard", [])

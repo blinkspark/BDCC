@@ -29,7 +29,7 @@ func _init():
 func _getName():
 	if(GM.main != null):
 		if(GM.main.PS && GM.main.PS.id == "Tentacles"):
-		 return GM.main.PS.getMonsterName()
+			return GM.main.PS.getMonsterName()
 	return "Plant Tentacles"
 
 func getGender():

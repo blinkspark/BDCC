@@ -54,7 +54,7 @@ func getFinalVisibleDesc():
 			if(slaveTypeObj == null):
 				continue
 			reqs.append(slaveTypeObj.getVisibleName()+": "+NpcSlave.rankToLetter(slaveTypeLevel))
-		theDesc += "\nRequired skills: "+reqs, ", ".join(Util)
+		theDesc += "\nRequired skills: "+Util.join(reqs, ", ")
 	
 	return theDesc
 

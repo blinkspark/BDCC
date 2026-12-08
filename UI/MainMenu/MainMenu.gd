@@ -223,14 +223,14 @@ func _on_HTTPRequest_request_completed(result, _response_code, _headers, body):
 		return
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(body.get_string_from_utf8())
+	var json_error_225 = test_json_conv.parse(body.get_string_from_utf8())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_225 != OK):
 		Log.printerr("[MainMenu] Couldn't parse json data from github.")
 		setGithubLabelStr("Latest github release: Error", "")
 		return
 	
-	var releasesData = jsonResult.result
+	var releasesData = jsonResult
 
 	if(!(releasesData is Array)):
 		Log.printerr("[MainMenu] Bad data from github")

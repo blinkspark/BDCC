@@ -515,7 +515,7 @@ func startInteraction(interactionID:String, involvedPawns:Dictionary, args:Dicti
 		pawn.setInteraction(interaction)
 	
 	#interaction.isNew = waitUntilNextProcess
-	interaction.start(Callable(involvedPawns, args))
+	interaction.start(involvedPawns, args)
 
 func stopInteraction(interaction:PawnInteractionBase):
 	if(interaction == null || !interactions.has(interaction) || interaction.wasDeleted):

@@ -38,7 +38,7 @@ func setShortcutPhysicalScancode(code, reqControl:bool = false):
 
 
 func _on_SceneOptionButton_pressed():
-	if(OS.has_touchscreen_ui_hint() && OPTIONS.shouldRequireDoubleTapOnMobile()):
+	if(DisplayServer.is_touchscreen_available() && OPTIONS.shouldRequireDoubleTapOnMobile()):
 		if(!showingDescription):
 			showingDescription = true
 			emit_signal("mouse_entered")

@@ -72,7 +72,7 @@ func translate(_targetLanguage, _inputText):
 	]]
 	var payloadString = "f.req="+JSON.new().stringify(payload).uri_encode()+"&"
 	#print(payloadString)
-	var reqerror = newreq.request('https://translate.google.com/_/TranslateWebserverUi/data/batchexecute?'+extraParams, headers2, true, HTTPClient.METHOD_POST, payloadString)
+	var reqerror = newreq.request('https://translate.google.com/_/TranslateWebserverUi/data/batchexecute?'+extraParams, headers2, HTTPClient.METHOD_POST, payloadString)
 	
 	
 
@@ -116,7 +116,7 @@ func translate(_targetLanguage, _inputText):
 			continue
 		
 		var test_json_conv = JSON.new()
-		test_json_conv.parse(chunk)
+		var json_error_118 = test_json_conv.parse(chunk)
 		var jsonChunk = test_json_conv.get_data()
 		for position in jsonChunk:
 			if (position[0] != 'wrb.fr'):
@@ -128,9 +128,9 @@ func translate(_targetLanguage, _inputText):
 				theResult["success"] = true
 				theResult["resultText"] = ""
 				return theResult
-			var test_json_conv = JSON.new()
-			test_json_conv.parse(position[2])
-			position = test_json_conv.get_data()
+			var inner_json = JSON.new()
+			inner_json.parse(position[2])
+			position = inner_json.get_data()
 			#print(translation)
 			
 			var somestuff = position[1][0][0][5]
@@ -159,14 +159,14 @@ func translate(_targetLanguage, _inputText):
 		theResult["errorMessage"] = "Empty response"
 		return theResult
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(theResultText)
+	var json_error_161 = test_json_conv.parse(theResultText)
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_161 != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"
 		return theResult
 	
-	var translateData = jsonResult.result
+	var translateData = jsonResult
 	#print(translateData)
 	
 	var translatedInputArray = []

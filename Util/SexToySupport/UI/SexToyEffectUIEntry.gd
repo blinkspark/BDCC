@@ -117,12 +117,12 @@ func _on_SequenceLineEdit_text_changed(_new_text:String):
 	var didFail:bool = false
 	var theArStr:String = "["+sequence_line_edit.text+"]"
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(theArStr)
-	var theJsonRes := test_json_conv.get_data()
-	if(!theJsonRes || theJsonRes.error != OK):
+	var json_error_119 = test_json_conv.parse(theArStr)
+	var theJsonRes = test_json_conv.get_data()
+	if(!theJsonRes || json_error_119 != OK):
 		didFail = true
 	else:
-		var theVal = theJsonRes.result
+		var theVal = theJsonRes
 		if(!(theVal is Array)):
 			didFail = true
 		elif(theVal.size() % 2 != 0):

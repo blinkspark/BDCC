@@ -490,7 +490,7 @@ func processTags(theTags):
 	var result = []
 	for tag in theTags:
 		result.append("SexActivityTag."+tag)
-	return result, ", ".join(Util)
+	return Util.join(result, ", ")
 
 func _on_GenerateCodeButton_pressed():
 	var result = []
@@ -743,7 +743,7 @@ func _on_GenerateCodeButton_pressed():
 			
 	
 	exportedCodeDialog.show_modal()
-	exportedCodeTextEdit.text = result, "\n".join(Util)
+	exportedCodeTextEdit.text = Util.join(result, "\n")
 
 
 func _on_ActionActionsList_onAddButton(what):
@@ -956,7 +956,7 @@ func _on_LoadEverythingButton_pressed():
 	
 	var dataStr = $LoadCodeDialog/VBoxContainer/TextEdit.text
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(dataStr).result
+	var json_error_958 = test_json_conv.parse(dataStr)
 	var data = test_json_conv.get_data()
 	var customCodeText = loadOr(data, "customCodeText", "")
 	$VBoxContainer/CustomCodeTab/TextEdit.text = customCodeText
@@ -1095,7 +1095,7 @@ func _on_removeDomButton_pressed():
 		return
 	
 	var index = $VBoxContainer/HBoxContainer/StatesActionsList/DomActionsList.get_selected_items()[0]
-	currentState["domActions"].remove(index)
+	currentState["domActions"].remove_at(index)
 	removeUselessActions()
 	updateLeftPanel()
 	updateRightPanel()
@@ -1107,7 +1107,7 @@ func _on_RemoveSubButton_pressed():
 		return
 	
 	var index = $VBoxContainer/HBoxContainer/StatesActionsList/SubActionsList.get_selected_items()[0]
-	currentState["subActions"].remove(index)
+	currentState["subActions"].remove_at(index)
 	removeUselessActions()
 	updateLeftPanel()
 	updateRightPanel()
@@ -1140,7 +1140,7 @@ func onDeletingAnimWithCondition(index):
 	if(currentState == null):
 		return
 	
-	currentState["animsWithCondition"].remove(index)
+	currentState["animsWithCondition"].remove_at(index)
 	updateRightPanel()
 	
 func onUpAnimWithCondition(index):

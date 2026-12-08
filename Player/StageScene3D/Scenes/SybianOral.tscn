@@ -308,7 +308,7 @@ region_rect = Rect2( 1, 1, 1022, 62 )
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17906, 1.23267, -0.0600427 )
 texture = ExtResource( 2 )
 
-[node name="ChainRenderer" type="ImmediateMesh" parent="Sybian" index="0"]
+[node name="ChainRenderer" type="MeshInstance3D" parent="Sybian" index="0"]
 transform = Transform3D( 1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33843, 0.241961, 0.149743 )
 material_override = ExtResource( 6 )
 script = ExtResource( 8 )

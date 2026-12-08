@@ -132,7 +132,7 @@ func _process(_delta:float):
 			selectedSomething.vibrate(test_toy_slider.value)
 	
 	if(selectedSomething && (selectedSomething is SexToyBackend)):
-		back_end_info_label.text = selectedSomething.getInfo(.join(Util), "\n")
+		back_end_info_label.text = Util.join(selectedSomething.getInfo(), "\n")
 	
 func _on_BackendPackVariables_onVariableChange(id, value):
 	if(selectedSomething && (selectedSomething is SexToyBackend)):

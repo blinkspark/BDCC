@@ -306,7 +306,7 @@ func update_view_transform() -> void:
 	world_trans = world_trans.translated(-world_rect.position - Vector2(0, world_rect.size.y))
 	#world_trans = world_trans.translated_local(-world_rect.position - Vector2(0, world_rect.size.y))
 	world_trans = world_trans.scaled(Vector2(view_scale.x, -view_scale.y))
-	 
+		
 	var view_trans: Transform2D
 	#view_trans = view_trans.translated_local(view_margin)
 	view_trans = view_trans.translated(view_margin)

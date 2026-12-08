@@ -401,7 +401,7 @@ func runCurrentScene():
 		
 		if(messages.size() > 0):
 			GM.ui.trimLineEndings()
-			GM.ui.say("\n\n[center][i]"+messages, "\n".join(Util)+"[/i][/center]\n")
+			GM.ui.say("\n\n[center][i]"+Util.join(messages, "\n")+"[/i][/center]\n")
 		GM.ui.translateText()
 	updateStuff()
 	allowExecuteOnce = false
@@ -705,7 +705,7 @@ func stopProcessingUnusedCharacters():
 			character.updateNonBattleEffects()
 		if(!character || !character.shouldBeUpdated()):
 			print("STOPPED PROCESSING: "+str(charID))
-			charactersToUpdate.remove(_indx)
+			charactersToUpdate.remove_at(_indx)
 			if(character):
 				character.onStoppedProcessing()
 		#elif(character && !characterIsVisible(charID)):

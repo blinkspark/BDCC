@@ -378,7 +378,7 @@ func goTowards(theTarget:String, tpOnNoPath:bool = false):
 	if(cachedTarget == theTarget):
 		if(cachedPath.size() > 1 && getLocation() == cachedPath[0]):
 			setLocation(cachedPath[1])
-			cachedPath.remove(0)
+			cachedPath.remove_at(0)
 		else:
 			cachedPath = GM.world.calculatePath(getLocation(), cachedTarget)
 	
@@ -461,7 +461,7 @@ func getTaskInfo(_introText:String = "") -> String:
 	
 	if(result.is_empty()):
 		return ""
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func sayTaskInfo(_introText:String = ""):
 	var theInfo := getTaskInfo(_introText)
@@ -478,7 +478,7 @@ func getOwnerTaskInfo(_introText:String = "") -> String:
 	
 	if(result.is_empty()):
 		return ""
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func sayOwnerTaskInfo(_introText:String = ""):
 	var theInfo := getOwnerTaskInfo(_introText)

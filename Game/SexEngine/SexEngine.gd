@@ -511,7 +511,7 @@ func removeGoal(thedominfo, goalid, thesubinfo):
 		var goalInfo = thedominfo.goals[_i]
 		
 		if(goalInfo[0] == goalid && goalInfo[1] == thesubinfo.charID):
-			thedominfo.goals.remove(_i)
+			thedominfo.goals.remove_at(_i)
 			return true
 	return false
 
@@ -609,23 +609,23 @@ func checkFailedAndCompletedGoals():
 			var sexGoal:SexGoalBase = GlobalRegistry.getSexGoal(goalInfo[0])
 			if(sexGoal.isCompleted(self, domInfo, subInfo, goalInfo[2])):
 				Log.printVerbose("GOAL "+str(sexGoal.getVisibleName())+" "+str(domID)+" "+str(goalInfo[1])+" got completed")
-				domInfo.goals.remove(i)
+				domInfo.goals.remove_at(i)
 			elif(!sexGoal.isPossible(self, domInfo, subInfo, goalInfo[2])):
 				Log.printVerbose("GOAL "+str(sexGoal.getVisibleName())+" "+str(domID)+" "+str(goalInfo[1])+" is impossible, removed")
-				domInfo.goals.remove(i)
+				domInfo.goals.remove_at(i)
 
 func removeEndedActivities():
 	checkImpossibleActivities()
 	for i in range(activities.size() - 1, -1, -1):
 		if(activities[i].hasEnded):
-			activities.remove(i)
+			activities.remove_at(i)
 			
 	checkFailedAndCompletedGoals()
 
 func stopActivitiesThatInvolveCharID(_charID:String):
 	for i in range(activities.size() - 1, -1, -1):
 		if(activities[i].isInvolved(_charID)):
-			activities.remove(i)
+			activities.remove_at(i)
 
 func processTurn():
 	removeEndedActivities()
@@ -1247,7 +1247,7 @@ func endSex():
 		var sexEndInfo = domInfo.getSexEndInfo()
 		if(sexEndInfo.size() > 0):
 			texts.append(domInfo.getChar().getName()+":")
-			texts.sexEndInfo, "\n".join(append(Util))
+			texts.append(Util.join(sexEndInfo, "\n"))
 
 
 	for subID in subs:
@@ -1256,7 +1256,7 @@ func endSex():
 		var sexEndInfo = subInfo.getSexEndInfo()
 		if(sexEndInfo.size() > 0):
 			texts.append(subInfo.getChar().getName()+":")
-			texts.sexEndInfo, "\n".join(append(Util))
+			texts.append(Util.join(sexEndInfo, "\n"))
 		
 		# Lets us loot used condoms
 		checkRemoveUsedCondom(subInfo)
@@ -1265,7 +1265,7 @@ func endSex():
 		subInfo.getChar().onSexEnded({sexEngine=self,isDom=false,sexFullResult=sexResult,sexResult=sexResult.subs[subID]})
 
 	addOutputSeparator()
-	texts, "\n".join(addTextRaw(Util))
+	addTextRaw(Util.join(texts, "\n"))
 
 func checkRemoveUsedCondom(_info):
 	var theCondom = _info.getChar().getWornCondom()
@@ -1379,7 +1379,7 @@ func reconsiderPCTarget():
 	if(!domsThatHaveActivitiesWithPC.is_empty()):
 		pcTarget = domsThatHaveActivitiesWithPC[0]
 	
-func getBestAnimation():
+func getBestAnimation() -> Variant:
 	var theTargetChar:String = getPCTarget()
 	if(theTargetChar == ""):
 		return null
@@ -1390,7 +1390,7 @@ func getBestAnimation():
 		theTargetInfo = subs[theTargetChar]
 	if(theTargetInfo == null):
 		return
-	var foundAnimInfo = null#getActivityAnimFor(theTargetChar)
+	var foundAnimInfo: Variant = null#getActivityAnimFor(theTargetChar)
 	for activity in activities:
 		if(!activity.subs.has(theTargetInfo) && !activity.doms.has(theTargetInfo)):
 			continue
@@ -1453,7 +1453,7 @@ func resetJustCame():
 		doms[domID].resetJustCame()
 
 func playAnimation():
-	var animInfo = getBestAnimation()
+	var animInfo: Variant = getBestAnimation()
 	
 	if(animInfo == null):
 		return

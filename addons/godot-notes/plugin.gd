@@ -3,7 +3,7 @@ extends EditorPlugin
 
 const version:String = "1.0"
 var dock
-var file:File = File.new()
+var file: FileAccess = null
 const savePath:String = "res://addons/godot-notes/notes.txt"
 
 func _enter_tree() -> void:
@@ -25,18 +25,21 @@ func _exit_tree() -> void:
 	dock.queue_free()
 
 func _btn_save_click() -> void:
-	file.open(savePath, File.WRITE)
-	file.store_string(dock.get_node("textEdit").text)
-	file.close()
+	file = FileAccess.open(savePath, FileAccess.WRITE)
+	if file != null:
+		file.store_string(dock.get_node("textEdit").text)
+		file.close()
 	dock.get_node("hBoxContainer/label").text = "All is ok..."
 
 func _btn_reload_click() -> void:
 	load_game()
 
 func load_game() -> void:
-	if file.file_exists(savePath):
-		file.open(savePath, File.READ)
-		dock.get_node("textEdit").text = file.get_as_text()
+	if FileAccess.file_exists(savePath):
+		file = FileAccess.open(savePath, FileAccess.READ)
+		if file != null:
+			dock.get_node("textEdit").text = file.get_as_text()
+			file.close()
 		dock.get_node("hBoxContainer/label").text = "All is ok..."
 
 func _btn_infos_click() -> void:

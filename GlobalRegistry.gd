@@ -372,9 +372,9 @@ func getModsFolder() -> String:
 		#var permissions: Array = OS.get_granted_permissions() #for Godot 3 branch
 		#if permissions.has("android.permission.READ_EXTERNAL_STORAGE"):
 		var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-		var finalDir = externalDir.plus_file("BDCCMods")
+		var finalDir = externalDir.path_join("BDCCMods")
 		modsFolder = finalDir
-		var _ok = DirAccess.new().make_dir(modsFolder)
+		var _ok = Directory.new().make_dir(modsFolder)
 	return modsFolder
 	
 func getDatapacksFolder() -> String:
@@ -383,9 +383,9 @@ func getDatapacksFolder() -> String:
 		#var permissions: Array = OS.get_granted_permissions() #for Godot 3 branch
 		#if permissions.has("android.permission.READ_EXTERNAL_STORAGE"):
 		var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-		var finalDir = externalDir.plus_file("BDCCMods/Datapacks")
+		var finalDir = externalDir.path_join("BDCCMods/Datapacks")
 		modsFolder = finalDir
-		var _ok = DirAccess.new().make_dir(modsFolder)
+		var _ok = Directory.new().make_dir(modsFolder)
 	return modsFolder
 	
 func getRawModList() -> Array:
@@ -393,7 +393,7 @@ func getRawModList() -> Array:
 	
 	var modsFolder = getModsFolder()
 	
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(modsFolder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -402,7 +402,7 @@ func getRawModList() -> Array:
 				pass
 			else:
 				if(file_name.get_extension() in ["pck", "zip"]):
-					var full_path = modsFolder.plus_file(file_name)
+					var full_path = modsFolder.path_join(file_name)
 					#print("Registered mod: " + full_path)
 					#var _ok = ProjectSettings.load_resource_pack(full_path)
 					#if(_ok):
@@ -584,14 +584,14 @@ func createLoadLockFile():
 
 func deleteLoadLockFile():
 	if(doesLoadLockFileExist()):
-		var d:DirAccess = DirAccess.new()
+		var d:Directory = Directory.new()
 		d.remove(loadLockPath)
 
 
 
 
 func _init():
-	gles2Mode = (OS.get_current_video_driver() == OS.VIDEO_DRIVER_GLES2)
+	gles2Mode = (RenderingServer.get_current_rendering_method() == "gl_compatibility")
 	
 	checkModSupport()
 	
@@ -607,10 +607,10 @@ func startLoadingDonationData():
 		file.close()
 		
 		var test_json_conv = JSON.new()
-		test_json_conv.parse(content)
+		var json_error_609 = test_json_conv.parse(content)
 		var jsonResult = test_json_conv.get_data()
-		if(jsonResult.error == OK):
-			cachedLocalDonationData = jsonResult.result
+		if(json_error_609 == OK):
+			cachedLocalDonationData = jsonResult
 	
 	donationDataRequest = HTTPRequest.new()
 	add_child(donationDataRequest)
@@ -639,13 +639,13 @@ func onDonationDataRequest(result, _response_code, _headers, body):
 		return
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(body.get_string_from_utf8())
+	var json_error_641 = test_json_conv.parse(body.get_string_from_utf8())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_641 != OK):
 		Log.printerr("[onDonationDataRequest] Couldn't parse json data from github.")
 		return
 	
-	var donationData = jsonResult.result
+	var donationData = jsonResult
 
 	if(!validateDonationData(donationData)):
 		Log.printerr("[onDonationDataRequest] Bad data from github")
@@ -680,7 +680,7 @@ func getDonationDataString(_tightGrouping:bool = false):
 			var theNames:Array = []
 			for entry in theData["entries"][tierName]:
 				theNames.append(entry["nickname"])
-			newText += theNames, ", ".join(Util)+"\n"
+			newText += Util.join(theNames, ", ")+"\n"
 		newText += "\n"
 	newText += "Thank you [color=red]<3[/color][/center]"
 	return newText
@@ -698,7 +698,7 @@ func registerEverything():
 	await get_tree().idle_frame
 	await get_tree().idle_frame
 	preinitModulesHooks("res://Modules/")
-	await preinitModulesFolder("res://Modules/").completed # 1.0 & 2.0
+	await preinitModulesFolder("res://Modules/") # 1.0 & 2.0
 	
 	ModularDialogue.registerEverything()
 	
@@ -891,7 +891,7 @@ func registerEverything():
 	await get_tree().idle_frame
 	await get_tree().idle_frame
 	
-	await registerModules().completed # 15.0 & 16.0
+	await registerModules() # 15.0 & 16.0
 	
 	# Caching the bodypart/inventory slots for quicker access
 	if(bodypartSlots.is_empty()):
@@ -1038,7 +1038,7 @@ func createScene(id: String):
 	return scene
 
 func registerSceneFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1048,7 +1048,7 @@ func registerSceneFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered scene: " + full_path)
 					registerScene(full_path)
 			file_name = dir.get_next()
@@ -1102,7 +1102,7 @@ func getBodypartsIdsBySlotForTF(_slot:String) -> Array:
 	return result
 
 func registerBodypartFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1112,7 +1112,7 @@ func registerBodypartFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered bodypart: " + full_path)
 					registerBodypart(full_path)
 			file_name = dir.get_next()
@@ -1131,7 +1131,7 @@ func registerCharacter(path: String):
 	characterObject.queue_free()
 
 func registerCharacterFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1141,7 +1141,7 @@ func registerCharacterFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered character: " + full_path)
 					registerCharacter(full_path)
 			file_name = dir.get_next()
@@ -1220,19 +1220,19 @@ func registerAttack(path: String):
 		playerAttacksIDS.append(attackObject.id)
 	
 func registerAttackFolder(folder: String, recursive = false):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
 				if(recursive):
-					registerAttackFolder(folder.plus_file(file_name)+"/", true)
+					registerAttackFolder(folder.path_join(file_name)+"/", true)
 				pass
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered attack: " + full_path)
 					registerAttack(full_path)
 			file_name = dir.get_next()
@@ -1281,7 +1281,7 @@ func registerStatusEffect(path: String):
 	#effectObject.queue_free()
 
 func registerStatusEffectFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1291,7 +1291,7 @@ func registerStatusEffectFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered status effect: " + full_path)
 					registerStatusEffect(full_path)
 			file_name = dir.get_next()
@@ -1346,7 +1346,7 @@ func registerSpecies(path: String):
 	allSpecies[speciesObject.id] = speciesObject
 
 func registerSpeciesFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1356,7 +1356,7 @@ func registerSpeciesFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered species: " + full_path)
 					registerSpecies(full_path)
 			file_name = dir.get_next()
@@ -1391,7 +1391,7 @@ func registerItem(path: String):
 		itemsByTag[tag].append(itemObject.id)
 
 func registerItemFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1401,7 +1401,7 @@ func registerItemFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered item: " + full_path)
 					registerItem(full_path)
 			file_name = dir.get_next()
@@ -1498,7 +1498,7 @@ func registerBuff(path: String):
 	buffs[itemObject.id] = item
 
 func registerBuffFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1508,7 +1508,7 @@ func registerBuffFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered buff: " + full_path)
 					registerBuff(full_path)
 			file_name = dir.get_next()
@@ -1531,7 +1531,7 @@ func registerEvent(path: String):
 	events[itemObject.id] = itemObject
 
 func registerEventFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1541,7 +1541,7 @@ func registerEventFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered event: " + full_path)
 					registerEvent(full_path)
 			file_name = dir.get_next()
@@ -1600,7 +1600,7 @@ func registerQuest(path: String):
 	quests[itemObject.id] = itemObject
 
 func registerQuestFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1610,7 +1610,7 @@ func registerQuestFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					print("Registered quest: " + full_path)
 					registerQuest(full_path)
 			file_name = dir.get_next()
@@ -1647,7 +1647,7 @@ func registerSkill(path: String):
 	skills[itemObject.id] = item
 
 func registerSkillFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1657,7 +1657,7 @@ func registerSkillFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered skill: " + full_path)
 					registerSkill(full_path)
 			file_name = dir.get_next()
@@ -1686,7 +1686,7 @@ func registerPerk(path: String):
 	perksBySkillGroups[skillGroup].append(itemObject.id)
 
 func registerPerkFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1696,7 +1696,7 @@ func registerPerkFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered perk: " + full_path)
 					registerPerk(full_path)
 			file_name = dir.get_next()
@@ -1734,7 +1734,7 @@ func registerLustTopic(path: String):
 	lustTopicsObjects.append(itemObject)
 
 func registerLustTopicFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1744,7 +1744,7 @@ func registerLustTopicFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered lust topic: " + full_path)
 					registerLustTopic(full_path)
 			file_name = dir.get_next()
@@ -1778,7 +1778,7 @@ func registerStageScene(path: String):
 	#stageScenes[path.get_file()] = item
 
 func registerStageSceneFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1788,7 +1788,7 @@ func registerStageSceneFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "tscn"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered stage scene: " + full_path)
 					registerStageScene(full_path)
 			file_name = dir.get_next()
@@ -1838,7 +1838,7 @@ func registerLustAction(path: String):
 		orgasmLustActions.append(itemObject.id)
 
 func registerLustActionFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1848,7 +1848,7 @@ func registerLustActionFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered lust action: " + full_path)
 					registerLustAction(full_path)
 			file_name = dir.get_next()
@@ -1887,7 +1887,7 @@ func registerLootList(path: String):
 		lootListsAll.append(itemObject)
 	
 func registerLootListFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -1897,7 +1897,7 @@ func registerLootListFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered loot list: " + full_path)
 					registerLootList(full_path)
 			file_name = dir.get_next()
@@ -1920,16 +1920,16 @@ func getLootListsByCharacter(charID: String):
 func preinitModulesHooks(folder: String):
 	var start = Time.get_ticks_usec()
 	
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
-				var full_path = folder.plus_file(file_name)
+				var full_path = folder.path_join(file_name)
 				#print("FOUND DIR: "+full_path)
 				
-				var preInitPath:String = full_path.plus_file("PreInit.gd")
+				var preInitPath:String = full_path.path_join("PreInit.gd")
 				if(dir.file_exists(preInitPath)):
 					#print("PRE-INIT FILE: " +preInitPath)
 					var preInitScript = load(preInitPath)
@@ -1948,16 +1948,16 @@ func preinitModulesFolder(folder: String):
 	var start = Time.get_ticks_usec()
 	
 	var moduleFiles: Array = []
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
-				var full_path = folder.plus_file(file_name)
+				var full_path = folder.path_join(file_name)
 				#print("FOUND DIR: "+full_path)
 				
-				var modulePath:String = full_path.plus_file("Module.gd")
+				var modulePath:String = full_path.path_join("Module.gd")
 				if(dir.file_exists(modulePath)):
 					moduleFiles.append([file_name, modulePath])
 			file_name = dir.get_next()
@@ -2017,7 +2017,7 @@ func registerMapFloor(id: String, path: String):
 	mapFloors[id] = path
 
 func registerMapFloorFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -2027,7 +2027,7 @@ func registerMapFloorFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "tscn"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered map floor: " + full_path)
 					registerMapFloor(full_path.get_file().get_basename(), full_path)
 			file_name = dir.get_next()
@@ -2044,16 +2044,16 @@ func registerImagePack(path: String):
 	imagePacks[imagepackObject.id] = imagepackObject
 
 func registerImagePackFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
-				var full_path = folder.plus_file(file_name)
+				var full_path = folder.path_join(file_name)
 				#print("FOUND DIR: "+full_path)
 				
-				var imagePackPath:String = full_path.plus_file("ImagePack.gd")
+				var imagePackPath:String = full_path.path_join("ImagePack.gd")
 				if(dir.file_exists(imagePackPath)):
 					#print("IMAGE PACK FILE: " +modulePath)
 					registerImagePack(imagePackPath)
@@ -2081,7 +2081,7 @@ func registerWorldEdit(path: String):
 		regularWorldEdits.append(worldEditObject)
 
 func registerWorldEditFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -2091,7 +2091,7 @@ func registerWorldEditFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered world edit: " + full_path)
 					registerWorldEdit(full_path)
 			file_name = dir.get_next()
@@ -2122,7 +2122,7 @@ func registerSexActivity(path: String):
 	sexActivitiesReferences[sexActivityObject.id] = sexActivityObject
 
 func registerSexActivitiesFolder(folder: String):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -2132,7 +2132,7 @@ func registerSexActivitiesFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					#print("Registered sex activity: " + full_path)
 					registerSexActivity(full_path)
 			file_name = dir.get_next()
@@ -2167,7 +2167,7 @@ func registerFetish(path: String):
 func getScriptsInFolder(folder: String):
 	var result = []
 	
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -2177,7 +2177,7 @@ func getScriptsInFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					result.append(full_path)
 			file_name = dir.get_next()
 	else:
@@ -2188,18 +2188,18 @@ func getScriptsInFolder(folder: String):
 func getScriptsInSubFolders(folder: String):
 	var result = []
 	
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
-				var full_path = folder.plus_file(file_name)
+				var full_path = folder.path_join(file_name)
 				result.append_array(getScriptsInFolder(full_path))
 				#print("Found directory: " + file_name)
 			else:
 #				if(file_name.get_extension() == "gd"):
-#					var full_path = folder.plus_file(file_name)
+#					var full_path = folder.path_join(file_name)
 #					result.append(full_path)
 				pass
 			file_name = dir.get_next()
@@ -2211,18 +2211,18 @@ func getScriptsInSubFolders(folder: String):
 func getScriptsInFoldersRecursive(folder: String, ignoreBaseDir = false):
 	var result = []
 	
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
-				var full_path = folder.plus_file(file_name)
+				var full_path = folder.path_join(file_name)
 				result.append_array(getScriptsInFoldersRecursive(full_path, false))
 				#print("Found directory: " + file_name)
 			else:
 				if(!ignoreBaseDir && file_name.get_extension() == "gd"):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					result.append(full_path)
 				pass
 			file_name = dir.get_next()
@@ -2236,7 +2236,7 @@ func getDatapacksInFolder(folder: String):
 		return []
 	var result:Array = []
 	
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
@@ -2246,7 +2246,7 @@ func getDatapacksInFolder(folder: String):
 				#print("Found directory: " + file_name)
 			else:
 				if(file_name.get_extension() in ["res", "tres"]):
-					var full_path = folder.plus_file(file_name)
+					var full_path = folder.path_join(file_name)
 					result.append(full_path)
 			file_name = dir.get_next()
 	else:
@@ -2471,7 +2471,7 @@ func findCustomSkins():
 	var skinsFolder = "user://custom_skins"
 	if(OS.get_name() == "Android"):
 		var externalDir:String = Util.getAndroidSaveFolder()#OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
-		var finalDir = externalDir.plus_file("BDCCMods/custom_skins")
+		var finalDir = externalDir.path_join("BDCCMods/custom_skins")
 		skinsFolder = finalDir
 	
 	for skinPath in Util.getFilesInFolder(skinsFolder):
@@ -2703,7 +2703,7 @@ func reloadPacks():
 
 func deleteDatapack(id:String):
 	if(datapacks.has(id)):
-		var path = datapacks[id].getLoadedPath()#getDatapacksFolder().plus_file(datapacks[id].getDatapackFileName())
+		var path = datapacks[id].getLoadedPath()#getDatapacksFolder().path_join(datapacks[id].getDatapackFileName())
 		
 		if(Util.removeFile(path) == OK):
 			#reloadPacks()

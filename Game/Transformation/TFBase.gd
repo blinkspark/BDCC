@@ -161,7 +161,7 @@ func reactProgressFinal(_context:Dictionary, _result:TFResult):
 	if(!_result.getField("noStageAdvance", false)):
 		stage += 1
 	resetTimer()
-	return {text=tfTexts, "\n\n".join(Util), anim=(reactResultData["anim"] if reactResultData.has("anim") else []), say=reactDialogue}
+	return {text=Util.join(tfTexts, "\n\n"), anim=(reactResultData["anim"] if reactResultData.has("anim") else []), say=reactDialogue}
 
 func reactProgressShort(_context:Dictionary, _result:TFResult):
 	addText(_result.getAllTFTexts(" ", false))
@@ -173,7 +173,7 @@ func reactProgressShortFinal(_context:Dictionary, _result:TFResult):
 	var reactDialogue:String = getReactionDialogueLine(_context, _result)
 	stage += 1
 	resetTimer()
-	return {text=tfTexts, " ".join(Util),say=reactDialogue}
+	return {text=Util.join(tfTexts, " "),say=reactDialogue}
 
 func getReactionDialogueLine(_context:Dictionary, _result:TFResult) -> String:
 	if(isFirstTime() || RNG.chance(30)):

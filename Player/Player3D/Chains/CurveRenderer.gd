@@ -1,4 +1,4 @@
-extends ImmediateMesh
+extends MeshInstance3D
 class_name CurveRenderer
 
 @export var anchorPath: NodePath
@@ -16,31 +16,33 @@ class_name CurveRenderer
 var anchor: Node3D
 var origin: Node3D
 var curve := Curve3D.new()
+var immediate_mesh := ImmediateMesh.new()
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	#curve.bake_interval = 22.5
+	mesh = immediate_mesh
 	curve.clear_points()
 	curve.add_point(Vector3(0,0,0))
 	curve.add_point(Vector3(-1,0,0))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta):
-	if(!self.visible or (!is_instance_valid(anchor) and anchorPath == null)):
+	if(!self.visible or (!is_instance_valid(anchor) and anchorPath.is_empty())):
 		return
 		
 	#check for and assign anchor and origin	
 	if(!is_instance_valid(anchor)):
-		anchor = get_node_or_null(anchorPath)
-		anchorPath = null #null out the path to avoid checking every frame
+		anchor = get_node_or_null(anchorPath) as Node3D
+		anchorPath = NodePath() #null out the path to avoid checking every frame
 	if(!is_instance_valid(origin)):
-		if(originPath != ""):
-			origin = get_node_or_null(originPath)
+		if(!originPath.is_empty()):
+			origin = get_node_or_null(originPath) as Node3D
 			if(origin == null):
 				origin = self
 		else:
 			origin = self
-		originPath = null #null out the path to avoid checking every frame
+		originPath = NodePath() #null out the path to avoid checking every frame
 	
 	#calculate bezier curve points
 	var origin_point = self.to_local(origin.to_global(originOffset))
@@ -90,8 +92,8 @@ func _process(_delta):
 		botPoints.append(pointBot)
 	
 	#create mesh
-	clear()
-	begin(Mesh.PRIMITIVE_TRIANGLES)
+	immediate_mesh.clear_surfaces()
+	immediate_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
 	
 	var dist = 0
 	for i in range(1, points.size()):
@@ -99,28 +101,28 @@ func _process(_delta):
 		var length = diff.length()
 			
 		#tri 1
-		set_normal(camera_normal)
-		set_uv(Vector2(0,dist))
-		add_vertex(botPoints[i - 1])
-		set_normal(camera_normal)
-		set_uv(Vector2(0,dist + length))
-		add_vertex(botPoints[i])
-		set_normal(camera_normal)
-		set_uv(Vector2(1,dist + length))
-		add_vertex(topPoints[i])
+		immediate_mesh.surface_set_normal(camera_normal)
+		immediate_mesh.surface_set_uv(Vector2(0,dist))
+		immediate_mesh.surface_add_vertex(botPoints[i - 1])
+		immediate_mesh.surface_set_normal(camera_normal)
+		immediate_mesh.surface_set_uv(Vector2(0,dist + length))
+		immediate_mesh.surface_add_vertex(botPoints[i])
+		immediate_mesh.surface_set_normal(camera_normal)
+		immediate_mesh.surface_set_uv(Vector2(1,dist + length))
+		immediate_mesh.surface_add_vertex(topPoints[i])
 		
 		#tri 2
-		set_normal(camera_normal)
-		set_uv(Vector2(1,dist + length))
-		add_vertex(topPoints[i])
-		set_normal(camera_normal)
-		set_uv(Vector2(1,dist))
-		add_vertex(topPoints[i - 1])
-		set_normal(camera_normal)
-		set_uv(Vector2(0,dist))
-		add_vertex(botPoints[i - 1])
+		immediate_mesh.surface_set_normal(camera_normal)
+		immediate_mesh.surface_set_uv(Vector2(1,dist + length))
+		immediate_mesh.surface_add_vertex(topPoints[i])
+		immediate_mesh.surface_set_normal(camera_normal)
+		immediate_mesh.surface_set_uv(Vector2(1,dist))
+		immediate_mesh.surface_add_vertex(topPoints[i - 1])
+		immediate_mesh.surface_set_normal(camera_normal)
+		immediate_mesh.surface_set_uv(Vector2(0,dist))
+		immediate_mesh.surface_add_vertex(botPoints[i - 1])
 		
 		dist += length
 	
 	#finalize mesh
-	end()
+	immediate_mesh.surface_end()

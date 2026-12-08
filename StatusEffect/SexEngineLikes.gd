@@ -42,7 +42,7 @@ func getEffectDesc():
 		var fetishInterestText := FetishInterest.getVisibleName(fetishVal)
 		
 		texts.append("[cell]"+fetish.getVisibleName()+": "+"[color="+fetishColor+"]"+fetishInterestText+"[/color][/cell]")
-	return "[table=2]"+texts, "".join(Util)+"[/table]"
+	return "[table=2]"+Util.join(texts, "")+"[/table]"
 
 func getEffectImage():
 	return "res://Images/StatusEffects/opposite-hearts.png"

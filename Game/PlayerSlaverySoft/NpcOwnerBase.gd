@@ -191,7 +191,7 @@ func getBigDescription() -> String:
 		theTexts.append_array(getQuestProgressArray())
 	
 
-	return theTexts, "\n".join(Util)
+	return Util.join(theTexts, "\n")
 
 func addMessage(_text:String):
 	GM.main.addMessage(_text)
@@ -421,7 +421,7 @@ func getQuestProgressArray() -> Array:
 	return result
 		
 func getQuestProgressText() -> String:
-	return getQuestProgressArray(.join(Util), "\n")
+	return Util.join(getQuestProgressArray(), "\n")
 
 func getOwnerQuestProgressArray() -> Array:
 	var theChar = getOwner()
@@ -439,7 +439,7 @@ func getOwnerQuestProgressArray() -> Array:
 	return result
 		
 func getOwnerQuestProgressText() -> String:
-	return getOwnerQuestProgressArray(.join(Util), "\n")
+	return Util.join(getOwnerQuestProgressArray(), "\n")
 
 func hasGivenPCTasks() -> bool:
 	return !tasks.is_empty()
@@ -478,7 +478,7 @@ func getOwnerInfo() -> Array:
 	return result
 
 func getOwnerInfoString() -> String:
-	return getOwnerInfo(.join(Util), "\n")
+	return Util.join(getOwnerInfo(), "\n")
 
 func didInteractWithToday() -> bool:
 	return interactedToday

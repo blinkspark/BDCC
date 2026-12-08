@@ -122,7 +122,7 @@ func getRewardString() -> String:
 			result.append(theItemRef.getName())
 	if(!rewardExtra.is_empty()):
 		result.append(rewardExtra)
-	return result, ", ".join(Util)
+	return Util.join(result, ", ")
 
 func giveRewardFinal(_isRepeat:bool):
 	var finalRewardExp:int = rewardExp if !_isRepeat else int(rewardRepeatRate*rewardExp)

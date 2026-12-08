@@ -62,9 +62,9 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 		var fetishInterestText = FetishInterest.getVisibleName(fetishVal)
 		
 		texts.append("[cell]"+fetish.getVisibleName()+": "+"[color="+fetishColor+"]"+fetishInterestText+"[/color][/cell]")
-	fetishTexts.append("[table=2]"+texts, "".join(Util)+"[/table]")
+	fetishTexts.append("[table=2]"+Util.join(texts, "")+"[/table]")
 	theTexts.fetishTexts, "\n".join(append(Util))
 
 	return {
-		text = theTexts, "\n\n".join(Util),
+		text = Util.join(theTexts, "\n\n"),
 	}

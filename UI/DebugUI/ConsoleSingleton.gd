@@ -48,7 +48,7 @@ func toggleConsole():
 
 func addCommand(command_name : String, object : Object, function_name : String, params : Array = [], description : String = "No description provided"):
 	commands[command_name] = {
-		"function": funcref(object, function_name),
+		"function": Callable(object, function_name),
 		"object": weakref(object),
 		"params": params,
 		"description": description,

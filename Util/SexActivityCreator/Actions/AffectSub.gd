@@ -56,7 +56,7 @@ func generateCode():
 	for fetishID in fetishes:
 		genFetish.append(fetishID+": "+str(fetishes[fetishID]))
 	
-	var text = "affectSub(subInfo.fetishScore({"+genFetish, ", ".join(Util)+"})"+addScore+", "+lustMod+", "+resistanceMod+", "+fearMod+")"
+	var text = "affectSub(subInfo.fetishScore({"+Util.join(genFetish, ", ")+"})"+addScore+", "+lustMod+", "+resistanceMod+", "+fearMod+")"
 	# affectSub(subInfo.fetishScore({fetishReceiving: 1.0})+0.5, 0.1, -0.1, -0.01)
 	return text
 

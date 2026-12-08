@@ -3,7 +3,7 @@
 [ext_resource path="res://Player/Player3D/Chains/CurveRenderer.gd" type="Script" id=1]
 [ext_resource path="res://Player/Player3D/Chains/ChainMaterial.tres" type="Material" id=2]
 
-[node name="ShortChain" type="ImmediateMesh"]
+[node name="ShortChain" type="MeshInstance3D"]
 material_override = ExtResource( 2 )
 script = ExtResource( 1 )
 width = 0.75

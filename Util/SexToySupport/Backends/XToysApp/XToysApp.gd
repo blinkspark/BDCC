@@ -123,7 +123,7 @@ func _process(_delta:float):
 		add_child(newHttpRequest)
 		newHttpRequest.connect("request_completed", Callable(self, "deleteRequestAfterDone").bind(newHttpRequest))
 		newHttpRequest.request(
-			"https://webhook.xtoys.app/"+webhookID, ["Content-Type: application/json"], true, HTTPClient.METHOD_POST,
+			"https://webhook.xtoys.app/"+webhookID, ["Content-Type: application/json"], HTTPClient.METHOD_POST,
 			JSON.stringify(_data)
 		)
 		if(DEBUG_XTOYSAPP):

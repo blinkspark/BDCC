@@ -78,7 +78,7 @@ func getExtraSubText() -> String:
 		]))
 	
 	if(result.size() > 0):
-		return " "+result, " ".join(Util)
+		return " "+Util.join(result, " ")
 	return ""
 
 func processTurn():

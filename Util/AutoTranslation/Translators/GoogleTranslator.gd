@@ -81,7 +81,7 @@ func translate(_targetLanguage, _inputText):
 #		q = _inputText,
 #	}
 	
-	#var reqerror = newreq.request('https://translate.google.com/translate_a/single?client=at&dt=t&dt=rm&dj=1', headers2, true, HTTPClient.METHOD_POST, to_json(params))
+	#var reqerror = newreq.request('https://translate.google.com/translate_a/single?client=at&dt=t&dt=rm&dj=1', headers2, HTTPClient.METHOD_POST, to_json(params))
 	#var reqerror = newreq.request('https://translate.google.com/translate_a/single?client=gtx&sl=en&tl='+_targetLanguage+"&dt=t&q="+_inputText.percent_encode())
 	var theurl = 'https://translate.googleapis.com/translate_a/single'
 	theurl += "?client=gtx"
@@ -92,7 +92,7 @@ func translate(_targetLanguage, _inputText):
 	theurl += "&dj=1"
 	theurl += "&source=input"
 	theurl += "&tk="+makeToken(_inputText)
-	var reqerror = newreq.request(theurl, headers2, true, HTTPClient.METHOD_POST, "q="+_inputText.uri_encode())
+	var reqerror = newreq.request(theurl, headers2, HTTPClient.METHOD_POST, "q="+_inputText.uri_encode())
 	if(reqerror != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "An error occurred in the HTTP request."
@@ -125,14 +125,14 @@ func translate(_targetLanguage, _inputText):
 		theResult["errorMessage"] = "Empty response"
 		return theResult
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(theResultText)
+	var json_error_127 = test_json_conv.parse(theResultText)
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_127 != OK):
 		theResult["error"] = true
 		theResult["errorMessage"] = "Couldn't parse json data"
 		return theResult
 	
-	var translateData = jsonResult.result
+	var translateData = jsonResult
 	#print(translateData)
 	
 	var translatedInputArray = []

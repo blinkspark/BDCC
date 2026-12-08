@@ -311,7 +311,7 @@ func getItemsListText():
 		resultTexts.append(str(_i)+") Loaf of bread. Cost: ? credits")
 		_i += 1
 		
-	return resultTexts, "\n\n".join(Util)
+	return Util.join(resultTexts, "\n\n")
 
 func isBetterItems() -> bool:
 	return getModuleFlag("Kidlat3Hap", false)

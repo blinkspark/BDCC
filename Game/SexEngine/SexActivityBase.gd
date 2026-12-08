@@ -1005,7 +1005,7 @@ func replaceRandomGoalSmart(_domIndx:int, _subIndx:int, _goalID:String) -> bool:
 		for theActivityGoalID in theGoals:
 			if(domGoalsGoalToIndx.has(theActivityGoalID)):
 				var goalIndxToRemove:int = domGoalsGoalToIndx[theActivityGoalID]
-				theDomInfo.goals.remove(goalIndxToRemove)
+				theDomInfo.goals.remove_at(goalIndxToRemove)
 				var theGoalData = theGoal.generateData(getSexEngine(), theDomInfo, theSubInfo)
 				theDomInfo.goals.append([_goalID, theSubInfo.getCharID(), theGoalData])
 				print("REPLACED THE CURRENT GOAL AND ADDED A NEW ONE.")
@@ -1013,7 +1013,7 @@ func replaceRandomGoalSmart(_domIndx:int, _subIndx:int, _goalID:String) -> bool:
 	
 	#Remove random goal
 	var goalIndxToRemove:int = RNG.pick(domGoalsGoalToIndx.values())
-	theDomInfo.goals.remove(goalIndxToRemove)
+	theDomInfo.goals.remove_at(goalIndxToRemove)
 	
 	var theGoalData = theGoal.generateData(getSexEngine(), theDomInfo, theSubInfo)
 	theDomInfo.goals.append([_goalID, theSubInfo.getCharID(), theGoalData])
@@ -2053,7 +2053,7 @@ func doDeepthroatTurnDom():
 			getSub().cummedInBodypartByAdvanced(BodypartSlot.Head, getDomID(0))
 			text += " {dom.Your} strapon gets squeezed by {sub.your} "+RNG.pick(["throat"])+" enough for it to suddenly [b]release its contents inside {sub.yourHis} mouth[/b]!"
 			if(extraMessages.size() > 0):
-				text += " "+extraMessages, " ".join(Util)
+				text += " "+Util.join(extraMessages, " ")
 	
 	addText(text)
 

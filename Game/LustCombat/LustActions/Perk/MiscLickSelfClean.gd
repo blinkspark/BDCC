@@ -61,7 +61,7 @@ func doAction(_lustState: LustCombatState, _args):
 		text += "You make sure to show off how much you enjoy licking fluids off yourself while keeping an eye contact with your enemy."
 		text += "\n\n"
 
-	text += extraMessages, " ".join(Util)+"\n\n"
+	text += Util.join(extraMessages, " ")+"\n\n"
 
 	return {
 		text = text,

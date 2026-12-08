@@ -106,7 +106,7 @@ func getVisisbleDescription():
 		else:
 			text += "\n"
 		if(!fluids.isEmpty()):
-			text += "\nContents:\n"+fluids.getContentsHumanReadableArray(.join(Util),"\n")
+			text += "\nContents:\n"+Util.join(fluids.getContentsHumanReadableArray(),"\n")
 		else:
 			text += "\nContents: Empty"
 			

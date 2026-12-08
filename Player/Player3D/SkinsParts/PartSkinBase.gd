@@ -22,4 +22,4 @@ func getExtraDesc():
 		result.append("[i]Created by:[/i] "+str(author))
 	if(result.is_empty()):
 		return ""
-	return "\n"+result, "\n".join(Util)
+	return "\n"+Util.join(result, "\n")

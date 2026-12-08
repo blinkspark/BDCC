@@ -34,7 +34,7 @@ func getTooltipInfo():
 	if(sensitiveZone != null):
 		result.append_array(sensitiveZone.getInfo())
 	
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func applyTFData(_data):
 	super.applyTFData(_data)

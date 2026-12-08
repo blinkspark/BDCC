@@ -75,7 +75,7 @@ func getExtraInfoLines() -> Array:
 			if(!zone.canOrgasm()):
 				extraTexts.append("not sensitive enough to cum")
 			
-			result.append(zoneName+" overstimulation: "+("[color="+colorString+"]" if isBads else "")+str(Util.roundF(zoneStimulation*100.0, 1))+"%"+("[/color]" if isBads else "")+(" ("+extraTexts, ", ".join(Util)+")" if extraTexts.size() > 0 else ""))
+			result.append(zoneName+" overstimulation: "+("[color="+colorString+"]" if isBads else "")+str(Util.roundF(zoneStimulation*100.0, 1))+"%"+("[/color]" if isBads else "")+(" ("+Util.join(extraTexts, ", ")+")" if extraTexts.size() > 0 else ""))
 	
 	#Remove this before ship
 	# Debug fetish gain info
@@ -527,10 +527,10 @@ func doFetishChangeCalculation() -> Dictionary:
 			#messages.append(theChar.getName()+" "+theChangeDesc+" "+theFetish.getVisibleName())
 	
 	if(!downFetishes.is_empty()):
-		messages = [theChar.getName()+" [color=#FFB0A0]dislikes[/color] these fetishes more: "+downFetishes," ".join(Util)] + messages
+		messages = [theChar.getName()+" [color=#FFB0A0]dislikes[/color] these fetishes more: "+Util.join(downFetishes, " ")] + messages
 	
 	if(!upFetishes.is_empty()):
-		messages = [theChar.getName()+" [color=#FFBAF8]likes[/color] these fetishes more: "+upFetishes," ".join(Util)] + messages
+		messages = [theChar.getName()+" [color=#FFBAF8]likes[/color] these fetishes more: "+Util.join(upFetishes, " ")] + messages
 	
 	return {messages=messages}
 		

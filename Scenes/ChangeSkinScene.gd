@@ -52,7 +52,7 @@ func _run():
 				outputText.append('"'+bodypartSlot+'": {'+changedValues+'},')
 		outputText.append("}")
 		
-		textEdit.setText("\t"+outputText, "\n\t".join(Util))
+		textEdit.setText("\t"+Util.join(outputText, "\n\t"))
 	
 	if(state == ""):
 		if(debugMode):

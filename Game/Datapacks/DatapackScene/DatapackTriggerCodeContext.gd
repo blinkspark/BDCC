@@ -116,7 +116,7 @@ func run(_triggerID, _args):
 	execute(code)
 	
 	if(storedErrors.size() > 0):
-		saynn("[color=red](Trigger for scene: "+str(datapack.id)+":"+str(datapackScene.id)+") "+storedErrors, "\n".join(Util)+"[/color]")
+		saynn("[color=red](Trigger for scene: "+str(datapack.id)+":"+str(datapackScene.id)+") "+Util.join(storedErrors, "\n")+"[/color]")
 		storedErrors = []
 
 	#execute(code)
@@ -199,7 +199,7 @@ func processSayStatements(text:String):
 				result.append("[say="+str(splitData[0]).strip_edges()+"]"+str(splitData[1]).strip_edges()+"[/say]")
 		else:
 			result.append(line)
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 var simpleStringInterpolator:SimpleStringInterpolator = SimpleStringInterpolator.new()
 

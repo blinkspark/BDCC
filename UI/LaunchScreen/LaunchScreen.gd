@@ -45,7 +45,7 @@ func _ready():
 	android_choose_folder_panel.visible = false
 	
 	if(GlobalTheme):
-		if(OS.has_touchscreen_ui_hint()):
+		if(DisplayServer.is_touchscreen_available()):
 			var theThem:Theme = GlobalTheme
 			var theStyleBox := theThem.get_stylebox("scrollTouch", "VScrollBar")
 			theThem.set_stylebox("scroll", "VScrollBar", theStyleBox)
@@ -61,10 +61,10 @@ func _ready():
 func doStart():
 	var needsThePCKFile:bool = (OS.get_name() == "Android")
 	
-	var rawModList := GlobalRegistry.getRawModList()
+	var rawModList: Array = GlobalRegistry.getRawModList()
 	if(GlobalRegistry.hasModSupport() && needsThePCKFile && (rawModList.size() > 0 || OPTIONS.shouldShowModdedLauncher())):
 		if(Util.readFile(pckversionPath) != GlobalRegistry.getGameVersionString() || !doesBDCCpckFileExist()):
-			await generateBDCCpckFile().completed
+			await generateBDCCpckFile()
 			rawModList = GlobalRegistry.getRawModList()
 
 	if(GlobalRegistry.doesLoadLockFileExist()): # Game crashed during loading last time
@@ -145,13 +145,13 @@ func loadOrderFromFile() -> Array:
 	save_game.open(modOrderPath, File.READ)
 	#var saveData = parse_json(save_game.get_as_text())
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(save_game.get_as_text())
+	var json_error_147 = test_json_conv.parse(save_game.get_as_text())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_147 != OK):
 		Log.printerr("LaunchScreen: Error while loading the mod order file, the file is not a valid json")
 		return []
 	
-	var saveData = jsonResult.result
+	var saveData = jsonResult
 	save_game.close()
 	
 	# Sanity checking
@@ -305,12 +305,12 @@ func tryToPopulateFilesList():
 				var stuff = uncompressed.get_string_from_utf8()
 				
 				var test_json_conv = JSON.new()
-				test_json_conv.parse(stuff)
+				var json_error_307 = test_json_conv.parse(stuff)
 				var jsonResult = test_json_conv.get_data()
-				if(jsonResult.error != OK):
+				if(json_error_307 != OK):
 					return "'"+str(jsonFile)+"' is wrong or corrupted"
 				
-				var jsonData = jsonResult.result
+				var jsonData = jsonResult
 				if(!(jsonData is Dictionary)):
 					return "'"+str(jsonFile)+"' is wrong or corrupted"
 				
@@ -349,7 +349,7 @@ func _on_MoveUpButton_pressed():
 	var newIndex = currentIndex - 1
 	if(newIndex < 0):
 		newIndex = 0
-	currentModOrder.remove(currentIndex)
+	currentModOrder.remove_at(currentIndex)
 	currentModOrder.insert(newIndex, selectedEntry)
 	
 	ensureBDCCIsFirst()
@@ -364,7 +364,7 @@ func _on_MoveDownButton_pressed():
 	var newIndex = currentIndex + 1
 	if(newIndex >= currentModOrder.size()):
 		newIndex = currentModOrder.size() - 1
-	currentModOrder.remove(currentIndex)
+	currentModOrder.remove_at(currentIndex)
 	currentModOrder.insert(newIndex, selectedEntry)
 	
 	updateModList()
@@ -378,7 +378,7 @@ func ensureBDCCIsFirst():
 			#else:
 			#	entry["disabled"] = false
 			
-			currentModOrder.remove(_i)
+			currentModOrder.remove_at(_i)
 			currentModOrder.insert(0, entry)
 			foundBDCC = true
 			return
@@ -395,7 +395,7 @@ func _on_ConfirmationDialog_confirmed():
 	if(selectedEntry == null):
 		return
 	
-	var theFile = DirAccess.new()
+	var theFile = Directory.new()
 	theFile.remove(selectedEntry["path"])
 	currentModOrder.erase(selectedEntry)
 	selectedEntry = null
@@ -409,7 +409,7 @@ func _on_RichTextLabel_meta_clicked(meta):
 
 
 func _on_TestButton_pressed():
-	await generateBDCCpckFile().completed
+	await generateBDCCpckFile()
 	checkModOrderAndFillData(GlobalRegistry.getRawModList())
 
 func doesBDCCpckFileExist() -> bool:
@@ -443,13 +443,13 @@ const ignorePaths = {
 }
 
 func fillFolder(packer, folder):
-	var dir = DirAccess.new()
+	var dir = Directory.new()
 	if dir.open(folder) == OK:
 		dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
 		var file_name = dir.get_next()
 		while file_name != "":
 			if dir.current_is_dir():
-				var full_path = folder.plus_file(file_name)
+				var full_path = folder.path_join(file_name)
 				if(ignorePaths.has(full_path)):
 					#print("IGNORED "+full_path)
 					file_name = dir.get_next()
@@ -466,7 +466,7 @@ func fillFolder(packer, folder):
 				#	root.remove_child(child1)
 			else:
 				#if(file_name.get_extension() == "gd"):
-				var full_path:String = folder.plus_file(file_name)
+				var full_path:String = folder.path_join(file_name)
 				packer.add_file(full_path, full_path)
 				#if(filter == "" || (filter in full_path)):
 				#	var child1 = tree.create_item(root)
@@ -608,13 +608,13 @@ func _on_HTTPRequestMods_request_completed(_result: int, _response_code: int, _h
 		return
 	
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(_body.get_string_from_utf8())
+	var json_error_610 = test_json_conv.parse(_body.get_string_from_utf8())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_610 != OK):
 		setBusyPanel("[center]Failed to parse broken mods list from github.[/center]", true)
 		return
 	
-	var modsDataA = jsonResult.result
+	var modsDataA = jsonResult
 	if(!(modsDataA is Dictionary)):
 		setBusyPanel("[center]Bad broken mod list.[/center]", true)
 		return

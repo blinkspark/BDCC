@@ -1954,7 +1954,7 @@ func updateDoll(doll: Doll3D):
 		
 		var riggedScenes = item.getRiggedParts(self)
 		if(riggedScenes == null):
-			 continue
+				continue
 			
 		for zone in riggedScenes:
 			parts[zone] = [riggedScenes[zone], item] #Hack alert
@@ -1964,7 +1964,7 @@ func updateDoll(doll: Doll3D):
 		
 		var scenes = item.getUnriggedParts(self)
 		if(scenes == null):
-			 continue
+				continue
 		
 		for zone in scenes:
 			if(!partsScenes.has(zone)):
@@ -2201,7 +2201,7 @@ func processStruggleTurn(isActivelyStruggling = false):
 			texts.append(struggleData["text"])
 			#additionalStruggleText += struggleData["text"] + "\n\n"
 		
-	return {"damage": damage, "lust": addLust, "pain": addPain, "stamina": addStamina, "text": texts, "\n\n".join(Util)}
+	return {"damage": damage, "lust": addLust, "pain": addPain, "stamina": addStamina, "text": Util.join(texts, "\n\n")}
 
 func getCustomAttribute(id):
 	return buffsHolder.getCustom(id)

@@ -6,7 +6,7 @@ extends RichTextEffect
 var bbcode = "corrupt"
 
 var VOWELS = [ord("a"), ord("e"), ord("i"), ord("o"), ord("u"),
-			  ord("A"), ord("E"), ord("I"), ord("O"), ord("U")]
+				ord("A"), ord("E"), ord("I"), ord("O"), ord("U")]
 var CHARS = [ord("&"), ord("$"), ord("!"), ord("@"), ord("*"), ord("#"), ord("%")]
 var SPACE = ord(" ")
 

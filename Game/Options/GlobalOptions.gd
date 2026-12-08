@@ -1281,7 +1281,7 @@ func applySettingsEffect():
 	applyUIScale()
 	
 	get_window().mode = Window.MODE_EXCLUSIVE_FULLSCREEN if (fullscreen) else Window.MODE_WINDOWED
-	Engine.target_fps = fpsLimit
+	Engine.max_fps = fpsLimit
 	if(fpsLimit == 0):
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if (true) else DisplayServer.VSYNC_DISABLED)
 	elif(fpsLimit < 30 || fpsLimit > 999):
@@ -1294,10 +1294,15 @@ func applySettingsEffect():
 func applyUIScale():
 	var idealSize := Vector2(1280,720) if currentScreenOrientation == SCREEN_HORIZONTAL else Vector2(720, 1280)
 	
+	var rootWindow := get_window()
+	rootWindow.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	rootWindow.content_scale_size = Vector2i(idealSize)
 	if(shouldScaleUI):
-		get_tree().set_screen_stretch(SceneTree.STRETCH_MODE_2D,SceneTree.STRETCH_ASPECT_EXPAND,idealSize, uiScaleMultiplier)
+		rootWindow.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+		rootWindow.content_scale_factor = uiScaleMultiplier
 	else:
-		get_tree().set_screen_stretch(SceneTree.STRETCH_MODE_DISABLED,SceneTree.STRETCH_ASPECT_EXPAND,idealSize)
+		rootWindow.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+		rootWindow.content_scale_factor = 1.0
 
 func getUILayoutRaw() -> int:
 	return uiLayout
@@ -1530,13 +1535,13 @@ func loadFromFile():
 	save_game.open(optionsFilepath, File.READ)
 	#var saveData = parse_json(save_game.get_as_text())
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(save_game.get_as_text())
+	var json_error_1537 = test_json_conv.parse(save_game.get_as_text())
 	var jsonResult = test_json_conv.get_data()
-	if(jsonResult.error != OK):
+	if(json_error_1537 != OK):
 		Log.printerr("GlobalOptions: Error while loading the options file, the file is not a valid json")
 		return
 	
-	var saveData = jsonResult.result
+	var saveData = jsonResult
 	loadData(saveData)
 	save_game.close()
 
@@ -1602,7 +1607,7 @@ func _on_focus_changed(control:Control) -> void:
 	if control == null || !is_instance_valid(control):
 		return
 	if((control is LineEdit) || (control is TextEdit)):
-		if(!OS.has_feature('JavaScript')):
+		if(!OS.has_feature("web")):
 			return
-		control.text = JavaScript.eval("""window.prompt('Please Input Text')""")
+		control.text = JavaScriptBridge.eval("""window.prompt('Please Input Text')""")
 		control.release_focus()

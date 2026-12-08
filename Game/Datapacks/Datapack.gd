@@ -242,7 +242,7 @@ func getContainsString() -> String:
 	if(resultDat.size() <= 0):
 		return "Contains: Nothing"
 	else:
-		return "Contains: "+resultDat, ", ".join((Util))
+		return "Contains: "+Util.join(resultDat, ", ")
 
 func getRequiredModsString() -> String:
 	return getRequiredModsStringStatic(requiredMods, requiredDatapacks, reqDatapackToName)
@@ -270,11 +270,11 @@ static func getRequiredModsStringStatic(_requiredMods, _requiredDatapacks, _reqD
 			resultDatapacks.append("[color=#4FFF4F]"+str(datapackName)+"[/color]")
 	var res = []
 	if(resultMods.size() > 0):
-		res.append("Required mods: "+resultMods, ", ".join(Util))
+		res.append("Required mods: "+Util.join(resultMods, ", "))
 	if(resultDatapacks.size() > 0):
-		res.append("Required datapacks: "+resultDatapacks, ", ".join(Util))
+		res.append("Required datapacks: "+Util.join(resultDatapacks, ", "))
 	
-	return res, "\n".join(Util)
+	return Util.join(res, "\n")
 
 func saveToResource() -> DatapackResource:
 	var newDatapackResource:DatapackResource = DatapackResource.new()
@@ -306,7 +306,7 @@ func loadFromResource(datapack:DatapackResource):
 func saveToDisk() -> bool:
 	var theResource:DatapackResource = saveToResource()
 	
-	var result = ResourceSaver.save(getLoadedPath(), theResource)
+	var result = ResourceSaver.save(theResource, getLoadedPath())
 	if(result == OK):
 		return true
 	return false
@@ -314,7 +314,7 @@ func saveToDisk() -> bool:
 func getLoadedPath() -> String:
 	if(loadedPath != ""):
 		return loadedPath
-	return GlobalRegistry.getDatapacksFolder().plus_file(getDatapackFileName())
+	return GlobalRegistry.getDatapacksFolder().path_join(getDatapackFileName())
 
 func getDatapackFileName() -> String:
 	return id+".res"

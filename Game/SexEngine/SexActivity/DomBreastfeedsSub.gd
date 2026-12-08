@@ -65,7 +65,7 @@ func getExtraDomText(hasMilk:bool) -> String:
 		]))
 	
 	if(result.size() > 0):
-		return " "+result, " ".join(Util)
+		return " "+Util.join(result, " ")
 	return ""
 
 func processTurn():
@@ -149,7 +149,7 @@ func feeding_processTurn():
 			"{dom.You} {dom.youAre} breastfeeding {sub.you}, making {sub.youHim} consume "+howMuchCollectedStr+".",
 		])
 		if(extraMessages.size() > 0):
-			text += " "+extraMessages.join(Util)
+			text += " "+Util.join(extraMessages)
 		text += getExtraDomText(true)
 		
 		if(getDom().hasEffect(StatusEffect.SoreNipplesAfterMilking)):

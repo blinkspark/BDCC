@@ -69,7 +69,7 @@ func onActFinal(_char:BaseCharacter, _auction, _slaveTraits:Dictionary):
 		theResult = {}
 	
 	if(savedTexts.size() > 0):
-		theResult["text"] = savedTexts, "\n\n".join(Util)
+		theResult["text"] = Util.join(savedTexts, "\n\n")
 	savedTexts.clear()
 	return theResult
 

@@ -146,7 +146,7 @@ func getQuestProgressText():
 		else:
 			result.append("[color=red]"+str(taskString)+" (Impossible)[/color]")
 	
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func getSexGoalWeightModifier(_sexGoalID:String) -> float:
 	var result:float = 1.0

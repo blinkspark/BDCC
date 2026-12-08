@@ -5,17 +5,16 @@ var id
 var loc
 var floorid
 
-@onready var move_tween = $MoveTween
 @onready var icon = $Icon
 @onready var icon_2 = $Icon2
 @onready var icon_3 = $Icon/Icon3
 @onready var relationship_label = $RelationshipLabel
 
 func moveToPos(thePos:Vector2):
-	move_tween.interpolate_property(self, "position",
-			global_position, thePos + Vector2(RNG.randi_range(-16, 16), RNG.randi_range(-16, 16)), 0.5,
-			Tween.TRANS_LINEAR, Tween.EASE_IN_OUT)
-	move_tween.start()
+	var move_tween = create_tween()
+	var target = thePos + Vector2(RNG.randi_range(-16, 16), RNG.randi_range(-16, 16))
+	move_tween.set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN_OUT)
+	move_tween.tween_property(self, "position", target, 0.5).from(global_position)
 	
 	#global_position = thePos + Vector2(RNG.randi_range(-16, 16), RNG.randi_range(-16, 16))
 

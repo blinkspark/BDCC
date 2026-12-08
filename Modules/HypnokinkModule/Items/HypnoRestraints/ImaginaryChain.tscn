@@ -3,7 +3,7 @@
 [ext_resource path="res://Player/Player3D/Chains/CurveRenderer.gd" type="Script" id=1]
 [ext_resource path="res://Modules/HypnokinkModule/Items/HypnoRestraints/ImaginaryChainMaterial.tres" type="Material" id=2]
 
-[node name="ImaginaryChain" type="ImmediateMesh"]
+[node name="ImaginaryChain" type="MeshInstance3D"]
 material_override = ExtResource( 2 )
 script = ExtResource( 1 )
 width = 0.5

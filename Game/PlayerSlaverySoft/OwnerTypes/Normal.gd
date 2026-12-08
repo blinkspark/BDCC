@@ -131,7 +131,7 @@ func getRelationshipFullInfo() -> Array:
 				continue
 			traitNames.append(theTrait.getVisibleName())
 			traitNamesDescs.append(" - "+theTrait.getVisibleName()+": "+theTrait.getVisibleDescription())
-		theInfo.append("Traits: "+traitNames, ", ".join(Util))
+		theInfo.append("Traits: "+Util.join(traitNames, ", "))
 		theInfo.append("")
 		theInfo.append_array(traitNamesDescs)
 	return theInfo
@@ -145,7 +145,7 @@ func getExtraCategoryText() -> String:
 			if(!theTrait):
 				continue
 			traitNames.append(theTrait.getVisibleName())
-		theText += "\nTraits: "+traitNames, ", ".join(Util)
+		theText += "\nTraits: "+Util.join(traitNames, ", ")
 	return theText
 
 func debugCanPickTraits() -> bool:

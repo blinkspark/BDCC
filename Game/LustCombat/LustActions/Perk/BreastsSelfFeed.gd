@@ -72,7 +72,7 @@ func doAction(_lustState: LustCombatState, _args):
 		
 		#pc.addStamina(50)
 
-	text += extraMessages, " ".join(Util)+"\n\n"
+	text += Util.join(extraMessages, " ")+"\n\n"
 
 	return {
 		text = text,

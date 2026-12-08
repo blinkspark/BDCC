@@ -44,5 +44,5 @@ func doActionSimple(_slaveID, _extraSlavesIDs = {}):
 		
 	npcSlavery.didTalkWithToday()
 	return {
-		text = theTexts, "\n\n".join(Util),
+		text = Util.join(theTexts, "\n\n"),
 	}

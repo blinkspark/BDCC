@@ -92,7 +92,7 @@ func getGestationTime() -> int:
 
 func getTimeUntilReadyForBirth() -> int:
 	var gestationTime := getGestationTime()
-	var currentProgress := min(1.0, getProgress())
+	var currentProgress: float = min(1.0, getProgress())
 	return int(gestationTime * (1.0 - currentProgress))
 
 func processTime(seconds:float): #seconds is float because pregnancy speed is float

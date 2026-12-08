@@ -156,7 +156,7 @@ func getEndingsInfo(includeDesc:bool = true) -> String:
 				result.append("LOCKED: "+endingDesc)
 		result.append("")
 		
-	return result, "\n".join(Util)
+	return Util.join(result, "\n")
 
 func didComplete(_slaveryID:String) -> bool:
 	return getUnlockedEndingsAmountOf(_slaveryID) > 0

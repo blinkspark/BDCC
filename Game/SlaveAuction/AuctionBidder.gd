@@ -262,11 +262,11 @@ func getBidderInfo() -> Array:
 	if(likes.is_empty()):
 		resultAr.append("- Prefers: Nothing")
 	else:
-		resultAr.append("- Prefers: "+knownLikes, ", ".join(str(Util))+(", " if !knownLikes.is_empty() && hiddenLikesAmount > 0 else "")+((str(hiddenLikesAmount)+" undiscovered") if hiddenLikesAmount > 0 else "")) # + "   ("+likes.keys(.join(str(Util), ", "))+")"
+		resultAr.append("- Prefers: "+str(Util.join(knownLikes, ", "))+(", " if !knownLikes.is_empty() && hiddenLikesAmount > 0 else "")+((str(hiddenLikesAmount)+" undiscovered") if hiddenLikesAmount > 0 else "")) # + "   ("+likes.keys(.join(str(Util), ", "))+")"
 	if(dislikes.is_empty()):
 		resultAr.append("- Dislikes: Nothing")
 	else:
-		resultAr.append("- Dislikes: "+knownDislikes, ", ".join(str(Util))+(", " if !knownDislikes.is_empty() && hiddenDislikesAmount > 0 else "")+((str(hiddenDislikesAmount)+" undiscovered") if hiddenDislikesAmount > 0 else "")) # + "   ("+dislikes.keys(.join(str(Util), ", "))+")"
+		resultAr.append("- Dislikes: "+str(Util.join(knownDislikes, ", "))+(", " if !knownDislikes.is_empty() && hiddenDislikesAmount > 0 else "")+((str(hiddenDislikesAmount)+" undiscovered") if hiddenDislikesAmount > 0 else "")) # + "   ("+dislikes.keys(.join(str(Util), ", "))+")"
 	
 	return resultAr
 
@@ -296,11 +296,11 @@ func getBidderInfoNoAuction() -> Array:
 	if(likes.is_empty()):
 		resultAr.append("- Prefers: Nothing")
 	else:
-		resultAr.append("- Prefers: "+knownLikes, ", ".join(str(Util))+(", " if !knownLikes.is_empty() && hiddenLikesAmount > 0 else "")+((str(hiddenLikesAmount)+" undiscovered") if hiddenLikesAmount > 0 else "")) # + "   ("+likes.keys(.join(str(Util), ", "))+")"
+		resultAr.append("- Prefers: "+str(Util.join(knownLikes, ", "))+(", " if !knownLikes.is_empty() && hiddenLikesAmount > 0 else "")+((str(hiddenLikesAmount)+" undiscovered") if hiddenLikesAmount > 0 else "")) # + "   ("+likes.keys(.join(str(Util), ", "))+")"
 	if(dislikes.is_empty()):
 		resultAr.append("- Dislikes: Nothing")
 	else:
-		resultAr.append("- Dislikes: "+knownDislikes, ", ".join(str(Util))+(", " if !knownDislikes.is_empty() && hiddenDislikesAmount > 0 else "")+((str(hiddenDislikesAmount)+" undiscovered") if hiddenDislikesAmount > 0 else "")) # + "   ("+dislikes.keys(.join(str(Util), ", "))+")"
+		resultAr.append("- Dislikes: "+str(Util.join(knownDislikes, ", "))+(", " if !knownDislikes.is_empty() && hiddenDislikesAmount > 0 else "")+((str(hiddenDislikesAmount)+" undiscovered") if hiddenDislikesAmount > 0 else "")) # + "   ("+dislikes.keys(.join(str(Util), ", "))+")"
 	
 	return resultAr
 

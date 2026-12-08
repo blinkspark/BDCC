@@ -139,8 +139,8 @@ func _on_Button_pressed():
 			var varStuff = line.substr(5)
 			var splitted = varStuff.split(" ")
 			var variableName = splitted[0]
-			splitted.remove(0)
-			var vairableValue = splitted, " ".join(Util)
+			splitted.remove_at(0)
+			var vairableValue = Util.join(splitted, " ")
 			
 			trackedVariables[variableName] = {
 				value = vairableValue,
@@ -152,8 +152,8 @@ func _on_Button_pressed():
 			var varStuff = line.substr(7)
 			var splitted = varStuff.split(" ")
 			var variableName = splitted[0]
-			splitted.remove(0)
-			var vairableValue = splitted, " ".join(Util)
+			splitted.remove_at(0)
+			var vairableValue = Util.join(splitted, " ")
 			
 			npcAssocs[variableName] = vairableValue
 			_i += 1
@@ -165,8 +165,8 @@ func _on_Button_pressed():
 			var splittedContent = content.split(":")
 			
 			var charID = splittedContent[0].strip_edges()
-			splittedContent.remove(0)
-			var whatSaid = splittedContent, ":".join(Util).strip_edges()
+			splittedContent.remove_at(0)
+			var whatSaid = Util.join(splittedContent, ":").strip_edges()
 			
 			whatSaid = whatSaid.replace("{{rahiMaster}}", '"+str(getFlag("RahiModule.rahiPCName", GM.pc.getName()))+"')
 			whatSaid = whatSaid.replace("{{", '"+str(')
@@ -183,7 +183,7 @@ func _on_Button_pressed():
 			var splittedStuff = stuff.split(",")
 			
 			var commandID = splittedStuff[0].strip_edges()
-			splittedStuff.remove(0)
+			splittedStuff.remove_at(0)
 			
 			var theCode = []
 			_i += 1
@@ -225,9 +225,9 @@ func _on_Button_pressed():
 				
 				var theid = splittedStuff[splittedStuff.size()-1].strip_edges()
 				var thename = splittedStuff[0].strip_edges()
-				splittedStuff.remove(0)
-				splittedStuff.remove(splittedStuff.size()-1)
-				var thedesc = splittedStuff, ",".join(Util).strip_edges()
+				splittedStuff.remove_at(0)
+				splittedStuff.remove_at(splittedStuff.size()-1)
+				var thedesc = Util.join(splittedStuff, ",").strip_edges()
 				addToRun('addButton("'+thename+'", "'+thedesc+'", "'+theid+'")')
 				_i += 1
 				continue
@@ -236,9 +236,9 @@ func _on_Button_pressed():
 				
 				var theid = splittedStuff[splittedStuff.size()-1].strip_edges()
 				var thename = splittedStuff[0].strip_edges()
-				splittedStuff.remove(0)
-				splittedStuff.remove(splittedStuff.size()-1)
-				var thedesc = splittedStuff, ",".join(Util).strip_edges()
+				splittedStuff.remove_at(0)
+				splittedStuff.remove_at(splittedStuff.size()-1)
+				var thedesc = Util.join(splittedStuff, ",").strip_edges()
 				_i += 1
 				
 				var nextLineB = lines[_i]
@@ -389,13 +389,13 @@ func _on_Button_pressed():
 	
 	if(devCommentary != null && devCommentary.size() > 0):
 		result.append("func getDevCommentary():")
-		result.append("\treturn \""+devCommentary, "\\n".join(Util)+"\"")
+		result.append("\treturn \""+Util.join(devCommentary, "\\n")+"\"")
 		result.append("")
 		result.append("func hasDevCommentary():")
 		result.append("\treturn true")
 		result.append("")
 	
-	outputTextEdit.text = result, "\n".join(Util)
+	outputTextEdit.text = Util.join(result, "\n")
 
 
 func _on_TestButton_pressed():

@@ -13,10 +13,8 @@ func translate(_targetLanguage, _inputText):
 	return "Error. I'm just a dummy translator."
 
 func translateFinal(_targetLanguage:String, _inputText:String) -> Dictionary:
-	var theRes = translate(_targetLanguage, _inputText)
+	var theRes = await translate(_targetLanguage, _inputText)
 	
-	if(theRes is GDScriptFunctionState):
-		theRes = await theRes.completed
 	
 	if(!(theRes is Dictionary)):
 		onError()

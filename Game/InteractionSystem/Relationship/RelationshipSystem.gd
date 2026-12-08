@@ -58,9 +58,9 @@ func decayRelationships(hoursPassed:int):
 func getEntry(char1:String, char2:String) -> RelationshipEntry:
 	assert(char1 != char2)
 	if(!entries.has(char1)):
-		 entries[char1] = {}
+			entries[char1] = {}
 	if(!entries.has(char2)):
-		 entries[char2] = {}
+			entries[char2] = {}
 	if(entries[char1].has(char2)):
 		return entries[char1][char2]
 	if(entries[char2].has(char1)):
@@ -73,7 +73,7 @@ func getEntry(char1:String, char2:String) -> RelationshipEntry:
 
 func hasEntry(char1:String, char2:String) -> bool:
 	if(!entries.has(char1)):
-		 return false
+			return false
 	return entries[char1].has(char2)
 
 func removeEntry(char1:String, char2:String):

@@ -79,7 +79,7 @@ func getExtraChokeText() -> String:
 			]))
 	
 	if(result.size() > 0):
-		return " "+result, " ".join(Util)
+		return " "+Util.join(result, " ")
 	return ""
 
 func init_processTurn():

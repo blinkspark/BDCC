@@ -275,7 +275,7 @@ func affectPersonality(_personality:Personality, _fetishHolder:FetishHolder):
 				if(_personality.addStat(PersonalityStat.Brat, RNG.randf_range(-0.05, -0.01))):
 					theChanges.append("{npc.name} became less bratty after so much intimidation.")
 	
-	return GM.ui.theChanges, "\n".join(processString(Util), {npc=charID})
+	return GM.ui.processString(Util.join(theChanges, "\n"), {npc=charID})
 
 func getOpponentInfo():
 	return getSexEngine().doms[getSexEngine().doms.keys()[0]]

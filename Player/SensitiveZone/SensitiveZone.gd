@@ -196,7 +196,7 @@ func getMeInfo() -> Array:
 	return result
 
 func getInfoString() -> String:
-	return getInfo(.join(Util), "\n")
+	return Util.join(getInfo(), "\n")
 
 func getStimulation() -> float:
 	return stimulation

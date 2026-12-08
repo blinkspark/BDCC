@@ -194,7 +194,7 @@ func _on_RemoveEntryButton_pressed():
 	var selectedLineEntryIndx:int = reaction_entries_list.get_selected_items()[0]
 	var selectedRole:int = role_selector.selected
 	
-	editReaction["lines"][selectedRole].remove(selectedLineEntryIndx)
+	editReaction["lines"][selectedRole].remove_at(selectedLineEntryIndx)
 	updateReactionEntryList()
 	editLinesEntry = {}
 	updateLinesEntry()
@@ -372,7 +372,7 @@ func _on_CleanLinesButton_pressed():
 				continue
 			newLines.append(newLine)
 		
-		lines_text_edit.text = newLines, "\n".join(Util)
+		lines_text_edit.text = Util.join(newLines, "\n")
 		_on_LinesTextEdit_text_changed()
 	if(true):
 		var theText:String = condition_text_edit.text
@@ -387,7 +387,7 @@ func _on_CleanLinesButton_pressed():
 				newLine = newLine.trim_suffix("):")
 			newLines.append(newLine)
 		
-		condition_text_edit.text = newLines, "\n".join(Util)
+		condition_text_edit.text = Util.join(newLines, "\n")
 		_on_ConditionTextEdit_text_changed()
 
 func updatePrompt():

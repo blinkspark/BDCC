@@ -164,14 +164,14 @@ func _on_LoadConfigButton_pressed():
 
 func _on_ConfigImportDialog_confirmed():
 	var test_json_conv = JSON.new()
-	test_json_conv.parse(import_text_edit.text if !import_text_edit.text.is_empty() else "{}")
-	var theJsonResult := test_json_conv.get_data()
-	if(!theJsonResult || theJsonResult.error != OK || !(theJsonResult.result is Dictionary)):
+	var json_error_166 = test_json_conv.parse(import_text_edit.text if !import_text_edit.text.is_empty() else "{}")
+	var theJsonResult = test_json_conv.get_data()
+	if(!theJsonResult || json_error_166 != OK || !(theJsonResult is Dictionary)):
 		info_final_accept_dialog.dialog_text = "Bad config. Make sure it looks like JSON."
 		info_final_accept_dialog.popup_centered()
 		return
 	
-	SexToyManager.gameplay.loadData(theJsonResult.result)
+	SexToyManager.gameplay.loadData(theJsonResult)
 	updateSelectedTrigger()
 
 func _on_ScaleWithValueCheckbox_pressed():
