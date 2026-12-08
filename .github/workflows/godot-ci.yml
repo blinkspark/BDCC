@@ -81,17 +81,12 @@ jobs:
           timeout 300 ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64 --headless 2>&1 | tee /tmp/linux-gameplay.log
           grep -q "GAMEPLAY: done" /tmp/linux-gameplay.log
 
-      - name: Linux normal launcher startup
+      - name: Linux normal startup
         run: |
           set +e
-          timeout 30 ./build/linux/BDCC.x86_64 --headless 2>&1 | tee /tmp/linux-launcher.log
-          grep -q "LaunchScreen: No mod order is found" /tmp/linux-launcher.log
-
-      - name: Linux normal registry startup
-        run: |
-          set +e
-          timeout 90 ./build/linux/BDCC.x86_64 --headless -- -skip-launcher 2>&1 | tee /tmp/linux-registry.log
-          grep -q "GlobalRegistry fully initialized" /tmp/linux-registry.log
+          timeout 90 ./build/linux/BDCC.x86_64 --headless -- -skip-launcher 2>&1 | tee /tmp/linux-normal.log
+          grep -q "LaunchScreen: No mod order is found" /tmp/linux-normal.log || exit 1
+          grep -q "GlobalRegistry fully initialized" /tmp/linux-normal.log || exit 1
 
       - name: Linux end-to-end gameplay
         run: |
@@ -215,7 +210,7 @@ jobs:
           name: bdcc-mac-smoke
           path: build/smoke-mac
 
-      - name: Run normal launcher smoke
+      - name: Run normal startup smoke
         run: |
           cd build/mac-normal
           unzip -o BDCC.zip -d app
@@ -228,25 +223,16 @@ jobs:
           chmod +x "$NORMAL"
           xattr -dr com.apple.quarantine app || true
 
-          "$NORMAL" --headless > /tmp/mac-launcher.log 2>&1 &
-          PID=$!
-          for i in $(seq 1 30); do
-            grep -q "LaunchScreen: No mod order is found" /tmp/mac-launcher.log && break
-            sleep 1
-          done
-          kill "$PID" 2>/dev/null || true
-          wait "$PID" 2>/dev/null || true
-          grep -q "LaunchScreen: No mod order is found" /tmp/mac-launcher.log
-
-          "$NORMAL" --headless -- -skip-launcher > /tmp/mac-registry.log 2>&1 &
+          "$NORMAL" --headless -- -skip-launcher > /tmp/mac-normal.log 2>&1 &
           PID=$!
           for i in $(seq 1 90); do
-            grep -q "GlobalRegistry fully initialized" /tmp/mac-registry.log && break
+            grep -q "GlobalRegistry fully initialized" /tmp/mac-normal.log && break
             sleep 1
           done
           kill "$PID" 2>/dev/null || true
           wait "$PID" 2>/dev/null || true
-          grep -q "GlobalRegistry fully initialized" /tmp/mac-registry.log
+          grep -q "LaunchScreen: No mod order is found" /tmp/mac-normal.log || exit 1
+          grep -q "GlobalRegistry fully initialized" /tmp/mac-normal.log || exit 1
 
       - name: Run smoke test
         run: |
