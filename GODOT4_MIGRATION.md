@@ -98,6 +98,18 @@ godot --headless --path . --export-debug "Windows Desktop" \
 Result: `build/windows/BDCC.exe` (99 MB) + `BDCC.pck` (101 MB) were produced,
 and the exported build ran headless for 1200 frames without errors.
 
+Linux, Web and macOS exports were also verified:
+
+```bash
+godot --headless --path . --export-release "Linux/X11" build/linux/BDCC.x86_64
+godot --headless --path . --export-release "Web" build/web/index.html
+godot --headless --path . --export-release "macOS" build/mac/BDCC.zip
+```
+
+All three produced complete build outputs. The macOS preset required
+`application/bundle_identifier` and ETC2/ASTC import enabled; both are now set.
+Android export was not validated because the local Android SDK is not installed.
+
 ## Notes and remaining work
 
 - **Mod compatibility is intentionally out of scope** for this branch. Existing

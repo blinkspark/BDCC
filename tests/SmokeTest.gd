@@ -28,6 +28,24 @@ func _ready() -> void:
 	print("SMOKE: OptionsScreen loaded")
 	optionsInstance.queue_free()
 
+	var creatorScene := load("res://UI/QuickCharacterCreator/QuickCharacterCreator.tscn") as PackedScene
+	assert(creatorScene != null, "QuickCharacterCreator did not load")
+	var creatorInstance = creatorScene.instantiate()
+	add_child(creatorInstance)
+	for i in range(45):
+		await get_tree().process_frame
+	print("SMOKE: QuickCharacterCreator loaded")
+	creatorInstance.queue_free()
+
+	var loadScreenScene := load("res://UI/MainMenu/LoadGameScreen.tscn") as PackedScene
+	assert(loadScreenScene != null, "LoadGameScreen did not load")
+	var loadScreenInstance = loadScreenScene.instantiate()
+	add_child(loadScreenInstance)
+	for i in range(30):
+		await get_tree().process_frame
+	print("SMOKE: LoadGameScreen loaded")
+	loadScreenInstance.queue_free()
+
 	var packed := load("res://Game/MainScene.tscn") as PackedScene
 	assert(packed != null, "MainScene did not load")
 	var main = packed.instantiate()

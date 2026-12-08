@@ -24,6 +24,8 @@ func _ready():
 		_define_js()
 
 func updateSaves():
+	if(savesContainer == null):
+		return
 	Util.delete_children(savesContainer)
 	
 	var savesPaths = SAVE.getSavesSortedByDate()
