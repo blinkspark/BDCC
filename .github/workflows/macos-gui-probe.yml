@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   gui:
-    name: Probe macOS GUI session
+    name: Probe macOS GUI renderers
     runs-on: macos-15-intel
     steps:
       - name: Download normal macOS build
@@ -19,40 +19,54 @@ jobs:
           run-id: 48151128459
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Launch GUI and send New game
+      - name: Run GUI renderers and collect logs
         run: |
           cd build/mac-normal
           unzip -o BDCC.zip -d app
           xattr -dr com.apple.quarantine app || true
-          APP="$PWD/app/BDCC.app"
+          APP="$PWD/app/BDCC.app/Contents/MacOS/BDCC"
+          mkdir -p build/gui-logs
           echo "APP=$APP"
-          open -a "$APP"
-          sleep 70
 
-          screencapture -x /tmp/mac-menu.png || echo "MENU_CAPTURE_FAILED"
-          ls -lh /tmp/mac-menu.png 2>/dev/null || true
-
-          osascript -e 'tell application "System Events" to tell process "BDCC" to set frontmost to true' > /tmp/mac-focus.log 2>&1 || true
-          cat /tmp/mac-focus.log
-          osascript -e 'tell application "System Events" to keystroke "2"' > /tmp/mac-key.log 2>&1 || true
-          cat /tmp/mac-key.log
-          sleep 20
-
-          screencapture -x /tmp/mac-intro.png || echo "INTRO_CAPTURE_FAILED"
-          ls -lh /tmp/mac-intro.png 2>/dev/null || true
-          echo "MENU_BYTES=$(stat -f%z /tmp/mac-menu.png 2>/dev/null || echo 0)"
-          echo "INTRO_BYTES=$(stat -f%z /tmp/mac-intro.png 2>/dev/null || echo 0)"
-          pgrep -fl 'BDCC.app/Contents/MacOS/BDCC' || true
+          "$APP" > /tmp/mac-default.log 2>&1 &
+          PID=$!
+          sleep 25
+          if kill -0 "$PID" 2>/dev/null; then echo "DEFAULT_ALIVE=true"; else echo "DEFAULT_ALIVE=false"; fi
+          screencapture -x /tmp/mac-default.png || true
+          tail -80 /tmp/mac-default.log
+          kill "$PID" 2>/dev/null || true
           killall BDCC 2>/dev/null || true
+          sleep 2
+
+          "$APP" --rendering-method gl_compatibility > /tmp/mac-gl.log 2>&1 &
+          PID=$!
+          sleep 35
+          if kill -0 "$PID" 2>/dev/null; then echo "GL_ALIVE=true"; else echo "GL_ALIVE=false"; fi
+          screencapture -x /tmp/mac-gl.png || true
+          tail -80 /tmp/mac-gl.log
+          kill "$PID" 2>/dev/null || true
+          killall BDCC 2>/dev/null || true
+          sleep 2
+
+          "$APP" --rendering-driver metal > /tmp/mac-metal.log 2>&1 &
+          PID=$!
+          sleep 25
+          if kill -0 "$PID" 2>/dev/null; then echo "METAL_ALIVE=true"; else echo "METAL_ALIVE=false"; fi
+          screencapture -x /tmp/mac-metal.png || true
+          tail -80 /tmp/mac-metal.log
+          kill "$PID" 2>/dev/null || true
+          killall BDCC 2>/dev/null || true
+
+          cp /tmp/mac-*.log /tmp/mac-*.png build/gui-logs/ 2>/dev/null || true
+          for f in "$HOME"/Library/Logs/DiagnosticReports/BDCC*; do
+            [ -f "$f" ] && cp "$f" build/gui-logs/ || true
+          done
+          ls -lh build/gui-logs
 
       - name: Upload GUI probe artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: macos-gui-probe
-          path: |
-            /tmp/mac-menu.png
-            /tmp/mac-intro.png
-            /tmp/mac-focus.log
-            /tmp/mac-key.log
+          path: build/mac-normal/build/gui-logs/
           if-no-files-found: warn
