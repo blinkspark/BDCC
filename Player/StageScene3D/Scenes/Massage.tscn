@@ -16,8 +16,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "Massage_1"
 
 [sub_resource type="AnimationNodeStateMachine" id=25]
-states/Massage_1-loop/node = SubResource( 24 )
-states/Massage_1-loop/position = Vector2( 435, 191 )
+states/Massage_1/node = SubResource( 24 )
+states/Massage_1/position = Vector2( 435, 191 )
 start_node = "Massage_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=26]
@@ -37,8 +37,8 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 animation = "Massage_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=28]
-states/Massage_2-loop/node = SubResource( 27 )
-states/Massage_2-loop/position = Vector2( 461, 155 )
+states/Massage_2/node = SubResource( 27 )
+states/Massage_2/position = Vector2( 461, 155 )
 start_node = "Massage_2"
 graph_offset = Vector2( -44, -56 )
 

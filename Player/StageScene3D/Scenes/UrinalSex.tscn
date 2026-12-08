@@ -44,14 +44,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=60]
-states/UrinalSexFast_1-loop/node = SubResource( 50 )
-states/UrinalSexFast_1-loop/position = Vector2( 445, 418 )
-states/UrinalSexInside_1-loop/node = SubResource( 51 )
-states/UrinalSexInside_1-loop/position = Vector2( 445, 194 )
-states/UrinalSexTease_1-loop/node = SubResource( 52 )
-states/UrinalSexTease_1-loop/position = Vector2( 445, 94 )
-states/UrinalSex_1-loop/node = SubResource( 53 )
-states/UrinalSex_1-loop/position = Vector2( 445, 304 )
+states/UrinalSexFast_1/node = SubResource( 50 )
+states/UrinalSexFast_1/position = Vector2( 445, 418 )
+states/UrinalSexInside_1/node = SubResource( 51 )
+states/UrinalSexInside_1/position = Vector2( 445, 194 )
+states/UrinalSexTease_1/node = SubResource( 52 )
+states/UrinalSexTease_1/position = Vector2( 445, 94 )
+states/UrinalSex_1/node = SubResource( 53 )
+states/UrinalSex_1/position = Vector2( 445, 304 )
 transitions = [ "UrinalSexTease_1", "UrinalSexInside_1", SubResource( 54 ), "UrinalSexInside_1", "UrinalSexTease_1", SubResource( 55 ), "UrinalSexInside_1", "UrinalSex_1", SubResource( 56 ), "UrinalSex_1", "UrinalSexInside_1", SubResource( 57 ), "UrinalSex_1", "UrinalSexFast_1", SubResource( 58 ), "UrinalSexFast_1", "UrinalSex_1", SubResource( 59 ) ]
 start_node = "UrinalSexTease_1"
 
@@ -99,14 +99,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=71]
-states/UrinalSexFast_2-loop/node = SubResource( 61 )
-states/UrinalSexFast_2-loop/position = Vector2( 508, 388 )
-states/UrinalSexInside_2-loop/node = SubResource( 62 )
-states/UrinalSexInside_2-loop/position = Vector2( 508, 180 )
-states/UrinalSexTease_2-loop/node = SubResource( 63 )
-states/UrinalSexTease_2-loop/position = Vector2( 508, 78 )
-states/UrinalSex_2-loop/node = SubResource( 64 )
-states/UrinalSex_2-loop/position = Vector2( 508, 285 )
+states/UrinalSexFast_2/node = SubResource( 61 )
+states/UrinalSexFast_2/position = Vector2( 508, 388 )
+states/UrinalSexInside_2/node = SubResource( 62 )
+states/UrinalSexInside_2/position = Vector2( 508, 180 )
+states/UrinalSexTease_2/node = SubResource( 63 )
+states/UrinalSexTease_2/position = Vector2( 508, 78 )
+states/UrinalSex_2/node = SubResource( 64 )
+states/UrinalSex_2/position = Vector2( 508, 285 )
 transitions = [ "UrinalSexTease_2", "UrinalSexInside_2", SubResource( 65 ), "UrinalSexInside_2", "UrinalSexTease_2", SubResource( 66 ), "UrinalSexInside_2", "UrinalSex_2", SubResource( 67 ), "UrinalSex_2", "UrinalSexInside_2", SubResource( 68 ), "UrinalSex_2", "UrinalSexFast_2", SubResource( 69 ), "UrinalSexFast_2", "UrinalSex_2", SubResource( 70 ) ]
 start_node = "UrinalSexTease_2"
 

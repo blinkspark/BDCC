@@ -20,10 +20,10 @@ animation = "UrinalIdle2"
 [sub_resource type="AnimationNodeStateMachineTransition" id=13]
 
 [sub_resource type="AnimationNodeStateMachine" id=9]
-states/UrinalIdle-loop/node = SubResource( 10 )
-states/UrinalIdle-loop/position = Vector2( 313, 107 )
-states/UrinalIdle2-loop/node = SubResource( 11 )
-states/UrinalIdle2-loop/position = Vector2( 531, 107 )
+states/UrinalIdle/node = SubResource( 10 )
+states/UrinalIdle/position = Vector2( 313, 107 )
+states/UrinalIdle2/node = SubResource( 11 )
+states/UrinalIdle2/position = Vector2( 531, 107 )
 transitions = [ "UrinalIdle", "UrinalIdle2", SubResource( 12 ), "UrinalIdle2", "UrinalIdle", SubResource( 13 ) ]
 start_node = "UrinalIdle"
 graph_offset = Vector2( -115, -3 )

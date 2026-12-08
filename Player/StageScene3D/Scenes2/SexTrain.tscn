@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1066]
-states/SexTrainFast_1-loop/node = SubResource( 1056 )
-states/SexTrainFast_1-loop/position = Vector2( 510, 307 )
-states/SexTrainInside_1-loop/node = SubResource( 1057 )
-states/SexTrainInside_1-loop/position = Vector2( 510, 141 )
-states/SexTrainTease_1-loop/node = SubResource( 1058 )
-states/SexTrainTease_1-loop/position = Vector2( 510, 60 )
-states/SexTrain_1-loop/node = SubResource( 1059 )
-states/SexTrain_1-loop/position = Vector2( 510, 219 )
+states/SexTrainFast_1/node = SubResource( 1056 )
+states/SexTrainFast_1/position = Vector2( 510, 307 )
+states/SexTrainInside_1/node = SubResource( 1057 )
+states/SexTrainInside_1/position = Vector2( 510, 141 )
+states/SexTrainTease_1/node = SubResource( 1058 )
+states/SexTrainTease_1/position = Vector2( 510, 60 )
+states/SexTrain_1/node = SubResource( 1059 )
+states/SexTrain_1/position = Vector2( 510, 219 )
 transitions = [ "SexTrainTease_1", "SexTrainInside_1", SubResource( 1060 ), "SexTrainInside_1", "SexTrainTease_1", SubResource( 1061 ), "SexTrainInside_1", "SexTrain_1", SubResource( 1062 ), "SexTrain_1", "SexTrainInside_1", SubResource( 1063 ), "SexTrain_1", "SexTrainFast_1", SubResource( 1064 ), "SexTrainFast_1", "SexTrain_1", SubResource( 1065 ) ]
 start_node = "SexTrainTease_1"
 
@@ -98,14 +98,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1078]
-states/SexTrainFast_2-loop/node = SubResource( 1068 )
-states/SexTrainFast_2-loop/position = Vector2( 523, 344 )
-states/SexTrainInside_2-loop/node = SubResource( 1069 )
-states/SexTrainInside_2-loop/position = Vector2( 523, 150 )
-states/SexTrainTease_2-loop/node = SubResource( 1070 )
-states/SexTrainTease_2-loop/position = Vector2( 523, 59 )
-states/SexTrain_2-loop/node = SubResource( 1071 )
-states/SexTrain_2-loop/position = Vector2( 523, 253 )
+states/SexTrainFast_2/node = SubResource( 1068 )
+states/SexTrainFast_2/position = Vector2( 523, 344 )
+states/SexTrainInside_2/node = SubResource( 1069 )
+states/SexTrainInside_2/position = Vector2( 523, 150 )
+states/SexTrainTease_2/node = SubResource( 1070 )
+states/SexTrainTease_2/position = Vector2( 523, 59 )
+states/SexTrain_2/node = SubResource( 1071 )
+states/SexTrain_2/position = Vector2( 523, 253 )
 transitions = [ "SexTrainTease_2", "SexTrainInside_2", SubResource( 1072 ), "SexTrainInside_2", "SexTrainTease_2", SubResource( 1073 ), "SexTrainInside_2", "SexTrain_2", SubResource( 1074 ), "SexTrain_2", "SexTrainInside_2", SubResource( 1075 ), "SexTrain_2", "SexTrainFast_2", SubResource( 1076 ), "SexTrainFast_2", "SexTrain_2", SubResource( 1077 ) ]
 start_node = "SexTrainTease_2"
 
@@ -153,14 +153,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1090]
-states/SexTrainFast_3-loop/node = SubResource( 1080 )
-states/SexTrainFast_3-loop/position = Vector2( 560, 308 )
-states/SexTrainInside_3-loop/node = SubResource( 1081 )
-states/SexTrainInside_3-loop/position = Vector2( 560, 130 )
-states/SexTrainTease_3-loop/node = SubResource( 1082 )
-states/SexTrainTease_3-loop/position = Vector2( 560, 55 )
-states/SexTrain_3-loop/node = SubResource( 1083 )
-states/SexTrain_3-loop/position = Vector2( 560, 212 )
+states/SexTrainFast_3/node = SubResource( 1080 )
+states/SexTrainFast_3/position = Vector2( 560, 308 )
+states/SexTrainInside_3/node = SubResource( 1081 )
+states/SexTrainInside_3/position = Vector2( 560, 130 )
+states/SexTrainTease_3/node = SubResource( 1082 )
+states/SexTrainTease_3/position = Vector2( 560, 55 )
+states/SexTrain_3/node = SubResource( 1083 )
+states/SexTrain_3/position = Vector2( 560, 212 )
 transitions = [ "SexTrainTease_3", "SexTrainInside_3", SubResource( 1084 ), "SexTrainInside_3", "SexTrainTease_3", SubResource( 1085 ), "SexTrainInside_3", "SexTrain_3", SubResource( 1086 ), "SexTrain_3", "SexTrainInside_3", SubResource( 1087 ), "SexTrain_3", "SexTrainFast_3", SubResource( 1088 ), "SexTrainFast_3", "SexTrain_3", SubResource( 1089 ) ]
 start_node = "SexTrainTease_3"
 

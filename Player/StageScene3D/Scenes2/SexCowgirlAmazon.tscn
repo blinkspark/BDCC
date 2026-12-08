@@ -61,14 +61,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=490]
-states/SexCowgirlAmazonFast_1-loop/node = SubResource( 474 )
-states/SexCowgirlAmazonFast_1-loop/position = Vector2( 517, 232 )
-states/SexCowgirlAmazonInside_1-loop/node = SubResource( 475 )
-states/SexCowgirlAmazonInside_1-loop/position = Vector2( 277, 146 )
-states/SexCowgirlAmazonTease_1-loop/node = SubResource( 476 )
-states/SexCowgirlAmazonTease_1-loop/position = Vector2( 538, 53 )
-states/SexCowgirlAmazon_1-loop/node = SubResource( 477 )
-states/SexCowgirlAmazon_1-loop/position = Vector2( 784, 151 )
+states/SexCowgirlAmazonFast_1/node = SubResource( 474 )
+states/SexCowgirlAmazonFast_1/position = Vector2( 517, 232 )
+states/SexCowgirlAmazonInside_1/node = SubResource( 475 )
+states/SexCowgirlAmazonInside_1/position = Vector2( 277, 146 )
+states/SexCowgirlAmazonTease_1/node = SubResource( 476 )
+states/SexCowgirlAmazonTease_1/position = Vector2( 538, 53 )
+states/SexCowgirlAmazon_1/node = SubResource( 477 )
+states/SexCowgirlAmazon_1/position = Vector2( 784, 151 )
 transitions = [ "SexCowgirlAmazonTease_1", "SexCowgirlAmazonInside_1", SubResource( 478 ), "SexCowgirlAmazonInside_1", "SexCowgirlAmazonTease_1", SubResource( 479 ), "SexCowgirlAmazonTease_1", "SexCowgirlAmazon_1", SubResource( 480 ), "SexCowgirlAmazon_1", "SexCowgirlAmazonTease_1", SubResource( 481 ), "SexCowgirlAmazonTease_1", "SexCowgirlAmazonFast_1", SubResource( 482 ), "SexCowgirlAmazonFast_1", "SexCowgirlAmazonTease_1", SubResource( 483 ), "SexCowgirlAmazonInside_1", "SexCowgirlAmazon_1", SubResource( 484 ), "SexCowgirlAmazon_1", "SexCowgirlAmazonInside_1", SubResource( 485 ), "SexCowgirlAmazonInside_1", "SexCowgirlAmazonFast_1", SubResource( 486 ), "SexCowgirlAmazonFast_1", "SexCowgirlAmazonInside_1", SubResource( 487 ), "SexCowgirlAmazonFast_1", "SexCowgirlAmazon_1", SubResource( 488 ), "SexCowgirlAmazon_1", "SexCowgirlAmazonFast_1", SubResource( 489 ) ]
 start_node = "SexCowgirlAmazonTease_1"
 
@@ -134,14 +134,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=508]
-states/SexCowgirlAmazonFast_2-loop/node = SubResource( 492 )
-states/SexCowgirlAmazonFast_2-loop/position = Vector2( 529, 242 )
-states/SexCowgirlAmazonInside_2-loop/node = SubResource( 493 )
-states/SexCowgirlAmazonInside_2-loop/position = Vector2( 306, 153 )
-states/SexCowgirlAmazonTease_2-loop/node = SubResource( 494 )
-states/SexCowgirlAmazonTease_2-loop/position = Vector2( 538, 65 )
-states/SexCowgirlAmazon_2-loop/node = SubResource( 495 )
-states/SexCowgirlAmazon_2-loop/position = Vector2( 775, 148 )
+states/SexCowgirlAmazonFast_2/node = SubResource( 492 )
+states/SexCowgirlAmazonFast_2/position = Vector2( 529, 242 )
+states/SexCowgirlAmazonInside_2/node = SubResource( 493 )
+states/SexCowgirlAmazonInside_2/position = Vector2( 306, 153 )
+states/SexCowgirlAmazonTease_2/node = SubResource( 494 )
+states/SexCowgirlAmazonTease_2/position = Vector2( 538, 65 )
+states/SexCowgirlAmazon_2/node = SubResource( 495 )
+states/SexCowgirlAmazon_2/position = Vector2( 775, 148 )
 transitions = [ "SexCowgirlAmazonTease_2", "SexCowgirlAmazonInside_2", SubResource( 496 ), "SexCowgirlAmazonInside_2", "SexCowgirlAmazonTease_2", SubResource( 497 ), "SexCowgirlAmazonTease_2", "SexCowgirlAmazon_2", SubResource( 498 ), "SexCowgirlAmazon_2", "SexCowgirlAmazonTease_2", SubResource( 499 ), "SexCowgirlAmazonTease_2", "SexCowgirlAmazonFast_2", SubResource( 500 ), "SexCowgirlAmazonFast_2", "SexCowgirlAmazonTease_2", SubResource( 501 ), "SexCowgirlAmazonInside_2", "SexCowgirlAmazon_2", SubResource( 502 ), "SexCowgirlAmazon_2", "SexCowgirlAmazonInside_2", SubResource( 503 ), "SexCowgirlAmazonInside_2", "SexCowgirlAmazonFast_2", SubResource( 504 ), "SexCowgirlAmazonFast_2", "SexCowgirlAmazonInside_2", SubResource( 505 ), "SexCowgirlAmazonFast_2", "SexCowgirlAmazon_2", SubResource( 506 ), "SexCowgirlAmazon_2", "SexCowgirlAmazonFast_2", SubResource( 507 ) ]
 start_node = "SexCowgirlAmazonTease_2"
 

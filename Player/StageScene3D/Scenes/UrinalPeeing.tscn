@@ -24,10 +24,10 @@ animation = "UrinalIdle2"
 [sub_resource type="AnimationNodeStateMachineTransition" id=77]
 
 [sub_resource type="AnimationNodeStateMachine" id=78]
-states/UrinalIdle-loop/node = SubResource( 74 )
-states/UrinalIdle-loop/position = Vector2( 438, 220 )
-states/UrinalIdle2-loop/node = SubResource( 75 )
-states/UrinalIdle2-loop/position = Vector2( 438, 138 )
+states/UrinalIdle/node = SubResource( 74 )
+states/UrinalIdle/position = Vector2( 438, 220 )
+states/UrinalIdle2/node = SubResource( 75 )
+states/UrinalIdle2/position = Vector2( 438, 138 )
 transitions = [ "UrinalIdle2", "UrinalIdle", SubResource( 76 ), "UrinalIdle", "UrinalIdle2", SubResource( 77 ) ]
 start_node = "UrinalIdle2"
 
@@ -75,14 +75,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=89]
-states/UrinalPeeingFemale_2-loop/node = SubResource( 79 )
-states/UrinalPeeingFemale_2-loop/position = Vector2( 770, 237 )
-states/UrinalPeeing_2-loop/node = SubResource( 80 )
-states/UrinalPeeing_2-loop/position = Vector2( 495, 237 )
-states/UrinalStrokingIdle_2-loop/node = SubResource( 81 )
-states/UrinalStrokingIdle_2-loop/position = Vector2( 422, 127 )
-states/UrinalStroking_2-loop/node = SubResource( 82 )
-states/UrinalStroking_2-loop/position = Vector2( 247, 228 )
+states/UrinalPeeingFemale_2/node = SubResource( 79 )
+states/UrinalPeeingFemale_2/position = Vector2( 770, 237 )
+states/UrinalPeeing_2/node = SubResource( 80 )
+states/UrinalPeeing_2/position = Vector2( 495, 237 )
+states/UrinalStrokingIdle_2/node = SubResource( 81 )
+states/UrinalStrokingIdle_2/position = Vector2( 422, 127 )
+states/UrinalStroking_2/node = SubResource( 82 )
+states/UrinalStroking_2/position = Vector2( 247, 228 )
 transitions = [ "UrinalStrokingIdle_2", "UrinalStroking_2", SubResource( 83 ), "UrinalStroking_2", "UrinalStrokingIdle_2", SubResource( 84 ), "UrinalStrokingIdle_2", "UrinalPeeing_2", SubResource( 85 ), "UrinalPeeing_2", "UrinalStrokingIdle_2", SubResource( 86 ), "UrinalStrokingIdle_2", "UrinalPeeingFemale_2", SubResource( 87 ), "UrinalPeeingFemale_2", "UrinalStrokingIdle_2", SubResource( 88 ) ]
 start_node = "UrinalStrokingIdle_2"
 

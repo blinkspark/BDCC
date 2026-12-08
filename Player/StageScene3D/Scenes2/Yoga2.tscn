@@ -17,8 +17,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "YogaPlow"
 
 [sub_resource type="AnimationNodeStateMachine" id=462]
-states/YogaPlow-loop/node = SubResource( 461 )
-states/YogaPlow-loop/position = Vector2( 524, 126 )
+states/YogaPlow/node = SubResource( 461 )
+states/YogaPlow/position = Vector2( 524, 126 )
 start_node = "YogaPlow"
 
 [sub_resource type="AnimationNodeBlendTree" id=463]

@@ -56,14 +56,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=25]
-states/Hug_1-loop/node = SubResource( 24 )
-states/Hug_1-loop/position = Vector2( 438, 130 )
+states/Hug_1/node = SubResource( 24 )
+states/Hug_1/position = Vector2( 438, 130 )
 states/Kissing/node = SubResource( 33 )
 states/Kissing/position = Vector2( 438, 237 )
-states/PreHug_1-loop/node = SubResource( 34 )
-states/PreHug_1-loop/position = Vector2( 438, -65 )
-states/StartHug_1-loop/node = SubResource( 35 )
-states/StartHug_1-loop/position = Vector2( 297, 41 )
+states/PreHug_1/node = SubResource( 34 )
+states/PreHug_1/position = Vector2( 438, -65 )
+states/StartHug_1/node = SubResource( 35 )
+states/StartHug_1/position = Vector2( 297, 41 )
 transitions = [ "PreHug_1", "StartHug_1", SubResource( 36 ), "StartHug_1", "Hug_1", SubResource( 37 ), "Hug_1", "Kissing", SubResource( 38 ), "Kissing", "Hug_1", SubResource( 39 ), "Hug_1", "PreHug_1", SubResource( 40 ) ]
 start_node = "PreHug_1"
 graph_offset = Vector2( -196, -157 )
@@ -126,14 +126,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=28]
-states/Hug_2-loop/node = SubResource( 27 )
-states/Hug_2-loop/position = Vector2( 447, 91 )
+states/Hug_2/node = SubResource( 27 )
+states/Hug_2/position = Vector2( 447, 91 )
 states/Kissing2/node = SubResource( 44 )
 states/Kissing2/position = Vector2( 447, 199 )
-states/PreHug_2-loop/node = SubResource( 45 )
-states/PreHug_2-loop/position = Vector2( 447, -115 )
-states/StartHug_2-loop/node = SubResource( 46 )
-states/StartHug_2-loop/position = Vector2( 288, -13 )
+states/PreHug_2/node = SubResource( 45 )
+states/PreHug_2/position = Vector2( 447, -115 )
+states/StartHug_2/node = SubResource( 46 )
+states/StartHug_2/position = Vector2( 288, -13 )
 transitions = [ "PreHug_2", "StartHug_2", SubResource( 47 ), "StartHug_2", "Hug_2", SubResource( 48 ), "Hug_2", "PreHug_2", SubResource( 49 ), "Hug_2", "Kissing2", SubResource( 50 ), "Kissing2", "Hug_2", SubResource( 51 ) ]
 start_node = "PreHug_2"
 graph_offset = Vector2( -130, -120 )

@@ -41,12 +41,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=101]
-states/TentStrokeFast_1-loop/node = SubResource( 92 )
-states/TentStrokeFast_1-loop/position = Vector2( 467, 195 )
-states/TentStrokeTease_1-loop/node = SubResource( 93 )
-states/TentStrokeTease_1-loop/position = Vector2( 331, 73 )
-states/TentStroke_1-loop/node = SubResource( 94 )
-states/TentStroke_1-loop/position = Vector2( 200, 195 )
+states/TentStrokeFast_1/node = SubResource( 92 )
+states/TentStrokeFast_1/position = Vector2( 467, 195 )
+states/TentStrokeTease_1/node = SubResource( 93 )
+states/TentStrokeTease_1/position = Vector2( 331, 73 )
+states/TentStroke_1/node = SubResource( 94 )
+states/TentStroke_1/position = Vector2( 200, 195 )
 transitions = [ "TentStrokeTease_1", "TentStroke_1", SubResource( 95 ), "TentStroke_1", "TentStrokeTease_1", SubResource( 96 ), "TentStrokeTease_1", "TentStrokeFast_1", SubResource( 97 ), "TentStrokeFast_1", "TentStrokeTease_1", SubResource( 98 ), "TentStroke_1", "TentStrokeFast_1", SubResource( 99 ), "TentStrokeFast_1", "TentStroke_1", SubResource( 100 ) ]
 start_node = "TentStrokeTease_1"
 graph_offset = Vector2( -24, -21 )
@@ -92,12 +92,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=112]
-states/TentStrokeFast_2-loop/node = SubResource( 103 )
-states/TentStrokeFast_2-loop/position = Vector2( 576, 140 )
-states/TentStrokeTease_2-loop/node = SubResource( 104 )
-states/TentStrokeTease_2-loop/position = Vector2( 404, 46 )
-states/TentStroke_2-loop/node = SubResource( 105 )
-states/TentStroke_2-loop/position = Vector2( 301, 140 )
+states/TentStrokeFast_2/node = SubResource( 103 )
+states/TentStrokeFast_2/position = Vector2( 576, 140 )
+states/TentStrokeTease_2/node = SubResource( 104 )
+states/TentStrokeTease_2/position = Vector2( 404, 46 )
+states/TentStroke_2/node = SubResource( 105 )
+states/TentStroke_2/position = Vector2( 301, 140 )
 transitions = [ "TentStrokeTease_2", "TentStroke_2", SubResource( 106 ), "TentStroke_2", "TentStrokeTease_2", SubResource( 107 ), "TentStroke_2", "TentStrokeFast_2", SubResource( 108 ), "TentStrokeFast_2", "TentStroke_2", SubResource( 109 ), "TentStrokeTease_2", "TentStrokeFast_2", SubResource( 110 ), "TentStrokeFast_2", "TentStrokeTease_2", SubResource( 111 ) ]
 start_node = "TentStrokeTease_2"
 graph_offset = Vector2( -14, -52 )

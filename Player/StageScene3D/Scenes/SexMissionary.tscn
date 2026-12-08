@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=42]
-states/Sex_MissionaryFast_1-loop/node = SubResource( 35 )
-states/Sex_MissionaryFast_1-loop/position = Vector2( 285, 216 )
-states/Sex_MissionaryInside_1-loop/node = SubResource( 53 )
-states/Sex_MissionaryInside_1-loop/position = Vector2( 285, 72 )
-states/Sex_MissionaryTease_1-loop/node = SubResource( 36 )
-states/Sex_MissionaryTease_1-loop/position = Vector2( 285, 0 )
-states/Sex_Missionary_1-loop/node = SubResource( 37 )
-states/Sex_Missionary_1-loop/position = Vector2( 285, 140 )
+states/Sex_MissionaryFast_1/node = SubResource( 35 )
+states/Sex_MissionaryFast_1/position = Vector2( 285, 216 )
+states/Sex_MissionaryInside_1/node = SubResource( 53 )
+states/Sex_MissionaryInside_1/position = Vector2( 285, 72 )
+states/Sex_MissionaryTease_1/node = SubResource( 36 )
+states/Sex_MissionaryTease_1/position = Vector2( 285, 0 )
+states/Sex_Missionary_1/node = SubResource( 37 )
+states/Sex_Missionary_1/position = Vector2( 285, 140 )
 transitions = [ "Sex_Missionary_1", "Sex_MissionaryFast_1", SubResource( 40 ), "Sex_MissionaryFast_1", "Sex_Missionary_1", SubResource( 41 ), "Sex_MissionaryTease_1", "Sex_MissionaryInside_1", SubResource( 54 ), "Sex_MissionaryInside_1", "Sex_MissionaryTease_1", SubResource( 55 ), "Sex_MissionaryInside_1", "Sex_Missionary_1", SubResource( 56 ), "Sex_Missionary_1", "Sex_MissionaryInside_1", SubResource( 57 ) ]
 start_node = "Sex_MissionaryTease_1"
 graph_offset = Vector2( -90, -75 )
@@ -99,14 +99,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=52]
-states/Sex_MissionaryFast_2-loop/node = SubResource( 45 )
-states/Sex_MissionaryFast_2-loop/position = Vector2( 247, 235 )
-states/Sex_MissionaryInside_2-loop/node = SubResource( 58 )
-states/Sex_MissionaryInside_2-loop/position = Vector2( 247, 98 )
-states/Sex_MissionaryTease_2-loop/node = SubResource( 46 )
-states/Sex_MissionaryTease_2-loop/position = Vector2( 247, 30 )
-states/Sex_Missionary_2-loop/node = SubResource( 47 )
-states/Sex_Missionary_2-loop/position = Vector2( 247, 166 )
+states/Sex_MissionaryFast_2/node = SubResource( 45 )
+states/Sex_MissionaryFast_2/position = Vector2( 247, 235 )
+states/Sex_MissionaryInside_2/node = SubResource( 58 )
+states/Sex_MissionaryInside_2/position = Vector2( 247, 98 )
+states/Sex_MissionaryTease_2/node = SubResource( 46 )
+states/Sex_MissionaryTease_2/position = Vector2( 247, 30 )
+states/Sex_Missionary_2/node = SubResource( 47 )
+states/Sex_Missionary_2/position = Vector2( 247, 166 )
 transitions = [ "Sex_Missionary_2", "Sex_MissionaryFast_2", SubResource( 50 ), "Sex_MissionaryFast_2", "Sex_Missionary_2", SubResource( 51 ), "Sex_MissionaryTease_2", "Sex_MissionaryInside_2", SubResource( 59 ), "Sex_MissionaryInside_2", "Sex_MissionaryTease_2", SubResource( 60 ), "Sex_Missionary_2", "Sex_MissionaryInside_2", SubResource( 61 ), "Sex_MissionaryInside_2", "Sex_Missionary_2", SubResource( 62 ) ]
 start_node = "Sex_MissionaryTease_2"
 graph_offset = Vector2( -186, -125 )

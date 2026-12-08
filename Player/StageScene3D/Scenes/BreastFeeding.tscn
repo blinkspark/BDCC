@@ -71,10 +71,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=75]
-states/BreastFeedingAltTease_1-loop/node = SubResource( 85 )
-states/BreastFeedingAltTease_1-loop/position = Vector2( 854, 99 )
-states/BreastFeedingTease_1-loop/node = SubResource( 68 )
-states/BreastFeedingTease_1-loop/position = Vector2( 520, 99 )
+states/BreastFeedingAltTease_1/node = SubResource( 85 )
+states/BreastFeedingAltTease_1/position = Vector2( 854, 99 )
+states/BreastFeedingTease_1/node = SubResource( 68 )
+states/BreastFeedingTease_1/position = Vector2( 520, 99 )
 states/Feeding/node = SubResource( 72 )
 states/Feeding/position = Vector2( 520, 196 )
 states/FeedingAlt/node = SubResource( 89 )
@@ -155,10 +155,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=83]
-states/BreastFeedingAltTease_2-loop/node = SubResource( 94 )
-states/BreastFeedingAltTease_2-loop/position = Vector2( 848, 58 )
-states/BreastFeedingTease_2-loop/node = SubResource( 76 )
-states/BreastFeedingTease_2-loop/position = Vector2( 515, 58 )
+states/BreastFeedingAltTease_2/node = SubResource( 94 )
+states/BreastFeedingAltTease_2/position = Vector2( 848, 58 )
+states/BreastFeedingTease_2/node = SubResource( 76 )
+states/BreastFeedingTease_2/position = Vector2( 515, 58 )
 states/Feeding/node = SubResource( 80 )
 states/Feeding/position = Vector2( 515, 163 )
 states/FeedingAlt/node = SubResource( 98 )

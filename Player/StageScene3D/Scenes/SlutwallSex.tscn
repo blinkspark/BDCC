@@ -44,14 +44,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=81]
-states/SlutwallSexFast_1-loop/node = SubResource( 71 )
-states/SlutwallSexFast_1-loop/position = Vector2( 420, 277 )
-states/SlutwallSexInside_1-loop/node = SubResource( 72 )
-states/SlutwallSexInside_1-loop/position = Vector2( 420, 134 )
-states/SlutwallSexTease_1-loop/node = SubResource( 73 )
-states/SlutwallSexTease_1-loop/position = Vector2( 420, 63 )
-states/SlutwallSex_1-loop/node = SubResource( 74 )
-states/SlutwallSex_1-loop/position = Vector2( 420, 201 )
+states/SlutwallSexFast_1/node = SubResource( 71 )
+states/SlutwallSexFast_1/position = Vector2( 420, 277 )
+states/SlutwallSexInside_1/node = SubResource( 72 )
+states/SlutwallSexInside_1/position = Vector2( 420, 134 )
+states/SlutwallSexTease_1/node = SubResource( 73 )
+states/SlutwallSexTease_1/position = Vector2( 420, 63 )
+states/SlutwallSex_1/node = SubResource( 74 )
+states/SlutwallSex_1/position = Vector2( 420, 201 )
 transitions = [ "SlutwallSexTease_1", "SlutwallSexInside_1", SubResource( 75 ), "SlutwallSexInside_1", "SlutwallSexTease_1", SubResource( 76 ), "SlutwallSexInside_1", "SlutwallSex_1", SubResource( 77 ), "SlutwallSex_1", "SlutwallSexInside_1", SubResource( 78 ), "SlutwallSex_1", "SlutwallSexFast_1", SubResource( 79 ), "SlutwallSexFast_1", "SlutwallSex_1", SubResource( 80 ) ]
 start_node = "SlutwallSexTease_1"
 
@@ -99,14 +99,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=82]
-states/SlutwallSexFast_2-loop/node = SubResource( 83 )
-states/SlutwallSexFast_2-loop/position = Vector2( 411, 280 )
-states/SlutwallSexInside_2-loop/node = SubResource( 84 )
-states/SlutwallSexInside_2-loop/position = Vector2( 411, 136 )
-states/SlutwallSexTease_2-loop/node = SubResource( 85 )
-states/SlutwallSexTease_2-loop/position = Vector2( 411, 55 )
-states/SlutwallSex_2-loop/node = SubResource( 86 )
-states/SlutwallSex_2-loop/position = Vector2( 411, 211 )
+states/SlutwallSexFast_2/node = SubResource( 83 )
+states/SlutwallSexFast_2/position = Vector2( 411, 280 )
+states/SlutwallSexInside_2/node = SubResource( 84 )
+states/SlutwallSexInside_2/position = Vector2( 411, 136 )
+states/SlutwallSexTease_2/node = SubResource( 85 )
+states/SlutwallSexTease_2/position = Vector2( 411, 55 )
+states/SlutwallSex_2/node = SubResource( 86 )
+states/SlutwallSex_2/position = Vector2( 411, 211 )
 transitions = [ "SlutwallSexTease_2", "SlutwallSexInside_2", SubResource( 87 ), "SlutwallSexInside_2", "SlutwallSexTease_2", SubResource( 88 ), "SlutwallSexInside_2", "SlutwallSex_2", SubResource( 89 ), "SlutwallSex_2", "SlutwallSexInside_2", SubResource( 90 ), "SlutwallSex_2", "SlutwallSexFast_2", SubResource( 91 ), "SlutwallSexFast_2", "SlutwallSex_2", SubResource( 92 ) ]
 start_node = "SlutwallSexTease_2"
 

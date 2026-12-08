@@ -61,14 +61,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=603]
-states/SearchSexFast_1-loop/node = SubResource( 613 )
-states/SearchSexFast_1-loop/position = Vector2( 1209, 364 )
-states/SearchSexInside_1-loop/node = SubResource( 614 )
-states/SearchSexInside_1-loop/position = Vector2( 1005, 252 )
-states/SearchSexTease_1-loop/node = SubResource( 615 )
-states/SearchSexTease_1-loop/position = Vector2( 1097, 82 )
-states/SearchSex_1-loop/node = SubResource( 616 )
-states/SearchSex_1-loop/position = Vector2( 1315, 199 )
+states/SearchSexFast_1/node = SubResource( 613 )
+states/SearchSexFast_1/position = Vector2( 1209, 364 )
+states/SearchSexInside_1/node = SubResource( 614 )
+states/SearchSexInside_1/position = Vector2( 1005, 252 )
+states/SearchSexTease_1/node = SubResource( 615 )
+states/SearchSexTease_1/position = Vector2( 1097, 82 )
+states/SearchSex_1/node = SubResource( 616 )
+states/SearchSex_1/position = Vector2( 1315, 199 )
 transitions = [ "SearchSexTease_1", "SearchSexInside_1", SubResource( 640 ), "SearchSexInside_1", "SearchSexTease_1", SubResource( 641 ), "SearchSexInside_1", "SearchSex_1", SubResource( 642 ), "SearchSex_1", "SearchSexInside_1", SubResource( 643 ), "SearchSexTease_1", "SearchSex_1", SubResource( 644 ), "SearchSex_1", "SearchSexTease_1", SubResource( 645 ), "SearchSexInside_1", "SearchSexFast_1", SubResource( 646 ), "SearchSexFast_1", "SearchSexInside_1", SubResource( 647 ), "SearchSexFast_1", "SearchSex_1", SubResource( 648 ), "SearchSex_1", "SearchSexFast_1", SubResource( 649 ), "SearchSexFast_1", "SearchSexTease_1", SubResource( 650 ), "SearchSexTease_1", "SearchSexFast_1", SubResource( 651 ) ]
 start_node = "SearchSexTease_1"
 graph_offset = Vector2( 509, -49 )
@@ -142,14 +142,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=749]
-states/SearchSexFast_2-loop/node = SubResource( 686 )
-states/SearchSexFast_2-loop/position = Vector2( 1209, 364 )
-states/SearchSexInside_2-loop/node = SubResource( 687 )
-states/SearchSexInside_2-loop/position = Vector2( 1005, 252 )
-states/SearchSexTease_2-loop/node = SubResource( 688 )
-states/SearchSexTease_2-loop/position = Vector2( 1096, 82 )
-states/SearchSex_2-loop/node = SubResource( 689 )
-states/SearchSex_2-loop/position = Vector2( 1315, 199 )
+states/SearchSexFast_2/node = SubResource( 686 )
+states/SearchSexFast_2/position = Vector2( 1209, 364 )
+states/SearchSexInside_2/node = SubResource( 687 )
+states/SearchSexInside_2/position = Vector2( 1005, 252 )
+states/SearchSexTease_2/node = SubResource( 688 )
+states/SearchSexTease_2/position = Vector2( 1096, 82 )
+states/SearchSex_2/node = SubResource( 689 )
+states/SearchSex_2/position = Vector2( 1315, 199 )
 transitions = [ "SearchSexTease_2", "SearchSexInside_2", SubResource( 713 ), "SearchSexInside_2", "SearchSexTease_2", SubResource( 714 ), "SearchSexInside_2", "SearchSex_2", SubResource( 715 ), "SearchSex_2", "SearchSexInside_2", SubResource( 716 ), "SearchSexTease_2", "SearchSex_2", SubResource( 717 ), "SearchSex_2", "SearchSexTease_2", SubResource( 718 ), "SearchSexInside_2", "SearchSexFast_2", SubResource( 719 ), "SearchSexFast_2", "SearchSexInside_2", SubResource( 720 ), "SearchSexFast_2", "SearchSex_2", SubResource( 721 ), "SearchSex_2", "SearchSexFast_2", SubResource( 722 ), "SearchSexFast_2", "SearchSexTease_2", SubResource( 723 ), "SearchSexTease_2", "SearchSexFast_2", SubResource( 724 ) ]
 start_node = "SearchSexTease_2"
 graph_offset = Vector2( 543, -9 )

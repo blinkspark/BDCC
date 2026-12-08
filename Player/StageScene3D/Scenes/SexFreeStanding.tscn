@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=116]
-states/Sex_FreeStandingFast_1-loop/node = SubResource( 106 )
-states/Sex_FreeStandingFast_1-loop/position = Vector2( 536, 331 )
-states/Sex_FreeStandingInside_1-loop/node = SubResource( 107 )
-states/Sex_FreeStandingInside_1-loop/position = Vector2( 536, 167 )
-states/Sex_FreeStandingTease_1-loop/node = SubResource( 108 )
-states/Sex_FreeStandingTease_1-loop/position = Vector2( 536, 82 )
-states/Sex_FreeStanding_1-loop/node = SubResource( 109 )
-states/Sex_FreeStanding_1-loop/position = Vector2( 536, 249 )
+states/Sex_FreeStandingFast_1/node = SubResource( 106 )
+states/Sex_FreeStandingFast_1/position = Vector2( 536, 331 )
+states/Sex_FreeStandingInside_1/node = SubResource( 107 )
+states/Sex_FreeStandingInside_1/position = Vector2( 536, 167 )
+states/Sex_FreeStandingTease_1/node = SubResource( 108 )
+states/Sex_FreeStandingTease_1/position = Vector2( 536, 82 )
+states/Sex_FreeStanding_1/node = SubResource( 109 )
+states/Sex_FreeStanding_1/position = Vector2( 536, 249 )
 transitions = [ "Sex_FreeStandingTease_1", "Sex_FreeStandingInside_1", SubResource( 110 ), "Sex_FreeStandingInside_1", "Sex_FreeStandingTease_1", SubResource( 111 ), "Sex_FreeStandingInside_1", "Sex_FreeStanding_1", SubResource( 112 ), "Sex_FreeStanding_1", "Sex_FreeStandingInside_1", SubResource( 113 ), "Sex_FreeStanding_1", "Sex_FreeStandingFast_1", SubResource( 114 ), "Sex_FreeStandingFast_1", "Sex_FreeStanding_1", SubResource( 115 ) ]
 start_node = "Sex_FreeStandingTease_1"
 
@@ -98,14 +98,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=129]
-states/Sex_FreeStandingFast_2-loop/node = SubResource( 119 )
-states/Sex_FreeStandingFast_2-loop/position = Vector2( 509, 339 )
-states/Sex_FreeStandingInside_2-loop/node = SubResource( 120 )
-states/Sex_FreeStandingInside_2-loop/position = Vector2( 509, 167 )
-states/Sex_FreeStandingTease_2-loop/node = SubResource( 121 )
-states/Sex_FreeStandingTease_2-loop/position = Vector2( 509, 90 )
-states/Sex_FreeStanding_2-loop/node = SubResource( 122 )
-states/Sex_FreeStanding_2-loop/position = Vector2( 509, 258 )
+states/Sex_FreeStandingFast_2/node = SubResource( 119 )
+states/Sex_FreeStandingFast_2/position = Vector2( 509, 339 )
+states/Sex_FreeStandingInside_2/node = SubResource( 120 )
+states/Sex_FreeStandingInside_2/position = Vector2( 509, 167 )
+states/Sex_FreeStandingTease_2/node = SubResource( 121 )
+states/Sex_FreeStandingTease_2/position = Vector2( 509, 90 )
+states/Sex_FreeStanding_2/node = SubResource( 122 )
+states/Sex_FreeStanding_2/position = Vector2( 509, 258 )
 transitions = [ "Sex_FreeStandingTease_2", "Sex_FreeStandingInside_2", SubResource( 123 ), "Sex_FreeStandingInside_2", "Sex_FreeStandingTease_2", SubResource( 124 ), "Sex_FreeStandingInside_2", "Sex_FreeStanding_2", SubResource( 125 ), "Sex_FreeStanding_2", "Sex_FreeStandingInside_2", SubResource( 126 ), "Sex_FreeStanding_2", "Sex_FreeStandingFast_2", SubResource( 127 ), "Sex_FreeStandingFast_2", "Sex_FreeStanding_2", SubResource( 128 ) ]
 start_node = "Sex_FreeStandingTease_2"
 

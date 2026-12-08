@@ -44,14 +44,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=103]
-states/SlutwallRideFast_1-loop/node = SubResource( 93 )
-states/SlutwallRideFast_1-loop/position = Vector2( 395, 298 )
-states/SlutwallRideInside_1-loop/node = SubResource( 94 )
-states/SlutwallRideInside_1-loop/position = Vector2( 395, 140 )
-states/SlutwallRideTease_1-loop/node = SubResource( 95 )
-states/SlutwallRideTease_1-loop/position = Vector2( 395, 67 )
-states/SlutwallRide_1-loop/node = SubResource( 96 )
-states/SlutwallRide_1-loop/position = Vector2( 395, 219 )
+states/SlutwallRideFast_1/node = SubResource( 93 )
+states/SlutwallRideFast_1/position = Vector2( 395, 298 )
+states/SlutwallRideInside_1/node = SubResource( 94 )
+states/SlutwallRideInside_1/position = Vector2( 395, 140 )
+states/SlutwallRideTease_1/node = SubResource( 95 )
+states/SlutwallRideTease_1/position = Vector2( 395, 67 )
+states/SlutwallRide_1/node = SubResource( 96 )
+states/SlutwallRide_1/position = Vector2( 395, 219 )
 transitions = [ "SlutwallRideTease_1", "SlutwallRideInside_1", SubResource( 97 ), "SlutwallRideInside_1", "SlutwallRideTease_1", SubResource( 98 ), "SlutwallRideInside_1", "SlutwallRide_1", SubResource( 99 ), "SlutwallRide_1", "SlutwallRideInside_1", SubResource( 100 ), "SlutwallRide_1", "SlutwallRideFast_1", SubResource( 101 ), "SlutwallRideFast_1", "SlutwallRide_1", SubResource( 102 ) ]
 start_node = "SlutwallRideTease_1"
 
@@ -99,14 +99,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=116]
-states/SlutwallRideFast_2-loop/node = SubResource( 106 )
-states/SlutwallRideFast_2-loop/position = Vector2( 497, 280 )
-states/SlutwallRideInside_2-loop/node = SubResource( 107 )
-states/SlutwallRideInside_2-loop/position = Vector2( 497, 138 )
-states/SlutwallRideTease_2-loop/node = SubResource( 108 )
-states/SlutwallRideTease_2-loop/position = Vector2( 497, 62 )
-states/SlutwallRide_2-loop/node = SubResource( 109 )
-states/SlutwallRide_2-loop/position = Vector2( 497, 210 )
+states/SlutwallRideFast_2/node = SubResource( 106 )
+states/SlutwallRideFast_2/position = Vector2( 497, 280 )
+states/SlutwallRideInside_2/node = SubResource( 107 )
+states/SlutwallRideInside_2/position = Vector2( 497, 138 )
+states/SlutwallRideTease_2/node = SubResource( 108 )
+states/SlutwallRideTease_2/position = Vector2( 497, 62 )
+states/SlutwallRide_2/node = SubResource( 109 )
+states/SlutwallRide_2/position = Vector2( 497, 210 )
 transitions = [ "SlutwallRideTease_2", "SlutwallRideInside_2", SubResource( 110 ), "SlutwallRideInside_2", "SlutwallRideTease_2", SubResource( 111 ), "SlutwallRideInside_2", "SlutwallRide_2", SubResource( 112 ), "SlutwallRide_2", "SlutwallRideInside_2", SubResource( 113 ), "SlutwallRide_2", "SlutwallRideFast_2", SubResource( 114 ), "SlutwallRideFast_2", "SlutwallRide_2", SubResource( 115 ) ]
 start_node = "SlutwallRideTease_2"
 

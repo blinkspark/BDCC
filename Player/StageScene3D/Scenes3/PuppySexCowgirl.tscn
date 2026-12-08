@@ -61,14 +61,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=475]
-states/PuppySexCowgirlFast_1-loop/node = SubResource( 480 )
-states/PuppySexCowgirlFast_1-loop/position = Vector2( 842, 185 )
-states/PuppySexCowgirlInside_1-loop/node = SubResource( 481 )
-states/PuppySexCowgirlInside_1-loop/position = Vector2( 281, 169 )
-states/PuppySexCowgirlTease_1-loop/node = SubResource( 482 )
-states/PuppySexCowgirlTease_1-loop/position = Vector2( 547, 56 )
-states/PuppySexCowgirl_1-loop/node = SubResource( 474 )
-states/PuppySexCowgirl_1-loop/position = Vector2( 554, 324 )
+states/PuppySexCowgirlFast_1/node = SubResource( 480 )
+states/PuppySexCowgirlFast_1/position = Vector2( 842, 185 )
+states/PuppySexCowgirlInside_1/node = SubResource( 481 )
+states/PuppySexCowgirlInside_1/position = Vector2( 281, 169 )
+states/PuppySexCowgirlTease_1/node = SubResource( 482 )
+states/PuppySexCowgirlTease_1/position = Vector2( 547, 56 )
+states/PuppySexCowgirl_1/node = SubResource( 474 )
+states/PuppySexCowgirl_1/position = Vector2( 554, 324 )
 transitions = [ "PuppySexCowgirlTease_1", "PuppySexCowgirlInside_1", SubResource( 483 ), "PuppySexCowgirlInside_1", "PuppySexCowgirlTease_1", SubResource( 484 ), "PuppySexCowgirlTease_1", "PuppySexCowgirl_1", SubResource( 485 ), "PuppySexCowgirl_1", "PuppySexCowgirlTease_1", SubResource( 486 ), "PuppySexCowgirlTease_1", "PuppySexCowgirlFast_1", SubResource( 487 ), "PuppySexCowgirlFast_1", "PuppySexCowgirlTease_1", SubResource( 488 ), "PuppySexCowgirlInside_1", "PuppySexCowgirlFast_1", SubResource( 489 ), "PuppySexCowgirlFast_1", "PuppySexCowgirlInside_1", SubResource( 490 ), "PuppySexCowgirl_1", "PuppySexCowgirlFast_1", SubResource( 491 ), "PuppySexCowgirlFast_1", "PuppySexCowgirl_1", SubResource( 492 ), "PuppySexCowgirl_1", "PuppySexCowgirlInside_1", SubResource( 493 ), "PuppySexCowgirlInside_1", "PuppySexCowgirl_1", SubResource( 494 ) ]
 start_node = "PuppySexCowgirlTease_1"
 graph_offset = Vector2( 37, -7 )
@@ -149,14 +149,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=477]
-states/PuppySexCowgirlFast_2-loop/node = SubResource( 495 )
-states/PuppySexCowgirlFast_2-loop/position = Vector2( 731, 172 )
-states/PuppySexCowgirlInside_2-loop/node = SubResource( 496 )
-states/PuppySexCowgirlInside_2-loop/position = Vector2( 215, 172 )
-states/PuppySexCowgirlTease_2-loop/node = SubResource( 497 )
-states/PuppySexCowgirlTease_2-loop/position = Vector2( 449, 44 )
-states/PuppySexCowgirl_2-loop/node = SubResource( 476 )
-states/PuppySexCowgirl_2-loop/position = Vector2( 449, 306 )
+states/PuppySexCowgirlFast_2/node = SubResource( 495 )
+states/PuppySexCowgirlFast_2/position = Vector2( 731, 172 )
+states/PuppySexCowgirlInside_2/node = SubResource( 496 )
+states/PuppySexCowgirlInside_2/position = Vector2( 215, 172 )
+states/PuppySexCowgirlTease_2/node = SubResource( 497 )
+states/PuppySexCowgirlTease_2/position = Vector2( 449, 44 )
+states/PuppySexCowgirl_2/node = SubResource( 476 )
+states/PuppySexCowgirl_2/position = Vector2( 449, 306 )
 transitions = [ "PuppySexCowgirlTease_2", "PuppySexCowgirlInside_2", SubResource( 498 ), "PuppySexCowgirlInside_2", "PuppySexCowgirlTease_2", SubResource( 499 ), "PuppySexCowgirlTease_2", "PuppySexCowgirl_2", SubResource( 500 ), "PuppySexCowgirl_2", "PuppySexCowgirlTease_2", SubResource( 501 ), "PuppySexCowgirlTease_2", "PuppySexCowgirlFast_2", SubResource( 502 ), "PuppySexCowgirlFast_2", "PuppySexCowgirlTease_2", SubResource( 503 ), "PuppySexCowgirlInside_2", "PuppySexCowgirlFast_2", SubResource( 504 ), "PuppySexCowgirlFast_2", "PuppySexCowgirlInside_2", SubResource( 505 ), "PuppySexCowgirlInside_2", "PuppySexCowgirl_2", SubResource( 506 ), "PuppySexCowgirl_2", "PuppySexCowgirlInside_2", SubResource( 507 ), "PuppySexCowgirl_2", "PuppySexCowgirlFast_2", SubResource( 508 ), "PuppySexCowgirlFast_2", "PuppySexCowgirl_2", SubResource( 509 ) ]
 start_node = "PuppySexCowgirlTease_2"
 graph_offset = Vector2( -55, -27 )

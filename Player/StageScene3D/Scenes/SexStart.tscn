@@ -16,8 +16,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "Sex_Start_1"
 
 [sub_resource type="AnimationNodeStateMachine" id=25]
-states/Sex_Start_1-loop/node = SubResource( 24 )
-states/Sex_Start_1-loop/position = Vector2( 310, 115 )
+states/Sex_Start_1/node = SubResource( 24 )
+states/Sex_Start_1/position = Vector2( 310, 115 )
 start_node = "Sex_Start_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=26]
@@ -44,10 +44,10 @@ animation = "Sex_Start_2"
 [sub_resource type="AnimationNodeStateMachineTransition" id=30]
 
 [sub_resource type="AnimationNodeStateMachine" id=31]
-states/Sex_StartDefeated_2-loop/node = SubResource( 27 )
-states/Sex_StartDefeated_2-loop/position = Vector2( 652, 135 )
-states/Sex_Start_2-loop/node = SubResource( 28 )
-states/Sex_Start_2-loop/position = Vector2( 354, 135 )
+states/Sex_StartDefeated_2/node = SubResource( 27 )
+states/Sex_StartDefeated_2/position = Vector2( 652, 135 )
+states/Sex_Start_2/node = SubResource( 28 )
+states/Sex_Start_2/position = Vector2( 354, 135 )
 transitions = [ "Sex_Start_2", "Sex_StartDefeated_2", SubResource( 29 ), "Sex_StartDefeated_2", "Sex_Start_2", SubResource( 30 ) ]
 start_node = "Sex_Start_2"
 

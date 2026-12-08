@@ -109,18 +109,18 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=502]
-states/Zonked-loop/node = SubResource( 474 )
-states/Zonked-loop/position = Vector2( 407, 28 )
-states/ZonkedCum-loop/node = SubResource( 475 )
-states/ZonkedCum-loop/position = Vector2( 629, 28 )
-states/ZonkedRub-loop/node = SubResource( 476 )
-states/ZonkedRub-loop/position = Vector2( 265, 114 )
-states/ZonkedRubCum-loop/node = SubResource( 477 )
-states/ZonkedRubCum-loop/position = Vector2( 280, 204 )
-states/ZonkedStroke-loop/node = SubResource( 478 )
-states/ZonkedStroke-loop/position = Vector2( 854, 126 )
-states/ZonkedStrokeCum-loop/node = SubResource( 479 )
-states/ZonkedStrokeCum-loop/position = Vector2( 872, 212 )
+states/Zonked/node = SubResource( 474 )
+states/Zonked/position = Vector2( 407, 28 )
+states/ZonkedCum/node = SubResource( 475 )
+states/ZonkedCum/position = Vector2( 629, 28 )
+states/ZonkedRub/node = SubResource( 476 )
+states/ZonkedRub/position = Vector2( 265, 114 )
+states/ZonkedRubCum/node = SubResource( 477 )
+states/ZonkedRubCum/position = Vector2( 280, 204 )
+states/ZonkedStroke/node = SubResource( 478 )
+states/ZonkedStroke/position = Vector2( 854, 126 )
+states/ZonkedStrokeCum/node = SubResource( 479 )
+states/ZonkedStrokeCum/position = Vector2( 872, 212 )
 transitions = [ "Zonked", "ZonkedCum", SubResource( 480 ), "ZonkedCum", "Zonked", SubResource( 481 ), "ZonkedRub", "Zonked", SubResource( 482 ), "Zonked", "ZonkedRub", SubResource( 483 ), "ZonkedRub", "ZonkedRubCum", SubResource( 484 ), "ZonkedRubCum", "ZonkedRub", SubResource( 485 ), "ZonkedCum", "ZonkedStroke", SubResource( 486 ), "ZonkedStroke", "ZonkedCum", SubResource( 487 ), "Zonked", "ZonkedStroke", SubResource( 488 ), "ZonkedStroke", "Zonked", SubResource( 489 ), "ZonkedRub", "ZonkedCum", SubResource( 490 ), "ZonkedCum", "ZonkedRub", SubResource( 491 ), "ZonkedStroke", "ZonkedStrokeCum", SubResource( 492 ), "ZonkedStrokeCum", "ZonkedStroke", SubResource( 493 ), "ZonkedRubCum", "ZonkedStrokeCum", SubResource( 494 ), "ZonkedStrokeCum", "ZonkedRubCum", SubResource( 495 ), "ZonkedRub", "ZonkedStroke", SubResource( 496 ), "ZonkedStroke", "ZonkedRub", SubResource( 497 ), "ZonkedRub", "ZonkedStrokeCum", SubResource( 498 ), "ZonkedStrokeCum", "ZonkedRub", SubResource( 499 ), "ZonkedRubCum", "ZonkedStroke", SubResource( 500 ), "ZonkedStroke", "ZonkedRubCum", SubResource( 501 ), "ZonkedRubCum", "ZonkedCum", SubResource( 507 ), "ZonkedCum", "ZonkedRubCum", SubResource( 508 ), "ZonkedCum", "ZonkedStrokeCum", SubResource( 509 ), "ZonkedStrokeCum", "ZonkedCum", SubResource( 510 ) ]
 start_node = "Zonked"
 graph_offset = Vector2( 13, -49 )
@@ -142,8 +142,8 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 animation = "Beg_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=505]
-states/Beg_2-loop/node = SubResource( 504 )
-states/Beg_2-loop/position = Vector2( 471, 91 )
+states/Beg_2/node = SubResource( 504 )
+states/Beg_2/position = Vector2( 471, 91 )
 start_node = "Beg_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=506]

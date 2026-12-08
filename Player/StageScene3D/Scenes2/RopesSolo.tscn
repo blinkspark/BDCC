@@ -28,10 +28,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=465]
-states/RopesIdle-loop/node = SubResource( 461 )
-states/RopesIdle-loop/position = Vector2( 398, 59 )
-states/RopesStruggle-loop/node = SubResource( 462 )
-states/RopesStruggle-loop/position = Vector2( 398, 156 )
+states/RopesIdle/node = SubResource( 461 )
+states/RopesIdle/position = Vector2( 398, 59 )
+states/RopesStruggle/node = SubResource( 462 )
+states/RopesStruggle/position = Vector2( 398, 156 )
 transitions = [ "RopesStruggle", "RopesIdle", SubResource( 463 ), "RopesIdle", "RopesStruggle", SubResource( 464 ) ]
 start_node = "RopesIdle"
 

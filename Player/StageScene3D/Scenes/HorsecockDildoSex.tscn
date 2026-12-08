@@ -44,14 +44,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=24]
-states/HorsecockInside-loop/node = SubResource( 38 )
-states/HorsecockInside-loop/position = Vector2( 311, 151 )
-states/HorsecockRide-loop/node = SubResource( 39 )
-states/HorsecockRide-loop/position = Vector2( 311, 223 )
-states/HorsecockRideFast-loop/node = SubResource( 40 )
-states/HorsecockRideFast-loop/position = Vector2( 311, 310 )
-states/HorsecockTease-loop/node = SubResource( 41 )
-states/HorsecockTease-loop/position = Vector2( 323, 81 )
+states/HorsecockInside/node = SubResource( 38 )
+states/HorsecockInside/position = Vector2( 311, 151 )
+states/HorsecockRide/node = SubResource( 39 )
+states/HorsecockRide/position = Vector2( 311, 223 )
+states/HorsecockRideFast/node = SubResource( 40 )
+states/HorsecockRideFast/position = Vector2( 311, 310 )
+states/HorsecockTease/node = SubResource( 41 )
+states/HorsecockTease/position = Vector2( 323, 81 )
 transitions = [ "HorsecockTease", "HorsecockInside", SubResource( 42 ), "HorsecockInside", "HorsecockTease", SubResource( 43 ), "HorsecockInside", "HorsecockRide", SubResource( 44 ), "HorsecockRide", "HorsecockInside", SubResource( 45 ), "HorsecockRide", "HorsecockRideFast", SubResource( 46 ), "HorsecockRideFast", "HorsecockRide", SubResource( 47 ) ]
 start_node = "HorsecockTease"
 graph_offset = Vector2( -157, 27 )
@@ -100,14 +100,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=36]
-states/TheHorseCockInside-loop/node = SubResource( 26 )
-states/TheHorseCockInside-loop/position = Vector2( 451, 157 )
-states/TheHorseCockRide-loop/node = SubResource( 27 )
-states/TheHorseCockRide-loop/position = Vector2( 434, 243 )
-states/TheHorseCockRideFast-loop/node = SubResource( 28 )
-states/TheHorseCockRideFast-loop/position = Vector2( 439, 326 )
-states/TheHorseCockTease-loop/node = SubResource( 29 )
-states/TheHorseCockTease-loop/position = Vector2( 446, 82 )
+states/TheHorseCockInside/node = SubResource( 26 )
+states/TheHorseCockInside/position = Vector2( 451, 157 )
+states/TheHorseCockRide/node = SubResource( 27 )
+states/TheHorseCockRide/position = Vector2( 434, 243 )
+states/TheHorseCockRideFast/node = SubResource( 28 )
+states/TheHorseCockRideFast/position = Vector2( 439, 326 )
+states/TheHorseCockTease/node = SubResource( 29 )
+states/TheHorseCockTease/position = Vector2( 446, 82 )
 transitions = [ "TheHorseCockTease", "TheHorseCockInside", SubResource( 30 ), "TheHorseCockInside", "TheHorseCockTease", SubResource( 31 ), "TheHorseCockInside", "TheHorseCockRide", SubResource( 32 ), "TheHorseCockRide", "TheHorseCockInside", SubResource( 33 ), "TheHorseCockRide", "TheHorseCockRideFast", SubResource( 34 ), "TheHorseCockRideFast", "TheHorseCockRide", SubResource( 35 ) ]
 start_node = "TheHorseCockTease"
 graph_offset = Vector2( -84, 39 )

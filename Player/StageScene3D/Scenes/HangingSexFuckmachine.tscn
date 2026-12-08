@@ -29,12 +29,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=31]
-states/HangingIdle-loop/node = SubResource( 24 )
-states/HangingIdle-loop/position = Vector2( 309, 116 )
-states/HangingSexFast_1-loop/node = SubResource( 25 )
-states/HangingSexFast_1-loop/position = Vector2( 309, 287 )
-states/HangingSex_1-loop/node = SubResource( 26 )
-states/HangingSex_1-loop/position = Vector2( 309, 200 )
+states/HangingIdle/node = SubResource( 24 )
+states/HangingIdle/position = Vector2( 309, 116 )
+states/HangingSexFast_1/node = SubResource( 25 )
+states/HangingSexFast_1/position = Vector2( 309, 287 )
+states/HangingSex_1/node = SubResource( 26 )
+states/HangingSex_1/position = Vector2( 309, 200 )
 transitions = [ "HangingIdle", "HangingSex_1", SubResource( 27 ), "HangingSex_1", "HangingIdle", SubResource( 28 ), "HangingSex_1", "HangingSexFast_1", SubResource( 29 ), "HangingSexFast_1", "HangingSex_1", SubResource( 30 ) ]
 start_node = "HangingIdle"
 
@@ -69,12 +69,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=40]
-states/Fuckmachine_idle-loop/node = SubResource( 33 )
-states/Fuckmachine_idle-loop/position = Vector2( 452, 132 )
-states/Fuckmachine_sex-loop/node = SubResource( 34 )
-states/Fuckmachine_sex-loop/position = Vector2( 452, 206 )
-states/Fuckmachine_sexFast-loop/node = SubResource( 35 )
-states/Fuckmachine_sexFast-loop/position = Vector2( 459, 286 )
+states/Fuckmachine_idle/node = SubResource( 33 )
+states/Fuckmachine_idle/position = Vector2( 452, 132 )
+states/Fuckmachine_sex/node = SubResource( 34 )
+states/Fuckmachine_sex/position = Vector2( 452, 206 )
+states/Fuckmachine_sexFast/node = SubResource( 35 )
+states/Fuckmachine_sexFast/position = Vector2( 459, 286 )
 transitions = [ "Fuckmachine_idle", "Fuckmachine_sex", SubResource( 36 ), "Fuckmachine_sex", "Fuckmachine_idle", SubResource( 37 ), "Fuckmachine_sex", "Fuckmachine_sexFast", SubResource( 38 ), "Fuckmachine_sexFast", "Fuckmachine_sex", SubResource( 39 ) ]
 start_node = "Fuckmachine_idle"
 

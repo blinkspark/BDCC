@@ -64,14 +64,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=539]
-states/PawjobMutualFast_1-loop/node = SubResource( 523 )
-states/PawjobMutualFast_1-loop/position = Vector2( 492, 226 )
+states/PawjobMutualFast_1/node = SubResource( 523 )
+states/PawjobMutualFast_1/position = Vector2( 492, 226 )
 "states/PawjobMutualFast_1-loop 2/node" = SubResource( 522 )
 "states/PawjobMutualFast_1-loop 2/position" = Vector2( 768, 226 )
-states/PawjobMutualTease_1-loop/node = SubResource( 524 )
-states/PawjobMutualTease_1-loop/position = Vector2( 492, 44 )
-states/PawjobMutual_1-loop/node = SubResource( 526 )
-states/PawjobMutual_1-loop/position = Vector2( 492, 134 )
+states/PawjobMutualTease_1/node = SubResource( 524 )
+states/PawjobMutualTease_1/position = Vector2( 492, 44 )
+states/PawjobMutual_1/node = SubResource( 526 )
+states/PawjobMutual_1/position = Vector2( 492, 134 )
 "states/PawjobMutual_1-loop 2/node" = SubResource( 525 )
 "states/PawjobMutual_1-loop 2/position" = Vector2( 756, 134 )
 transitions = [ "PawjobMutualTease_1", "PawjobMutual_1", SubResource( 527 ), "PawjobMutual_1", "PawjobMutualTease_1", SubResource( 528 ), "PawjobMutualTease_1", "PawjobMutual_1-loop 2", SubResource( 529 ), "PawjobMutual_1-loop 2", "PawjobMutualTease_1", SubResource( 530 ), "PawjobMutual_1", "PawjobMutual_1-loop 2", SubResource( 531 ), "PawjobMutual_1-loop 2", "PawjobMutual_1", SubResource( 532 ), "PawjobMutual_1", "PawjobMutualFast_1", SubResource( 533 ), "PawjobMutualFast_1", "PawjobMutual_1", SubResource( 534 ), "PawjobMutualFast_1-loop 2", "PawjobMutualFast_1", SubResource( 535 ), "PawjobMutualFast_1", "PawjobMutualFast_1-loop 2", SubResource( 536 ), "PawjobMutual_1-loop 2", "PawjobMutualFast_1-loop 2", SubResource( 537 ), "PawjobMutualFast_1-loop 2", "PawjobMutual_1-loop 2", SubResource( 538 ) ]
@@ -142,16 +142,16 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=559]
-states/PawjobMutualFastRub_2-loop/node = SubResource( 542 )
-states/PawjobMutualFastRub_2-loop/position = Vector2( 860, 249 )
-states/PawjobMutualFast_2-loop/node = SubResource( 543 )
-states/PawjobMutualFast_2-loop/position = Vector2( 555, 249 )
-states/PawjobMutualRub_2-loop/node = SubResource( 544 )
-states/PawjobMutualRub_2-loop/position = Vector2( 829, 170 )
-states/PawjobMutualTease_2-loop/node = SubResource( 545 )
-states/PawjobMutualTease_2-loop/position = Vector2( 555, 70 )
-states/PawjobMutual_2-loop/node = SubResource( 546 )
-states/PawjobMutual_2-loop/position = Vector2( 555, 170 )
+states/PawjobMutualFastRub_2/node = SubResource( 542 )
+states/PawjobMutualFastRub_2/position = Vector2( 860, 249 )
+states/PawjobMutualFast_2/node = SubResource( 543 )
+states/PawjobMutualFast_2/position = Vector2( 555, 249 )
+states/PawjobMutualRub_2/node = SubResource( 544 )
+states/PawjobMutualRub_2/position = Vector2( 829, 170 )
+states/PawjobMutualTease_2/node = SubResource( 545 )
+states/PawjobMutualTease_2/position = Vector2( 555, 70 )
+states/PawjobMutual_2/node = SubResource( 546 )
+states/PawjobMutual_2/position = Vector2( 555, 170 )
 transitions = [ "PawjobMutualTease_2", "PawjobMutual_2", SubResource( 547 ), "PawjobMutual_2", "PawjobMutualTease_2", SubResource( 548 ), "PawjobMutual_2", "PawjobMutualFast_2", SubResource( 549 ), "PawjobMutualFast_2", "PawjobMutual_2", SubResource( 550 ), "PawjobMutual_2", "PawjobMutualRub_2", SubResource( 551 ), "PawjobMutualRub_2", "PawjobMutual_2", SubResource( 552 ), "PawjobMutualRub_2", "PawjobMutualFastRub_2", SubResource( 553 ), "PawjobMutualFastRub_2", "PawjobMutualRub_2", SubResource( 554 ), "PawjobMutualFast_2", "PawjobMutualFastRub_2", SubResource( 555 ), "PawjobMutualFastRub_2", "PawjobMutualFast_2", SubResource( 556 ), "PawjobMutualTease_2", "PawjobMutualRub_2", SubResource( 557 ), "PawjobMutualRub_2", "PawjobMutualTease_2", SubResource( 558 ) ]
 start_node = "PawjobMutualTease_2"
 

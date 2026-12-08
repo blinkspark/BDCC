@@ -17,8 +17,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "TentSleepOn_1"
 
 [sub_resource type="AnimationNodeStateMachine" id=93]
-states/TentSleepOn_1-loop/node = SubResource( 92 )
-states/TentSleepOn_1-loop/position = Vector2( 471, 121 )
+states/TentSleepOn_1/node = SubResource( 92 )
+states/TentSleepOn_1/position = Vector2( 471, 121 )
 start_node = "TentSleepOn_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=94]
@@ -38,8 +38,8 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 animation = "TentSleepOn_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=96]
-states/TentSleepOn_2-loop/node = SubResource( 95 )
-states/TentSleepOn_2-loop/position = Vector2( 493, 134 )
+states/TentSleepOn_2/node = SubResource( 95 )
+states/TentSleepOn_2/position = Vector2( 493, 134 )
 start_node = "TentSleepOn_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=97]

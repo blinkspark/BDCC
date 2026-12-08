@@ -25,10 +25,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=41]
-states/CuddleSit_1-loop/node = SubResource( 40 )
-states/CuddleSit_1-loop/position = Vector2( 554, 94 )
-states/CuddleSquirm_1-loop/node = SubResource( 46 )
-states/CuddleSquirm_1-loop/position = Vector2( 554, 189 )
+states/CuddleSit_1/node = SubResource( 40 )
+states/CuddleSit_1/position = Vector2( 554, 94 )
+states/CuddleSquirm_1/node = SubResource( 46 )
+states/CuddleSquirm_1/position = Vector2( 554, 189 )
 transitions = [ "CuddleSit_1", "CuddleSquirm_1", SubResource( 47 ), "CuddleSquirm_1", "CuddleSit_1", SubResource( 48 ) ]
 start_node = "CuddleSit_1"
 graph_offset = Vector2( 4, 2 )
@@ -59,10 +59,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=44]
-states/CuddleSit_2-loop/node = SubResource( 43 )
-states/CuddleSit_2-loop/position = Vector2( 557, 126 )
-states/CuddleSquirm_2-loop/node = SubResource( 49 )
-states/CuddleSquirm_2-loop/position = Vector2( 557, 222 )
+states/CuddleSit_2/node = SubResource( 43 )
+states/CuddleSit_2/position = Vector2( 557, 126 )
+states/CuddleSquirm_2/node = SubResource( 49 )
+states/CuddleSquirm_2/position = Vector2( 557, 222 )
 transitions = [ "CuddleSit_2", "CuddleSquirm_2", SubResource( 50 ), "CuddleSquirm_2", "CuddleSit_2", SubResource( 51 ) ]
 start_node = "CuddleSit_2"
 

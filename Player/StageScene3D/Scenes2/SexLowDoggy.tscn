@@ -61,14 +61,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=490]
-states/SexLowDoggyFast_1-loop/node = SubResource( 474 )
-states/SexLowDoggyFast_1-loop/position = Vector2( 514, 245 )
-states/SexLowDoggyInside_1-loop/node = SubResource( 475 )
-states/SexLowDoggyInside_1-loop/position = Vector2( 219, 149 )
-states/SexLowDoggyTease_1-loop/node = SubResource( 476 )
-states/SexLowDoggyTease_1-loop/position = Vector2( 514, 59 )
-states/SexLowDoggy_1-loop/node = SubResource( 477 )
-states/SexLowDoggy_1-loop/position = Vector2( 736, 160 )
+states/SexLowDoggyFast_1/node = SubResource( 474 )
+states/SexLowDoggyFast_1/position = Vector2( 514, 245 )
+states/SexLowDoggyInside_1/node = SubResource( 475 )
+states/SexLowDoggyInside_1/position = Vector2( 219, 149 )
+states/SexLowDoggyTease_1/node = SubResource( 476 )
+states/SexLowDoggyTease_1/position = Vector2( 514, 59 )
+states/SexLowDoggy_1/node = SubResource( 477 )
+states/SexLowDoggy_1/position = Vector2( 736, 160 )
 transitions = [ "SexLowDoggyTease_1", "SexLowDoggyInside_1", SubResource( 478 ), "SexLowDoggyInside_1", "SexLowDoggyTease_1", SubResource( 479 ), "SexLowDoggyTease_1", "SexLowDoggyFast_1", SubResource( 480 ), "SexLowDoggyFast_1", "SexLowDoggyTease_1", SubResource( 481 ), "SexLowDoggyTease_1", "SexLowDoggy_1", SubResource( 482 ), "SexLowDoggy_1", "SexLowDoggyTease_1", SubResource( 483 ), "SexLowDoggyFast_1", "SexLowDoggy_1", SubResource( 484 ), "SexLowDoggy_1", "SexLowDoggyFast_1", SubResource( 485 ), "SexLowDoggyInside_1", "SexLowDoggyFast_1", SubResource( 486 ), "SexLowDoggyFast_1", "SexLowDoggyInside_1", SubResource( 487 ), "SexLowDoggy_1", "SexLowDoggyInside_1", SubResource( 488 ), "SexLowDoggyInside_1", "SexLowDoggy_1", SubResource( 489 ) ]
 start_node = "SexLowDoggyTease_1"
 graph_offset = Vector2( -26, -5 )
@@ -135,14 +135,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=508]
-states/SexLowDoggyFast_2-loop/node = SubResource( 492 )
-states/SexLowDoggyFast_2-loop/position = Vector2( 512, 252 )
-states/SexLowDoggyInside_2-loop/node = SubResource( 493 )
-states/SexLowDoggyInside_2-loop/position = Vector2( 297, 164 )
-states/SexLowDoggyTease_2-loop/node = SubResource( 494 )
-states/SexLowDoggyTease_2-loop/position = Vector2( 503, 47 )
-states/SexLowDoggy_2-loop/node = SubResource( 495 )
-states/SexLowDoggy_2-loop/position = Vector2( 719, 155 )
+states/SexLowDoggyFast_2/node = SubResource( 492 )
+states/SexLowDoggyFast_2/position = Vector2( 512, 252 )
+states/SexLowDoggyInside_2/node = SubResource( 493 )
+states/SexLowDoggyInside_2/position = Vector2( 297, 164 )
+states/SexLowDoggyTease_2/node = SubResource( 494 )
+states/SexLowDoggyTease_2/position = Vector2( 503, 47 )
+states/SexLowDoggy_2/node = SubResource( 495 )
+states/SexLowDoggy_2/position = Vector2( 719, 155 )
 transitions = [ "SexLowDoggyTease_2", "SexLowDoggyInside_2", SubResource( 496 ), "SexLowDoggyInside_2", "SexLowDoggyTease_2", SubResource( 497 ), "SexLowDoggyTease_2", "SexLowDoggy_2", SubResource( 498 ), "SexLowDoggy_2", "SexLowDoggyTease_2", SubResource( 499 ), "SexLowDoggyTease_2", "SexLowDoggyFast_2", SubResource( 500 ), "SexLowDoggyFast_2", "SexLowDoggyTease_2", SubResource( 501 ), "SexLowDoggyInside_2", "SexLowDoggy_2", SubResource( 502 ), "SexLowDoggy_2", "SexLowDoggyInside_2", SubResource( 503 ), "SexLowDoggyInside_2", "SexLowDoggyFast_2", SubResource( 504 ), "SexLowDoggyFast_2", "SexLowDoggyInside_2", SubResource( 505 ), "SexLowDoggyFast_2", "SexLowDoggy_2", SubResource( 506 ), "SexLowDoggy_2", "SexLowDoggyFast_2", SubResource( 507 ) ]
 start_node = "SexLowDoggyTease_2"
 

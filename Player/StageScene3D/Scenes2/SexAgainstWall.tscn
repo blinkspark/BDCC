@@ -61,14 +61,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=490]
-states/SexAgainstWallFast_1-loop/node = SubResource( 474 )
-states/SexAgainstWallFast_1-loop/position = Vector2( 544, 258 )
-states/SexAgainstWallInside_1-loop/node = SubResource( 475 )
-states/SexAgainstWallInside_1-loop/position = Vector2( 330, 164 )
-states/SexAgainstWallTease_1-loop/node = SubResource( 476 )
-states/SexAgainstWallTease_1-loop/position = Vector2( 529, 50 )
-states/SexAgainstWall_1-loop/node = SubResource( 477 )
-states/SexAgainstWall_1-loop/position = Vector2( 787, 155 )
+states/SexAgainstWallFast_1/node = SubResource( 474 )
+states/SexAgainstWallFast_1/position = Vector2( 544, 258 )
+states/SexAgainstWallInside_1/node = SubResource( 475 )
+states/SexAgainstWallInside_1/position = Vector2( 330, 164 )
+states/SexAgainstWallTease_1/node = SubResource( 476 )
+states/SexAgainstWallTease_1/position = Vector2( 529, 50 )
+states/SexAgainstWall_1/node = SubResource( 477 )
+states/SexAgainstWall_1/position = Vector2( 787, 155 )
 transitions = [ "SexAgainstWallTease_1", "SexAgainstWallInside_1", SubResource( 478 ), "SexAgainstWallInside_1", "SexAgainstWallTease_1", SubResource( 479 ), "SexAgainstWallTease_1", "SexAgainstWall_1", SubResource( 480 ), "SexAgainstWall_1", "SexAgainstWallTease_1", SubResource( 481 ), "SexAgainstWallTease_1", "SexAgainstWallFast_1", SubResource( 482 ), "SexAgainstWallFast_1", "SexAgainstWallTease_1", SubResource( 483 ), "SexAgainstWallInside_1", "SexAgainstWallFast_1", SubResource( 484 ), "SexAgainstWallFast_1", "SexAgainstWallInside_1", SubResource( 485 ), "SexAgainstWallFast_1", "SexAgainstWall_1", SubResource( 486 ), "SexAgainstWall_1", "SexAgainstWallFast_1", SubResource( 487 ), "SexAgainstWallInside_1", "SexAgainstWall_1", SubResource( 488 ), "SexAgainstWall_1", "SexAgainstWallInside_1", SubResource( 489 ) ]
 start_node = "SexAgainstWallTease_1"
 graph_offset = Vector2( -8, -31 )
@@ -135,14 +135,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=508]
-states/SexAgainstWallFast_2-loop/node = SubResource( 492 )
-states/SexAgainstWallFast_2-loop/position = Vector2( 524, 298 )
-states/SexAgainstWallInside_2-loop/node = SubResource( 493 )
-states/SexAgainstWallInside_2-loop/position = Vector2( 259, 178 )
-states/SexAgainstWallTease_2-loop/node = SubResource( 494 )
-states/SexAgainstWallTease_2-loop/position = Vector2( 454, 40 )
-states/SexAgainstWall_2-loop/node = SubResource( 495 )
-states/SexAgainstWall_2-loop/position = Vector2( 665, 136 )
+states/SexAgainstWallFast_2/node = SubResource( 492 )
+states/SexAgainstWallFast_2/position = Vector2( 524, 298 )
+states/SexAgainstWallInside_2/node = SubResource( 493 )
+states/SexAgainstWallInside_2/position = Vector2( 259, 178 )
+states/SexAgainstWallTease_2/node = SubResource( 494 )
+states/SexAgainstWallTease_2/position = Vector2( 454, 40 )
+states/SexAgainstWall_2/node = SubResource( 495 )
+states/SexAgainstWall_2/position = Vector2( 665, 136 )
 transitions = [ "SexAgainstWallTease_2", "SexAgainstWallInside_2", SubResource( 496 ), "SexAgainstWallInside_2", "SexAgainstWallTease_2", SubResource( 497 ), "SexAgainstWallTease_2", "SexAgainstWall_2", SubResource( 498 ), "SexAgainstWall_2", "SexAgainstWallTease_2", SubResource( 499 ), "SexAgainstWall_2", "SexAgainstWallInside_2", SubResource( 500 ), "SexAgainstWallInside_2", "SexAgainstWall_2", SubResource( 501 ), "SexAgainstWallTease_2", "SexAgainstWallFast_2", SubResource( 502 ), "SexAgainstWallFast_2", "SexAgainstWallTease_2", SubResource( 503 ), "SexAgainstWallInside_2", "SexAgainstWallFast_2", SubResource( 504 ), "SexAgainstWallFast_2", "SexAgainstWallInside_2", SubResource( 505 ), "SexAgainstWallFast_2", "SexAgainstWall_2", SubResource( 506 ), "SexAgainstWall_2", "SexAgainstWallFast_2", SubResource( 507 ) ]
 start_node = "SexAgainstWallTease_2"
 

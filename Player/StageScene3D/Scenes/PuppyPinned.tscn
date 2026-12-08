@@ -16,8 +16,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "PuppyPinned_1"
 
 [sub_resource type="AnimationNodeStateMachine" id=210]
-states/PuppyPinned_1-loop/node = SubResource( 209 )
-states/PuppyPinned_1-loop/position = Vector2( 495, 123 )
+states/PuppyPinned_1/node = SubResource( 209 )
+states/PuppyPinned_1/position = Vector2( 495, 123 )
 start_node = "PuppyPinned_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=211]
@@ -51,8 +51,8 @@ filters = [ "Doll3D/Skeleton3D:Foot.L", "Doll3D/Skeleton3D:Foot.R", "Doll3D/Skel
 animation = "PuppyPinned_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=213]
-states/PuppyPinned_2-loop/node = SubResource( 212 )
-states/PuppyPinned_2-loop/position = Vector2( 377, 93 )
+states/PuppyPinned_2/node = SubResource( 212 )
+states/PuppyPinned_2/position = Vector2( 377, 93 )
 start_node = "PuppyPinned_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=214]

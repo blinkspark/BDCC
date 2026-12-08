@@ -44,14 +44,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=484]
-states/UnderTableRubFast_1-loop/node = SubResource( 474 )
-states/UnderTableRubFast_1-loop/position = Vector2( 469, 283 )
-states/UnderTableRubTease_1-loop/node = SubResource( 476 )
-states/UnderTableRubTease_1-loop/position = Vector2( 399, 11 )
+states/UnderTableRubFast_1/node = SubResource( 474 )
+states/UnderTableRubFast_1/position = Vector2( 469, 283 )
+states/UnderTableRubTease_1/node = SubResource( 476 )
+states/UnderTableRubTease_1/position = Vector2( 399, 11 )
 "states/UnderTableRubTease_1-loop 2/node" = SubResource( 475 )
 "states/UnderTableRubTease_1-loop 2/position" = Vector2( 416, 104 )
-states/UnderTableRub_1-loop/node = SubResource( 477 )
-states/UnderTableRub_1-loop/position = Vector2( 408, 182 )
+states/UnderTableRub_1/node = SubResource( 477 )
+states/UnderTableRub_1/position = Vector2( 408, 182 )
 transitions = [ "UnderTableRubTease_1", "UnderTableRubTease_1-loop 2", SubResource( 478 ), "UnderTableRubTease_1-loop 2", "UnderTableRubTease_1", SubResource( 479 ), "UnderTableRubTease_1-loop 2", "UnderTableRub_1", SubResource( 480 ), "UnderTableRub_1", "UnderTableRubTease_1-loop 2", SubResource( 481 ), "UnderTableRub_1", "UnderTableRubFast_1", SubResource( 482 ), "UnderTableRubFast_1", "UnderTableRub_1", SubResource( 483 ) ]
 start_node = "UnderTableRubTease_1"
 graph_offset = Vector2( -11, -35 )
@@ -100,14 +100,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=496]
-states/UnderTableRubFast_2-loop/node = SubResource( 486 )
-states/UnderTableRubFast_2-loop/position = Vector2( 512, 324 )
-states/UnderTableRubTeaseStart_2-loop/node = SubResource( 487 )
-states/UnderTableRubTeaseStart_2-loop/position = Vector2( 512, 54 )
-states/UnderTableRubTease_2-loop/node = SubResource( 488 )
-states/UnderTableRubTease_2-loop/position = Vector2( 512, 146 )
-states/UnderTableRub_2-loop/node = SubResource( 489 )
-states/UnderTableRub_2-loop/position = Vector2( 512, 237 )
+states/UnderTableRubFast_2/node = SubResource( 486 )
+states/UnderTableRubFast_2/position = Vector2( 512, 324 )
+states/UnderTableRubTeaseStart_2/node = SubResource( 487 )
+states/UnderTableRubTeaseStart_2/position = Vector2( 512, 54 )
+states/UnderTableRubTease_2/node = SubResource( 488 )
+states/UnderTableRubTease_2/position = Vector2( 512, 146 )
+states/UnderTableRub_2/node = SubResource( 489 )
+states/UnderTableRub_2/position = Vector2( 512, 237 )
 transitions = [ "UnderTableRubTeaseStart_2", "UnderTableRubTease_2", SubResource( 490 ), "UnderTableRubTease_2", "UnderTableRubTeaseStart_2", SubResource( 491 ), "UnderTableRubTease_2", "UnderTableRub_2", SubResource( 492 ), "UnderTableRub_2", "UnderTableRubTease_2", SubResource( 493 ), "UnderTableRub_2", "UnderTableRubFast_2", SubResource( 494 ), "UnderTableRubFast_2", "UnderTableRub_2", SubResource( 495 ) ]
 start_node = "UnderTableRubTeaseStart_2"
 

@@ -25,10 +25,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=28]
-states/Sex_FaceGrinding_1-loop/node = SubResource( 24 )
-states/Sex_FaceGrinding_1-loop/position = Vector2( 415, 172 )
-states/Sex_FaceSitting_1-loop/node = SubResource( 25 )
-states/Sex_FaceSitting_1-loop/position = Vector2( 415, 75 )
+states/Sex_FaceGrinding_1/node = SubResource( 24 )
+states/Sex_FaceGrinding_1/position = Vector2( 415, 172 )
+states/Sex_FaceSitting_1/node = SubResource( 25 )
+states/Sex_FaceSitting_1/position = Vector2( 415, 75 )
 transitions = [ "Sex_FaceSitting_1", "Sex_FaceGrinding_1", SubResource( 26 ), "Sex_FaceGrinding_1", "Sex_FaceSitting_1", SubResource( 27 ) ]
 start_node = "Sex_FaceSitting_1"
 
@@ -58,10 +58,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=34]
-states/Sex_FaceGrinding_2-loop/node = SubResource( 30 )
-states/Sex_FaceGrinding_2-loop/position = Vector2( 398, 225 )
-states/Sex_FaceSitting_2-loop/node = SubResource( 31 )
-states/Sex_FaceSitting_2-loop/position = Vector2( 393, 142 )
+states/Sex_FaceGrinding_2/node = SubResource( 30 )
+states/Sex_FaceGrinding_2/position = Vector2( 398, 225 )
+states/Sex_FaceSitting_2/node = SubResource( 31 )
+states/Sex_FaceSitting_2/position = Vector2( 393, 142 )
 transitions = [ "Sex_FaceSitting_2", "Sex_FaceGrinding_2", SubResource( 32 ), "Sex_FaceGrinding_2", "Sex_FaceSitting_2", SubResource( 33 ) ]
 start_node = "Sex_FaceSitting_2"
 

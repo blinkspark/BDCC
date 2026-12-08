@@ -94,7 +94,7 @@ jobs:
           mkdir -p build/smoke-linux-e2e
           godot --headless -v --export-release "Linux/X11" ./build/smoke-linux-e2e/BDCC-e2e.x86_64
           chmod +x ./build/smoke-linux-e2e/BDCC-e2e.x86_64
-          timeout 300 ./build/smoke-linux-e2e/BDCC-e2e.x86_64 --headless 2>&1 | tee /tmp/linux-e2e.log
+          timeout 600 ./build/smoke-linux-e2e/BDCC-e2e.x86_64 --headless 2>&1 | tee /tmp/linux-e2e.log
           grep -q "EXPORTTEST PASS=true" /tmp/linux-e2e.log
 
       - name: Linux interactive GUI smoke

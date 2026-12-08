@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1051]
-states/SexSpitroastFast_1-loop/node = SubResource( 1041 )
-states/SexSpitroastFast_1-loop/position = Vector2( 471, 315 )
-states/SexSpitroastInside_1-loop/node = SubResource( 1042 )
-states/SexSpitroastInside_1-loop/position = Vector2( 471, 153 )
-states/SexSpitroastTease_1-loop/node = SubResource( 1043 )
-states/SexSpitroastTease_1-loop/position = Vector2( 471, 71 )
-states/SexSpitroast_1-loop/node = SubResource( 1044 )
-states/SexSpitroast_1-loop/position = Vector2( 471, 232 )
+states/SexSpitroastFast_1/node = SubResource( 1041 )
+states/SexSpitroastFast_1/position = Vector2( 471, 315 )
+states/SexSpitroastInside_1/node = SubResource( 1042 )
+states/SexSpitroastInside_1/position = Vector2( 471, 153 )
+states/SexSpitroastTease_1/node = SubResource( 1043 )
+states/SexSpitroastTease_1/position = Vector2( 471, 71 )
+states/SexSpitroast_1/node = SubResource( 1044 )
+states/SexSpitroast_1/position = Vector2( 471, 232 )
 transitions = [ "SexSpitroastTease_1", "SexSpitroastInside_1", SubResource( 1045 ), "SexSpitroastInside_1", "SexSpitroastTease_1", SubResource( 1046 ), "SexSpitroastInside_1", "SexSpitroast_1", SubResource( 1047 ), "SexSpitroast_1", "SexSpitroastInside_1", SubResource( 1048 ), "SexSpitroast_1", "SexSpitroastFast_1", SubResource( 1049 ), "SexSpitroastFast_1", "SexSpitroast_1", SubResource( 1050 ) ]
 start_node = "SexSpitroastTease_1"
 
@@ -98,14 +98,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1066]
-states/SexSpitroastFast_2-loop/node = SubResource( 1056 )
-states/SexSpitroastFast_2-loop/position = Vector2( 456, 326 )
-states/SexSpitroastInside_2-loop/node = SubResource( 1057 )
-states/SexSpitroastInside_2-loop/position = Vector2( 456, 157 )
-states/SexSpitroastTease_2-loop/node = SubResource( 1058 )
-states/SexSpitroastTease_2-loop/position = Vector2( 456, 74 )
-states/SexSpitroast_2-loop/node = SubResource( 1059 )
-states/SexSpitroast_2-loop/position = Vector2( 456, 243 )
+states/SexSpitroastFast_2/node = SubResource( 1056 )
+states/SexSpitroastFast_2/position = Vector2( 456, 326 )
+states/SexSpitroastInside_2/node = SubResource( 1057 )
+states/SexSpitroastInside_2/position = Vector2( 456, 157 )
+states/SexSpitroastTease_2/node = SubResource( 1058 )
+states/SexSpitroastTease_2/position = Vector2( 456, 74 )
+states/SexSpitroast_2/node = SubResource( 1059 )
+states/SexSpitroast_2/position = Vector2( 456, 243 )
 transitions = [ "SexSpitroastTease_2", "SexSpitroastInside_2", SubResource( 1060 ), "SexSpitroastInside_2", "SexSpitroastTease_2", SubResource( 1061 ), "SexSpitroastInside_2", "SexSpitroast_2", SubResource( 1062 ), "SexSpitroast_2", "SexSpitroastInside_2", SubResource( 1063 ), "SexSpitroast_2", "SexSpitroastFast_2", SubResource( 1064 ), "SexSpitroastFast_2", "SexSpitroast_2", SubResource( 1065 ) ]
 start_node = "SexSpitroastTease_2"
 
@@ -153,14 +153,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1077]
-states/SexSpitroastFast_3-loop/node = SubResource( 1067 )
-states/SexSpitroastFast_3-loop/position = Vector2( 525, 332 )
-states/SexSpitroastInside_3-loop/node = SubResource( 1068 )
-states/SexSpitroastInside_3-loop/position = Vector2( 525, 176 )
-states/SexSpitroastTease_3-loop/node = SubResource( 1069 )
-states/SexSpitroastTease_3-loop/position = Vector2( 525, 95 )
-states/SexSpitroast_3-loop/node = SubResource( 1070 )
-states/SexSpitroast_3-loop/position = Vector2( 525, 247 )
+states/SexSpitroastFast_3/node = SubResource( 1067 )
+states/SexSpitroastFast_3/position = Vector2( 525, 332 )
+states/SexSpitroastInside_3/node = SubResource( 1068 )
+states/SexSpitroastInside_3/position = Vector2( 525, 176 )
+states/SexSpitroastTease_3/node = SubResource( 1069 )
+states/SexSpitroastTease_3/position = Vector2( 525, 95 )
+states/SexSpitroast_3/node = SubResource( 1070 )
+states/SexSpitroast_3/position = Vector2( 525, 247 )
 transitions = [ "SexSpitroastTease_3", "SexSpitroastInside_3", SubResource( 1071 ), "SexSpitroastInside_3", "SexSpitroastTease_3", SubResource( 1072 ), "SexSpitroastInside_3", "SexSpitroast_3", SubResource( 1073 ), "SexSpitroast_3", "SexSpitroastInside_3", SubResource( 1074 ), "SexSpitroast_3", "SexSpitroastFast_3", SubResource( 1075 ), "SexSpitroastFast_3", "SexSpitroast_3", SubResource( 1076 ) ]
 start_node = "SexSpitroastTease_3"
 

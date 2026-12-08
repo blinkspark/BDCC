@@ -8,10 +8,8 @@
 [ext_resource path="res://Player/Player3D/Parts/PartStatePicker.tscn" type="PackedScene" id=6]
 [ext_resource path="res://Player/Player3D/Parts/PartState.tscn" type="PackedScene" id=7]
 [ext_resource path="res://Inventory/UnriggedModels/BondageMitten/bondagemitten.png" type="Texture2D" id=8]
-
-[sub_resource type="CompressedTexture2D" id=35]
-flags = 4
-load_path = "res://.import/strongarm.png-484cc8e63a59c022e7a8f5f408621852.stex"
+[ext_resource path="res://Player/Player3D/Parts/Arms/HumanArms/strongarm.png" type="Texture2D" id=9]
+[ext_resource path="res://Player/Player3D/Parts/Arms/HumanArms/strongforearm.png" type="Texture2D" id=10]
 
 [sub_resource type="StandardMaterial3D" id=36]
 resource_name = "arm.png.001"
@@ -20,7 +18,7 @@ shading_mode = 0
 vertex_color_use_as_albedo = true
 cull_mode = 2
 depth_draw_mode = 3
-albedo_texture = SubResource( 35 )
+albedo_texture = ExtResource( 9 )
 
 [sub_resource type="ArrayMesh" id=37]
 resource_name = "DollSkeleton_armpng003"
@@ -107,17 +105,13 @@ bind/21/name = "Foot.R"
 bind/21/bone = -1
 bind/21/pose = Transform3D( 0.486096, -0.873925, 4.58786e-07, -0.874017, -0.486062, -1.14923e-08, 2.21924e-07, -3.57599e-07, -1, 0.196343, 0.375003, -0.209835 )
 
-[sub_resource type="CompressedTexture2D" id=38]
-flags = 4
-load_path = "res://.import/strongarm.png-484cc8e63a59c022e7a8f5f408621852.stex"
-
 [sub_resource type="StandardMaterial3D" id=39]
 resource_name = "arm.png.001"
 transparency = 1
 vertex_color_use_as_albedo = true
 cull_mode = 2
 depth_draw_mode = 3
-albedo_texture = SubResource( 38 )
+albedo_texture = ExtResource( 9 )
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=40]
@@ -135,10 +129,6 @@ surfaces/0 = {
 "vertex_count": 4
 }
 
-[sub_resource type="CompressedTexture2D" id=41]
-flags = 4
-load_path = "res://.import/strongforearm.png-d42ac519ab7faa24c5641125e166609d.stex"
-
 [sub_resource type="StandardMaterial3D" id=42]
 resource_name = "forearm.png.001"
 transparency = 1
@@ -146,7 +136,7 @@ shading_mode = 0
 vertex_color_use_as_albedo = true
 cull_mode = 2
 depth_draw_mode = 3
-albedo_texture = SubResource( 41 )
+albedo_texture = ExtResource( 10 )
 
 [sub_resource type="ArrayMesh" id=43]
 resource_name = "DollSkeleton_forearmpng003"
@@ -163,17 +153,13 @@ surfaces/0 = {
 "vertex_count": 4
 }
 
-[sub_resource type="CompressedTexture2D" id=44]
-flags = 4
-load_path = "res://.import/strongforearm.png-d42ac519ab7faa24c5641125e166609d.stex"
-
 [sub_resource type="StandardMaterial3D" id=45]
 resource_name = "forearm.png.001"
 transparency = 1
 vertex_color_use_as_albedo = true
 cull_mode = 2
 depth_draw_mode = 3
-albedo_texture = SubResource( 44 )
+albedo_texture = ExtResource( 10 )
 metallic = 1.0
 
 [sub_resource type="ArrayMesh" id=46]

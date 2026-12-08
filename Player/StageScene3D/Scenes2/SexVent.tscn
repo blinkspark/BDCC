@@ -72,20 +72,20 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=477]
-states/SexVentFast_1-loop/node = SubResource( 461 )
-states/SexVentFast_1-loop/position = Vector2( 489, 284 )
-states/SexVentFinger_1-loop/node = SubResource( 463 )
-states/SexVentFinger_1-loop/position = Vector2( 765, 108 )
+states/SexVentFast_1/node = SubResource( 461 )
+states/SexVentFast_1/position = Vector2( 489, 284 )
+states/SexVentFinger_1/node = SubResource( 463 )
+states/SexVentFinger_1/position = Vector2( 765, 108 )
 "states/SexVentFinger_1-loop 2/node" = SubResource( 462 )
 "states/SexVentFinger_1-loop 2/position" = Vector2( 776, 194 )
 "states/SexVentFinger_1-loop 3/node" = SubResource( 480 )
 "states/SexVentFinger_1-loop 3/position" = Vector2( 776, 284 )
-states/SexVentInside_1-loop/node = SubResource( 464 )
-states/SexVentInside_1-loop/position = Vector2( 489, 126 )
-states/SexVentTease_1-loop/node = SubResource( 465 )
-states/SexVentTease_1-loop/position = Vector2( 489, 48 )
-states/SexVent_1-loop/node = SubResource( 466 )
-states/SexVent_1-loop/position = Vector2( 489, 203 )
+states/SexVentInside_1/node = SubResource( 464 )
+states/SexVentInside_1/position = Vector2( 489, 126 )
+states/SexVentTease_1/node = SubResource( 465 )
+states/SexVentTease_1/position = Vector2( 489, 48 )
+states/SexVent_1/node = SubResource( 466 )
+states/SexVent_1/position = Vector2( 489, 203 )
 transitions = [ "SexVentTease_1", "SexVentInside_1", SubResource( 467 ), "SexVentInside_1", "SexVentTease_1", SubResource( 468 ), "SexVentTease_1", "SexVentFinger_1", SubResource( 469 ), "SexVentFinger_1", "SexVentTease_1", SubResource( 470 ), "SexVentTease_1", "SexVentFinger_1-loop 2", SubResource( 471 ), "SexVentFinger_1-loop 2", "SexVentTease_1", SubResource( 472 ), "SexVentInside_1", "SexVent_1", SubResource( 473 ), "SexVent_1", "SexVentInside_1", SubResource( 474 ), "SexVent_1", "SexVentFast_1", SubResource( 475 ), "SexVentFast_1", "SexVent_1", SubResource( 476 ), "SexVentTease_1", "SexVentFinger_1-loop 3", SubResource( 481 ), "SexVentFinger_1-loop 3", "SexVentTease_1", SubResource( 482 ) ]
 start_node = "SexVentTease_1"
 
@@ -160,20 +160,20 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=502]
-states/SexVentFast_2-loop/node = SubResource( 483 )
-states/SexVentFast_2-loop/position = Vector2( 518, 328 )
-states/SexVentFinger_2-loop/node = SubResource( 484 )
-states/SexVentFinger_2-loop/position = Vector2( 799, 91 )
-states/SexVentInside_2-loop/node = SubResource( 485 )
-states/SexVentInside_2-loop/position = Vector2( 518, 166 )
-states/SexVentLick_2-loop/node = SubResource( 486 )
-states/SexVentLick_2-loop/position = Vector2( 793, 166 )
-states/SexVentStroke_2-loop/node = SubResource( 487 )
-states/SexVentStroke_2-loop/position = Vector2( 799, 250 )
-states/SexVentTease_2-loop/node = SubResource( 488 )
-states/SexVentTease_2-loop/position = Vector2( 518, 81 )
-states/SexVent_2-loop/node = SubResource( 489 )
-states/SexVent_2-loop/position = Vector2( 518, 250 )
+states/SexVentFast_2/node = SubResource( 483 )
+states/SexVentFast_2/position = Vector2( 518, 328 )
+states/SexVentFinger_2/node = SubResource( 484 )
+states/SexVentFinger_2/position = Vector2( 799, 91 )
+states/SexVentInside_2/node = SubResource( 485 )
+states/SexVentInside_2/position = Vector2( 518, 166 )
+states/SexVentLick_2/node = SubResource( 486 )
+states/SexVentLick_2/position = Vector2( 793, 166 )
+states/SexVentStroke_2/node = SubResource( 487 )
+states/SexVentStroke_2/position = Vector2( 799, 250 )
+states/SexVentTease_2/node = SubResource( 488 )
+states/SexVentTease_2/position = Vector2( 518, 81 )
+states/SexVent_2/node = SubResource( 489 )
+states/SexVent_2/position = Vector2( 518, 250 )
 transitions = [ "SexVentTease_2", "SexVentFinger_2", SubResource( 490 ), "SexVentFinger_2", "SexVentTease_2", SubResource( 491 ), "SexVentTease_2", "SexVentInside_2", SubResource( 492 ), "SexVentInside_2", "SexVentTease_2", SubResource( 493 ), "SexVentTease_2", "SexVentLick_2", SubResource( 494 ), "SexVentLick_2", "SexVentTease_2", SubResource( 495 ), "SexVentTease_2", "SexVentStroke_2", SubResource( 496 ), "SexVentStroke_2", "SexVentTease_2", SubResource( 497 ), "SexVentInside_2", "SexVent_2", SubResource( 498 ), "SexVent_2", "SexVentInside_2", SubResource( 499 ), "SexVent_2", "SexVentFast_2", SubResource( 500 ), "SexVentFast_2", "SexVent_2", SubResource( 501 ) ]
 start_node = "SexVentTease_2"
 

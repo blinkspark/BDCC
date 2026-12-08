@@ -16,8 +16,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "PuppyFeetCrotch_1"
 
 [sub_resource type="AnimationNodeStateMachine" id=210]
-states/PuppyFeetCrotch_1-loop/node = SubResource( 209 )
-states/PuppyFeetCrotch_1-loop/position = Vector2( 487, 97 )
+states/PuppyFeetCrotch_1/node = SubResource( 209 )
+states/PuppyFeetCrotch_1/position = Vector2( 487, 97 )
 start_node = "PuppyFeetCrotch_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=211]
@@ -51,8 +51,8 @@ filters = [ "Doll3D/Skeleton3D:Foot.L", "Doll3D/Skeleton3D:Foot.R", "Doll3D/Skel
 animation = "PuppyFeetCrotch_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=213]
-states/PuppyFeetCrotch_2-loop/node = SubResource( 212 )
-states/PuppyFeetCrotch_2-loop/position = Vector2( 475, 118 )
+states/PuppyFeetCrotch_2/node = SubResource( 212 )
+states/PuppyFeetCrotch_2/position = Vector2( 475, 118 )
 start_node = "PuppyFeetCrotch_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=214]

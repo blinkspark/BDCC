@@ -56,10 +56,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=76]
-states/BreastGropingStroke_1-loop/node = SubResource( 66 )
-states/BreastGropingStroke_1-loop/position = Vector2( 553, 181 )
-states/BreastGropingTease_1-loop/node = SubResource( 67 )
-states/BreastGropingTease_1-loop/position = Vector2( 391, 68 )
+states/BreastGropingStroke_1/node = SubResource( 66 )
+states/BreastGropingStroke_1/position = Vector2( 553, 181 )
+states/BreastGropingTease_1/node = SubResource( 67 )
+states/BreastGropingTease_1/position = Vector2( 391, 68 )
 states/Groping/node = SubResource( 71 )
 states/Groping/position = Vector2( 191, 173 )
 transitions = [ "BreastGropingTease_1", "Groping", SubResource( 72 ), "Groping", "BreastGropingTease_1", SubResource( 73 ), "BreastGropingTease_1", "BreastGropingStroke_1", SubResource( 74 ), "BreastGropingStroke_1", "BreastGropingTease_1", SubResource( 75 ), "Groping", "BreastGropingStroke_1", SubResource( 90 ), "BreastGropingStroke_1", "Groping", SubResource( 91 ) ]
@@ -123,10 +123,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=89]
-states/BreastGropingStroke_2-loop/node = SubResource( 79 )
-states/BreastGropingStroke_2-loop/position = Vector2( 561, 165 )
-states/BreastGropingTease_2-loop/node = SubResource( 80 )
-states/BreastGropingTease_2-loop/position = Vector2( 414, 45 )
+states/BreastGropingStroke_2/node = SubResource( 79 )
+states/BreastGropingStroke_2/position = Vector2( 561, 165 )
+states/BreastGropingTease_2/node = SubResource( 80 )
+states/BreastGropingTease_2/position = Vector2( 414, 45 )
 states/Groping/node = SubResource( 84 )
 states/Groping/position = Vector2( 176, 153 )
 transitions = [ "BreastGropingTease_2", "Groping", SubResource( 85 ), "Groping", "BreastGropingTease_2", SubResource( 86 ), "BreastGropingTease_2", "BreastGropingStroke_2", SubResource( 87 ), "BreastGropingStroke_2", "BreastGropingTease_2", SubResource( 88 ), "Groping", "BreastGropingStroke_2", SubResource( 92 ), "BreastGropingStroke_2", "Groping", SubResource( 93 ) ]

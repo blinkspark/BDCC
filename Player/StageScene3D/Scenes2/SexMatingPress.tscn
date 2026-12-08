@@ -55,14 +55,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=484]
-states/SexMatingPressFast_1-loop/node = SubResource( 474 )
-states/SexMatingPressFast_1-loop/position = Vector2( 378, 360 )
-states/SexMatingPressInside_1-loop/node = SubResource( 475 )
-states/SexMatingPressInside_1-loop/position = Vector2( 278, 145 )
-states/SexMatingPressTease_1-loop/node = SubResource( 476 )
-states/SexMatingPressTease_1-loop/position = Vector2( 501, 61 )
-states/SexMatingPress_1-loop/node = SubResource( 477 )
-states/SexMatingPress_1-loop/position = Vector2( 512, 221 )
+states/SexMatingPressFast_1/node = SubResource( 474 )
+states/SexMatingPressFast_1/position = Vector2( 378, 360 )
+states/SexMatingPressInside_1/node = SubResource( 475 )
+states/SexMatingPressInside_1/position = Vector2( 278, 145 )
+states/SexMatingPressTease_1/node = SubResource( 476 )
+states/SexMatingPressTease_1/position = Vector2( 501, 61 )
+states/SexMatingPress_1/node = SubResource( 477 )
+states/SexMatingPress_1/position = Vector2( 512, 221 )
 transitions = [ "SexMatingPressTease_1", "SexMatingPressInside_1", SubResource( 478 ), "SexMatingPressInside_1", "SexMatingPressTease_1", SubResource( 479 ), "SexMatingPressInside_1", "SexMatingPress_1", SubResource( 480 ), "SexMatingPress_1", "SexMatingPressInside_1", SubResource( 481 ), "SexMatingPress_1", "SexMatingPressFast_1", SubResource( 482 ), "SexMatingPressFast_1", "SexMatingPress_1", SubResource( 483 ), "SexMatingPressTease_1", "SexMatingPress_1", SubResource( 498 ), "SexMatingPress_1", "SexMatingPressTease_1", SubResource( 499 ), "SexMatingPressFast_1", "SexMatingPressInside_1", SubResource( 500 ), "SexMatingPressInside_1", "SexMatingPressFast_1", SubResource( 501 ) ]
 start_node = "SexMatingPressTease_1"
 graph_offset = Vector2( -11, -44 )
@@ -123,14 +123,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=496]
-states/SexMatingPressFast_2-loop/node = SubResource( 486 )
-states/SexMatingPressFast_2-loop/position = Vector2( 342, 336 )
-states/SexMatingPressInside_2-loop/node = SubResource( 487 )
-states/SexMatingPressInside_2-loop/position = Vector2( 342, 147 )
-states/SexMatingPressTease_2-loop/node = SubResource( 488 )
-states/SexMatingPressTease_2-loop/position = Vector2( 522, 59 )
-states/SexMatingPress_2-loop/node = SubResource( 489 )
-states/SexMatingPress_2-loop/position = Vector2( 522, 242 )
+states/SexMatingPressFast_2/node = SubResource( 486 )
+states/SexMatingPressFast_2/position = Vector2( 342, 336 )
+states/SexMatingPressInside_2/node = SubResource( 487 )
+states/SexMatingPressInside_2/position = Vector2( 342, 147 )
+states/SexMatingPressTease_2/node = SubResource( 488 )
+states/SexMatingPressTease_2/position = Vector2( 522, 59 )
+states/SexMatingPress_2/node = SubResource( 489 )
+states/SexMatingPress_2/position = Vector2( 522, 242 )
 transitions = [ "SexMatingPressTease_2", "SexMatingPressInside_2", SubResource( 490 ), "SexMatingPressInside_2", "SexMatingPressTease_2", SubResource( 491 ), "SexMatingPressInside_2", "SexMatingPress_2", SubResource( 492 ), "SexMatingPress_2", "SexMatingPressInside_2", SubResource( 493 ), "SexMatingPress_2", "SexMatingPressFast_2", SubResource( 494 ), "SexMatingPressFast_2", "SexMatingPress_2", SubResource( 495 ), "SexMatingPressTease_2", "SexMatingPress_2", SubResource( 502 ), "SexMatingPress_2", "SexMatingPressTease_2", SubResource( 503 ), "SexMatingPressInside_2", "SexMatingPressFast_2", SubResource( 504 ), "SexMatingPressFast_2", "SexMatingPressInside_2", SubResource( 505 ) ]
 start_node = "SexMatingPressTease_2"
 

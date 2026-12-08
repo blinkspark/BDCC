@@ -25,10 +25,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=25]
-states/Sleeping-loop/node = SubResource( 24 )
-states/Sleeping-loop/position = Vector2( 459, 120 )
-states/SleepingRub-loop/node = SubResource( 30 )
-states/SleepingRub-loop/position = Vector2( 459, 206 )
+states/Sleeping/node = SubResource( 24 )
+states/Sleeping/position = Vector2( 459, 120 )
+states/SleepingRub/node = SubResource( 30 )
+states/SleepingRub/position = Vector2( 459, 206 )
 transitions = [ "Sleeping", "SleepingRub", SubResource( 31 ), "SleepingRub", "Sleeping", SubResource( 32 ) ]
 start_node = "Sleeping"
 
@@ -58,10 +58,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=28]
-states/SleepingRub_2-loop/node = SubResource( 33 )
-states/SleepingRub_2-loop/position = Vector2( 461, 207 )
-states/Sleeping_2-loop/node = SubResource( 27 )
-states/Sleeping_2-loop/position = Vector2( 461, 129 )
+states/SleepingRub_2/node = SubResource( 33 )
+states/SleepingRub_2/position = Vector2( 461, 207 )
+states/Sleeping_2/node = SubResource( 27 )
+states/Sleeping_2/position = Vector2( 461, 129 )
 transitions = [ "Sleeping_2", "SleepingRub_2", SubResource( 34 ), "SleepingRub_2", "Sleeping_2", SubResource( 35 ) ]
 start_node = "Sleeping_2"
 

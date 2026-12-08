@@ -51,12 +51,12 @@ xfade_time = 0.2
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=465]
-states/EggLaying-loop/node = SubResource( 461 )
-states/EggLaying-loop/position = Vector2( 430, 48 )
-states/EggLayingAfter-loop/node = SubResource( 471 )
-states/EggLayingAfter-loop/position = Vector2( 421, 207 )
-states/EggLayingDo-loop/node = SubResource( 462 )
-states/EggLayingDo-loop/position = Vector2( 746, 48 )
+states/EggLaying/node = SubResource( 461 )
+states/EggLaying/position = Vector2( 430, 48 )
+states/EggLayingAfter/node = SubResource( 471 )
+states/EggLayingAfter/position = Vector2( 421, 207 )
+states/EggLayingDo/node = SubResource( 462 )
+states/EggLayingDo/position = Vector2( 746, 48 )
 states/EggLayingToAfter/node = SubResource( 472 )
 states/EggLayingToAfter/position = Vector2( 247, 122 )
 transitions = [ "EggLaying", "EggLayingDo", SubResource( 463 ), "EggLayingDo", "EggLaying", SubResource( 464 ), "EggLaying", "EggLayingToAfter", SubResource( 473 ), "EggLayingToAfter", "EggLayingAfter", SubResource( 474 ), "EggLayingAfter", "EggLaying", SubResource( 475 ) ]
@@ -108,14 +108,14 @@ auto_advance = true
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=485]
-states/EggLayingAfter_2-loop/node = SubResource( 476 )
-states/EggLayingAfter_2-loop/position = Vector2( 241, 296 )
-states/EggLayingDo_2-loop/node = SubResource( 477 )
-states/EggLayingDo_2-loop/position = Vector2( 506, 124 )
+states/EggLayingAfter_2/node = SubResource( 476 )
+states/EggLayingAfter_2/position = Vector2( 241, 296 )
+states/EggLayingDo_2/node = SubResource( 477 )
+states/EggLayingDo_2/position = Vector2( 506, 124 )
 states/EggLayingToAfter_2/node = SubResource( 478 )
 states/EggLayingToAfter_2/position = Vector2( 54, 199 )
-states/EggLaying_2-loop/node = SubResource( 479 )
-states/EggLaying_2-loop/position = Vector2( 236, 124 )
+states/EggLaying_2/node = SubResource( 479 )
+states/EggLaying_2/position = Vector2( 236, 124 )
 transitions = [ "EggLaying_2", "EggLayingToAfter_2", SubResource( 480 ), "EggLayingToAfter_2", "EggLayingAfter_2", SubResource( 481 ), "EggLayingAfter_2", "EggLaying_2", SubResource( 482 ), "EggLaying_2", "EggLayingDo_2", SubResource( 483 ), "EggLayingDo_2", "EggLaying_2", SubResource( 484 ) ]
 start_node = "EggLaying_2"
 graph_offset = Vector2( -174, -82 )

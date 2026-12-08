@@ -14,10 +14,6 @@
 [ext_resource path="res://Player/Player3D/Parts/Head/CanineHead/headcanineringgag_overlay.png" type="Texture2D" id=12]
 [ext_resource path="res://Player/Player3D/WritingsHandler/WritingZoneInfoNode.gd" type="Script" id=13]
 
-[sub_resource type="CompressedTexture2D" id=7]
-flags = 4
-load_path = "res://.import/headcanine.png-b5d342bf539453e65cd5c8515bb7a51f.stex"
-
 [sub_resource type="StandardMaterial3D" id=8]
 resource_name = "headcanine.png"
 transparency = 1
@@ -25,7 +21,7 @@ shading_mode = 0
 vertex_color_use_as_albedo = true
 cull_mode = 2
 depth_draw_mode = 3
-albedo_texture = SubResource( 7 )
+albedo_texture = ExtResource( 8 )
 
 [sub_resource type="ArrayMesh" id=5]
 resource_name = "Tail_headcaninepng"

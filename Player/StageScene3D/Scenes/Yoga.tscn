@@ -44,18 +44,18 @@ animation = "YogaWarrior"
 [sub_resource type="AnimationNodeStateMachineTransition" id=22]
 
 [sub_resource type="AnimationNodeStateMachine" id=12]
-states/YogaBridge-loop/node = SubResource( 14 )
-states/YogaBridge-loop/position = Vector2( 569, -64 )
-states/YogaCamel-loop/node = SubResource( 5 )
-states/YogaCamel-loop/position = Vector2( 629, 99 )
-states/YogaCatCow-loop/node = SubResource( 6 )
-states/YogaCatCow-loop/position = Vector2( 379, 99 )
-states/YogaCobra-loop/node = SubResource( 15 )
-states/YogaCobra-loop/position = Vector2( 362, -70 )
-states/YogaDownwardFacingDog-loop/node = SubResource( 7 )
-states/YogaDownwardFacingDog-loop/position = Vector2( 475, 216 )
-states/YogaWarrior-loop/node = SubResource( 16 )
-states/YogaWarrior-loop/position = Vector2( 144, -64 )
+states/YogaBridge/node = SubResource( 14 )
+states/YogaBridge/position = Vector2( 569, -64 )
+states/YogaCamel/node = SubResource( 5 )
+states/YogaCamel/position = Vector2( 629, 99 )
+states/YogaCatCow/node = SubResource( 6 )
+states/YogaCatCow/position = Vector2( 379, 99 )
+states/YogaCobra/node = SubResource( 15 )
+states/YogaCobra/position = Vector2( 362, -70 )
+states/YogaDownwardFacingDog/node = SubResource( 7 )
+states/YogaDownwardFacingDog/position = Vector2( 475, 216 )
+states/YogaWarrior/node = SubResource( 16 )
+states/YogaWarrior/position = Vector2( 144, -64 )
 transitions = [ "YogaCatCow", "YogaDownwardFacingDog", SubResource( 8 ), "YogaDownwardFacingDog", "YogaCatCow", SubResource( 9 ), "YogaCatCow", "YogaCamel", SubResource( 10 ), "YogaCamel", "YogaCatCow", SubResource( 11 ), "YogaBridge", "YogaCatCow", SubResource( 17 ), "YogaCatCow", "YogaBridge", SubResource( 18 ), "YogaCobra", "YogaCatCow", SubResource( 19 ), "YogaCatCow", "YogaCobra", SubResource( 20 ), "YogaWarrior", "YogaCatCow", SubResource( 21 ), "YogaCatCow", "YogaWarrior", SubResource( 22 ) ]
 start_node = "YogaCatCow"
 graph_offset = Vector2( -203, -189 )

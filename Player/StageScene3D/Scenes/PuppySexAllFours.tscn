@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=189]
-states/PuppySexFast_1-loop/node = SubResource( 179 )
-states/PuppySexFast_1-loop/position = Vector2( 444, 310 )
-states/PuppySexInside_1-loop/node = SubResource( 180 )
-states/PuppySexInside_1-loop/position = Vector2( 444, 151 )
-states/PuppySexTease_1-loop/node = SubResource( 181 )
-states/PuppySexTease_1-loop/position = Vector2( 444, 72 )
-states/PuppySex_1-loop/node = SubResource( 182 )
-states/PuppySex_1-loop/position = Vector2( 444, 229 )
+states/PuppySexFast_1/node = SubResource( 179 )
+states/PuppySexFast_1/position = Vector2( 444, 310 )
+states/PuppySexInside_1/node = SubResource( 180 )
+states/PuppySexInside_1/position = Vector2( 444, 151 )
+states/PuppySexTease_1/node = SubResource( 181 )
+states/PuppySexTease_1/position = Vector2( 444, 72 )
+states/PuppySex_1/node = SubResource( 182 )
+states/PuppySex_1/position = Vector2( 444, 229 )
 transitions = [ "PuppySexTease_1", "PuppySexInside_1", SubResource( 183 ), "PuppySexInside_1", "PuppySexTease_1", SubResource( 184 ), "PuppySexInside_1", "PuppySex_1", SubResource( 185 ), "PuppySex_1", "PuppySexInside_1", SubResource( 186 ), "PuppySex_1", "PuppySexFast_1", SubResource( 187 ), "PuppySexFast_1", "PuppySex_1", SubResource( 188 ) ]
 start_node = "PuppySexTease_1"
 
@@ -112,14 +112,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=206]
-states/PuppySexFast_2-loop/node = SubResource( 196 )
-states/PuppySexFast_2-loop/position = Vector2( 558, 286 )
-states/PuppySexInside_2-loop/node = SubResource( 197 )
-states/PuppySexInside_2-loop/position = Vector2( 558, 129 )
-states/PuppySexTease_2-loop/node = SubResource( 198 )
-states/PuppySexTease_2-loop/position = Vector2( 558, 58 )
-states/PuppySex_2-loop/node = SubResource( 199 )
-states/PuppySex_2-loop/position = Vector2( 558, 211 )
+states/PuppySexFast_2/node = SubResource( 196 )
+states/PuppySexFast_2/position = Vector2( 558, 286 )
+states/PuppySexInside_2/node = SubResource( 197 )
+states/PuppySexInside_2/position = Vector2( 558, 129 )
+states/PuppySexTease_2/node = SubResource( 198 )
+states/PuppySexTease_2/position = Vector2( 558, 58 )
+states/PuppySex_2/node = SubResource( 199 )
+states/PuppySex_2/position = Vector2( 558, 211 )
 transitions = [ "PuppySexTease_2", "PuppySexInside_2", SubResource( 200 ), "PuppySexInside_2", "PuppySexTease_2", SubResource( 201 ), "PuppySexInside_2", "PuppySex_2", SubResource( 202 ), "PuppySex_2", "PuppySexInside_2", SubResource( 203 ), "PuppySex_2", "PuppySexFast_2", SubResource( 204 ), "PuppySexFast_2", "PuppySex_2", SubResource( 205 ) ]
 start_node = "PuppySexTease_2"
 

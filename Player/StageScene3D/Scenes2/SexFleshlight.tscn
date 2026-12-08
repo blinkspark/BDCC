@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=507]
-states/SexFleshlightFast_1-loop/node = SubResource( 497 )
-states/SexFleshlightFast_1-loop/position = Vector2( 481, 308 )
-states/SexFleshlightInside_1-loop/node = SubResource( 498 )
-states/SexFleshlightInside_1-loop/position = Vector2( 481, 151 )
-states/SexFleshlightTease_1-loop/node = SubResource( 499 )
-states/SexFleshlightTease_1-loop/position = Vector2( 481, 68 )
-states/SexFleshlight_1-loop/node = SubResource( 500 )
-states/SexFleshlight_1-loop/position = Vector2( 481, 227 )
+states/SexFleshlightFast_1/node = SubResource( 497 )
+states/SexFleshlightFast_1/position = Vector2( 481, 308 )
+states/SexFleshlightInside_1/node = SubResource( 498 )
+states/SexFleshlightInside_1/position = Vector2( 481, 151 )
+states/SexFleshlightTease_1/node = SubResource( 499 )
+states/SexFleshlightTease_1/position = Vector2( 481, 68 )
+states/SexFleshlight_1/node = SubResource( 500 )
+states/SexFleshlight_1/position = Vector2( 481, 227 )
 transitions = [ "SexFleshlightTease_1", "SexFleshlightInside_1", SubResource( 501 ), "SexFleshlightInside_1", "SexFleshlightTease_1", SubResource( 502 ), "SexFleshlightInside_1", "SexFleshlight_1", SubResource( 503 ), "SexFleshlight_1", "SexFleshlightInside_1", SubResource( 504 ), "SexFleshlight_1", "SexFleshlightFast_1", SubResource( 505 ), "SexFleshlightFast_1", "SexFleshlight_1", SubResource( 506 ) ]
 start_node = "SexFleshlightTease_1"
 graph_offset = Vector2( -4, -40 )
@@ -99,14 +99,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=520]
-states/SexFleshlightFast_2-loop/node = SubResource( 510 )
-states/SexFleshlightFast_2-loop/position = Vector2( 506, 347 )
-states/SexFleshlightInside_2-loop/node = SubResource( 511 )
-states/SexFleshlightInside_2-loop/position = Vector2( 506, 174 )
-states/SexFleshlightTease_2-loop/node = SubResource( 512 )
-states/SexFleshlightTease_2-loop/position = Vector2( 506, 83 )
-states/SexFleshlight_2-loop/node = SubResource( 513 )
-states/SexFleshlight_2-loop/position = Vector2( 506, 258 )
+states/SexFleshlightFast_2/node = SubResource( 510 )
+states/SexFleshlightFast_2/position = Vector2( 506, 347 )
+states/SexFleshlightInside_2/node = SubResource( 511 )
+states/SexFleshlightInside_2/position = Vector2( 506, 174 )
+states/SexFleshlightTease_2/node = SubResource( 512 )
+states/SexFleshlightTease_2/position = Vector2( 506, 83 )
+states/SexFleshlight_2/node = SubResource( 513 )
+states/SexFleshlight_2/position = Vector2( 506, 258 )
 transitions = [ "SexFleshlightTease_2", "SexFleshlightInside_2", SubResource( 514 ), "SexFleshlightInside_2", "SexFleshlightTease_2", SubResource( 515 ), "SexFleshlight_2", "SexFleshlightInside_2", SubResource( 516 ), "SexFleshlightInside_2", "SexFleshlight_2", SubResource( 517 ), "SexFleshlight_2", "SexFleshlightFast_2", SubResource( 518 ), "SexFleshlightFast_2", "SexFleshlight_2", SubResource( 519 ) ]
 start_node = "SexFleshlightTease_2"
 

@@ -49,14 +49,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=51]
-states/Sex_FullNelsonFast_1-loop/node = SubResource( 41 )
-states/Sex_FullNelsonFast_1-loop/position = Vector2( 301, 305 )
-states/Sex_FullNelsonInside_1-loop/node = SubResource( 42 )
-states/Sex_FullNelsonInside_1-loop/position = Vector2( 514, 151 )
-states/Sex_FullNelsonTease_1-loop/node = SubResource( 43 )
-states/Sex_FullNelsonTease_1-loop/position = Vector2( 301, 75 )
-states/Sex_FullNelson_1-loop/node = SubResource( 44 )
-states/Sex_FullNelson_1-loop/position = Vector2( 301, 225 )
+states/Sex_FullNelsonFast_1/node = SubResource( 41 )
+states/Sex_FullNelsonFast_1/position = Vector2( 301, 305 )
+states/Sex_FullNelsonInside_1/node = SubResource( 42 )
+states/Sex_FullNelsonInside_1/position = Vector2( 514, 151 )
+states/Sex_FullNelsonTease_1/node = SubResource( 43 )
+states/Sex_FullNelsonTease_1/position = Vector2( 301, 75 )
+states/Sex_FullNelson_1/node = SubResource( 44 )
+states/Sex_FullNelson_1/position = Vector2( 301, 225 )
 transitions = [ "Sex_FullNelsonTease_1", "Sex_FullNelsonInside_1", SubResource( 45 ), "Sex_FullNelsonInside_1", "Sex_FullNelsonTease_1", SubResource( 46 ), "Sex_FullNelsonInside_1", "Sex_FullNelson_1", SubResource( 47 ), "Sex_FullNelson_1", "Sex_FullNelsonInside_1", SubResource( 48 ), "Sex_FullNelson_1", "Sex_FullNelsonFast_1", SubResource( 49 ), "Sex_FullNelsonFast_1", "Sex_FullNelson_1", SubResource( 50 ), "Sex_FullNelsonTease_1", "Sex_FullNelson_1", SubResource( 65 ), "Sex_FullNelson_1", "Sex_FullNelsonTease_1", SubResource( 66 ) ]
 start_node = "Sex_FullNelsonTease_1"
 
@@ -110,14 +110,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=64]
-states/Sex_FullNelsonFast_2-loop/node = SubResource( 54 )
-states/Sex_FullNelsonFast_2-loop/position = Vector2( 444, 307 )
-states/Sex_FullNelsonInside_2-loop/node = SubResource( 55 )
-states/Sex_FullNelsonInside_2-loop/position = Vector2( 656, 159 )
-states/Sex_FullNelsonTease_2-loop/node = SubResource( 56 )
-states/Sex_FullNelsonTease_2-loop/position = Vector2( 444, 88 )
-states/Sex_FullNelson_2-loop/node = SubResource( 57 )
-states/Sex_FullNelson_2-loop/position = Vector2( 444, 233 )
+states/Sex_FullNelsonFast_2/node = SubResource( 54 )
+states/Sex_FullNelsonFast_2/position = Vector2( 444, 307 )
+states/Sex_FullNelsonInside_2/node = SubResource( 55 )
+states/Sex_FullNelsonInside_2/position = Vector2( 656, 159 )
+states/Sex_FullNelsonTease_2/node = SubResource( 56 )
+states/Sex_FullNelsonTease_2/position = Vector2( 444, 88 )
+states/Sex_FullNelson_2/node = SubResource( 57 )
+states/Sex_FullNelson_2/position = Vector2( 444, 233 )
 transitions = [ "Sex_FullNelsonTease_2", "Sex_FullNelsonInside_2", SubResource( 58 ), "Sex_FullNelsonInside_2", "Sex_FullNelsonTease_2", SubResource( 59 ), "Sex_FullNelsonInside_2", "Sex_FullNelson_2", SubResource( 60 ), "Sex_FullNelson_2", "Sex_FullNelsonInside_2", SubResource( 61 ), "Sex_FullNelson_2", "Sex_FullNelsonFast_2", SubResource( 62 ), "Sex_FullNelsonFast_2", "Sex_FullNelson_2", SubResource( 63 ), "Sex_FullNelsonTease_2", "Sex_FullNelson_2", SubResource( 67 ), "Sex_FullNelson_2", "Sex_FullNelsonTease_2", SubResource( 68 ) ]
 start_node = "Sex_FullNelsonTease_2"
 

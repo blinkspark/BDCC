@@ -64,14 +64,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=477]
-states/MilkingSoloCum_1-loop/node = SubResource( 461 )
-states/MilkingSoloCum_1-loop/position = Vector2( 576, 125 )
-states/MilkingSoloFast_1-loop/node = SubResource( 462 )
-states/MilkingSoloFast_1-loop/position = Vector2( 372, 238 )
-states/MilkingSoloStart_1-loop/node = SubResource( 463 )
-states/MilkingSoloStart_1-loop/position = Vector2( 276, 45 )
-states/MilkingSolo_1-loop/node = SubResource( 464 )
-states/MilkingSolo_1-loop/position = Vector2( 179, 138 )
+states/MilkingSoloCum_1/node = SubResource( 461 )
+states/MilkingSoloCum_1/position = Vector2( 576, 125 )
+states/MilkingSoloFast_1/node = SubResource( 462 )
+states/MilkingSoloFast_1/position = Vector2( 372, 238 )
+states/MilkingSoloStart_1/node = SubResource( 463 )
+states/MilkingSoloStart_1/position = Vector2( 276, 45 )
+states/MilkingSolo_1/node = SubResource( 464 )
+states/MilkingSolo_1/position = Vector2( 179, 138 )
 transitions = [ "MilkingSoloStart_1", "MilkingSolo_1", SubResource( 465 ), "MilkingSolo_1", "MilkingSoloStart_1", SubResource( 466 ), "MilkingSolo_1", "MilkingSoloFast_1", SubResource( 467 ), "MilkingSoloFast_1", "MilkingSolo_1", SubResource( 468 ), "MilkingSoloFast_1", "MilkingSoloCum_1", SubResource( 469 ), "MilkingSoloCum_1", "MilkingSoloFast_1", SubResource( 470 ), "MilkingSoloStart_1", "MilkingSoloCum_1", SubResource( 471 ), "MilkingSoloCum_1", "MilkingSoloStart_1", SubResource( 472 ), "MilkingSolo_1", "MilkingSoloCum_1", SubResource( 473 ), "MilkingSoloCum_1", "MilkingSolo_1", SubResource( 474 ), "MilkingSoloStart_1", "MilkingSoloFast_1", SubResource( 475 ), "MilkingSoloFast_1", "MilkingSoloStart_1", SubResource( 476 ) ]
 start_node = "MilkingSoloStart_1"
 graph_offset = Vector2( -77, -38 )

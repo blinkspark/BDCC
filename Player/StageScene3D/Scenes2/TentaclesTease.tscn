@@ -26,10 +26,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=28]
-states/TentaclesNearTease_1-loop/node = SubResource( 24 )
-states/TentaclesNearTease_1-loop/position = Vector2( 364, 156 )
-states/TentaclesNear_1-loop/node = SubResource( 25 )
-states/TentaclesNear_1-loop/position = Vector2( 364, 247 )
+states/TentaclesNearTease_1/node = SubResource( 24 )
+states/TentaclesNearTease_1/position = Vector2( 364, 156 )
+states/TentaclesNear_1/node = SubResource( 25 )
+states/TentaclesNear_1/position = Vector2( 364, 247 )
 transitions = [ "TentaclesNearTease_1", "TentaclesNear_1", SubResource( 26 ), "TentaclesNear_1", "TentaclesNearTease_1", SubResource( 27 ) ]
 start_node = "TentaclesNearTease_1"
 
@@ -59,10 +59,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=34]
-states/TentaclesNearTease_2-loop/node = SubResource( 30 )
-states/TentaclesNearTease_2-loop/position = Vector2( 504, 168 )
-states/TentaclesNear_2-loop/node = SubResource( 31 )
-states/TentaclesNear_2-loop/position = Vector2( 504, 268 )
+states/TentaclesNearTease_2/node = SubResource( 30 )
+states/TentaclesNearTease_2/position = Vector2( 504, 168 )
+states/TentaclesNear_2/node = SubResource( 31 )
+states/TentaclesNear_2/position = Vector2( 504, 268 )
 transitions = [ "TentaclesNearTease_2", "TentaclesNear_2", SubResource( 32 ), "TentaclesNear_2", "TentaclesNearTease_2", SubResource( 33 ) ]
 start_node = "TentaclesNearTease_2"
 

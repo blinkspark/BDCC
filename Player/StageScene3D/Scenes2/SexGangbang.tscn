@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1125]
-states/SexGangFast_1-loop/node = SubResource( 1115 )
-states/SexGangFast_1-loop/position = Vector2( 445, 349 )
-states/SexGangInside_1-loop/node = SubResource( 1116 )
-states/SexGangInside_1-loop/position = Vector2( 445, 159 )
-states/SexGangTease_1-loop/node = SubResource( 1117 )
-states/SexGangTease_1-loop/position = Vector2( 445, 68 )
-states/SexGang_1-loop/node = SubResource( 1118 )
-states/SexGang_1-loop/position = Vector2( 445, 256 )
+states/SexGangFast_1/node = SubResource( 1115 )
+states/SexGangFast_1/position = Vector2( 445, 349 )
+states/SexGangInside_1/node = SubResource( 1116 )
+states/SexGangInside_1/position = Vector2( 445, 159 )
+states/SexGangTease_1/node = SubResource( 1117 )
+states/SexGangTease_1/position = Vector2( 445, 68 )
+states/SexGang_1/node = SubResource( 1118 )
+states/SexGang_1/position = Vector2( 445, 256 )
 transitions = [ "SexGangTease_1", "SexGangInside_1", SubResource( 1119 ), "SexGangInside_1", "SexGangTease_1", SubResource( 1120 ), "SexGangInside_1", "SexGang_1", SubResource( 1121 ), "SexGang_1", "SexGangInside_1", SubResource( 1122 ), "SexGang_1", "SexGangFast_1", SubResource( 1123 ), "SexGangFast_1", "SexGang_1", SubResource( 1124 ) ]
 start_node = "SexGangTease_1"
 
@@ -98,14 +98,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1137]
-states/SexGangFast_2-loop/node = SubResource( 1127 )
-states/SexGangFast_2-loop/position = Vector2( 501, 329 )
-states/SexGangInside_2-loop/node = SubResource( 1128 )
-states/SexGangInside_2-loop/position = Vector2( 501, 153 )
-states/SexGangTease_2-loop/node = SubResource( 1129 )
-states/SexGangTease_2-loop/position = Vector2( 501, 65 )
-states/SexGang_2-loop/node = SubResource( 1130 )
-states/SexGang_2-loop/position = Vector2( 501, 242 )
+states/SexGangFast_2/node = SubResource( 1127 )
+states/SexGangFast_2/position = Vector2( 501, 329 )
+states/SexGangInside_2/node = SubResource( 1128 )
+states/SexGangInside_2/position = Vector2( 501, 153 )
+states/SexGangTease_2/node = SubResource( 1129 )
+states/SexGangTease_2/position = Vector2( 501, 65 )
+states/SexGang_2/node = SubResource( 1130 )
+states/SexGang_2/position = Vector2( 501, 242 )
 transitions = [ "SexGangTease_2", "SexGangInside_2", SubResource( 1131 ), "SexGangInside_2", "SexGangTease_2", SubResource( 1132 ), "SexGangInside_2", "SexGang_2", SubResource( 1133 ), "SexGang_2", "SexGangInside_2", SubResource( 1134 ), "SexGang_2", "SexGangFast_2", SubResource( 1135 ), "SexGangFast_2", "SexGang_2", SubResource( 1136 ) ]
 start_node = "SexGangTease_2"
 
@@ -153,14 +153,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1151]
-states/SexGangFast_3-loop/node = SubResource( 1141 )
-states/SexGangFast_3-loop/position = Vector2( 530, 356 )
-states/SexGangInside_3-loop/node = SubResource( 1142 )
-states/SexGangInside_3-loop/position = Vector2( 530, 170 )
-states/SexGangTease_3-loop/node = SubResource( 1143 )
-states/SexGangTease_3-loop/position = Vector2( 530, 81 )
-states/SexGang_3-loop/node = SubResource( 1144 )
-states/SexGang_3-loop/position = Vector2( 530, 263 )
+states/SexGangFast_3/node = SubResource( 1141 )
+states/SexGangFast_3/position = Vector2( 530, 356 )
+states/SexGangInside_3/node = SubResource( 1142 )
+states/SexGangInside_3/position = Vector2( 530, 170 )
+states/SexGangTease_3/node = SubResource( 1143 )
+states/SexGangTease_3/position = Vector2( 530, 81 )
+states/SexGang_3/node = SubResource( 1144 )
+states/SexGang_3/position = Vector2( 530, 263 )
 transitions = [ "SexGangTease_3", "SexGangInside_3", SubResource( 1145 ), "SexGangInside_3", "SexGangTease_3", SubResource( 1146 ), "SexGangInside_3", "SexGang_3", SubResource( 1147 ), "SexGang_3", "SexGangInside_3", SubResource( 1148 ), "SexGang_3", "SexGangFast_3", SubResource( 1149 ), "SexGangFast_3", "SexGang_3", SubResource( 1150 ) ]
 start_node = "SexGangTease_3"
 
@@ -208,14 +208,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1162]
-states/SexGangFast_4-loop/node = SubResource( 1152 )
-states/SexGangFast_4-loop/position = Vector2( 481, 363 )
-states/SexGangInside_4-loop/node = SubResource( 1153 )
-states/SexGangInside_4-loop/position = Vector2( 481, 179 )
-states/SexGangTease_4-loop/node = SubResource( 1154 )
-states/SexGangTease_4-loop/position = Vector2( 481, 93 )
-states/SexGang_4-loop/node = SubResource( 1155 )
-states/SexGang_4-loop/position = Vector2( 481, 266 )
+states/SexGangFast_4/node = SubResource( 1152 )
+states/SexGangFast_4/position = Vector2( 481, 363 )
+states/SexGangInside_4/node = SubResource( 1153 )
+states/SexGangInside_4/position = Vector2( 481, 179 )
+states/SexGangTease_4/node = SubResource( 1154 )
+states/SexGangTease_4/position = Vector2( 481, 93 )
+states/SexGang_4/node = SubResource( 1155 )
+states/SexGang_4/position = Vector2( 481, 266 )
 transitions = [ "SexGangTease_4", "SexGangInside_4", SubResource( 1156 ), "SexGangInside_4", "SexGangTease_4", SubResource( 1157 ), "SexGangInside_4", "SexGang_4", SubResource( 1158 ), "SexGang_4", "SexGangInside_4", SubResource( 1159 ), "SexGang_4", "SexGangFast_4", SubResource( 1160 ), "SexGangFast_4", "SexGang_4", SubResource( 1161 ) ]
 start_node = "SexGangTease_4"
 

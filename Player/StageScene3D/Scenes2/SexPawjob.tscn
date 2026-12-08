@@ -58,16 +58,16 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=537]
-states/SexPawjobFast_1-loop/node = SubResource( 522 )
-states/SexPawjobFast_1-loop/position = Vector2( 390, 222 )
-states/SexPawjobTease_1-loop/node = SubResource( 523 )
-states/SexPawjobTease_1-loop/position = Vector2( 532, 36 )
-states/SexPawjobThrustFast_1-loop/node = SubResource( 524 )
-states/SexPawjobThrustFast_1-loop/position = Vector2( 712, 228 )
-states/SexPawjobThrust_1-loop/node = SubResource( 525 )
-states/SexPawjobThrust_1-loop/position = Vector2( 694, 123 )
-states/SexPawjob_1-loop/node = SubResource( 526 )
-states/SexPawjob_1-loop/position = Vector2( 390, 114 )
+states/SexPawjobFast_1/node = SubResource( 522 )
+states/SexPawjobFast_1/position = Vector2( 390, 222 )
+states/SexPawjobTease_1/node = SubResource( 523 )
+states/SexPawjobTease_1/position = Vector2( 532, 36 )
+states/SexPawjobThrustFast_1/node = SubResource( 524 )
+states/SexPawjobThrustFast_1/position = Vector2( 712, 228 )
+states/SexPawjobThrust_1/node = SubResource( 525 )
+states/SexPawjobThrust_1/position = Vector2( 694, 123 )
+states/SexPawjob_1/node = SubResource( 526 )
+states/SexPawjob_1/position = Vector2( 390, 114 )
 transitions = [ "SexPawjobTease_1", "SexPawjob_1", SubResource( 527 ), "SexPawjob_1", "SexPawjobTease_1", SubResource( 528 ), "SexPawjob_1", "SexPawjobFast_1", SubResource( 529 ), "SexPawjobFast_1", "SexPawjob_1", SubResource( 530 ), "SexPawjobThrust_1", "SexPawjobThrustFast_1", SubResource( 531 ), "SexPawjobThrustFast_1", "SexPawjobThrust_1", SubResource( 532 ), "SexPawjobTease_1", "SexPawjobThrust_1", SubResource( 533 ), "SexPawjobThrust_1", "SexPawjobTease_1", SubResource( 534 ), "SexPawjob_1", "SexPawjobThrust_1", SubResource( 535 ), "SexPawjobThrust_1", "SexPawjob_1", SubResource( 536 ) ]
 start_node = "SexPawjobTease_1"
 graph_offset = Vector2( -32, -38 )
@@ -131,16 +131,16 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=555]
-states/SexPawjobFast_2-loop/node = SubResource( 540 )
-states/SexPawjobFast_2-loop/position = Vector2( 389, 270 )
-states/SexPawjobTease_2-loop/node = SubResource( 541 )
-states/SexPawjobTease_2-loop/position = Vector2( 524, 62 )
-states/SexPawjobThrustFast_2-loop/node = SubResource( 542 )
-states/SexPawjobThrustFast_2-loop/position = Vector2( 678, 270 )
-states/SexPawjobThrust_2-loop/node = SubResource( 543 )
-states/SexPawjobThrust_2-loop/position = Vector2( 678, 176 )
-states/SexPawjob_2-loop/node = SubResource( 544 )
-states/SexPawjob_2-loop/position = Vector2( 389, 176 )
+states/SexPawjobFast_2/node = SubResource( 540 )
+states/SexPawjobFast_2/position = Vector2( 389, 270 )
+states/SexPawjobTease_2/node = SubResource( 541 )
+states/SexPawjobTease_2/position = Vector2( 524, 62 )
+states/SexPawjobThrustFast_2/node = SubResource( 542 )
+states/SexPawjobThrustFast_2/position = Vector2( 678, 270 )
+states/SexPawjobThrust_2/node = SubResource( 543 )
+states/SexPawjobThrust_2/position = Vector2( 678, 176 )
+states/SexPawjob_2/node = SubResource( 544 )
+states/SexPawjob_2/position = Vector2( 389, 176 )
 transitions = [ "SexPawjobTease_2", "SexPawjob_2", SubResource( 545 ), "SexPawjob_2", "SexPawjobTease_2", SubResource( 546 ), "SexPawjobTease_2", "SexPawjobThrust_2", SubResource( 547 ), "SexPawjobThrust_2", "SexPawjobTease_2", SubResource( 548 ), "SexPawjob_2", "SexPawjobThrust_2", SubResource( 549 ), "SexPawjobThrust_2", "SexPawjob_2", SubResource( 550 ), "SexPawjob_2", "SexPawjobFast_2", SubResource( 551 ), "SexPawjobFast_2", "SexPawjob_2", SubResource( 552 ), "SexPawjobThrust_2", "SexPawjobThrustFast_2", SubResource( 553 ), "SexPawjobThrustFast_2", "SexPawjobThrust_2", SubResource( 554 ) ]
 start_node = "SexPawjobTease_2"
 

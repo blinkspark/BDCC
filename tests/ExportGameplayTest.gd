@@ -26,6 +26,18 @@ func _write_save(path: String) -> bool:
 	save_file.close()
 	return true
 
+func _play_quest_scene(scene_id: String, steps: Array, flag_id: String) -> bool:
+	var scene = GM.main.runScene(scene_id)
+	var scene_ok: bool = scene != null
+	await _frames(30)
+	for step in steps:
+		GM.main.pickOption(step, [])
+		await _frames(30)
+	var completed: bool = GM.main.getFlag(flag_id, false)
+	_log("EXPORTTEST quest_scene_chain id=%s scene=%s steps=%d completed=%s" % [
+		scene_id, scene_ok, steps.size(), completed])
+	return scene_ok and completed
+
 func _ready() -> void:
 	_log_file = FileAccess.open("user://export_gameplay_test.txt", FileAccess.WRITE)
 	_log("EXPORTTEST start")
@@ -88,6 +100,28 @@ func _ready() -> void:
 		if not quest2_scene_ok or not quest2_started:
 			passed = false
 
+		var mines_scene_ok: bool = await _play_quest_scene(
+			"FirstTimeInMinesScene",
+			["go_work", "work", "go_get_credits", "endthescene"],
+			"Mining_IntroducedToMinning")
+		if not mines_scene_ok:
+			passed = false
+
+		var rush_scene_ok: bool = await _play_quest_scene(
+			"VionSolvesRush",
+			["observe", "observe_2", "hold_him", "gag_him", "timeskip", "finalize", "endthescene"],
+			"HypnokinkModule.RushSubdued")
+		if not rush_scene_ok:
+			passed = false
+
+		var artica_scene_ok: bool = await _play_quest_scene(
+			"articaLastQuest2Scene",
+			["explain_to_rahi", "go_to_artica", "artica_receives_dreamcatcher",
+			 "artica_pc_alone", "artica_kneels", "do_headpats", "endthescene"],
+			"ArticaModule.LQArticaGotDreamCatcher")
+		if not artica_scene_ok:
+			passed = false
+
 		var quest_completion_flags := {
 			"EscapeQuest": ["TaviModule.Ch7CaptainSceneHappened", true],
 			"WorkInMinesQuest": ["Mining_IntroducedToMinning", true],
@@ -129,7 +163,7 @@ func _ready() -> void:
 	# load the saves and verify the day and the full quest chain survive.
 	var multi_save_ok := true
 	var multi_days: Array[int] = []
-	for i in range(7):
+	for i in range(30):
 		GM.main.processTime(24 * 60 * 60)
 		# Advance the day marker directly: IntroScene is not a full day cycle
 		# scene, and startNewDay() here would spawn a morning pawn wave from
@@ -144,7 +178,7 @@ func _ready() -> void:
 		else:
 			_log("EXPORTTEST multi_save_create_failed i=%d path=%s" % [i, multi_path])
 			multi_save_ok = false
-	for i in range(7):
+	for i in range(30):
 		var multi_path := "user://saves/ci_long_%d.save" % i
 		if not FileAccess.file_exists(multi_path):
 			multi_save_ok = false
@@ -193,7 +227,7 @@ func _ready() -> void:
 		passed = false
 
 	var daily_cycle_ok := true
-	for i in range(7):
+	for i in range(30):
 		var day_before: int = GM.main.getDays()
 		var pawns_before: int = GM.main.IS.pawns.size()
 		GM.main.startNewDay()

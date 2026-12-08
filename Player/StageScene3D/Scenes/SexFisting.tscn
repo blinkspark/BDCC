@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=34]
-states/FistingFast_1-loop/node = SubResource( 24 )
-states/FistingFast_1-loop/position = Vector2( 469, 350 )
-states/FistingInside_1-loop/node = SubResource( 25 )
-states/FistingInside_1-loop/position = Vector2( 469, 188 )
-states/FistingTease_1-loop/node = SubResource( 26 )
-states/FistingTease_1-loop/position = Vector2( 469, 105 )
-states/Fisting_1-loop/node = SubResource( 27 )
-states/Fisting_1-loop/position = Vector2( 469, 270 )
+states/FistingFast_1/node = SubResource( 24 )
+states/FistingFast_1/position = Vector2( 469, 350 )
+states/FistingInside_1/node = SubResource( 25 )
+states/FistingInside_1/position = Vector2( 469, 188 )
+states/FistingTease_1/node = SubResource( 26 )
+states/FistingTease_1/position = Vector2( 469, 105 )
+states/Fisting_1/node = SubResource( 27 )
+states/Fisting_1/position = Vector2( 469, 270 )
 transitions = [ "FistingTease_1", "FistingInside_1", SubResource( 28 ), "FistingInside_1", "FistingTease_1", SubResource( 29 ), "FistingInside_1", "Fisting_1", SubResource( 30 ), "Fisting_1", "FistingInside_1", SubResource( 31 ), "Fisting_1", "FistingFast_1", SubResource( 32 ), "FistingFast_1", "Fisting_1", SubResource( 33 ) ]
 start_node = "FistingTease_1"
 
@@ -98,14 +98,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=36]
-states/FistingFast_2-loop/node = SubResource( 38 )
-states/FistingFast_2-loop/position = Vector2( 469, 355 )
-states/FistingInside_2-loop/node = SubResource( 39 )
-states/FistingInside_2-loop/position = Vector2( 469, 170 )
-states/FistingTease_2-loop/node = SubResource( 40 )
-states/FistingTease_2-loop/position = Vector2( 469, 83 )
-states/Fisting_2-loop/node = SubResource( 41 )
-states/Fisting_2-loop/position = Vector2( 469, 260 )
+states/FistingFast_2/node = SubResource( 38 )
+states/FistingFast_2/position = Vector2( 469, 355 )
+states/FistingInside_2/node = SubResource( 39 )
+states/FistingInside_2/position = Vector2( 469, 170 )
+states/FistingTease_2/node = SubResource( 40 )
+states/FistingTease_2/position = Vector2( 469, 83 )
+states/Fisting_2/node = SubResource( 41 )
+states/Fisting_2/position = Vector2( 469, 260 )
 transitions = [ "FistingTease_2", "FistingInside_2", SubResource( 42 ), "FistingInside_2", "FistingTease_2", SubResource( 43 ), "FistingInside_2", "Fisting_2", SubResource( 44 ), "Fisting_2", "FistingInside_2", SubResource( 45 ), "Fisting_2", "FistingFast_2", SubResource( 46 ), "FistingFast_2", "Fisting_2", SubResource( 47 ) ]
 start_node = "FistingTease_2"
 

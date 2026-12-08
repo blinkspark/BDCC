@@ -38,14 +38,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=11]
-states/WoodenHorseBentIdle-loop/node = SubResource( 1 )
-states/WoodenHorseBentIdle-loop/position = Vector2( 747, 208 )
-states/WoodenHorseIdle-loop/node = SubResource( 2 )
-states/WoodenHorseIdle-loop/position = Vector2( 452, 208 )
-states/WoodenHorseStruggle-loop/node = SubResource( 3 )
-states/WoodenHorseStruggle-loop/position = Vector2( 452, 359 )
-states/WoodenHorseStruggleLight-loop/node = SubResource( 4 )
-states/WoodenHorseStruggleLight-loop/position = Vector2( 452, 284 )
+states/WoodenHorseBentIdle/node = SubResource( 1 )
+states/WoodenHorseBentIdle/position = Vector2( 747, 208 )
+states/WoodenHorseIdle/node = SubResource( 2 )
+states/WoodenHorseIdle/position = Vector2( 452, 208 )
+states/WoodenHorseStruggle/node = SubResource( 3 )
+states/WoodenHorseStruggle/position = Vector2( 452, 359 )
+states/WoodenHorseStruggleLight/node = SubResource( 4 )
+states/WoodenHorseStruggleLight/position = Vector2( 452, 284 )
 transitions = [ "WoodenHorseIdle", "WoodenHorseBentIdle", SubResource( 5 ), "WoodenHorseBentIdle", "WoodenHorseIdle", SubResource( 6 ), "WoodenHorseIdle", "WoodenHorseStruggleLight", SubResource( 7 ), "WoodenHorseStruggleLight", "WoodenHorseIdle", SubResource( 8 ), "WoodenHorseStruggleLight", "WoodenHorseStruggle", SubResource( 9 ), "WoodenHorseStruggle", "WoodenHorseStruggleLight", SubResource( 10 ) ]
 start_node = "WoodenHorseIdle"
 graph_offset = Vector2( -33, 41 )

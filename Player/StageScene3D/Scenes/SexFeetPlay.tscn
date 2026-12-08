@@ -30,12 +30,12 @@ animation = "Sex_FootPin_1"
 [sub_resource type="AnimationNodeStateMachineTransition" id=30]
 
 [sub_resource type="AnimationNodeStateMachine" id=31]
-states/Sex_FootCrotch_1-loop/node = SubResource( 24 )
-states/Sex_FootCrotch_1-loop/position = Vector2( 314, 265 )
-states/Sex_FootHeadPin_1-loop/node = SubResource( 25 )
-states/Sex_FootHeadPin_1-loop/position = Vector2( 259, 202 )
-states/Sex_FootPin_1-loop/node = SubResource( 26 )
-states/Sex_FootPin_1-loop/position = Vector2( 315, 136 )
+states/Sex_FootCrotch_1/node = SubResource( 24 )
+states/Sex_FootCrotch_1/position = Vector2( 314, 265 )
+states/Sex_FootHeadPin_1/node = SubResource( 25 )
+states/Sex_FootHeadPin_1/position = Vector2( 259, 202 )
+states/Sex_FootPin_1/node = SubResource( 26 )
+states/Sex_FootPin_1/position = Vector2( 315, 136 )
 transitions = [ "Sex_FootPin_1", "Sex_FootHeadPin_1", SubResource( 27 ), "Sex_FootHeadPin_1", "Sex_FootPin_1", SubResource( 28 ), "Sex_FootHeadPin_1", "Sex_FootCrotch_1", SubResource( 29 ), "Sex_FootCrotch_1", "Sex_FootHeadPin_1", SubResource( 30 ) ]
 start_node = "Sex_FootPin_1"
 
@@ -70,12 +70,12 @@ animation = "Sex_FootPin_2"
 [sub_resource type="AnimationNodeStateMachineTransition" id=39]
 
 [sub_resource type="AnimationNodeStateMachine" id=40]
-states/Sex_FootCrotch_2-loop/node = SubResource( 33 )
-states/Sex_FootCrotch_2-loop/position = Vector2( 333, 218 )
-states/Sex_FootHeadPin_2-loop/node = SubResource( 34 )
-states/Sex_FootHeadPin_2-loop/position = Vector2( 345, 158 )
-states/Sex_FootPin_2-loop/node = SubResource( 35 )
-states/Sex_FootPin_2-loop/position = Vector2( 345, 90 )
+states/Sex_FootCrotch_2/node = SubResource( 33 )
+states/Sex_FootCrotch_2/position = Vector2( 333, 218 )
+states/Sex_FootHeadPin_2/node = SubResource( 34 )
+states/Sex_FootHeadPin_2/position = Vector2( 345, 158 )
+states/Sex_FootPin_2/node = SubResource( 35 )
+states/Sex_FootPin_2/position = Vector2( 345, 90 )
 transitions = [ "Sex_FootPin_2", "Sex_FootHeadPin_2", SubResource( 36 ), "Sex_FootHeadPin_2", "Sex_FootPin_2", SubResource( 37 ), "Sex_FootHeadPin_2", "Sex_FootCrotch_2", SubResource( 38 ), "Sex_FootCrotch_2", "Sex_FootHeadPin_2", SubResource( 39 ) ]
 start_node = "Sex_FootPin_2"
 

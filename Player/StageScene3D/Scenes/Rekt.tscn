@@ -56,14 +56,14 @@ xfade_time = 0.1
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachine" id=37]
-states/RektEndIdle_1-loop/node = SubResource( 24 )
-states/RektEndIdle_1-loop/position = Vector2( 461, 412 )
+states/RektEndIdle_1/node = SubResource( 24 )
+states/RektEndIdle_1/position = Vector2( 461, 412 )
 states/RektEnd_1/node = SubResource( 25 )
 states/RektEnd_1/position = Vector2( 461, 330 )
-states/RektIdle_1-loop/node = SubResource( 26 )
-states/RektIdle_1-loop/position = Vector2( 461, 245 )
-states/RektStartIdle_1-loop/node = SubResource( 27 )
-states/RektStartIdle_1-loop/position = Vector2( 461, 79 )
+states/RektIdle_1/node = SubResource( 26 )
+states/RektIdle_1/position = Vector2( 461, 245 )
+states/RektStartIdle_1/node = SubResource( 27 )
+states/RektStartIdle_1/position = Vector2( 461, 79 )
 states/RektStart_1/node = SubResource( 28 )
 states/RektStart_1/position = Vector2( 461, 162 )
 transitions = [ "RektStartIdle_1", "RektStart_1", SubResource( 29 ), "RektStart_1", "RektStartIdle_1", SubResource( 30 ), "RektStart_1", "RektIdle_1", SubResource( 31 ), "RektIdle_1", "RektStart_1", SubResource( 32 ), "RektIdle_1", "RektEnd_1", SubResource( 33 ), "RektEnd_1", "RektIdle_1", SubResource( 34 ), "RektEnd_1", "RektEndIdle_1", SubResource( 35 ), "RektEndIdle_1", "RektEnd_1", SubResource( 36 ) ]
@@ -127,14 +127,14 @@ xfade_time = 0.1
 xfade_time = 0.1
 
 [sub_resource type="AnimationNodeStateMachine" id=52]
-states/RektEndIdle_2-loop/node = SubResource( 39 )
-states/RektEndIdle_2-loop/position = Vector2( 520, 426 )
+states/RektEndIdle_2/node = SubResource( 39 )
+states/RektEndIdle_2/position = Vector2( 520, 426 )
 states/RektEnd_2/node = SubResource( 40 )
 states/RektEnd_2/position = Vector2( 520, 339 )
-states/RektIdle_2-loop/node = SubResource( 41 )
-states/RektIdle_2-loop/position = Vector2( 520, 256 )
-states/RektStartIdle_2-loop/node = SubResource( 42 )
-states/RektStartIdle_2-loop/position = Vector2( 520, 87 )
+states/RektIdle_2/node = SubResource( 41 )
+states/RektIdle_2/position = Vector2( 520, 256 )
+states/RektStartIdle_2/node = SubResource( 42 )
+states/RektStartIdle_2/position = Vector2( 520, 87 )
 states/RektStart_2/node = SubResource( 43 )
 states/RektStart_2/position = Vector2( 520, 168 )
 transitions = [ "RektStartIdle_2", "RektStart_2", SubResource( 44 ), "RektStart_2", "RektStartIdle_2", SubResource( 45 ), "RektStart_2", "RektIdle_2", SubResource( 46 ), "RektIdle_2", "RektStart_2", SubResource( 47 ), "RektIdle_2", "RektEnd_2", SubResource( 48 ), "RektEnd_2", "RektIdle_2", SubResource( 49 ), "RektEnd_2", "RektEndIdle_2", SubResource( 50 ), "RektEndIdle_2", "RektEnd_2", SubResource( 51 ) ]

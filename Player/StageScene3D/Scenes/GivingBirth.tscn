@@ -25,10 +25,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=9]
-states/GivingBirth-loop/node = SubResource( 5 )
-states/GivingBirth-loop/position = Vector2( 501, 161 )
-states/GivingBirthIdle-loop/node = SubResource( 6 )
-states/GivingBirthIdle-loop/position = Vector2( 515, 76 )
+states/GivingBirth/node = SubResource( 5 )
+states/GivingBirth/position = Vector2( 501, 161 )
+states/GivingBirthIdle/node = SubResource( 6 )
+states/GivingBirthIdle/position = Vector2( 515, 76 )
 transitions = [ "GivingBirthIdle", "GivingBirth", SubResource( 7 ), "GivingBirth", "GivingBirthIdle", SubResource( 8 ) ]
 start_node = "GivingBirthIdle"
 

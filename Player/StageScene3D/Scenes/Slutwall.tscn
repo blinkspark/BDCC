@@ -17,8 +17,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "Slutwall_idle"
 
 [sub_resource type="AnimationNodeStateMachine" id=13]
-states/Slutwall_idle-loop/node = SubResource( 12 )
-states/Slutwall_idle-loop/position = Vector2( 336, 74 )
+states/Slutwall_idle/node = SubResource( 12 )
+states/Slutwall_idle/position = Vector2( 336, 74 )
 start_node = "Slutwall_idle"
 
 [sub_resource type="AnimationNodeBlendTree" id=14]

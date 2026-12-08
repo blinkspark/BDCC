@@ -88,16 +88,16 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=474]
-states/TFLookBreasts-loop/node = SubResource( 461 )
-states/TFLookBreasts-loop/position = Vector2( 162, 126 )
-states/TFLookCrotch-loop/node = SubResource( 462 )
-states/TFLookCrotch-loop/position = Vector2( 276, 344 )
-states/TFLookHands-loop/node = SubResource( 463 )
-states/TFLookHands-loop/position = Vector2( 686, 333 )
-states/TFLookHead-loop/node = SubResource( 464 )
-states/TFLookHead-loop/position = Vector2( 762, 126 )
-states/TFLookStart-loop/node = SubResource( 465 )
-states/TFLookStart-loop/position = Vector2( 454, 30 )
+states/TFLookBreasts/node = SubResource( 461 )
+states/TFLookBreasts/position = Vector2( 162, 126 )
+states/TFLookCrotch/node = SubResource( 462 )
+states/TFLookCrotch/position = Vector2( 276, 344 )
+states/TFLookHands/node = SubResource( 463 )
+states/TFLookHands/position = Vector2( 686, 333 )
+states/TFLookHead/node = SubResource( 464 )
+states/TFLookHead/position = Vector2( 762, 126 )
+states/TFLookStart/node = SubResource( 465 )
+states/TFLookStart/position = Vector2( 454, 30 )
 transitions = [ "TFLookStart", "TFLookBreasts", SubResource( 466 ), "TFLookStart", "TFLookCrotch", SubResource( 467 ), "TFLookStart", "TFLookHands", SubResource( 468 ), "TFLookStart", "TFLookHead", SubResource( 469 ), "TFLookHead", "TFLookStart", SubResource( 470 ), "TFLookHands", "TFLookStart", SubResource( 471 ), "TFLookCrotch", "TFLookStart", SubResource( 472 ), "TFLookBreasts", "TFLookStart", SubResource( 473 ), "TFLookBreasts", "TFLookCrotch", SubResource( 476 ), "TFLookCrotch", "TFLookBreasts", SubResource( 477 ), "TFLookCrotch", "TFLookHands", SubResource( 478 ), "TFLookHands", "TFLookCrotch", SubResource( 479 ), "TFLookHands", "TFLookHead", SubResource( 480 ), "TFLookHead", "TFLookHands", SubResource( 481 ), "TFLookBreasts", "TFLookHands", SubResource( 482 ), "TFLookHands", "TFLookBreasts", SubResource( 483 ), "TFLookHead", "TFLookBreasts", SubResource( 484 ), "TFLookBreasts", "TFLookHead", SubResource( 485 ), "TFLookCrotch", "TFLookHead", SubResource( 486 ), "TFLookHead", "TFLookCrotch", SubResource( 487 ) ]
 start_node = "TFLookStart"
 graph_offset = Vector2( 2, -21 )

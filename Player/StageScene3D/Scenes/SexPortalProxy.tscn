@@ -45,14 +45,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=579]
-states/PortalSexProxyFast_1-loop/node = SubResource( 583 )
-states/PortalSexProxyFast_1-loop/position = Vector2( 411, 319 )
-states/PortalSexProxyInside_1-loop/node = SubResource( 584 )
-states/PortalSexProxyInside_1-loop/position = Vector2( 411, 142 )
-states/PortalSexProxyTease_1-loop/node = SubResource( 585 )
-states/PortalSexProxyTease_1-loop/position = Vector2( 411, 51 )
-states/PortalSexProxy_1-loop/node = SubResource( 586 )
-states/PortalSexProxy_1-loop/position = Vector2( 411, 229 )
+states/PortalSexProxyFast_1/node = SubResource( 583 )
+states/PortalSexProxyFast_1/position = Vector2( 411, 319 )
+states/PortalSexProxyInside_1/node = SubResource( 584 )
+states/PortalSexProxyInside_1/position = Vector2( 411, 142 )
+states/PortalSexProxyTease_1/node = SubResource( 585 )
+states/PortalSexProxyTease_1/position = Vector2( 411, 51 )
+states/PortalSexProxy_1/node = SubResource( 586 )
+states/PortalSexProxy_1/position = Vector2( 411, 229 )
 transitions = [ "PortalSexProxyTease_1", "PortalSexProxyInside_1", SubResource( 587 ), "PortalSexProxyInside_1", "PortalSexProxyTease_1", SubResource( 588 ), "PortalSexProxyInside_1", "PortalSexProxy_1", SubResource( 589 ), "PortalSexProxy_1", "PortalSexProxyInside_1", SubResource( 590 ), "PortalSexProxy_1", "PortalSexProxyFast_1", SubResource( 591 ), "PortalSexProxyFast_1", "PortalSexProxy_1", SubResource( 592 ) ]
 start_node = "PortalSexProxyTease_1"
 
@@ -100,14 +100,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=553]
-states/PortalSexInside_2-loop/node = SubResource( 543 )
-states/PortalSexInside_2-loop/position = Vector2( 472, 161 )
-states/PortalSexSquirmFast_2-loop/node = SubResource( 544 )
-states/PortalSexSquirmFast_2-loop/position = Vector2( 472, 336 )
-states/PortalSexSquirm_2-loop/node = SubResource( 545 )
-states/PortalSexSquirm_2-loop/position = Vector2( 472, 247 )
-states/PortalSexTease_2-loop/node = SubResource( 546 )
-states/PortalSexTease_2-loop/position = Vector2( 472, 79 )
+states/PortalSexInside_2/node = SubResource( 543 )
+states/PortalSexInside_2/position = Vector2( 472, 161 )
+states/PortalSexSquirmFast_2/node = SubResource( 544 )
+states/PortalSexSquirmFast_2/position = Vector2( 472, 336 )
+states/PortalSexSquirm_2/node = SubResource( 545 )
+states/PortalSexSquirm_2/position = Vector2( 472, 247 )
+states/PortalSexTease_2/node = SubResource( 546 )
+states/PortalSexTease_2/position = Vector2( 472, 79 )
 transitions = [ "PortalSexTease_2", "PortalSexInside_2", SubResource( 547 ), "PortalSexInside_2", "PortalSexTease_2", SubResource( 548 ), "PortalSexInside_2", "PortalSexSquirm_2", SubResource( 549 ), "PortalSexSquirm_2", "PortalSexInside_2", SubResource( 550 ), "PortalSexSquirm_2", "PortalSexSquirmFast_2", SubResource( 551 ), "PortalSexSquirmFast_2", "PortalSexSquirm_2", SubResource( 552 ) ]
 start_node = "PortalSexTease_2"
 graph_offset = Vector2( -6, 33 )
@@ -156,14 +156,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=603]
-states/PortalSexProxyFast_3-loop/node = SubResource( 593 )
-states/PortalSexProxyFast_3-loop/position = Vector2( 468, 307 )
-states/PortalSexProxyInside_3-loop/node = SubResource( 594 )
-states/PortalSexProxyInside_3-loop/position = Vector2( 468, 149 )
-states/PortalSexProxyTease_3-loop/node = SubResource( 595 )
-states/PortalSexProxyTease_3-loop/position = Vector2( 468, 67 )
-states/PortalSexProxy_3-loop/node = SubResource( 596 )
-states/PortalSexProxy_3-loop/position = Vector2( 468, 227 )
+states/PortalSexProxyFast_3/node = SubResource( 593 )
+states/PortalSexProxyFast_3/position = Vector2( 468, 307 )
+states/PortalSexProxyInside_3/node = SubResource( 594 )
+states/PortalSexProxyInside_3/position = Vector2( 468, 149 )
+states/PortalSexProxyTease_3/node = SubResource( 595 )
+states/PortalSexProxyTease_3/position = Vector2( 468, 67 )
+states/PortalSexProxy_3/node = SubResource( 596 )
+states/PortalSexProxy_3/position = Vector2( 468, 227 )
 transitions = [ "PortalSexProxyTease_3", "PortalSexProxyInside_3", SubResource( 597 ), "PortalSexProxyInside_3", "PortalSexProxyTease_3", SubResource( 598 ), "PortalSexProxyInside_3", "PortalSexProxy_3", SubResource( 599 ), "PortalSexProxy_3", "PortalSexProxyInside_3", SubResource( 600 ), "PortalSexProxy_3", "PortalSexProxyFast_3", SubResource( 601 ), "PortalSexProxyFast_3", "PortalSexProxy_3", SubResource( 602 ) ]
 start_node = "PortalSexProxyTease_3"
 

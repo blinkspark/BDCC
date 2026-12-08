@@ -16,8 +16,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "ThreesomeStartDSS_1"
 
 [sub_resource type="AnimationNodeStateMachine" id=473]
-states/ThreesomeStartDSS_1-loop/node = SubResource( 472 )
-states/ThreesomeStartDSS_1-loop/position = Vector2( 419, 151 )
+states/ThreesomeStartDSS_1/node = SubResource( 472 )
+states/ThreesomeStartDSS_1/position = Vector2( 419, 151 )
 start_node = "ThreesomeStartDSS_1"
 
 [sub_resource type="AnimationNodeBlendTree" id=474]
@@ -37,8 +37,8 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 animation = "ThreesomeStartDSS_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=476]
-states/ThreesomeStartDSS_2-loop/node = SubResource( 475 )
-states/ThreesomeStartDSS_2-loop/position = Vector2( 480, 194 )
+states/ThreesomeStartDSS_2/node = SubResource( 475 )
+states/ThreesomeStartDSS_2/position = Vector2( 480, 194 )
 start_node = "ThreesomeStartDSS_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=477]
@@ -58,8 +58,8 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 animation = "ThreesomeStartDSS_3"
 
 [sub_resource type="AnimationNodeStateMachine" id=479]
-states/ThreesomeStartDSS_3-loop/node = SubResource( 478 )
-states/ThreesomeStartDSS_3-loop/position = Vector2( 488, 176 )
+states/ThreesomeStartDSS_3/node = SubResource( 478 )
+states/ThreesomeStartDSS_3/position = Vector2( 488, 176 )
 start_node = "ThreesomeStartDSS_3"
 
 [sub_resource type="AnimationNodeBlendTree" id=480]

@@ -88,16 +88,16 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=486]
-states/ShoweringBody_1-loop/node = SubResource( 461 )
-states/ShoweringBody_1-loop/position = Vector2( 468, -35 )
-states/ShoweringCrotch_1-loop/node = SubResource( 462 )
-states/ShoweringCrotch_1-loop/position = Vector2( 248, 250 )
-states/ShoweringRub_1-loop/node = SubResource( 463 )
-states/ShoweringRub_1-loop/position = Vector2( 813, 257 )
-states/ShoweringStroke_1-loop/node = SubResource( 464 )
-states/ShoweringStroke_1-loop/position = Vector2( 799, 74 )
-states/Showering_1-loop/node = SubResource( 465 )
-states/Showering_1-loop/position = Vector2( 124, 84 )
+states/ShoweringBody_1/node = SubResource( 461 )
+states/ShoweringBody_1/position = Vector2( 468, -35 )
+states/ShoweringCrotch_1/node = SubResource( 462 )
+states/ShoweringCrotch_1/position = Vector2( 248, 250 )
+states/ShoweringRub_1/node = SubResource( 463 )
+states/ShoweringRub_1/position = Vector2( 813, 257 )
+states/ShoweringStroke_1/node = SubResource( 464 )
+states/ShoweringStroke_1/position = Vector2( 799, 74 )
+states/Showering_1/node = SubResource( 465 )
+states/Showering_1/position = Vector2( 124, 84 )
 transitions = [ "ShoweringBody_1", "Showering_1", SubResource( 466 ), "Showering_1", "ShoweringBody_1", SubResource( 467 ), "Showering_1", "ShoweringCrotch_1", SubResource( 468 ), "ShoweringCrotch_1", "Showering_1", SubResource( 469 ), "Showering_1", "ShoweringRub_1", SubResource( 470 ), "ShoweringRub_1", "Showering_1", SubResource( 471 ), "Showering_1", "ShoweringStroke_1", SubResource( 472 ), "ShoweringStroke_1", "Showering_1", SubResource( 473 ), "ShoweringBody_1", "ShoweringStroke_1", SubResource( 474 ), "ShoweringStroke_1", "ShoweringBody_1", SubResource( 475 ), "ShoweringStroke_1", "ShoweringRub_1", SubResource( 476 ), "ShoweringRub_1", "ShoweringStroke_1", SubResource( 477 ), "ShoweringCrotch_1", "ShoweringRub_1", SubResource( 478 ), "ShoweringRub_1", "ShoweringCrotch_1", SubResource( 479 ), "ShoweringBody_1", "ShoweringCrotch_1", SubResource( 480 ), "ShoweringCrotch_1", "ShoweringBody_1", SubResource( 481 ), "ShoweringBody_1", "ShoweringRub_1", SubResource( 482 ), "ShoweringRub_1", "ShoweringBody_1", SubResource( 483 ), "ShoweringCrotch_1", "ShoweringStroke_1", SubResource( 484 ), "ShoweringStroke_1", "ShoweringCrotch_1", SubResource( 485 ) ]
 start_node = "ShoweringBody_1"
 graph_offset = Vector2( -84, -72 )

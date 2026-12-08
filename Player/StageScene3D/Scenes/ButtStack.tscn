@@ -16,8 +16,8 @@ filters = [ "Doll3D/Skeleton3D:Arm.L", "Doll3D/Skeleton3D:Arm.R", "Doll3D/Skelet
 animation = "ButtStack_1"
 
 [sub_resource type="AnimationNodeStateMachine" id=41]
-states/ButtStack_1-loop/node = SubResource( 40 )
-states/ButtStack_1-loop/position = Vector2( 492, 132 )
+states/ButtStack_1/node = SubResource( 40 )
+states/ButtStack_1/position = Vector2( 492, 132 )
 start_node = "ButtStack_1"
 graph_offset = Vector2( -3, 0 )
 
@@ -38,8 +38,8 @@ node_connections = [ "CuffsBlend", 0, "StateMachine", "CuffsBlend", 1, "Animatio
 animation = "ButtStack_2"
 
 [sub_resource type="AnimationNodeStateMachine" id=44]
-states/ButtStack_2-loop/node = SubResource( 43 )
-states/ButtStack_2-loop/position = Vector2( 505, 104 )
+states/ButtStack_2/node = SubResource( 43 )
+states/ButtStack_2/position = Vector2( 505, 104 )
 start_node = "ButtStack_2"
 
 [sub_resource type="AnimationNodeBlendTree" id=45]

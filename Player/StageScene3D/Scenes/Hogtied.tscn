@@ -10,8 +10,8 @@
 animation = "Hogtied"
 
 [sub_resource type="AnimationNodeStateMachine" id=2]
-states/Hogtied-loop/node = SubResource( 1 )
-states/Hogtied-loop/position = Vector2( 563, 159 )
+states/Hogtied/node = SubResource( 1 )
+states/Hogtied/position = Vector2( 563, 159 )
 start_node = "Hogtied"
 
 [sub_resource type="AnimationNodeBlendTree" id=3]

@@ -34,12 +34,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=30]
-states/Sex_TribadismFast_1-loop/node = SubResource( 23 )
-states/Sex_TribadismFast_1-loop/position = Vector2( 267, 241 )
-states/Sex_TribadismTease_1-loop/node = SubResource( 24 )
-states/Sex_TribadismTease_1-loop/position = Vector2( 276, 71 )
-states/Sex_Tribadism_1-loop/node = SubResource( 25 )
-states/Sex_Tribadism_1-loop/position = Vector2( 257, 153 )
+states/Sex_TribadismFast_1/node = SubResource( 23 )
+states/Sex_TribadismFast_1/position = Vector2( 267, 241 )
+states/Sex_TribadismTease_1/node = SubResource( 24 )
+states/Sex_TribadismTease_1/position = Vector2( 276, 71 )
+states/Sex_Tribadism_1/node = SubResource( 25 )
+states/Sex_Tribadism_1/position = Vector2( 257, 153 )
 transitions = [ "Sex_TribadismTease_1", "Sex_Tribadism_1", SubResource( 26 ), "Sex_Tribadism_1", "Sex_TribadismTease_1", SubResource( 27 ), "Sex_Tribadism_1", "Sex_TribadismFast_1", SubResource( 28 ), "Sex_TribadismFast_1", "Sex_Tribadism_1", SubResource( 29 ) ]
 start_node = "Sex_TribadismTease_1"
 
@@ -78,12 +78,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=38]
-states/Sex_TribadismFast_2-loop/node = SubResource( 31 )
-states/Sex_TribadismFast_2-loop/position = Vector2( 239, 253 )
-states/Sex_TribadismTease_2-loop/node = SubResource( 32 )
-states/Sex_TribadismTease_2-loop/position = Vector2( 247, 93 )
-states/Sex_Tribadism_2-loop/node = SubResource( 33 )
-states/Sex_Tribadism_2-loop/position = Vector2( 239, 172 )
+states/Sex_TribadismFast_2/node = SubResource( 31 )
+states/Sex_TribadismFast_2/position = Vector2( 239, 253 )
+states/Sex_TribadismTease_2/node = SubResource( 32 )
+states/Sex_TribadismTease_2/position = Vector2( 247, 93 )
+states/Sex_Tribadism_2/node = SubResource( 33 )
+states/Sex_Tribadism_2/position = Vector2( 239, 172 )
 transitions = [ "Sex_TribadismTease_2", "Sex_Tribadism_2", SubResource( 34 ), "Sex_Tribadism_2", "Sex_TribadismTease_2", SubResource( 35 ), "Sex_Tribadism_2", "Sex_TribadismFast_2", SubResource( 36 ), "Sex_TribadismFast_2", "Sex_Tribadism_2", SubResource( 37 ) ]
 start_node = "Sex_TribadismTease_2"
 graph_offset = Vector2( -131, 8 )

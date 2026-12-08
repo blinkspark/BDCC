@@ -44,14 +44,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=484]
-states/GeneratorLickFast_1-loop/node = SubResource( 474 )
-states/GeneratorLickFast_1-loop/position = Vector2( 456, 366 )
-states/GeneratorLickStroke_1-loop/node = SubResource( 475 )
-states/GeneratorLickStroke_1-loop/position = Vector2( 456, 184 )
-states/GeneratorLickTease_1-loop/node = SubResource( 476 )
-states/GeneratorLickTease_1-loop/position = Vector2( 456, 86 )
-states/GeneratorLick_1-loop/node = SubResource( 477 )
-states/GeneratorLick_1-loop/position = Vector2( 456, 270 )
+states/GeneratorLickFast_1/node = SubResource( 474 )
+states/GeneratorLickFast_1/position = Vector2( 456, 366 )
+states/GeneratorLickStroke_1/node = SubResource( 475 )
+states/GeneratorLickStroke_1/position = Vector2( 456, 184 )
+states/GeneratorLickTease_1/node = SubResource( 476 )
+states/GeneratorLickTease_1/position = Vector2( 456, 86 )
+states/GeneratorLick_1/node = SubResource( 477 )
+states/GeneratorLick_1/position = Vector2( 456, 270 )
 transitions = [ "GeneratorLickTease_1", "GeneratorLickStroke_1", SubResource( 478 ), "GeneratorLickStroke_1", "GeneratorLickTease_1", SubResource( 479 ), "GeneratorLickStroke_1", "GeneratorLick_1", SubResource( 480 ), "GeneratorLick_1", "GeneratorLickStroke_1", SubResource( 481 ), "GeneratorLick_1", "GeneratorLickFast_1", SubResource( 482 ), "GeneratorLickFast_1", "GeneratorLick_1", SubResource( 483 ) ]
 start_node = "GeneratorLickTease_1"
 graph_offset = Vector2( 21, -4 )
@@ -100,14 +100,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=496]
-states/GeneratorLickFast_2-loop/node = SubResource( 486 )
-states/GeneratorLickFast_2-loop/position = Vector2( 477, 367 )
-states/GeneratorLickStroke_2-loop/node = SubResource( 487 )
-states/GeneratorLickStroke_2-loop/position = Vector2( 477, 184 )
-states/GeneratorLickTease_2-loop/node = SubResource( 488 )
-states/GeneratorLickTease_2-loop/position = Vector2( 477, 96 )
-states/GeneratorLick_2-loop/node = SubResource( 489 )
-states/GeneratorLick_2-loop/position = Vector2( 477, 278 )
+states/GeneratorLickFast_2/node = SubResource( 486 )
+states/GeneratorLickFast_2/position = Vector2( 477, 367 )
+states/GeneratorLickStroke_2/node = SubResource( 487 )
+states/GeneratorLickStroke_2/position = Vector2( 477, 184 )
+states/GeneratorLickTease_2/node = SubResource( 488 )
+states/GeneratorLickTease_2/position = Vector2( 477, 96 )
+states/GeneratorLick_2/node = SubResource( 489 )
+states/GeneratorLick_2/position = Vector2( 477, 278 )
 transitions = [ "GeneratorLickTease_2", "GeneratorLickStroke_2", SubResource( 490 ), "GeneratorLickStroke_2", "GeneratorLickTease_2", SubResource( 491 ), "GeneratorLickStroke_2", "GeneratorLick_2", SubResource( 492 ), "GeneratorLick_2", "GeneratorLickStroke_2", SubResource( 493 ), "GeneratorLick_2", "GeneratorLickFast_2", SubResource( 494 ), "GeneratorLickFast_2", "GeneratorLick_2", SubResource( 495 ) ]
 start_node = "GeneratorLickTease_2"
 

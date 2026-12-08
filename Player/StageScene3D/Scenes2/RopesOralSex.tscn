@@ -55,14 +55,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=625]
-states/RopesOralFast_1-loop/node = SubResource( 613 )
-states/RopesOralFast_1-loop/position = Vector2( 328, 255 )
+states/RopesOralFast_1/node = SubResource( 613 )
+states/RopesOralFast_1/position = Vector2( 328, 255 )
 "states/RopesOralFast_1-loop 2/node" = SubResource( 612 )
 "states/RopesOralFast_1-loop 2/position" = Vector2( 628, 255 )
-states/RopesOralTease_1-loop/node = SubResource( 614 )
-states/RopesOralTease_1-loop/position = Vector2( 484, 69 )
-states/RopesOral_1-loop/node = SubResource( 616 )
-states/RopesOral_1-loop/position = Vector2( 351, 162 )
+states/RopesOralTease_1/node = SubResource( 614 )
+states/RopesOralTease_1/position = Vector2( 484, 69 )
+states/RopesOral_1/node = SubResource( 616 )
+states/RopesOral_1/position = Vector2( 351, 162 )
 "states/RopesOral_1-loop 2/node" = SubResource( 615 )
 "states/RopesOral_1-loop 2/position" = Vector2( 623, 167 )
 transitions = [ "RopesOralTease_1", "RopesOral_1", SubResource( 617 ), "RopesOral_1", "RopesOralTease_1", SubResource( 618 ), "RopesOralTease_1", "RopesOral_1-loop 2", SubResource( 619 ), "RopesOral_1-loop 2", "RopesOralTease_1", SubResource( 620 ), "RopesOral_1", "RopesOralFast_1", SubResource( 621 ), "RopesOralFast_1", "RopesOral_1", SubResource( 622 ), "RopesOral_1-loop 2", "RopesOralFast_1-loop 2", SubResource( 623 ), "RopesOralFast_1-loop 2", "RopesOral_1-loop 2", SubResource( 624 ) ]
@@ -121,16 +121,16 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=640]
-states/RopesOralFast_2-loop/node = SubResource( 627 )
-states/RopesOralFast_2-loop/position = Vector2( 352, 249 )
-states/RopesOralLickFast_2-loop/node = SubResource( 628 )
-states/RopesOralLickFast_2-loop/position = Vector2( 661, 257 )
-states/RopesOralLick_2-loop/node = SubResource( 629 )
-states/RopesOralLick_2-loop/position = Vector2( 661, 165 )
-states/RopesOralTease_2-loop/node = SubResource( 630 )
-states/RopesOralTease_2-loop/position = Vector2( 515, 69 )
-states/RopesOral_2-loop/node = SubResource( 631 )
-states/RopesOral_2-loop/position = Vector2( 352, 155 )
+states/RopesOralFast_2/node = SubResource( 627 )
+states/RopesOralFast_2/position = Vector2( 352, 249 )
+states/RopesOralLickFast_2/node = SubResource( 628 )
+states/RopesOralLickFast_2/position = Vector2( 661, 257 )
+states/RopesOralLick_2/node = SubResource( 629 )
+states/RopesOralLick_2/position = Vector2( 661, 165 )
+states/RopesOralTease_2/node = SubResource( 630 )
+states/RopesOralTease_2/position = Vector2( 515, 69 )
+states/RopesOral_2/node = SubResource( 631 )
+states/RopesOral_2/position = Vector2( 352, 155 )
 transitions = [ "RopesOralTease_2", "RopesOral_2", SubResource( 632 ), "RopesOral_2", "RopesOralTease_2", SubResource( 633 ), "RopesOral_2", "RopesOralFast_2", SubResource( 634 ), "RopesOralFast_2", "RopesOral_2", SubResource( 635 ), "RopesOralTease_2", "RopesOralLick_2", SubResource( 636 ), "RopesOralLick_2", "RopesOralTease_2", SubResource( 637 ), "RopesOralLick_2", "RopesOralLickFast_2", SubResource( 638 ), "RopesOralLickFast_2", "RopesOralLick_2", SubResource( 639 ) ]
 start_node = "RopesOralTease_2"
 

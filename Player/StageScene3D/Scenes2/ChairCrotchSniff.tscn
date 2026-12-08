@@ -43,12 +43,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=483]
-states/CrotchSniffChairFast_1-loop/node = SubResource( 474 )
-states/CrotchSniffChairFast_1-loop/position = Vector2( 406, 395 )
-states/CrotchSniffChairPrepare_1-loop/node = SubResource( 475 )
-states/CrotchSniffChairPrepare_1-loop/position = Vector2( 452, 73 )
-states/CrotchSniffChair_1-loop/node = SubResource( 476 )
-states/CrotchSniffChair_1-loop/position = Vector2( 406, 296 )
+states/CrotchSniffChairFast_1/node = SubResource( 474 )
+states/CrotchSniffChairFast_1/position = Vector2( 406, 395 )
+states/CrotchSniffChairPrepare_1/node = SubResource( 475 )
+states/CrotchSniffChairPrepare_1/position = Vector2( 452, 73 )
+states/CrotchSniffChair_1/node = SubResource( 476 )
+states/CrotchSniffChair_1/position = Vector2( 406, 296 )
 states/CrotchSniffStandToChair_1/node = SubResource( 477 )
 states/CrotchSniffStandToChair_1/position = Vector2( 556, 185 )
 transitions = [ "CrotchSniffChairPrepare_1", "CrotchSniffStandToChair_1", SubResource( 478 ), "CrotchSniffStandToChair_1", "CrotchSniffChair_1", SubResource( 479 ), "CrotchSniffChair_1", "CrotchSniffChairPrepare_1", SubResource( 480 ), "CrotchSniffChair_1", "CrotchSniffChairFast_1", SubResource( 481 ), "CrotchSniffChairFast_1", "CrotchSniffChair_1", SubResource( 482 ) ]
@@ -97,12 +97,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=494]
-states/CrotchSniffChairFast_2-loop/node = SubResource( 485 )
-states/CrotchSniffChairFast_2-loop/position = Vector2( 541, 280 )
-states/CrotchSniffChairPrepare_2-loop/node = SubResource( 486 )
-states/CrotchSniffChairPrepare_2-loop/position = Vector2( 547, 43 )
-states/CrotchSniffChair_2-loop/node = SubResource( 487 )
-states/CrotchSniffChair_2-loop/position = Vector2( 527, 188 )
+states/CrotchSniffChairFast_2/node = SubResource( 485 )
+states/CrotchSniffChairFast_2/position = Vector2( 541, 280 )
+states/CrotchSniffChairPrepare_2/node = SubResource( 486 )
+states/CrotchSniffChairPrepare_2/position = Vector2( 547, 43 )
+states/CrotchSniffChair_2/node = SubResource( 487 )
+states/CrotchSniffChair_2/position = Vector2( 527, 188 )
 states/CrotchSniffStandToChair_2/node = SubResource( 488 )
 states/CrotchSniffStandToChair_2/position = Vector2( 714, 129 )
 transitions = [ "CrotchSniffChairPrepare_2", "CrotchSniffStandToChair_2", SubResource( 489 ), "CrotchSniffStandToChair_2", "CrotchSniffChair_2", SubResource( 490 ), "CrotchSniffChair_2", "CrotchSniffChairPrepare_2", SubResource( 491 ), "CrotchSniffChair_2", "CrotchSniffChairFast_2", SubResource( 492 ), "CrotchSniffChairFast_2", "CrotchSniffChair_2", SubResource( 493 ) ]

@@ -34,12 +34,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=31]
-states/SexRimFast_1-loop/node = SubResource( 24 )
-states/SexRimFast_1-loop/position = Vector2( 438, 241 )
-states/SexRimTease_1-loop/node = SubResource( 25 )
-states/SexRimTease_1-loop/position = Vector2( 438, 86 )
-states/SexRim_1-loop/node = SubResource( 26 )
-states/SexRim_1-loop/position = Vector2( 435, 162 )
+states/SexRimFast_1/node = SubResource( 24 )
+states/SexRimFast_1/position = Vector2( 438, 241 )
+states/SexRimTease_1/node = SubResource( 25 )
+states/SexRimTease_1/position = Vector2( 438, 86 )
+states/SexRim_1/node = SubResource( 26 )
+states/SexRim_1/position = Vector2( 435, 162 )
 transitions = [ "SexRimTease_1", "SexRim_1", SubResource( 27 ), "SexRim_1", "SexRimTease_1", SubResource( 28 ), "SexRim_1", "SexRimFast_1", SubResource( 29 ), "SexRimFast_1", "SexRim_1", SubResource( 30 ) ]
 start_node = "SexRimTease_1"
 
@@ -78,12 +78,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=40]
-states/SexRimFast_2-loop/node = SubResource( 33 )
-states/SexRimFast_2-loop/position = Vector2( 516, 235 )
-states/SexRimTease_2-loop/node = SubResource( 34 )
-states/SexRimTease_2-loop/position = Vector2( 516, 74 )
-states/SexRim_2-loop/node = SubResource( 35 )
-states/SexRim_2-loop/position = Vector2( 516, 158 )
+states/SexRimFast_2/node = SubResource( 33 )
+states/SexRimFast_2/position = Vector2( 516, 235 )
+states/SexRimTease_2/node = SubResource( 34 )
+states/SexRimTease_2/position = Vector2( 516, 74 )
+states/SexRim_2/node = SubResource( 35 )
+states/SexRim_2/position = Vector2( 516, 158 )
 transitions = [ "SexRimTease_2", "SexRim_2", SubResource( 36 ), "SexRim_2", "SexRimTease_2", SubResource( 37 ), "SexRim_2", "SexRimFast_2", SubResource( 38 ), "SexRimFast_2", "SexRim_2", SubResource( 39 ) ]
 start_node = "SexRimTease_2"
 

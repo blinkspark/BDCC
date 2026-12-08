@@ -37,14 +37,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=31]
-states/HangingSexFast_1-loop/node = SubResource( 24 )
-states/HangingSexFast_1-loop/position = Vector2( 442, 246 )
-states/HangingSexInside_1-loop/node = SubResource( 42 )
-states/HangingSexInside_1-loop/position = Vector2( 458, 49 )
-states/HangingSexTease_1-loop/node = SubResource( 25 )
-states/HangingSexTease_1-loop/position = Vector2( 469, -44 )
-states/HangingSex_1-loop/node = SubResource( 26 )
-states/HangingSex_1-loop/position = Vector2( 430, 162 )
+states/HangingSexFast_1/node = SubResource( 24 )
+states/HangingSexFast_1/position = Vector2( 442, 246 )
+states/HangingSexInside_1/node = SubResource( 42 )
+states/HangingSexInside_1/position = Vector2( 458, 49 )
+states/HangingSexTease_1/node = SubResource( 25 )
+states/HangingSexTease_1/position = Vector2( 469, -44 )
+states/HangingSex_1/node = SubResource( 26 )
+states/HangingSex_1/position = Vector2( 430, 162 )
 transitions = [ "HangingSex_1", "HangingSexFast_1", SubResource( 29 ), "HangingSexFast_1", "HangingSex_1", SubResource( 30 ), "HangingSexTease_1", "HangingSexInside_1", SubResource( 43 ), "HangingSexInside_1", "HangingSexTease_1", SubResource( 44 ), "HangingSexInside_1", "HangingSex_1", SubResource( 45 ), "HangingSex_1", "HangingSexInside_1", SubResource( 46 ) ]
 start_node = "HangingSexTease_1"
 graph_offset = Vector2( -102, -191 )
@@ -96,14 +96,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=40]
-states/HangingSexFast_2-loop/node = SubResource( 33 )
-states/HangingSexFast_2-loop/position = Vector2( 344, 203 )
-states/HangingSexInside_2-loop/node = SubResource( 47 )
-states/HangingSexInside_2-loop/position = Vector2( 324, 72 )
-states/HangingSexTease_2-loop/node = SubResource( 34 )
-states/HangingSexTease_2-loop/position = Vector2( 324, -2 )
-states/HangingSex_2-loop/node = SubResource( 35 )
-states/HangingSex_2-loop/position = Vector2( 324, 137 )
+states/HangingSexFast_2/node = SubResource( 33 )
+states/HangingSexFast_2/position = Vector2( 344, 203 )
+states/HangingSexInside_2/node = SubResource( 47 )
+states/HangingSexInside_2/position = Vector2( 324, 72 )
+states/HangingSexTease_2/node = SubResource( 34 )
+states/HangingSexTease_2/position = Vector2( 324, -2 )
+states/HangingSex_2/node = SubResource( 35 )
+states/HangingSex_2/position = Vector2( 324, 137 )
 transitions = [ "HangingSex_2", "HangingSexFast_2", SubResource( 38 ), "HangingSexFast_2", "HangingSex_2", SubResource( 39 ), "HangingSexTease_2", "HangingSexInside_2", SubResource( 48 ), "HangingSexInside_2", "HangingSexTease_2", SubResource( 49 ), "HangingSex_2", "HangingSexInside_2", SubResource( 50 ), "HangingSexInside_2", "HangingSex_2", SubResource( 51 ) ]
 start_node = "HangingSexTease_2"
 graph_offset = Vector2( -80, -150 )

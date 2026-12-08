@@ -62,14 +62,14 @@ xfade_time = 0.3
 xfade_time = 0.2
 
 [sub_resource type="AnimationNodeStateMachine" id=47]
-states/SpankingFast_1-loop/node = SubResource( 40 )
-states/SpankingFast_1-loop/position = Vector2( 525, 225 )
+states/SpankingFast_1/node = SubResource( 40 )
+states/SpankingFast_1/position = Vector2( 525, 225 )
 "states/SpankingFast_1-loop 2/node" = SubResource( 58 )
 "states/SpankingFast_1-loop 2/position" = Vector2( 968, 191 )
-states/SpankingTease_1-loop/node = SubResource( 41 )
-states/SpankingTease_1-loop/position = Vector2( 525, 72 )
-states/Spanking_1-loop/node = SubResource( 42 )
-states/Spanking_1-loop/position = Vector2( 525, 151 )
+states/SpankingTease_1/node = SubResource( 41 )
+states/SpankingTease_1/position = Vector2( 525, 72 )
+states/Spanking_1/node = SubResource( 42 )
+states/Spanking_1/position = Vector2( 525, 151 )
 "states/Spanking_1-loop 2/node" = SubResource( 59 )
 "states/Spanking_1-loop 2/position" = Vector2( 981, 38 )
 "states/Spanking_1-loop 3/node" = SubResource( 70 )
@@ -135,14 +135,14 @@ auto_advance = true
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=57]
-states/SpankingFast_2-loop/node = SubResource( 50 )
-states/SpankingFast_2-loop/position = Vector2( 460, 228 )
+states/SpankingFast_2/node = SubResource( 50 )
+states/SpankingFast_2/position = Vector2( 460, 228 )
 "states/SpankingFast_2-loop 2/node" = SubResource( 64 )
 "states/SpankingFast_2-loop 2/position" = Vector2( 731, 182 )
-states/SpankingTease_2-loop/node = SubResource( 51 )
-states/SpankingTease_2-loop/position = Vector2( 460, 77 )
-states/Spanking_2-loop/node = SubResource( 52 )
-states/Spanking_2-loop/position = Vector2( 460, 146 )
+states/SpankingTease_2/node = SubResource( 51 )
+states/SpankingTease_2/position = Vector2( 460, 77 )
+states/Spanking_2/node = SubResource( 52 )
+states/Spanking_2/position = Vector2( 460, 146 )
 "states/Spanking_2-loop 2/node" = SubResource( 65 )
 "states/Spanking_2-loop 2/position" = Vector2( 919, 77 )
 transitions = [ "SpankingTease_2", "Spanking_2", SubResource( 53 ), "Spanking_2", "SpankingTease_2", SubResource( 54 ), "Spanking_2", "SpankingFast_2", SubResource( 55 ), "SpankingFast_2", "Spanking_2", SubResource( 56 ), "SpankingTease_2", "Spanking_2-loop 2", SubResource( 66 ), "Spanking_2-loop 2", "SpankingTease_2", SubResource( 67 ), "SpankingTease_2", "SpankingFast_2-loop 2", SubResource( 68 ), "SpankingFast_2-loop 2", "SpankingTease_2", SubResource( 69 ) ]

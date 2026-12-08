@@ -25,10 +25,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=478]
-states/BegPat_1-loop/node = SubResource( 474 )
-states/BegPat_1-loop/position = Vector2( 592, 191 )
-states/Beg_1-loop/node = SubResource( 475 )
-states/Beg_1-loop/position = Vector2( 592, 91 )
+states/BegPat_1/node = SubResource( 474 )
+states/BegPat_1/position = Vector2( 592, 191 )
+states/Beg_1/node = SubResource( 475 )
+states/Beg_1/position = Vector2( 592, 91 )
 transitions = [ "Beg_1", "BegPat_1", SubResource( 476 ), "BegPat_1", "Beg_1", SubResource( 477 ) ]
 start_node = "Beg_1"
 
@@ -58,10 +58,10 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=484]
-states/BegPat_2-loop/node = SubResource( 480 )
-states/BegPat_2-loop/position = Vector2( 513, 167 )
-states/Beg_2-loop/node = SubResource( 481 )
-states/Beg_2-loop/position = Vector2( 523, 75 )
+states/BegPat_2/node = SubResource( 480 )
+states/BegPat_2/position = Vector2( 513, 167 )
+states/Beg_2/node = SubResource( 481 )
+states/Beg_2/position = Vector2( 523, 75 )
 transitions = [ "Beg_2", "BegPat_2", SubResource( 482 ), "BegPat_2", "Beg_2", SubResource( 483 ) ]
 start_node = "Beg_2"
 

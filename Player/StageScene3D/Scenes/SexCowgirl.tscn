@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=9]
-states/Sex_CowgirlFast_1-loop/node = SubResource( 29 )
-states/Sex_CowgirlFast_1-loop/position = Vector2( 210, 236 )
-states/Sex_CowgirlInside_1-loop/node = SubResource( 35 )
-states/Sex_CowgirlInside_1-loop/position = Vector2( 226, 53 )
-states/Sex_CowgirlTease_1-loop/node = SubResource( 15 )
-states/Sex_CowgirlTease_1-loop/position = Vector2( 219, -31 )
-states/Sex_Cowgirl_1-loop/node = SubResource( 5 )
-states/Sex_Cowgirl_1-loop/position = Vector2( 226, 144 )
+states/Sex_CowgirlFast_1/node = SubResource( 29 )
+states/Sex_CowgirlFast_1/position = Vector2( 210, 236 )
+states/Sex_CowgirlInside_1/node = SubResource( 35 )
+states/Sex_CowgirlInside_1/position = Vector2( 226, 53 )
+states/Sex_CowgirlTease_1/node = SubResource( 15 )
+states/Sex_CowgirlTease_1/position = Vector2( 219, -31 )
+states/Sex_Cowgirl_1/node = SubResource( 5 )
+states/Sex_Cowgirl_1/position = Vector2( 226, 144 )
 transitions = [ "Sex_Cowgirl_1", "Sex_CowgirlFast_1", SubResource( 30 ), "Sex_CowgirlFast_1", "Sex_Cowgirl_1", SubResource( 31 ), "Sex_CowgirlTease_1", "Sex_CowgirlInside_1", SubResource( 36 ), "Sex_CowgirlInside_1", "Sex_CowgirlTease_1", SubResource( 37 ), "Sex_Cowgirl_1", "Sex_CowgirlInside_1", SubResource( 38 ), "Sex_CowgirlInside_1", "Sex_Cowgirl_1", SubResource( 39 ) ]
 start_node = "Sex_CowgirlTease_1"
 graph_offset = Vector2( -244, -138 )
@@ -99,14 +99,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=28]
-states/Sex_CowgirlFast_2-loop/node = SubResource( 32 )
-states/Sex_CowgirlFast_2-loop/position = Vector2( 438, 282 )
-states/Sex_CowgirlInside_2-loop/node = SubResource( 40 )
-states/Sex_CowgirlInside_2-loop/position = Vector2( 461, 117 )
-states/Sex_CowgirlTease_2-loop/node = SubResource( 24 )
-states/Sex_CowgirlTease_2-loop/position = Vector2( 450, 36 )
-states/Sex_Cowgirl_2-loop/node = SubResource( 25 )
-states/Sex_Cowgirl_2-loop/position = Vector2( 461, 191 )
+states/Sex_CowgirlFast_2/node = SubResource( 32 )
+states/Sex_CowgirlFast_2/position = Vector2( 438, 282 )
+states/Sex_CowgirlInside_2/node = SubResource( 40 )
+states/Sex_CowgirlInside_2/position = Vector2( 461, 117 )
+states/Sex_CowgirlTease_2/node = SubResource( 24 )
+states/Sex_CowgirlTease_2/position = Vector2( 450, 36 )
+states/Sex_Cowgirl_2/node = SubResource( 25 )
+states/Sex_Cowgirl_2/position = Vector2( 461, 191 )
 transitions = [ "Sex_Cowgirl_2", "Sex_CowgirlFast_2", SubResource( 33 ), "Sex_CowgirlFast_2", "Sex_Cowgirl_2", SubResource( 34 ), "Sex_CowgirlTease_2", "Sex_CowgirlInside_2", SubResource( 41 ), "Sex_CowgirlInside_2", "Sex_CowgirlTease_2", SubResource( 42 ), "Sex_Cowgirl_2", "Sex_CowgirlInside_2", SubResource( 43 ), "Sex_CowgirlInside_2", "Sex_Cowgirl_2", SubResource( 44 ) ]
 start_node = "Sex_CowgirlTease_2"
 graph_offset = Vector2( -5, -64 )

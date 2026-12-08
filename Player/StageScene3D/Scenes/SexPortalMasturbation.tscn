@@ -45,14 +45,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=528]
-states/PortalSexMasturbationFast_1-loop/node = SubResource( 518 )
-states/PortalSexMasturbationFast_1-loop/position = Vector2( 463, 321 )
-states/PortalSexMasturbationInside_1-loop/node = SubResource( 519 )
-states/PortalSexMasturbationInside_1-loop/position = Vector2( 463, 158 )
-states/PortalSexMasturbationTease_1-loop/node = SubResource( 520 )
-states/PortalSexMasturbationTease_1-loop/position = Vector2( 463, 66 )
-states/PortalSexMasturbation_1-loop/node = SubResource( 521 )
-states/PortalSexMasturbation_1-loop/position = Vector2( 463, 239 )
+states/PortalSexMasturbationFast_1/node = SubResource( 518 )
+states/PortalSexMasturbationFast_1/position = Vector2( 463, 321 )
+states/PortalSexMasturbationInside_1/node = SubResource( 519 )
+states/PortalSexMasturbationInside_1/position = Vector2( 463, 158 )
+states/PortalSexMasturbationTease_1/node = SubResource( 520 )
+states/PortalSexMasturbationTease_1/position = Vector2( 463, 66 )
+states/PortalSexMasturbation_1/node = SubResource( 521 )
+states/PortalSexMasturbation_1/position = Vector2( 463, 239 )
 transitions = [ "PortalSexMasturbationTease_1", "PortalSexMasturbationInside_1", SubResource( 522 ), "PortalSexMasturbationInside_1", "PortalSexMasturbationTease_1", SubResource( 523 ), "PortalSexMasturbationInside_1", "PortalSexMasturbation_1", SubResource( 524 ), "PortalSexMasturbation_1", "PortalSexMasturbationInside_1", SubResource( 525 ), "PortalSexMasturbation_1", "PortalSexMasturbationFast_1", SubResource( 526 ), "PortalSexMasturbationFast_1", "PortalSexMasturbation_1", SubResource( 527 ) ]
 start_node = "PortalSexMasturbationTease_1"
 
@@ -100,14 +100,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=553]
-states/PortalSexInside_2-loop/node = SubResource( 543 )
-states/PortalSexInside_2-loop/position = Vector2( 472, 161 )
-states/PortalSexSquirmFast_2-loop/node = SubResource( 544 )
-states/PortalSexSquirmFast_2-loop/position = Vector2( 472, 336 )
-states/PortalSexSquirm_2-loop/node = SubResource( 545 )
-states/PortalSexSquirm_2-loop/position = Vector2( 472, 247 )
-states/PortalSexTease_2-loop/node = SubResource( 546 )
-states/PortalSexTease_2-loop/position = Vector2( 472, 79 )
+states/PortalSexInside_2/node = SubResource( 543 )
+states/PortalSexInside_2/position = Vector2( 472, 161 )
+states/PortalSexSquirmFast_2/node = SubResource( 544 )
+states/PortalSexSquirmFast_2/position = Vector2( 472, 336 )
+states/PortalSexSquirm_2/node = SubResource( 545 )
+states/PortalSexSquirm_2/position = Vector2( 472, 247 )
+states/PortalSexTease_2/node = SubResource( 546 )
+states/PortalSexTease_2/position = Vector2( 472, 79 )
 transitions = [ "PortalSexTease_2", "PortalSexInside_2", SubResource( 547 ), "PortalSexInside_2", "PortalSexTease_2", SubResource( 548 ), "PortalSexInside_2", "PortalSexSquirm_2", SubResource( 549 ), "PortalSexSquirm_2", "PortalSexInside_2", SubResource( 550 ), "PortalSexSquirm_2", "PortalSexSquirmFast_2", SubResource( 551 ), "PortalSexSquirmFast_2", "PortalSexSquirm_2", SubResource( 552 ) ]
 start_node = "PortalSexTease_2"
 graph_offset = Vector2( -6, 33 )
@@ -156,14 +156,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=542]
-states/PortalSexMasturbationFast_3-loop/node = SubResource( 532 )
-states/PortalSexMasturbationFast_3-loop/position = Vector2( 536, 332 )
-states/PortalSexMasturbationInside_3-loop/node = SubResource( 533 )
-states/PortalSexMasturbationInside_3-loop/position = Vector2( 536, 161 )
-states/PortalSexMasturbationTease_3-loop/node = SubResource( 534 )
-states/PortalSexMasturbationTease_3-loop/position = Vector2( 536, 82 )
-states/PortalSexMasturbation_3-loop/node = SubResource( 535 )
-states/PortalSexMasturbation_3-loop/position = Vector2( 536, 245 )
+states/PortalSexMasturbationFast_3/node = SubResource( 532 )
+states/PortalSexMasturbationFast_3/position = Vector2( 536, 332 )
+states/PortalSexMasturbationInside_3/node = SubResource( 533 )
+states/PortalSexMasturbationInside_3/position = Vector2( 536, 161 )
+states/PortalSexMasturbationTease_3/node = SubResource( 534 )
+states/PortalSexMasturbationTease_3/position = Vector2( 536, 82 )
+states/PortalSexMasturbation_3/node = SubResource( 535 )
+states/PortalSexMasturbation_3/position = Vector2( 536, 245 )
 transitions = [ "PortalSexMasturbationTease_3", "PortalSexMasturbationInside_3", SubResource( 536 ), "PortalSexMasturbationInside_3", "PortalSexMasturbationTease_3", SubResource( 537 ), "PortalSexMasturbationInside_3", "PortalSexMasturbation_3", SubResource( 538 ), "PortalSexMasturbation_3", "PortalSexMasturbationInside_3", SubResource( 539 ), "PortalSexMasturbation_3", "PortalSexMasturbationFast_3", SubResource( 540 ), "PortalSexMasturbationFast_3", "PortalSexMasturbation_3", SubResource( 541 ) ]
 start_node = "PortalSexMasturbationTease_3"
 graph_offset = Vector2( -11, 18 )

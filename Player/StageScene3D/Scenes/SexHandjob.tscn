@@ -34,12 +34,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=97]
-states/Sex_HandjobFast_1-loop/node = SubResource( 90 )
-states/Sex_HandjobFast_1-loop/position = Vector2( 443, 280 )
-states/Sex_HandjobTease_1-loop/node = SubResource( 91 )
-states/Sex_HandjobTease_1-loop/position = Vector2( 436, 127 )
-states/Sex_Handjob_1-loop/node = SubResource( 92 )
-states/Sex_Handjob_1-loop/position = Vector2( 436, 202 )
+states/Sex_HandjobFast_1/node = SubResource( 90 )
+states/Sex_HandjobFast_1/position = Vector2( 443, 280 )
+states/Sex_HandjobTease_1/node = SubResource( 91 )
+states/Sex_HandjobTease_1/position = Vector2( 436, 127 )
+states/Sex_Handjob_1/node = SubResource( 92 )
+states/Sex_Handjob_1/position = Vector2( 436, 202 )
 transitions = [ "Sex_HandjobTease_1", "Sex_Handjob_1", SubResource( 93 ), "Sex_Handjob_1", "Sex_HandjobTease_1", SubResource( 94 ), "Sex_Handjob_1", "Sex_HandjobFast_1", SubResource( 95 ), "Sex_HandjobFast_1", "Sex_Handjob_1", SubResource( 96 ) ]
 start_node = "Sex_HandjobTease_1"
 
@@ -78,12 +78,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=105]
-states/Sex_HandjobFast_2-loop/node = SubResource( 98 )
-states/Sex_HandjobFast_2-loop/position = Vector2( 455, 264 )
-states/Sex_HandjobTease_2-loop/node = SubResource( 99 )
-states/Sex_HandjobTease_2-loop/position = Vector2( 467, 109 )
-states/Sex_Handjob_2-loop/node = SubResource( 100 )
-states/Sex_Handjob_2-loop/position = Vector2( 460, 185 )
+states/Sex_HandjobFast_2/node = SubResource( 98 )
+states/Sex_HandjobFast_2/position = Vector2( 455, 264 )
+states/Sex_HandjobTease_2/node = SubResource( 99 )
+states/Sex_HandjobTease_2/position = Vector2( 467, 109 )
+states/Sex_Handjob_2/node = SubResource( 100 )
+states/Sex_Handjob_2/position = Vector2( 460, 185 )
 transitions = [ "Sex_HandjobTease_2", "Sex_Handjob_2", SubResource( 101 ), "Sex_Handjob_2", "Sex_HandjobTease_2", SubResource( 102 ), "Sex_Handjob_2", "Sex_HandjobFast_2", SubResource( 103 ), "Sex_HandjobFast_2", "Sex_Handjob_2", SubResource( 104 ) ]
 start_node = "Sex_HandjobTease_2"
 

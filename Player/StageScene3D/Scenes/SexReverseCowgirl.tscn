@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=116]
-states/Sex_ReverseCowgirlFast_1-loop/node = SubResource( 106 )
-states/Sex_ReverseCowgirlFast_1-loop/position = Vector2( 560, 323 )
-states/Sex_ReverseCowgirlInside_1-loop/node = SubResource( 107 )
-states/Sex_ReverseCowgirlInside_1-loop/position = Vector2( 560, 153 )
-states/Sex_ReverseCowgirlTease_1-loop/node = SubResource( 108 )
-states/Sex_ReverseCowgirlTease_1-loop/position = Vector2( 560, 72 )
-states/Sex_ReverseCowgirl_1-loop/node = SubResource( 109 )
-states/Sex_ReverseCowgirl_1-loop/position = Vector2( 560, 239 )
+states/Sex_ReverseCowgirlFast_1/node = SubResource( 106 )
+states/Sex_ReverseCowgirlFast_1/position = Vector2( 560, 323 )
+states/Sex_ReverseCowgirlInside_1/node = SubResource( 107 )
+states/Sex_ReverseCowgirlInside_1/position = Vector2( 560, 153 )
+states/Sex_ReverseCowgirlTease_1/node = SubResource( 108 )
+states/Sex_ReverseCowgirlTease_1/position = Vector2( 560, 72 )
+states/Sex_ReverseCowgirl_1/node = SubResource( 109 )
+states/Sex_ReverseCowgirl_1/position = Vector2( 560, 239 )
 transitions = [ "Sex_ReverseCowgirlTease_1", "Sex_ReverseCowgirlInside_1", SubResource( 110 ), "Sex_ReverseCowgirlInside_1", "Sex_ReverseCowgirlTease_1", SubResource( 111 ), "Sex_ReverseCowgirlInside_1", "Sex_ReverseCowgirl_1", SubResource( 112 ), "Sex_ReverseCowgirl_1", "Sex_ReverseCowgirlInside_1", SubResource( 113 ), "Sex_ReverseCowgirl_1", "Sex_ReverseCowgirlFast_1", SubResource( 114 ), "Sex_ReverseCowgirlFast_1", "Sex_ReverseCowgirl_1", SubResource( 115 ) ]
 start_node = "Sex_ReverseCowgirlTease_1"
 
@@ -98,14 +98,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=129]
-states/Sex_ReverseCowgirlFast_2-loop/node = SubResource( 119 )
-states/Sex_ReverseCowgirlFast_2-loop/position = Vector2( 577, 334 )
-states/Sex_ReverseCowgirlInside_2-loop/node = SubResource( 120 )
-states/Sex_ReverseCowgirlInside_2-loop/position = Vector2( 577, 174 )
-states/Sex_ReverseCowgirlTease_2-loop/node = SubResource( 121 )
-states/Sex_ReverseCowgirlTease_2-loop/position = Vector2( 577, 81 )
-states/Sex_ReverseCowgirl_2-loop/node = SubResource( 122 )
-states/Sex_ReverseCowgirl_2-loop/position = Vector2( 577, 253 )
+states/Sex_ReverseCowgirlFast_2/node = SubResource( 119 )
+states/Sex_ReverseCowgirlFast_2/position = Vector2( 577, 334 )
+states/Sex_ReverseCowgirlInside_2/node = SubResource( 120 )
+states/Sex_ReverseCowgirlInside_2/position = Vector2( 577, 174 )
+states/Sex_ReverseCowgirlTease_2/node = SubResource( 121 )
+states/Sex_ReverseCowgirlTease_2/position = Vector2( 577, 81 )
+states/Sex_ReverseCowgirl_2/node = SubResource( 122 )
+states/Sex_ReverseCowgirl_2/position = Vector2( 577, 253 )
 transitions = [ "Sex_ReverseCowgirlTease_2", "Sex_ReverseCowgirlInside_2", SubResource( 123 ), "Sex_ReverseCowgirlInside_2", "Sex_ReverseCowgirlTease_2", SubResource( 124 ), "Sex_ReverseCowgirlInside_2", "Sex_ReverseCowgirl_2", SubResource( 125 ), "Sex_ReverseCowgirl_2", "Sex_ReverseCowgirlInside_2", SubResource( 126 ), "Sex_ReverseCowgirl_2", "Sex_ReverseCowgirlFast_2", SubResource( 127 ), "Sex_ReverseCowgirlFast_2", "Sex_ReverseCowgirl_2", SubResource( 128 ) ]
 start_node = "Sex_ReverseCowgirlTease_2"
 

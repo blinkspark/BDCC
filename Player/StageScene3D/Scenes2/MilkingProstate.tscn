@@ -41,12 +41,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=543]
-states/MilkingProstateFast_1-loop/node = SubResource( 534 )
-states/MilkingProstateFast_1-loop/position = Vector2( 564, 185 )
-states/MilkingProstateTease_1-loop/node = SubResource( 535 )
-states/MilkingProstateTease_1-loop/position = Vector2( 390, 58 )
-states/MilkingProstate_1-loop/node = SubResource( 536 )
-states/MilkingProstate_1-loop/position = Vector2( 266, 164 )
+states/MilkingProstateFast_1/node = SubResource( 534 )
+states/MilkingProstateFast_1/position = Vector2( 564, 185 )
+states/MilkingProstateTease_1/node = SubResource( 535 )
+states/MilkingProstateTease_1/position = Vector2( 390, 58 )
+states/MilkingProstate_1/node = SubResource( 536 )
+states/MilkingProstate_1/position = Vector2( 266, 164 )
 transitions = [ "MilkingProstateTease_1", "MilkingProstate_1", SubResource( 537 ), "MilkingProstate_1", "MilkingProstateTease_1", SubResource( 538 ), "MilkingProstateTease_1", "MilkingProstateFast_1", SubResource( 539 ), "MilkingProstateFast_1", "MilkingProstateTease_1", SubResource( 540 ), "MilkingProstateFast_1", "MilkingProstate_1", SubResource( 541 ), "MilkingProstate_1", "MilkingProstateFast_1", SubResource( 542 ) ]
 start_node = "MilkingProstateTease_1"
 graph_offset = Vector2( -54, -55 )
@@ -92,12 +92,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=554]
-states/MilkingProstateFast_2-loop/node = SubResource( 545 )
-states/MilkingProstateFast_2-loop/position = Vector2( 578, 166 )
-states/MilkingProstateTease_2-loop/node = SubResource( 546 )
-states/MilkingProstateTease_2-loop/position = Vector2( 423, 64 )
-states/MilkingProstate_2-loop/node = SubResource( 547 )
-states/MilkingProstate_2-loop/position = Vector2( 292, 155 )
+states/MilkingProstateFast_2/node = SubResource( 545 )
+states/MilkingProstateFast_2/position = Vector2( 578, 166 )
+states/MilkingProstateTease_2/node = SubResource( 546 )
+states/MilkingProstateTease_2/position = Vector2( 423, 64 )
+states/MilkingProstate_2/node = SubResource( 547 )
+states/MilkingProstate_2/position = Vector2( 292, 155 )
 transitions = [ "MilkingProstateTease_2", "MilkingProstate_2", SubResource( 548 ), "MilkingProstate_2", "MilkingProstateTease_2", SubResource( 549 ), "MilkingProstateTease_2", "MilkingProstateFast_2", SubResource( 550 ), "MilkingProstateFast_2", "MilkingProstateTease_2", SubResource( 551 ), "MilkingProstateFast_2", "MilkingProstate_2", SubResource( 552 ), "MilkingProstate_2", "MilkingProstateFast_2", SubResource( 553 ) ]
 start_node = "MilkingProstateTease_2"
 graph_offset = Vector2( -22, -41 )
@@ -143,12 +143,12 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=532]
-states/MilkingProstateFast_3-loop/node = SubResource( 523 )
-states/MilkingProstateFast_3-loop/position = Vector2( 618, 199 )
-states/MilkingProstateTease_3-loop/node = SubResource( 524 )
-states/MilkingProstateTease_3-loop/position = Vector2( 430, 71 )
-states/MilkingProstate_3-loop/node = SubResource( 525 )
-states/MilkingProstate_3-loop/position = Vector2( 285, 174 )
+states/MilkingProstateFast_3/node = SubResource( 523 )
+states/MilkingProstateFast_3/position = Vector2( 618, 199 )
+states/MilkingProstateTease_3/node = SubResource( 524 )
+states/MilkingProstateTease_3/position = Vector2( 430, 71 )
+states/MilkingProstate_3/node = SubResource( 525 )
+states/MilkingProstate_3/position = Vector2( 285, 174 )
 transitions = [ "MilkingProstateTease_3", "MilkingProstate_3", SubResource( 526 ), "MilkingProstate_3", "MilkingProstateTease_3", SubResource( 527 ), "MilkingProstateTease_3", "MilkingProstateFast_3", SubResource( 528 ), "MilkingProstateFast_3", "MilkingProstateTease_3", SubResource( 529 ), "MilkingProstate_3", "MilkingProstateFast_3", SubResource( 530 ), "MilkingProstateFast_3", "MilkingProstate_3", SubResource( 531 ) ]
 start_node = "MilkingProstateTease_3"
 graph_offset = Vector2( -19, -53 )

@@ -43,14 +43,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1078]
-states/SexDPFast_1-loop/node = SubResource( 1082 )
-states/SexDPFast_1-loop/position = Vector2( 471, 317 )
-states/SexDPInside_1-loop/node = SubResource( 1083 )
-states/SexDPInside_1-loop/position = Vector2( 471, 138 )
-states/SexDPTease_1-loop/node = SubResource( 1084 )
-states/SexDPTease_1-loop/position = Vector2( 471, 54 )
-states/SexDP_1-loop/node = SubResource( 1085 )
-states/SexDP_1-loop/position = Vector2( 471, 226 )
+states/SexDPFast_1/node = SubResource( 1082 )
+states/SexDPFast_1/position = Vector2( 471, 317 )
+states/SexDPInside_1/node = SubResource( 1083 )
+states/SexDPInside_1/position = Vector2( 471, 138 )
+states/SexDPTease_1/node = SubResource( 1084 )
+states/SexDPTease_1/position = Vector2( 471, 54 )
+states/SexDP_1/node = SubResource( 1085 )
+states/SexDP_1/position = Vector2( 471, 226 )
 transitions = [ "SexDPTease_1", "SexDPInside_1", SubResource( 1086 ), "SexDPInside_1", "SexDPTease_1", SubResource( 1087 ), "SexDPInside_1", "SexDP_1", SubResource( 1088 ), "SexDP_1", "SexDPInside_1", SubResource( 1089 ), "SexDP_1", "SexDPFast_1", SubResource( 1090 ), "SexDPFast_1", "SexDP_1", SubResource( 1091 ) ]
 start_node = "SexDPTease_1"
 
@@ -98,14 +98,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1102]
-states/SexDPFast_2-loop/node = SubResource( 1092 )
-states/SexDPFast_2-loop/position = Vector2( 487, 314 )
-states/SexDPInside_2-loop/node = SubResource( 1093 )
-states/SexDPInside_2-loop/position = Vector2( 487, 154 )
-states/SexDPTease_2-loop/node = SubResource( 1094 )
-states/SexDPTease_2-loop/position = Vector2( 487, 72 )
-states/SexDP_2-loop/node = SubResource( 1095 )
-states/SexDP_2-loop/position = Vector2( 487, 232 )
+states/SexDPFast_2/node = SubResource( 1092 )
+states/SexDPFast_2/position = Vector2( 487, 314 )
+states/SexDPInside_2/node = SubResource( 1093 )
+states/SexDPInside_2/position = Vector2( 487, 154 )
+states/SexDPTease_2/node = SubResource( 1094 )
+states/SexDPTease_2/position = Vector2( 487, 72 )
+states/SexDP_2/node = SubResource( 1095 )
+states/SexDP_2/position = Vector2( 487, 232 )
 transitions = [ "SexDPTease_2", "SexDPInside_2", SubResource( 1096 ), "SexDPInside_2", "SexDPTease_2", SubResource( 1097 ), "SexDPInside_2", "SexDP_2", SubResource( 1098 ), "SexDP_2", "SexDPInside_2", SubResource( 1099 ), "SexDP_2", "SexDPFast_2", SubResource( 1100 ), "SexDPFast_2", "SexDP_2", SubResource( 1101 ) ]
 start_node = "SexDPTease_2"
 
@@ -153,14 +153,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=1113]
-states/SexDPFast_3-loop/node = SubResource( 1103 )
-states/SexDPFast_3-loop/position = Vector2( 501, 289 )
-states/SexDPInside_3-loop/node = SubResource( 1104 )
-states/SexDPInside_3-loop/position = Vector2( 501, 132 )
-states/SexDPTease_3-loop/node = SubResource( 1105 )
-states/SexDPTease_3-loop/position = Vector2( 501, 53 )
-states/SexDP_3-loop/node = SubResource( 1106 )
-states/SexDP_3-loop/position = Vector2( 501, 212 )
+states/SexDPFast_3/node = SubResource( 1103 )
+states/SexDPFast_3/position = Vector2( 501, 289 )
+states/SexDPInside_3/node = SubResource( 1104 )
+states/SexDPInside_3/position = Vector2( 501, 132 )
+states/SexDPTease_3/node = SubResource( 1105 )
+states/SexDPTease_3/position = Vector2( 501, 53 )
+states/SexDP_3/node = SubResource( 1106 )
+states/SexDP_3/position = Vector2( 501, 212 )
 transitions = [ "SexDPTease_3", "SexDPInside_3", SubResource( 1107 ), "SexDPInside_3", "SexDPTease_3", SubResource( 1108 ), "SexDPInside_3", "SexDP_3", SubResource( 1109 ), "SexDP_3", "SexDPInside_3", SubResource( 1110 ), "SexDP_3", "SexDPFast_3", SubResource( 1111 ), "SexDPFast_3", "SexDP_3", SubResource( 1112 ) ]
 start_node = "SexDPTease_3"
 

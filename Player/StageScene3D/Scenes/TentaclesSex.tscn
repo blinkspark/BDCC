@@ -44,14 +44,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=118]
-states/TentaclesSexFast_1-loop/node = SubResource( 108 )
-states/TentaclesSexFast_1-loop/position = Vector2( 441, 327 )
-states/TentaclesSexIdle_1-loop/node = SubResource( 109 )
-states/TentaclesSexIdle_1-loop/position = Vector2( 441, 78 )
-states/TentaclesSexInside_1-loop/node = SubResource( 110 )
-states/TentaclesSexInside_1-loop/position = Vector2( 441, 164 )
-states/TentaclesSex_1-loop/node = SubResource( 111 )
-states/TentaclesSex_1-loop/position = Vector2( 441, 240 )
+states/TentaclesSexFast_1/node = SubResource( 108 )
+states/TentaclesSexFast_1/position = Vector2( 441, 327 )
+states/TentaclesSexIdle_1/node = SubResource( 109 )
+states/TentaclesSexIdle_1/position = Vector2( 441, 78 )
+states/TentaclesSexInside_1/node = SubResource( 110 )
+states/TentaclesSexInside_1/position = Vector2( 441, 164 )
+states/TentaclesSex_1/node = SubResource( 111 )
+states/TentaclesSex_1/position = Vector2( 441, 240 )
 transitions = [ "TentaclesSexIdle_1", "TentaclesSexInside_1", SubResource( 112 ), "TentaclesSexInside_1", "TentaclesSexIdle_1", SubResource( 113 ), "TentaclesSex_1", "TentaclesSexInside_1", SubResource( 114 ), "TentaclesSexInside_1", "TentaclesSex_1", SubResource( 115 ), "TentaclesSex_1", "TentaclesSexFast_1", SubResource( 116 ), "TentaclesSexFast_1", "TentaclesSex_1", SubResource( 117 ) ]
 start_node = "TentaclesSexIdle_1"
 graph_offset = Vector2( -92, -89 )
@@ -100,14 +100,14 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=106]
-states/TentaclesSexFast_2-loop/node = SubResource( 96 )
-states/TentaclesSexFast_2-loop/position = Vector2( 538, 311 )
-states/TentaclesSexIdle_2-loop/node = SubResource( 97 )
-states/TentaclesSexIdle_2-loop/position = Vector2( 538, 60 )
-states/TentaclesSexInside_2-loop/node = SubResource( 98 )
-states/TentaclesSexInside_2-loop/position = Vector2( 538, 140 )
-states/TentaclesSex_2-loop/node = SubResource( 99 )
-states/TentaclesSex_2-loop/position = Vector2( 538, 222 )
+states/TentaclesSexFast_2/node = SubResource( 96 )
+states/TentaclesSexFast_2/position = Vector2( 538, 311 )
+states/TentaclesSexIdle_2/node = SubResource( 97 )
+states/TentaclesSexIdle_2/position = Vector2( 538, 60 )
+states/TentaclesSexInside_2/node = SubResource( 98 )
+states/TentaclesSexInside_2/position = Vector2( 538, 140 )
+states/TentaclesSex_2/node = SubResource( 99 )
+states/TentaclesSex_2/position = Vector2( 538, 222 )
 transitions = [ "TentaclesSexIdle_2", "TentaclesSexInside_2", SubResource( 100 ), "TentaclesSexInside_2", "TentaclesSexIdle_2", SubResource( 101 ), "TentaclesSexInside_2", "TentaclesSex_2", SubResource( 102 ), "TentaclesSex_2", "TentaclesSexInside_2", SubResource( 103 ), "TentaclesSex_2", "TentaclesSexFast_2", SubResource( 104 ), "TentaclesSexFast_2", "TentaclesSex_2", SubResource( 105 ) ]
 start_node = "TentaclesSexIdle_2"
 graph_offset = Vector2( -28, 63 )

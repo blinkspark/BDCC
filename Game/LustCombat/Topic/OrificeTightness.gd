@@ -14,6 +14,8 @@ func getTopicValue(_topicID, _pc):
 			return 0.0
 		var anus:BodypartAnus = _pc.getBodypart(BodypartSlot.Anus)
 		var orifice:Orifice = anus.getOrifice()
+		if(orifice == null):
+			return 0.0
 		var looseness = orifice.getLooseness()
 		
 		return constantIfAbove(looseness, 15.0, 1.0, linearCloseness(looseness, 15.0, 14.5))
@@ -22,6 +24,8 @@ func getTopicValue(_topicID, _pc):
 			return 0.0
 		var pussy:BodypartVagina = _pc.getBodypart(BodypartSlot.Vagina)
 		var orifice:Orifice = pussy.getOrifice()
+		if(orifice == null):
+			return 0.0
 		var looseness = orifice.getLooseness()
 		
 		return constantIfAbove(looseness, 15.0, 1.0, linearCloseness(looseness, 15.0, 14.5))
@@ -31,6 +35,8 @@ func getTopicValue(_topicID, _pc):
 			return 0.0
 		var anus:BodypartAnus = _pc.getBodypart(BodypartSlot.Anus)
 		var orifice:Orifice = anus.getOrifice()
+		if(orifice == null):
+			return 0.0
 		var looseness = orifice.getLooseness()
 		
 		return constantIfBelow(looseness, 0.5, 0.0, linearCloseness(looseness, 0.0, 8.0))
@@ -40,6 +46,8 @@ func getTopicValue(_topicID, _pc):
 			return 0.0
 		var pussy:BodypartVagina = _pc.getBodypart(BodypartSlot.Vagina)
 		var orifice:Orifice = pussy.getOrifice()
+		if(orifice == null):
+			return 0.0
 		var looseness = orifice.getLooseness()
 		
 		return constantIfBelow(looseness, 0.5, 0.0, linearCloseness(looseness, 0.0, 8.0))

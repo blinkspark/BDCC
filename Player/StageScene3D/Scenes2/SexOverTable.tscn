@@ -52,16 +52,16 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=487]
-states/SexOverTableFast_1-loop/node = SubResource( 474 )
-states/SexOverTableFast_1-loop/position = Vector2( 323, 385 )
-states/SexOverTableInside_1-loop/node = SubResource( 475 )
-states/SexOverTableInside_1-loop/position = Vector2( 372, 182 )
-states/SexOverTableLick_1-loop/node = SubResource( 476 )
-states/SexOverTableLick_1-loop/position = Vector2( 673, 190 )
-states/SexOverTableTease_1-loop/node = SubResource( 477 )
-states/SexOverTableTease_1-loop/position = Vector2( 487, 66 )
-states/SexOverTable_1-loop/node = SubResource( 478 )
-states/SexOverTable_1-loop/position = Vector2( 388, 287 )
+states/SexOverTableFast_1/node = SubResource( 474 )
+states/SexOverTableFast_1/position = Vector2( 323, 385 )
+states/SexOverTableInside_1/node = SubResource( 475 )
+states/SexOverTableInside_1/position = Vector2( 372, 182 )
+states/SexOverTableLick_1/node = SubResource( 476 )
+states/SexOverTableLick_1/position = Vector2( 673, 190 )
+states/SexOverTableTease_1/node = SubResource( 477 )
+states/SexOverTableTease_1/position = Vector2( 487, 66 )
+states/SexOverTable_1/node = SubResource( 478 )
+states/SexOverTable_1/position = Vector2( 388, 287 )
 transitions = [ "SexOverTableTease_1", "SexOverTableInside_1", SubResource( 479 ), "SexOverTableInside_1", "SexOverTableTease_1", SubResource( 480 ), "SexOverTableTease_1", "SexOverTableLick_1", SubResource( 481 ), "SexOverTableLick_1", "SexOverTableTease_1", SubResource( 482 ), "SexOverTableInside_1", "SexOverTable_1", SubResource( 483 ), "SexOverTable_1", "SexOverTableInside_1", SubResource( 484 ), "SexOverTable_1", "SexOverTableFast_1", SubResource( 485 ), "SexOverTableFast_1", "SexOverTable_1", SubResource( 486 ) ]
 start_node = "SexOverTableTease_1"
 graph_offset = Vector2( 35, -6 )
@@ -119,16 +119,16 @@ xfade_time = 0.5
 xfade_time = 0.5
 
 [sub_resource type="AnimationNodeStateMachine" id=489]
-states/SexOverTableFast_2-loop/node = SubResource( 491 )
-states/SexOverTableFast_2-loop/position = Vector2( 278, 356 )
-states/SexOverTableInside_2-loop/node = SubResource( 492 )
-states/SexOverTableInside_2-loop/position = Vector2( 293, 166 )
-states/SexOverTableLick_2-loop/node = SubResource( 493 )
-states/SexOverTableLick_2-loop/position = Vector2( 639, 157 )
-states/SexOverTableTease_2-loop/node = SubResource( 494 )
-states/SexOverTableTease_2-loop/position = Vector2( 440, 64 )
-states/SexOverTable_2-loop/node = SubResource( 495 )
-states/SexOverTable_2-loop/position = Vector2( 293, 263 )
+states/SexOverTableFast_2/node = SubResource( 491 )
+states/SexOverTableFast_2/position = Vector2( 278, 356 )
+states/SexOverTableInside_2/node = SubResource( 492 )
+states/SexOverTableInside_2/position = Vector2( 293, 166 )
+states/SexOverTableLick_2/node = SubResource( 493 )
+states/SexOverTableLick_2/position = Vector2( 639, 157 )
+states/SexOverTableTease_2/node = SubResource( 494 )
+states/SexOverTableTease_2/position = Vector2( 440, 64 )
+states/SexOverTable_2/node = SubResource( 495 )
+states/SexOverTable_2/position = Vector2( 293, 263 )
 transitions = [ "SexOverTableTease_2", "SexOverTableInside_2", SubResource( 496 ), "SexOverTableInside_2", "SexOverTableTease_2", SubResource( 497 ), "SexOverTableInside_2", "SexOverTable_2", SubResource( 498 ), "SexOverTable_2", "SexOverTableInside_2", SubResource( 499 ), "SexOverTable_2", "SexOverTableFast_2", SubResource( 500 ), "SexOverTableFast_2", "SexOverTable_2", SubResource( 501 ), "SexOverTableTease_2", "SexOverTableLick_2", SubResource( 502 ), "SexOverTableLick_2", "SexOverTableTease_2", SubResource( 503 ) ]
 start_node = "SexOverTableTease_2"
 

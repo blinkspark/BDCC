@@ -23,10 +23,10 @@ animation = "ThreesomeStartDDS_1"
 [sub_resource type="AnimationNodeStateMachineTransition" id=465]
 
 [sub_resource type="AnimationNodeStateMachine" id=455]
-states/ThreesomeStartDDSDef_1-loop/node = SubResource( 463 )
-states/ThreesomeStartDDSDef_1-loop/position = Vector2( 308, 216 )
-states/ThreesomeStartDDS_1-loop/node = SubResource( 452 )
-states/ThreesomeStartDDS_1-loop/position = Vector2( 308, 138 )
+states/ThreesomeStartDDSDef_1/node = SubResource( 463 )
+states/ThreesomeStartDDSDef_1/position = Vector2( 308, 216 )
+states/ThreesomeStartDDS_1/node = SubResource( 452 )
+states/ThreesomeStartDDS_1/position = Vector2( 308, 138 )
 transitions = [ "ThreesomeStartDDS_1", "ThreesomeStartDDSDef_1", SubResource( 464 ), "ThreesomeStartDDSDef_1", "ThreesomeStartDDS_1", SubResource( 465 ) ]
 start_node = "ThreesomeStartDDS_1"
 
@@ -54,8 +54,8 @@ animation = "ThreesomeStartDDS_2"
 [sub_resource type="AnimationNodeStateMachineTransition" id=460]
 
 [sub_resource type="AnimationNodeStateMachine" id=461]
-states/ThreesomeStartDDS_2-loop/node = SubResource( 458 )
-states/ThreesomeStartDDS_2-loop/position = Vector2( 436, 138 )
+states/ThreesomeStartDDS_2/node = SubResource( 458 )
+states/ThreesomeStartDDS_2/position = Vector2( 436, 138 )
 "states/ThreesomeStartDDS_2-loop 2/node" = SubResource( 457 )
 "states/ThreesomeStartDDS_2-loop 2/position" = Vector2( 425, 224 )
 transitions = [ "ThreesomeStartDDS_2", "ThreesomeStartDDS_2-loop 2", SubResource( 459 ), "ThreesomeStartDDS_2-loop 2", "ThreesomeStartDDS_2", SubResource( 460 ) ]
@@ -85,8 +85,8 @@ animation = "ThreesomeStartDDS_3"
 [sub_resource type="AnimationNodeStateMachineTransition" id=469]
 
 [sub_resource type="AnimationNodeStateMachine" id=470]
-states/ThreesomeStartDDS_3-loop/node = SubResource( 467 )
-states/ThreesomeStartDDS_3-loop/position = Vector2( 392, 138 )
+states/ThreesomeStartDDS_3/node = SubResource( 467 )
+states/ThreesomeStartDDS_3/position = Vector2( 392, 138 )
 "states/ThreesomeStartDDS_3-loop 2/node" = SubResource( 466 )
 "states/ThreesomeStartDDS_3-loop 2/position" = Vector2( 392, 219 )
 transitions = [ "ThreesomeStartDDS_3", "ThreesomeStartDDS_3-loop 2", SubResource( 468 ), "ThreesomeStartDDS_3-loop 2", "ThreesomeStartDDS_3", SubResource( 469 ) ]
