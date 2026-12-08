@@ -163,6 +163,7 @@ EXPORTTEST registry init=true ms=21993 quests=21
 EXPORTTEST main main=true pc=true ui=true qs=true
 EXPORTTEST quests=["EscapeQuest", "TestQuest", "WorkInMinesQuest", ...]
 EXPORTTEST quest escape_active=true mines_done_before=false mines_done_after=true
+EXPORTTEST quest_scene id=TaviTalkScene scene=true completed=true
 EXPORTTEST quest_chain_all_completed=true
 EXPORTTEST multi_save_created i=0 day=1 path=user://saves/ci_long_0.save
 EXPORTTEST multi_save_created i=1 day=2 path=user://saves/ci_long_1.save
@@ -172,6 +173,10 @@ EXPORTTEST multi_save_loaded i=1 day=2 expected_day=2 quests_ok=true
 EXPORTTEST multi_save_loaded i=2 day=3 expected_day=3 quests_ok=true
 EXPORTTEST multi_save_all_ok=true
 EXPORTTEST save_loaded source=legacy name=Neal loc=cellblock_pink_playercell day=1 version=2.0
+EXPORTTEST daily_cycle i=0 day_before=1 day_after=2 pawns_before=25 pawns_after=24
+EXPORTTEST daily_cycle i=1 day_before=2 day_after=3 pawns_before=24 pawns_after=24
+EXPORTTEST daily_cycle i=2 day_before=3 day_after=4 pawns_before=24 pawns_after=28
+EXPORTTEST daily_cycle_all_ok=true
 EXPORTTEST fight scene=true state= battle=
 EXPORTTEST fight_after_attack state=playerMustDodge battle= enemy_pain=15 enemy_lust=0 pc_stamina=100
 EXPORTTEST fight_after_instantwin state=win battle=win ended=lust
@@ -187,12 +192,13 @@ The test uses `user://saves/quicksave.save` when present (Godot 3-era, version 2
 Otherwise it creates `user://saves/ci_e2e.save` and loads that. Display-mode
 switching is skipped when `DisplayServer.get_name()` is `headless`.
 
-The scripted quest chain sets each of the 21 registered quests' completion
-predicate and verifies `isCompleted()` for all of them. It then creates three
-saves on days 1-3, reloads each and checks the day plus the completed quest
-chain. Daily morning events are not exercised here: `IntroScene` is not a full
-day-cycle scene, and calling `startNewDay()` from it spawns the morning pawn
-wave from an invalid state.
+The scripted quest scene runs `TaviTalkScene` through the real give-apple
+dialogue/state machine and verifies `TaviAppleQuest` completes. The scripted
+quest chain then sets each of the 21 registered quests' completion predicate and
+verifies `isCompleted()` for all of them. It creates three saves on days 1-3,
+reloads each and checks the day plus the completed quest chain. After loading
+the legacy cellblock save, it runs three real `startNewDay()` cycles and checks
+that the day advances and the morning pawn wave produces pawns.
 
 During this export run the following Godot 4-specific issues were found and
 fixed:
@@ -202,6 +208,10 @@ fixed:
   `ItemBase` generates `itemState`, `restraintData` and `fluids`. Loading the
   Godot 3-era save exposed this on the inmate uniform/collar; before the fix
   the uniform doll rig and collar `canStruggle` checks received null state.
+- `EngineerGenerator`, `GuardGenerator` and `NurseGenerator` called their own
+  `pickSmallDescription()` recursively instead of `super.pickSmallDescription()`.
+  This caused a 1024-frame GDScript stack overflow during the morning pawn wave;
+  fixed in all three generators.
 
 - `RichTextLabel.fit_content_height` is a Godot 3 property. Godot 4 uses
   `fit_content`; without it the label height stayed at 0 and all dialogue text
@@ -275,8 +285,27 @@ The updated workflow runs the four exports plus headless runtime smoke tests:
   deployment is gated to the upstream `dev` branch, so fork runs only upload the
   Web artifact.
 
-Run `48140721056` (commit `174364383`) completed successfully with all five
-jobs green, including the full quest chain and three-day multi-save E2E. The fork cannot use the arm64 macOS runner configuration, so the
+Run `48148829066` (commit `8e4a7f8a0`) completed successfully with all five
+jobs green, including the quest scene, 21-quest chain, three-day multi-save and
+three `startNewDay()` morning-wave cycles.
+
+### 9. Linux interactive GUI
+
+The Linux CI job also launches the normal retail binary under Xvfb with Mesa
+software GL and sends New game input. It waits for the menu, then captures the
+root window. The artifact `bdcc-linux-interactive` contains the screenshot and
+runtime log.
+
+```text
+INTERACTIVE window=...
+INTERACTIVE screenshot_colors=...
+GlobalRegistry fully initialized in: 18.025689 seconds
+Starting scene id=IntroScene Args=[]
+```
+
+The screenshot shows the actual IntroScene with dialogue, map, stats and 3D doll.
+The container falls back to the dummy audio driver (no audio device), which is
+expected in CI. The fork cannot use the arm64 macOS runner configuration, so the
 Intel `macos-15-intel` label is used for the runtime smoke job.
 
 ## Notes and remaining work
