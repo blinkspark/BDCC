@@ -1,5 +1,7 @@
 name: "godot-ci export"
-on: push
+on:
+  push:
+  workflow_dispatch:
 
 env:
   GODOT_VERSION: 4.7.2
@@ -60,6 +62,24 @@ jobs:
         with:
           name: bdcc-linux
           path: ./build/linux/
+
+      - name: Linux core smoke
+        run: |
+          sed -i 's|run/main_scene=.*|run/main_scene="res://tests/SmokeTest.tscn"|' project.godot
+          mkdir -p build/smoke-linux
+          godot -v --export-release "Linux/X11" ./build/smoke-linux/BDCC-smoke.x86_64
+          chmod +x ./build/smoke-linux/BDCC-smoke.x86_64
+          timeout 300 ./build/smoke-linux/BDCC-smoke.x86_64 --headless 2>&1 | tee /tmp/linux-smoke.log
+          grep -q "SMOKE: done" /tmp/linux-smoke.log
+
+      - name: Linux gameplay smoke
+        run: |
+          sed -i 's|run/main_scene=.*|run/main_scene="res://tests/GameplaySmokeTest.tscn"|' project.godot
+          mkdir -p build/smoke-linux-gameplay
+          godot -v --export-release "Linux/X11" ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64
+          chmod +x ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64
+          timeout 300 ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64 --headless 2>&1 | tee /tmp/linux-gameplay.log
+          grep -q "GAMEPLAY: done" /tmp/linux-gameplay.log
 
   export-web:
     name: Web Export
@@ -143,3 +163,41 @@ jobs:
         with:
           name: bdcc-mac
           path: ./build/mac/
+
+      - name: macOS smoke build
+        run: |
+          sed -i 's|run/main_scene=.*|run/main_scene="res://tests/SmokeTest.tscn"|' project.godot
+          mkdir -p build/smoke-mac
+          godot -v --export-release "macOS" ./build/smoke-mac/BDCC-smoke.zip
+
+      - name: Upload macOS smoke artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bdcc-mac-smoke
+          path: ./build/smoke-mac/
+
+  macos-smoke:
+    name: macOS Runtime Smoke
+    runs-on: macos-14
+    needs: export-mac
+    steps:
+      - name: Download smoke build
+        uses: actions/download-artifact@v4
+        with:
+          name: bdcc-mac-smoke
+          path: build/smoke-mac
+
+      - name: Run smoke test
+        run: |
+          cd build/smoke-mac
+          unzip -o BDCC-smoke.zip -d app
+          APP=$(find app -type f -path '*/Contents/MacOS/*' | head -1)
+          echo "APP=$APP"
+          if [ -z "$APP" ]; then
+            echo "No macOS app binary found"
+            exit 1
+          fi
+          chmod +x "$APP"
+          xattr -dr com.apple.quarantine app || true
+          "$APP" --headless 2>&1 | tee /tmp/mac-smoke.log
+          grep -q "SMOKE: done" /tmp/mac-smoke.log
