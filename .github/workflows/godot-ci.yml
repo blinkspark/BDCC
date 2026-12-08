@@ -97,6 +97,56 @@ jobs:
           timeout 300 ./build/smoke-linux-e2e/BDCC-e2e.x86_64 --headless 2>&1 | tee /tmp/linux-e2e.log
           grep -q "EXPORTTEST PASS=true" /tmp/linux-e2e.log
 
+      - name: Linux interactive GUI smoke
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends             xvfb x11-utils xdotool imagemagick libgl1-mesa-dri libglx-mesa0             libx11-6 libxcursor1 libxinerama1 libxrandr2 libxi6 libfontconfig1             libpulse0 libudev1
+          apt-get install -y --no-install-recommends libasound2 ||             apt-get install -y --no-install-recommends libasound2t64
+
+          Xvfb :99 -screen 0 1280x720x24 > /tmp/xvfb.log 2>&1 &
+          XVFB_PID=$!
+          export DISPLAY=:99
+          sleep 2
+          ./build/linux/BDCC.x86_64 --rendering-method gl_compatibility > /tmp/linux-gui.log 2>&1 &
+          APP_PID=$!
+
+          WID=""
+          for i in $(seq 1 60); do
+            WID=$(xdotool search --name 'BDCC' 2>/dev/null | head -1)
+            [ -n "$WID" ] && break
+            sleep 1
+          done
+          echo "INTERACTIVE window=$WID"
+          if [ -z "$WID" ]; then
+            cat /tmp/linux-gui.log
+            exit 1
+          fi
+
+          for i in $(seq 1 90); do
+            if grep -q "GlobalRegistry fully initialized" /tmp/linux-gui.log; then break; fi
+            sleep 1
+          done
+
+          xdotool windowactivate --sync "$WID" 2>/dev/null || true
+          xdotool key --window "$WID" 2
+          sleep 2
+          xdotool mousemove --window "$WID" 516 648 click 1
+          sleep 20
+
+          mkdir -p build/linux-interactive
+          import -window root build/linux-interactive/screenshot.png
+          cp /tmp/linux-gui.log build/linux-interactive/godot.log
+          COLORS=$(identify -format '%k' build/linux-interactive/screenshot.png | head -1)
+          echo "INTERACTIVE screenshot_colors=$COLORS"
+          test "$COLORS" -gt 100
+          kill "$APP_PID" "$XVFB_PID" 2>/dev/null || true
+
+      - name: Upload Linux interactive artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bdcc-linux-interactive
+          path: build/linux-interactive/
+
   export-web:
     name: Web Export
     runs-on: ubuntu-24.04
