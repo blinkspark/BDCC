@@ -350,10 +350,10 @@ The updated workflow runs the four exports plus headless runtime smoke tests:
   Web artifact.
 
 Run `48187192537` (commit `7df2f21cb`) completed successfully with all five
-jobs green, including the macOS GUI session. The Linux job covers the quest
-scene, all-21-quest real-scene playthrough, sixty-day multi-save, sixty `startNewDay()` morning-wave
-cycles and the Xvfb GUI screenshot; the macOS job additionally launches the
-normal `.app` without `--headless`.
+jobs green, including the macOS GUI session. The Linux job covers all 21 quests via
+real-scene playthrough, sixty-day multi-save/load, sixty `startNewDay()`
+morning-wave cycles and the Xvfb GUI screenshot; the macOS job additionally
+launches the normal `.app` without `--headless`.
 
 ### 9. Linux interactive GUI
 
@@ -398,6 +398,28 @@ macOS runner is therefore not suitable for validating the macOS 3D renderer;
 a real Mac with a hardware Vulkan/Metal device is required to distinguish an
 engine/SubViewport issue from the software-renderer limitation. The fork cannot use the arm64 macOS runner configuration, so the
 Intel `macos-15-intel` label is used for the runtime smoke job.
+
+### 10. Hardware macOS 3D verification (pending)
+
+On a real Mac with a hardware GPU:
+
+1. Download the `bdcc-macos` artifact or build `BDCC.app` from
+   `godot4-migration`.
+2. Launch `BDCC.app` normally. Do not pass `--rendering-method`; the project's
+   default Vulkan/Metal path is the one that must be checked.
+3. Start New Game and wait for `IntroScene`. Confirm that the 3D doll appears
+   in the right-hand Player panel and that combat stances animate correctly.
+4. If the doll is black or the app crashes, collect:
+   - a screenshot of the IntroScene / combat scene
+   - `~/Library/Logs/DiagnosticReports/BDCC*`
+   - the terminal output of
+     `.../BDCC.app/Contents/MacOS/BDCC --verbose`
+   - the GPU model, macOS version and whether Vulkan or GL Compatibility was
+     in use.
+
+This is the only remaining platform-specific 3D check. Windows, Linux, Web and
+Android have already been run with rendered 3D; the macOS CI runner is an Apple
+Software Renderer VM with no Vulkan device.
 
 ## Notes and remaining work
 
