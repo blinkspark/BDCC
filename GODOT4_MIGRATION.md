@@ -133,6 +133,8 @@ main menu into `IntroScene`. Verified visually and via an in-game debug probe:
 - `New game` creates the player and starts `IntroScene`.
 - The intro dialogue renders with bold/italic BBCode and the actor name.
 - The map, stat panel, status effects and action buttons render.
+- The `Options` screen and the `Load game` screen (save list, action buttons and
+  the import-save popup) render correctly.
 - The 3D doll viewport renders the standing player and, after `Take a seat`,
   switches to the sitting animation in the interrogation room.
 - No script errors and no `stage scene ... wasn't found` messages in the export
