@@ -143,6 +143,38 @@ main menu into `IntroScene`. Verified visually and via an in-game debug probe:
 The same flow was verified with both the default Vulkan Forward+ renderer and
 `--rendering-method gl_compatibility`.
 
+The touch-friendly horizontal layout was also verified in the exported build
+(Options → Interface → Touch-friendly layout). Its compact map/time label was
+clipped at the 200 px map panel width; the label font is now 12 px so the full
+location name fits.
+
+### 6. Exported gameplay regression
+
+`tests/ExportGameplayTest.tscn` runs quests, an old save, a combat win and
+fullscreen switching inside a real exported build. To run it, temporarily set
+`run/main_scene="res://tests/ExportGameplayTest.tscn"` in `project.godot`,
+export and launch; results are written to `user://export_gameplay_test.txt`.
+Restore the main scene afterwards.
+
+Result from the Windows release export:
+
+```text
+EXPORTTEST registry init=true ms=24036 quests=21
+EXPORTTEST main main=true pc=true ui=true qs=true
+EXPORTTEST quest escape_active=true mines_done=false
+EXPORTTEST quest mines_done_after_flag=true
+EXPORTTEST save_loaded name=Neal loc=cellblock_pink_playercell day=1 version=2.0
+EXPORTTEST fight scene=true state= battle=
+EXPORTTEST fight_after_instantwin state=win battle=win ended=lust
+EXPORTTEST fullscreen mode=3 size=(3440, 1440) window=(3440, 1440)
+EXPORTTEST windowed mode=0 size=(1280, 720)
+EXPORTTEST done
+```
+
+The save used by the test is the existing `user://saves/quicksave.save`
+(Godot 3-era, version 2). If it is missing the test logs `save_missing` and
+continues with the other checks.
+
 During this export run the following Godot 4-specific UI issues were found and
 fixed:
 

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/ExportGameplayTest.gd" id="1"]
+
+[node name="ExportGameplayTest" type="Node"]
+script = ExtResource("1")
