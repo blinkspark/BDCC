@@ -21,3 +21,5 @@ logs/
 # Substance painter files
 *.spp
 *.assbin
+# Local export output
+build/

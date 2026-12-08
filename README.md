@@ -11,12 +11,12 @@ This game is influenced a lot by other erotic text rpg games like Trials in the 
 
 ### [Support me on Subscribestar.adult](https://subscribestar.adult/rahi)
 
-Uses the latest version of Godot 3.X engine
+> **Godot 4 branch:** this branch targets **Godot 4.7.2**. The `main` branch remains on Godot 3.6.x. See [GODOT4_MIGRATION.md](GODOT4_MIGRATION.md) for migration status and test commands.
 
 # How to start contributing
-- Clone this repo using git or by downloading the [source code](https://github.com/Alexofp/BDCC/archive/refs/heads/main.zip)
-- Download the latest version of [Godot engine 3.X](https://godotengine.org/). Godot 4.0 is not supported
-- Open the godot engine and click Import Project. Point to the project.godot file.
+- Clone this repo using git or by downloading the [source code](https://github.com/Alexofp/BDCC/archive/refs/heads/godot4-migration.zip)
+- Download [Godot engine 4.7.2](https://godotengine.org/) (the `main` branch still uses Godot 3.6.x)
+- Open the Godot engine and click Import Project. Point to the project.godot file.
 - The editor will open up. You can start tinkering.
 - To run the game press F5 or the play icon in the corner
 
