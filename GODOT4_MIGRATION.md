@@ -252,8 +252,10 @@ Android 15 x86_64 emulator:
   `rest * custom * (rest^-1 * animation_pose)` after the animation mixer, so the
   custom scales/offsets persist while the animation continues. The regression
   test above verifies this over 30 frames and after unfreezing the animation.
-- `godot-notes` and `bone_editor` are Godot 3 editor plugins. Both are disabled
-  in `project.godot`, so they do not affect the runtime or the exports.
+- `godot-notes` and `bone_editor` were Godot 3 editor plugins. They are formally
+  dropped from this branch: both were disabled, no game code references them,
+  and porting editor-only tooling is out of scope. They remain available in the
+  upstream 3.x history.
 - `BDSMMachine.glb` contains an embedded texture whose UID does not match the
   extracted PNG; Godot falls back to the text path with a harmless warning.
 - Export presets were renamed for Godot 4 (`Web`, `macOS`) and the GitHub
