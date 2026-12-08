@@ -81,6 +81,27 @@ jobs:
           timeout 300 ./build/smoke-linux-gameplay/BDCC-gameplay.x86_64 --headless 2>&1 | tee /tmp/linux-gameplay.log
           grep -q "GAMEPLAY: done" /tmp/linux-gameplay.log
 
+      - name: Linux normal launcher startup
+        run: |
+          set +e
+          timeout 30 ./build/linux/BDCC.x86_64 --headless 2>&1 | tee /tmp/linux-launcher.log
+          grep -q "LaunchScreen: No mod order is found" /tmp/linux-launcher.log
+
+      - name: Linux normal registry startup
+        run: |
+          set +e
+          timeout 90 ./build/linux/BDCC.x86_64 --headless -- -skip-launcher 2>&1 | tee /tmp/linux-registry.log
+          grep -q "GlobalRegistry fully initialized" /tmp/linux-registry.log
+
+      - name: Linux end-to-end gameplay
+        run: |
+          sed -i 's|run/main_scene=.*|run/main_scene="res://tests/ExportGameplayTest.tscn"|' project.godot
+          mkdir -p build/smoke-linux-e2e
+          godot --headless -v --export-release "Linux/X11" ./build/smoke-linux-e2e/BDCC-e2e.x86_64
+          chmod +x ./build/smoke-linux-e2e/BDCC-e2e.x86_64
+          timeout 300 ./build/smoke-linux-e2e/BDCC-e2e.x86_64 --headless 2>&1 | tee /tmp/linux-e2e.log
+          grep -q "EXPORTTEST PASS=true" /tmp/linux-e2e.log
+
   export-web:
     name: Web Export
     runs-on: ubuntu-24.04
@@ -182,11 +203,50 @@ jobs:
     runs-on: macos-15-intel
     needs: export-mac
     steps:
+      - name: Download normal build
+        uses: actions/download-artifact@v4
+        with:
+          name: bdcc-mac
+          path: build/mac-normal
+
       - name: Download smoke build
         uses: actions/download-artifact@v4
         with:
           name: bdcc-mac-smoke
           path: build/smoke-mac
+
+      - name: Run normal launcher smoke
+        run: |
+          cd build/mac-normal
+          unzip -o BDCC.zip -d app
+          NORMAL=$(find app -type f -path '*/Contents/MacOS/*' | head -1)
+          echo "NORMAL=$NORMAL"
+          if [ -z "$NORMAL" ]; then
+            echo "No normal macOS app binary found"
+            exit 1
+          fi
+          chmod +x "$NORMAL"
+          xattr -dr com.apple.quarantine app || true
+
+          "$NORMAL" --headless > /tmp/mac-launcher.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 30); do
+            grep -q "LaunchScreen: No mod order is found" /tmp/mac-launcher.log && break
+            sleep 1
+          done
+          kill "$PID" 2>/dev/null || true
+          wait "$PID" 2>/dev/null || true
+          grep -q "LaunchScreen: No mod order is found" /tmp/mac-launcher.log
+
+          "$NORMAL" --headless -- -skip-launcher > /tmp/mac-registry.log 2>&1 &
+          PID=$!
+          for i in $(seq 1 90); do
+            grep -q "GlobalRegistry fully initialized" /tmp/mac-registry.log && break
+            sleep 1
+          done
+          kill "$PID" 2>/dev/null || true
+          wait "$PID" 2>/dev/null || true
+          grep -q "GlobalRegistry fully initialized" /tmp/mac-registry.log
 
       - name: Run smoke test
         run: |

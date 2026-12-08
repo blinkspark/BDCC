@@ -1,8 +1,9 @@
 extends Node
-## Exported-build regression test for gameplay, quests, long-term saves and
-## display modes. Run by temporarily setting this scene as the project main
-## scene, exporting, and launching the export. Results are written to
-## user://export_gameplay_test.txt.
+## Exported-build end-to-end regression test: new game, quests, combat, save
+## loading and display modes. Run by temporarily setting this scene as the
+## project main scene, exporting, and launching the export. Results are written
+## to user://export_gameplay_test.txt. A PASS line and exit code are emitted for
+## CI use.
 
 var _log_file: FileAccess
 
@@ -20,36 +21,65 @@ func _ready() -> void:
 	_log_file = FileAccess.open("user://export_gameplay_test.txt", FileAccess.WRITE)
 	_log("EXPORTTEST start")
 	await get_tree().process_frame
+	var passed := true
 
 	var started := Time.get_ticks_msec()
 	await GlobalRegistry.registerEverything()
 	_log("EXPORTTEST registry init=%s ms=%d quests=%d" % [
 		GlobalRegistry.isInitialized, Time.get_ticks_msec() - started,
 		GlobalRegistry.getQuests().size()])
+	if not GlobalRegistry.isInitialized:
+		passed = false
 
 	var main = load("res://Game/MainScene.tscn").instantiate()
 	add_child(main)
 	await _frames(120)
 	_log("EXPORTTEST main main=%s pc=%s ui=%s qs=%s" % [
 		GM.main != null, GM.pc != null, GM.ui != null, GM.QS != null])
+	if GM.main == null or GM.pc == null or GM.ui == null or GM.QS == null:
+		passed = false
 
 	if GM.QS != null:
 		_log("EXPORTTEST quests=%s" % [GM.QS.getQuests().keys()])
-		_log("EXPORTTEST quest escape_active=%s mines_done=%s" % [
-			GM.QS.isActive("EscapeQuest"), GM.QS.isCompleted("WorkInMinesQuest")])
+		var escape_active: bool = GM.QS.isActive("EscapeQuest")
+		var mines_done_before: bool = GM.QS.isCompleted("WorkInMinesQuest")
 		GM.main.setFlag("Mining_IntroducedToMinning", true)
-		_log("EXPORTTEST quest mines_done_after_flag=%s" % GM.QS.isCompleted("WorkInMinesQuest"))
+		var mines_done_after: bool = GM.QS.isCompleted("WorkInMinesQuest")
+		_log("EXPORTTEST quest escape_active=%s mines_done_before=%s mines_done_after=%s" % [
+			escape_active, mines_done_before, mines_done_after])
 		GM.main.setFlag("Mining_IntroducedToMinning", false)
+		if not escape_active or not mines_done_after:
+			passed = false
+	else:
+		passed = false
 
 	var save_path := "user://saves/quicksave.save"
+	var using_fallback := false
+	if not FileAccess.file_exists(save_path):
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://saves"))
+		save_path = "user://saves/ci_e2e.save"
+		var save_file := FileAccess.open(save_path, FileAccess.WRITE)
+		if save_file != null:
+			save_file.store_line(JSON.stringify(SAVE.saveData(), "\t", true))
+			save_file.close()
+			using_fallback = true
+			_log("EXPORTTEST save_created path=%s" % save_path)
+		else:
+			_log("EXPORTTEST save_create_failed path=%s" % save_path)
+			passed = false
+
 	if FileAccess.file_exists(save_path):
 		SAVE.loadGame(save_path)
 		await _frames(60)
-		_log("EXPORTTEST save_loaded name=%s loc=%s day=%s version=%s" % [
+		_log("EXPORTTEST save_loaded source=%s name=%s loc=%s day=%s version=%s" % [
+			"created" if using_fallback else "legacy",
 			GM.pc.getName(), GM.pc.getLocation(), GM.main.getDays(),
 			SAVE.getLoadedSavefileVersion()])
+		if GM.pc == null or GM.pc.getName().is_empty():
+			passed = false
 	else:
 		_log("EXPORTTEST save_missing path=%s" % save_path)
+		passed = false
 
 	var fight = GM.main.runScene("FightScene", ["testchar"])
 	await _frames(120)
@@ -72,23 +102,31 @@ func _ready() -> void:
 				fight.enemyCharacter.lust, GM.pc.stamina])
 		else:
 			_log("EXPORTTEST fight_no_usable_physical_attack")
+			passed = false
 		fight.doDebugAction("instantWin")
 		await _frames(120)
 		_log("EXPORTTEST fight_after_instantwin state=%s battle=%s ended=%s" % [
 			fight.state, fight.battleState, fight.battleEndedHow])
+		if fight.battleState != "win":
+			passed = false
+	else:
+		passed = false
 
-	var old_mode := DisplayServer.window_get_mode()
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	await _frames(10)
-	_log("EXPORTTEST fullscreen mode=%s size=%s window=%s" % [
-		DisplayServer.window_get_mode(), DisplayServer.window_get_size(), get_window().size])
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-	await _frames(10)
-	_log("EXPORTTEST windowed mode=%s size=%s old_mode=%s" % [
-		DisplayServer.window_get_mode(), DisplayServer.window_get_size(), old_mode])
+	if DisplayServer.get_name() != "headless":
+		var old_mode := DisplayServer.window_get_mode()
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+		await _frames(10)
+		_log("EXPORTTEST fullscreen mode=%s size=%s window=%s" % [
+			DisplayServer.window_get_mode(), DisplayServer.window_get_size(), get_window().size])
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		await _frames(10)
+		_log("EXPORTTEST windowed mode=%s size=%s old_mode=%s" % [
+			DisplayServer.window_get_mode(), DisplayServer.window_get_size(), old_mode])
+	else:
+		_log("EXPORTTEST display_modes skipped headless")
 
-	_log("EXPORTTEST done")
+	_log("EXPORTTEST PASS=%s" % passed)
 	if _log_file != null:
 		_log_file.close()
 		_log_file = null
-	get_tree().quit()
+	get_tree().quit(0 if passed else 1)

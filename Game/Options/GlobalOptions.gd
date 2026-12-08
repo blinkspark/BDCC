@@ -286,6 +286,8 @@ func getRollbackSaveEveryXChoices():
 	return rollbackSaveEvery
 
 func shouldShowModdedLauncher():
+	if(OS.get_cmdline_user_args().has("-skip-launcher")):
+		return false
 	return showModdedLauncher
 
 func developerCommentaryEnabled():
