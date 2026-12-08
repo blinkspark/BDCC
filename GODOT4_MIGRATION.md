@@ -210,9 +210,9 @@ godot --headless --path . --export-release "macOS" build/mac/BDCC.zip
 
 All three produced complete build outputs. The macOS preset required
 `application/bundle_identifier` and ETC2/ASTC import enabled; both are now set.
-The Web build was also loaded in headless Chrome with SwiftShader and reached
-the main menu; a full interactive browser pass still needs a real browser
-window (the paired browse profile was offline during this run).
+The Web build was loaded in a Chrome app window with real WebGL and a separate
+headless Chrome run; the main menu, New Game, `IntroScene` dialogue/3D doll and
+the `Take a seat` keyboard action were verified in the browser.
 
 ### 7. Android export
 
