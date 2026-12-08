@@ -2474,6 +2474,9 @@ func findCustomSkins():
 		var finalDir = externalDir.path_join("BDCCMods/custom_skins")
 		skinsFolder = finalDir
 	
+	if(!Util.folderExists(skinsFolder)):
+		return
+	
 	for skinPath in Util.getFilesInFolder(skinsFolder):
 		var customSkin = preload("res://Player/Player3D/Skins/CustomSkin.gd").new()
 		var skinName = skinPath.get_file()

@@ -210,9 +210,28 @@ godot --headless --path . --export-release "macOS" build/mac/BDCC.zip
 
 All three produced complete build outputs. The macOS preset required
 `application/bundle_identifier` and ETC2/ASTC import enabled; both are now set.
-An Android release APK also builds, signs and launches on an x86_64 emulator;
-the dialogue/layout fixes above were made after that run, so a final Android
-gameplay pass is still pending.
+
+### 7. Android export
+
+An Android release APK was built with the local debug keystore (temporary
+`x86_64=true` in the preset so it runs on the emulator):
+
+```bash
+godot --headless --path . --export-release "Android" build/android/BDCC.apk
+```
+
+Result: signed with APK Signature Scheme v2/v3, containing
+`arm64-v8a`, `armeabi-v7a` and `x86_64`. Installed and launched on a fresh
+Android 15 x86_64 emulator:
+
+- Main menu and touch layout render correctly; no startup tooltip or stray popup.
+- New game → `IntroScene`: dialogue, 3D doll, map, stats and compact map/time
+  label all render; the stage scene registers without errors.
+- Take a seat → interrogation room, sitting doll and character-name input.
+- `Q.save` writes a save; after force-stop and relaunch, `Resume` reloads it.
+- No script errors or fatal errors. The first launch recompiles the shader cache
+  (expected). The optional external `custom_skins` folder is now skipped
+  silently when it does not exist instead of logging a path error.
 
 ## Notes and remaining work
 

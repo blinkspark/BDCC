@@ -91,6 +91,11 @@ func _ready():
 	OPTIONS.connect("onScreenOrientationChange", Callable(self, "updateSidePanelsVisibility"))
 	
 	updateModuleButtons()
+	_reset_tooltip_after_layout()
+
+func _reset_tooltip_after_layout() -> void:
+	await get_tree().process_frame
+	GlobalTooltip.resetTooltips()
 
 const BetterButtonsLabelOrder := [
 	"1", "2", "3", "4", "5",
