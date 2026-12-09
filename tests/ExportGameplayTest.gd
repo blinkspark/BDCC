@@ -146,6 +146,7 @@ func _ready() -> void:
 		passed = false
 
 	var main = load("res://Game/MainScene.tscn").instantiate()
+	main.classicModeForTests = true
 	add_child(main)
 	await _frames(120)
 	_log("EXPORTTEST main main=%s pc=%s ui=%s qs=%s" % [

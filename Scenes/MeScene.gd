@@ -8,6 +8,9 @@ func _init():
 
 func _run():
 	if(state == ""):
+		if(GM.main.sandbox != null):
+			saynn("[b]Life in New Solace[/b]")
+			saynn(GM.main.sandbox.getStatusText())
 		#GM.pc.cummedInVaginaBy("nova")
 		if(GM.main.getFlag("Game_CompletedPrologue")):
 			var genderSTR = "a male"

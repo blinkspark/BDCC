@@ -109,6 +109,12 @@ func _init():
 func processTime(_howMuch:int):
 	if(GM.main.isInDungeon()): # No pawn activity while in a dungeon
 		return
+	if(GM.main != null and GM.main.sandbox != null):
+		for pawnID in pawns:
+			var sandboxPawn:CharacterPawn = pawns[pawnID]
+			if(sandboxPawn.getCharID() != "pc"):
+				GM.main.sandbox.updateNPCSchedule(sandboxPawn, _howMuch)
+		return
 	GM.PROFILE.start("IS.processTime")
 
 	for pawnID in pawns:
@@ -484,6 +490,9 @@ func beforeNewDay():
 
 func afterNewDay():
 	usedCharIDsToday.clear()
+	if(GM.main != null and GM.main.sandbox != null):
+		GM.main.sandbox.setupNPCs()
+		return
 	spawnMorningWave()
 
 func deleteAllNonImportantPawns():
@@ -676,6 +685,8 @@ func spawnMorningWave():
 	processAllPawnsNoInteractions(60*RNG.randi_range(150,170))
 
 func checkAddNewPawns():
+	if(GM.main != null and GM.main.sandbox != null):
+		return
 	if(GM.main.getTime() >= 19*60*60): # No new pawns in the evening
 		return
 	if(GM.main.isInDungeon()): # No pawn activity while in a dungeon

@@ -106,11 +106,19 @@ func _react(_action: String, _args):
 		#playAnimation(StageScene.PuppySolo, "walk")
 		#playAnimation(StageScene.Solo, "custom", {anim={"Arm.L":{"a":[-0,0,-3.02]},"Arm.R":{"a":[-0,0,2.87]},"Chest":{"a":[-0,0,0.26]},"Hips":{"a":[-0,0,2.84],"p":[0,0.52,0]},"LegDown.R":{"a":[-0,0,-1.33]},"LegUpper.L":{"a":[-0,0,0.1]},"LegUpper.R":{"a":[-0,0,0.96]},"Tail1":{"a":[-0,0,-0.33]},"Tail2":{"a":[-0,0,-0.38]},"Tail3":{"a":[-0,0,-0.39]},"Tail4":{"a":[-0,0,-0.28]},"Tail5":{"a":[-0,0,-0.34]}}  })
 		GM.pc.setLocation(GM.world.applyDirectionID(GM.pc.location, _args[0]))
-		processTime((30 if !GM.pc.hasBoundLegs() else 60))
+		var moveSeconds:int = (30 if !GM.pc.hasBoundLegs() else 60)
+		if(GM.main.sandbox != null):
+			moveSeconds = GM.main.sandbox.MOVE_SECONDS
+		processTime(moveSeconds)
 		aimCamera(GM.pc.location)
 		GM.ES.triggerReact(Trigger.EnteringRoom, [GM.pc.location, _args[1]])
 		
 		if(!GM.main.checkExtraScenes()):
+			if(GM.main.sandbox != null):
+				var encounterType:String = GM.main.sandbox.maybeGetEncounter()
+				if(encounterType != ""):
+					runScene("SandboxEncounterScene", [encounterType])
+					return
 			GM.main.showLog()
 		return
 			
@@ -225,7 +233,10 @@ func _react(_action: String, _args):
 	if(_action == "masochismminigame"):
 		runScene("TaviMasochismScene")
 	if(_action == "look_around"):
-		runScene("LookingAroundScene")
+		if(GM.main.sandbox != null):
+			runScene("SandboxNPCMenuScene")
+		else:
+			runScene("LookingAroundScene")
 	if(_action == "progress_interaction"):
 		var pawn:CharacterPawn = GM.main.IS.getPawn("pc")
 		var interaction:PawnInteractionBase = pawn.getInteraction()

@@ -207,6 +207,25 @@ jobs:
           branch: gh-pages
           folder: ./build/web/
 
+      - name: Sandbox headless E2E
+        run: |
+          timeout 900 godot --headless -v --path . res://tests/SandboxE2ETest.tscn 2>&1 | tee /tmp/sandbox-e2e.log
+          grep -q "SANDBOXTEST PASS=true" /tmp/sandbox-e2e.log
+
+      - name: Sandbox Web Build
+        run: |
+          cp project.godot /tmp/project.godot.sandbox
+          sed -i 's|run/main_scene=.*|run/main_scene="res://tests/SandboxE2ETest.tscn"|' project.godot
+          mkdir -p build/sandbox-web
+          godot --headless -v --export-release "Web" ./build/sandbox-web/index.html
+          mv /tmp/project.godot.sandbox project.godot
+
+      - name: Upload Sandbox Web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bdcc-sandbox-web
+          path: build/sandbox-web/
+
   export-mac:
     name: Mac Export
     runs-on: ubuntu-24.04
@@ -333,7 +352,7 @@ jobs:
           sleep 25
           screencapture -x /tmp/mac-gui-intro.png || true
 
-          grep -q "Starting scene id=IntroScene" /tmp/mac-gui.log || {
+          grep -q "Starting scene id=SandboxStartScene" /tmp/mac-gui.log || {
             tail -80 /tmp/mac-gui.log
             exit 1
           }

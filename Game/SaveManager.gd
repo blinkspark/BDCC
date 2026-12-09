@@ -1,6 +1,6 @@
 extends Node
 
-var currentSavefileVersion = 2
+var currentSavefileVersion = 3
 var maxBackupQuicksaves = 3
 
 var loadedSavefileVersion = -1

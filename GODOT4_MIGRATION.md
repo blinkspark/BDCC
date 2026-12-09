@@ -414,6 +414,44 @@ the Intel `macos-15-intel` label is used for the smoke job. If macOS hardware
 3D is revisited later, launch the normal `.app` without `--rendering-method`
 and check the IntroScene doll on real hardware.
 
+### 11. New Solace sandbox
+
+The default new-game flow is now a single-player life-simulation sandbox while
+keeping the original grid-map interface and scene presentation:
+
+- `SandboxStartScene` collects a name and reuses `CharacterCreatorScene`.
+- `SandboxTown` is a 32×32 walkable grid with residential, commercial, work,
+  park, plaza and club districts. Interiors are separate small grids.
+- `SandboxState` owns hunger, energy, hygiene, mood and social needs, persistent
+  sandbox flags and the five resident NPC schedules.
+- `SandboxPawnType` prevents the old prison encounter AI from taking over the
+  sandbox residents; they follow time-of-day schedules instead.
+- Work, shopping, rest, NPC conversation, one-time exploration encounters and one
+  consensual adult interaction are available through the existing scene stack.
+- Save version 3 stores the sandbox state. Classic story scenes remain registered
+  and are used by `ExportGameplayTest` through `classicModeForTests`, but normal
+  new games no longer auto-start `IntroScene`.
+
+Sandbox acceptance is Web-only: headless sandbox E2E plus a real Web export and
+browser smoke. Windows, Linux, Android and macOS runtime validation are not part
+of sandbox acceptance.
+
+Verification completed on branch `neo`:
+
+```text
+SANDBOXTEST PASS=true
+SANDBOXTEST thirty_day_cycle=true
+SANDBOXTEST sandbox_pawn_count=true
+SMOKE: done
+GAMEPLAY: done
+EXPORTTEST PASS=true
+```
+
+The exported Web sandbox test printed `SANDBOXTEST PASS=true` in Chromium with
+zero console errors. The browser run covered character creation, town navigation,
+work, shopping, sleep, NPC schedules, conversation, an exploration encounter, the
+adult interaction return path, save/load and thirty simulated days.
+
 ## Notes and remaining work
 
 - **Mod compatibility is intentionally out of scope** for this branch. Existing

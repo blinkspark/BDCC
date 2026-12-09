@@ -25,6 +25,8 @@ var encounterSettings:EncounterSettings
 var currentlyTestingScene = false
 var allowExecuteOnce:bool = false
 var isDebuggingIS:bool = false
+var sandbox = null
+var classicModeForTests:bool = false
 
 var IS:InteractionSystem = InteractionSystem.new()
 var RS:RelationshipSystem = RelationshipSystem.new()
@@ -243,8 +245,11 @@ func _ready():
 	randomize()
 	
 	WHS.clearHistory()
-	startNewGame()
-	
+	if(classicModeForTests):
+		startNewGame()
+	else:
+		startSandboxGame()
+
 	runCurrentScene()
 	GM.ui.onTimePassed(0)
 	
@@ -256,6 +261,7 @@ func _ready():
 	#Console.addCommand("ae", self, "consoleAnimationEditor", [], "Animation editor")
 	
 func startNewGame():
+	sandbox = null
 	GlobalRegistry.currentSave = 1
 	GM.ES.registerDatapackEvents(loadedDatapacks.keys())
 	for scene in sceneStack:
@@ -270,6 +276,24 @@ func startNewGame():
 	runScene("IntroScene")
 	#runScene("FightScene", ["testchar"])
 	#runScene("FightScene", ["tavi"])
+
+func startSandboxGame():
+	sandbox = SandboxState.new()
+	sandbox.reset()
+	GlobalRegistry.currentSave = 1
+	GM.ES.registerDatapackEvents(loadedDatapacks.keys())
+	for scene in sceneStack:
+		scene.queue_free()
+	sceneStack = []
+	GM.GES.recreateExtendersOnLoad()
+	applyAllWorldEdits()
+	GM.world.addTransitions()
+	currentDay = 1
+	timeOfDay = 8 * 60 * 60
+	GM.pc.getInventory().clear()
+	GM.pc.addCredits(120)
+	GM.pc.setLocation(SandboxState.HOME_SPAWN)
+	runScene("SandboxStartScene")
 
 func getNewUniqueSceneID(blockedIDS=[]) -> int:
 	var takenIDs = {}
@@ -522,6 +546,7 @@ func saveData():
 		data["playerSlavery"] = null
 	data["missionSystem"] = MS.saveData()
 	data["mainRouteHistory"] = MRH.saveData()
+	data["sandbox"] = sandbox.saveData() if sandbox != null else null
 	
 	data["scenes"] = []
 	for scene in sceneStack:
@@ -616,9 +641,17 @@ func loadData(data):
 	#GM.world.updatePawns(IS)
 	#GM.world.setPawnsShowed(canShowPawns())
 
+	if(data.has("sandbox") and data["sandbox"] is Dictionary):
+		sandbox = SandboxState.new()
+		sandbox.loadData(data["sandbox"])
+	else:
+		sandbox = null
+
 	applyAllWorldEdits()
 	GM.world.addTransitions()
 	GM.pc.checkLocation()
+	if(sandbox != null):
+		sandbox.setupNPCs()
 	if(!GM.world.aimCamera(GM.world.lastAimedRoomID, true)):
 		GM.world.aimCamera(GM.pc.getLocation(), true) # backup
 	
@@ -769,6 +802,8 @@ func doTimeProcess(_seconds:int):
 	GM.PROFILE.finish("CHARACTERS.processTime")
 	
 	GM.ui.onTimePassed(_seconds)
+	if(sandbox != null):
+		sandbox.processTime(_seconds)
 	
 	var oldHours := int((timeOfDay - _seconds) / 60 / 60)
 	var newHours := int(timeOfDay / 60 / 60)
@@ -830,6 +865,8 @@ func startNewDay():
 	IS.afterNewDay()
 	SCI.onNewDay()
 	RS.onNewDay()
+	if(sandbox != null):
+		sandbox.onNewDay()
 	
 	SAVE.triggerAutosave()
 	
