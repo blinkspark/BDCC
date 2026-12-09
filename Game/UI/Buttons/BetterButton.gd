@@ -10,6 +10,12 @@ class_name BetterButton
 @export var allowDoubleTabSetting:bool = false
 @export var instantTooltip:bool = false
 
+# Optional overrides for the main game-screen choice buttons. These are set by
+# GameUI before the button enters the tree so the bottom choices stay readable
+# without changing the main menu / options buttons.
+@export var forceMinHeight:float = 0.0
+@export var forceFontSize:int = 0
+
 @export var myShortcutKey:String = ""
 @export var myShortcutCtrl:bool = false
 
@@ -52,16 +58,23 @@ func _ready():
 	OPTIONS.connect("onLayoutChange", Callable(self, "updateButtonSize"))
 
 func updateButtonSize():
+	var minButtonSize:float = OPTIONS.getUiButtonSize()
 	if(shouldScaleToUIButtonSize):
-		var minButtonSize:float = OPTIONS.getUiButtonSize()
 		if(minButtonSize > 0):
 			custom_minimum_size = Vector2(0, 20 + minButtonSize * 16)
 		else:
 			custom_minimum_size = Vector2(0.0, 0.0)
 	else:
 		custom_minimum_size = Vector2(0.0, 0.0)
+	if(forceMinHeight > 0.0):
+		custom_minimum_size.y = max(custom_minimum_size.y, forceMinHeight)
 	if(OPTIONS.isTouchFriendlyUI()):
 		custom_minimum_size.y = max(custom_minimum_size.y, 68.0)
+
+	if(forceFontSize > 0):
+		add_theme_font_size_override("font_size", forceFontSize)
+		if(button_label != null):
+			button_label.add_theme_font_size_override("font_size", forceFontSize)
 		
 	
 func setButtonText(_text:String):
@@ -69,7 +82,8 @@ func setButtonText(_text:String):
 	updateButtonText()
 
 func updateButtonText():
-	if(size.y < 45.0):
+	var useLabelMode:bool = size.y >= 45.0 or forceMinHeight >= 45.0
+	if(!useLabelMode):
 		text = myButtonText
 		button_label.text = ""
 	else:

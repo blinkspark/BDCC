@@ -296,6 +296,11 @@ fixed:
   based on `size.y` during `_ready`. In exported builds the initial size was the
   unlaid-out scene rect, so the label mode was chosen and then clipped to 8 px.
   The button now re-evaluates after layout via the `resized` signal.
+- Main game-screen choice buttons were only 26 px tall with the default 16 px
+  font, which made the character-creator and pronoun choices hard to read on
+  large windows. `GameUI` now forces a 64 px height and 20 px font for the
+  bottom choice and extra buttons; long labels wrap to two lines. The main menu
+  and options screens keep their original button sizing.
 - Binary scene export loses the inherited anchors of instanced `Control` roots
   (the `CustomViewportControl` in `PlayerPanel` became 0×0, collapsing the doll
   SubViewport to 2×2). `CustomViewportControl` now fills a non-container parent

@@ -4,6 +4,9 @@ class_name GameUI
 signal on_option_button(method, args)
 signal on_rollback_button
 signal onDevComButton
+const CHOICE_BUTTON_MIN_HEIGHT := 64.0
+const CHOICE_BUTTON_FONT_SIZE := 20
+
 var buttons: Array = []
 var buttonsCountPerPage: int = 15
 #var optionButtonScene: PackedScene = preload("res://Game/UI/Buttons/SceneOptionButton.tscn")
@@ -85,12 +88,19 @@ func _ready():
 		var newbutton = optionButtonScene.instantiate()
 		newbutton.allowDoubleTabSetting = true
 		newbutton.instantTooltip = true
+		newbutton.forceMinHeight = CHOICE_BUTTON_MIN_HEIGHT
+		newbutton.forceFontSize = CHOICE_BUTTON_FONT_SIZE
 		buttons.append(newbutton)
 		optionButtonsContainer.add_child(newbutton)
 		
 		if(_i < shortCutKeys.size()):
 			newbutton.setShortcutPhysicalScancode(shortCutKeys[_i])
 		_i += 1
+
+	prevPageButton.custom_minimum_size = Vector2(28, CHOICE_BUTTON_MIN_HEIGHT)
+	nextPageButton.custom_minimum_size = Vector2(28, CHOICE_BUTTON_MIN_HEIGHT)
+	prevPageButton.add_theme_font_size_override("font_size", CHOICE_BUTTON_FONT_SIZE)
+	nextPageButton.add_theme_font_size_override("font_size", CHOICE_BUTTON_FONT_SIZE)
 		
 	if(!OPTIONS.isRollbackEnabled()):
 		rollbackButton.visible = false
@@ -205,9 +215,11 @@ func updateExtraButtons():
 		
 		var theOptionEntry:Array = extraOptions[_indx]
 		var newButton = optionButtonScene.instantiate()
-		extra_buttons_grid.add_child(newButton)
 		newButton.allowDoubleTabSetting = true
 		newButton.instantTooltip = true
+		newButton.forceMinHeight = CHOICE_BUTTON_MIN_HEIGHT
+		newButton.forceFontSize = CHOICE_BUTTON_FONT_SIZE
+		extra_buttons_grid.add_child(newButton)
 		newButton.setButtonText(theOptionEntry[1])
 		newButton.setIsDisabled(!theOptionEntry[0])
 		newButton.setShortcutPhysicalScancode(KEY_1+_indx, true)
