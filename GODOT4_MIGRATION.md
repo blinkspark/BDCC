@@ -276,6 +276,11 @@ fixed:
   property. It now sets `transition_request` to the input name
   (`Standing-loop`, `StandingCombat-loop`, `state N`), matching Godot 4's
   animation tree API.
+- Godot 3 `Viewport.UPDATE_ALWAYS` was enum value 3. In Godot 4 that value is
+  `UPDATE_WHEN_PARENT_VISIBLE`, while `UPDATE_ALWAYS` is 4. The player panel,
+  map/time panel and five editor viewports now use 4. This is the correct
+  always-update semantics; it did not by itself make the 3D doll visible on
+  the Apple Software Renderer runner.
 
 - `RichTextLabel.fit_content_height` is a Godot 3 property. Godot 4 uses
   `fit_content`; without it the label height stayed at 0 and all dialogue text
@@ -349,7 +354,7 @@ The updated workflow runs the four exports plus headless runtime smoke tests:
   deployment is gated to the upstream `dev` branch, so fork runs only upload the
   Web artifact.
 
-Run `48187192537` (commit `7df2f21cb`) completed successfully with all five
+Run `48192176722` (commit `c6f4592ff`) completed successfully with all five
 jobs green, including the macOS GUI session. The Linux job covers all 21 quests via
 real-scene playthrough, sixty-day multi-save/load, sixty `startNewDay()`
 morning-wave cycles and the Xvfb GUI screenshot; the macOS job additionally
