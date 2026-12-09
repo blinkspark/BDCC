@@ -6,6 +6,10 @@ Engine: **Godot 4.7.2 stable**
 The `main` branch remains on Godot 3.6.x. This branch is the Godot 4 port and is a
 one-way fork of the upstream 3.x codebase.
 
+Accepted platforms: Windows, Linux, Web and Android, each run with rendered 3D.
+macOS builds and smoke tests are kept green, but macOS hardware 3D is out of
+scope by project decision. 3.x mod compatibility is also out of scope.
+
 ## What was migrated
 
 - GDScript 2.0 syntax, class names, signals, `await`, property setters.
@@ -394,42 +398,24 @@ Starting scene id=IntroScene Args=[]
 The artifact `bdcc-macos-interactive` contains the menu and IntroScene
 screenshots. The macOS GUI reached the real IntroScene and rendered the
 dialogue, map and stats. Under the Apple Software Renderer the 3D doll
-SubViewport is black, so hardware 3D rendering on a real Mac (Vulkan/Metal)
-remains unverified; the Linux Mesa GL run renders the 3D doll correctly.
+SubViewport is black.
 
-A temporary pure-3D probe app launched with the same Apple Software Renderer did
-not present a visible 3D window (the capture was the Finder desktop). The CI
-macOS runner is therefore not suitable for validating the macOS 3D renderer;
-a real Mac with a hardware Vulkan/Metal device is required to distinguish an
-engine/SubViewport issue from the software-renderer limitation. The fork cannot use the arm64 macOS runner configuration, so the
-Intel `macos-15-intel` label is used for the runtime smoke job.
-
-### 10. Hardware macOS 3D verification (pending)
-
-On a real Mac with a hardware GPU:
-
-1. Download the `bdcc-macos` artifact or build `BDCC.app` from
-   `godot4-migration`.
-2. Launch `BDCC.app` normally. Do not pass `--rendering-method`; the project's
-   default Vulkan/Metal path is the one that must be checked.
-3. Start New Game and wait for `IntroScene`. Confirm that the 3D doll appears
-   in the right-hand Player panel and that combat stances animate correctly.
-4. If the doll is black or the app crashes, collect:
-   - a screenshot of the IntroScene / combat scene
-   - `~/Library/Logs/DiagnosticReports/BDCC*`
-   - the terminal output of
-     `.../BDCC.app/Contents/MacOS/BDCC --verbose`
-   - the GPU model, macOS version and whether Vulkan or GL Compatibility was
-     in use.
-
-This is the only remaining platform-specific 3D check. Windows, Linux, Web and
-Android have already been run with rendered 3D; the macOS CI runner is an Apple
-Software Renderer VM with no Vulkan device.
+**macOS hardware 3D is explicitly out of scope for this branch by project
+decision.** The macOS build and runtime smoke are kept green so the port does
+not regress, but acceptance does not depend on a real Mac with a hardware
+Vulkan/Metal device. The macOS CI runner is an Apple Software Renderer VM with
+no Vulkan device; the fork cannot use the arm64 macOS runner configuration, so
+the Intel `macos-15-intel` label is used for the smoke job. If macOS hardware
+3D is revisited later, launch the normal `.app` without `--rendering-method`
+and check the IntroScene doll on real hardware.
 
 ## Notes and remaining work
 
 - **Mod compatibility is intentionally out of scope** for this branch. Existing
   3.x `.pck` mods are not expected to load.
+- **macOS hardware 3D is intentionally out of scope.** Windows, Linux, Web and
+  Android were run with rendered 3D; the macOS `.app` is built and smoke-tested
+  but the CI software renderer cannot validate hardware Vulkan/Metal.
 - `.godot/imported` is tracked in Git so a fresh clone can boot without a manual
   asset-import pass. This can be replaced by a CI import step later.
 - `File`/`Directory` compatibility shims live in `Util/Compat/`; they are
